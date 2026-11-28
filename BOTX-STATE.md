@@ -1,3 +1,12 @@
+## 28 novembre 2026, 23:04 CET — controllo unico QA #193 (LOW USAGE)
+
+- [QA 46194735227](https://github.com/xFederiko11/gta-6/actions/runs/46194735227) completed/failure sullo head `b520b657c236398f467b0af9b5002f1bfdfcdedf`. Il gruppo iniziale di 95 test passa (8 skip); generazione VISUAL_SITE_BUILT con 12 guide completata, quindi il precedente blocco di esportazione mappe è superato.
+- Nuovo blocco distinto nel job 141133259396: reader_experience.py, transform(), riga 203, ValueError "Unexpected video player outside reviewed guides". La PR #193 resta aperta e non integrata; deploy skipped. Non dichiarare la guida online.
+- Prossimo intervento mirato: verificare contratto/allowlist dei player revisionati in reader_experience.py e relativi test, confrontando i due riferimenti Jack of Hearts con il registro media. Consentire soltanto gli esatti video e timecode già revisionati, opt-in, senza scaricare o riutilizzare fotogrammi; mantenere il rifiuto di player non autorizzati. Verificare anche la compatibilità con #192 già integrata. Un solo nuovo commit/QA, merge e deploy solo se verdi.
+- Nessun rerun, polling, avvio manuale, sessione WORK, invio Buffer o costo aggiuntivo. In questa sessione solo verifica e checkpoint.
+
+---
+
 ## 28 novembre 2026 — #193 contratto esportazione mappe corretto (LOW USAGE)
 
 - [PR #193](https://github.com/xFederiko11/gta-6/pull/193) head precedente `23e7cc076bf10b0efdc8b4daeca6be38514bb19b`. Commit atomico [b520b65](https://github.com/xFederiko11/gta-6/commit/b520b657c236398f467b0af9b5002f1bfdfcdedf) modifica soltanto interactive_article_maps_v1.py e test_interactive_article_maps_v1.py: as_json calcola il totale coerente con inventario, controlla schema, 12 guide, 55 trofei, 70 articoli, 72 pagine, 19 descrizioni geografiche, 157 collezionabili, provider consentiti e flag anti-pin/autoload. Aggiunto test round-trip e rifiuto di nove valori alterati. Nessuna modifica ai dati editoriali, diritti fotografici o comportamento dei player.
