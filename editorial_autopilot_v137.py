@@ -625,6 +625,7 @@ def reserve():
     now = datetime.now(timezone.utc)
     from game_photo_policy_v1 import active as photo_policy_active, prepare_photo, scan_kind
     photo_required = photo_policy_active(now)
+    hold_reason = 'no_eligible_candidate'
     if launch_active(now) and not launch_in_hours(now):
         print('LAUNCH_HOLD outside 08:00-21:00 Europe/Rome; no reservation')
         return
@@ -642,6 +643,7 @@ def reserve():
         ok, why = False, 'editorial_daily_capacity'
     if not ok:
         print("DIRECTOR_HOLD", why)
+        hold_reason = 'director:' + str(why)
         selected = []
     else:
         # Curated short tips publish as a genuine Buffer X thread: image and
@@ -754,6 +756,21 @@ def reserve():
             if fallback and media_thread_preflight(fallback):
                 converted.append(fallback)
                 print('MEDIA_FALLBACK_OFFICIAL_VIDEO_LINK: exact source, no image attachment')
+            elif photo_required:
+                # The rights registry is deliberately fail-closed. A missing,
+                # invalid or empty registry provides no valid reviewed records.
+                # This diagnostic neither grants rights nor changes selection.
+                from photo_rights_v1 import load as load_reviewed_photos
+                reviewed = len(load_reviewed_photos())
+                hold_reason = ('no_valid_reviewed_photo_records' if reviewed == 0
+                               else 'no_eligible_approved_photo')
+                print('EDITORIAL_MEDIA_GATE_HOLD', json.dumps({
+                    'reason': hold_reason,
+                    'reviewed_photo_records': reviewed,
+                    'ordinary_source_links_allowed': False,
+                    'official_video_fallback': ('copy_over_budget' if fallback
+                                                else 'unavailable_or_already_recorded'),
+                }, sort_keys=True))
         # The item must carry an individually approved photo or exact official video link.
         selected=converted[:1] if launch_active(now) else converted[:RUN_LIMIT]
         if selected and publishing_local(now).date()>=QUALITY_START:
@@ -763,6 +780,7 @@ def reserve():
             permitted,reason=director_allowed(now,kind="ordinary",units=units)
             if not permitted:
                 print("DIRECTOR_HOLD_AFTER_FORMAT",reason,"X_messages",units)
+                hold_reason = "director_after_format:" + str(reason)
                 selected=[]
     for item in selected:
         state['entries'][item['key']] = {
@@ -792,7 +810,7 @@ def reserve():
     print(f"RESERVE count={len(selected)} relevant={len(items)} feed_errors={errors}")
     if not selected:
         print('EDITORIAL_SELECTION_FUNNEL', json.dumps(selection_diagnostics(items, state, now), sort_keys=True))
-        print('NO POST: freshness, safety, duplicate, daily or spacing rules')
+        print('NO POST:', hold_reason)
 
 def preflight():
     from buffer_publisher import BufferClient
