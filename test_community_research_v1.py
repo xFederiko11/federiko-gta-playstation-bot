@@ -120,6 +120,25 @@ class CommunityResearchTests(unittest.TestCase):
         self.assertTrue(any(x["source"] == "GTA Series Videos" for x in result["errors"]))
         self.assertTrue(any(x["source"] == "GTA Wiki (independent)" for x in result["errors"]))
 
+    def test_glitch_sources_are_review_only_without_network_or_publication(self):
+        names = {"Se7enSins GTA 6 Glitches", "Reddit r/gtaglitches"}
+        rows = [s for s in validate(self.config) if s["name"] in names]
+        self.assertEqual({s["name"] for s in rows}, names)
+        for source in rows:
+            self.assertEqual(source["tier"], "community")
+            self.assertEqual(source["collection"], "manual_review")
+            self.assertNotIn("feed", source)
+            self.assertNotIn("feed_domains", source)
+        session = HTTP("unused", b"")
+        result = collect(self.config, session=session, now=NOW)
+        self.assertEqual(len(session.calls), 4)
+        self.assertFalse(any("reddit.com" in url or "se7ensins.com" in url
+                             for url in session.calls))
+        self.assertTrue(names <= {s["name"] for s in result["manual_sources"]})
+        self.assertFalse(result["candidates"])
+        self.assertEqual(result["publication"],
+                         "read_only__no_buffer_post__no_articles_auto_created")
+
     def test_reddit_rss_retired_no_live_scraping(self):
         source=next(x for x in self.config["sources"] if x["name"]=="Reddit r/GTA6")
         self.assertEqual(source["collection"],"manual_review")

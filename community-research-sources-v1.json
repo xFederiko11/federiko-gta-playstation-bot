@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated": "2026-11-19",
+  "updated": "2026-11-28",
   "purpose": "GTA VI research, corroboration and article discovery. Not an automatic publishing allowlist.",
   "policy": {
     "official_sources": "primary evidence for Rockstar announcements and patch notes",
@@ -194,6 +194,41 @@
       ],
       "language": "en",
       "collection_note": "Reddit officially discontinued subreddit RSS in November 2026. Do not fetch .rss or scrape. Reddit research enters via manually reviewed source links or a separately authorized Reddit->IFTTT->GitHub Issue bridge; no Reddit posts/replies/votes are automated."
+    },
+    {
+      "name": "Se7enSins GTA 6 Glitches",
+      "url": "https://www.se7ensins.com/forums/forums/grand-theft-auto-6-glitches.1059/",
+      "tier": "community",
+      "topics": [
+        "GTA VI glitches",
+        "exploit reports",
+        "patch compatibility",
+        "PS5 and Xbox",
+        "trophy risk"
+      ],
+      "collection": "manual_review",
+      "language": "en",
+      "collection_note": "User-provided GTA VI glitches forum. Public page access was blocked for the crawler; no validated feed, scraping, login bypass, or automated publishing. Review original threads manually; record platform, version, date, replication and trophy/save risks."
+    },
+    {
+      "name": "Reddit r/gtaglitches",
+      "url": "https://www.reddit.com/r/gtaglitches/",
+      "tier": "community",
+      "topics": [
+        "GTA VI glitches",
+        "money glitches",
+        "exploit reports",
+        "patch compatibility",
+        "PS5 and Xbox",
+        "trophy risk"
+      ],
+      "collection": "manual_review",
+      "domains": [
+        "www.reddit.com",
+        "reddit.com"
+      ],
+      "language": "en",
+      "collection_note": "Use only GTA VI threads, exclude GTA V and GTA Online. User share link https://www.reddit.com/r/gtaglitches/s/JNgZMvVGmu could not be resolved. Independently found GTA 6 Working Glitches Thread (2026-11-24): https://www.reddit.com/r/gtaglitches/comments/1y4gvl1/gta_6_working_glitches_thread/ ; community-curated, not Rockstar verification. Reddit RSS retired; no scraping, no paid API or automated interactions. Review patch, platform, date, independent confirmation and trophy/save risks before any article. Do not copy screenshots or video frames."
     }
   ],
   "verification": {
