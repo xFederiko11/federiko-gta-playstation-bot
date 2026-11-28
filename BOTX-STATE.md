@@ -1,3 +1,12 @@
+## 28 novembre 2026 — #193 player revisionati e contratti della nuova guida allineati (LOW USAGE)
+
+- [PR #193](https://github.com/xFederiko11/gta-6/pull/193): unico commit [9f9cb62](https://github.com/xFederiko11/gta-6/commit/9f9cb62571e2ab3ab10dbeef19d892e042d49d27), con genitori b520b657c236398f467b0af9b5002f1bfdfcdedf e main #192 73ce1f877a436efaece32ad65bf7f3a03df3b232. Le due modifiche originali #192 sono incorporate senza alterare video o fonti.
+- reader_experience.py e jack_of_hearts_guide_v1.py: validazione specifica della pagina canonica, esattamente due player LTbw8B0DQHA ai secondi 577/1183, registro media con fonte esatta, ambito solo site_opt_in_embed/site_external_link, nessun iframe iniziale; rifiuto di markup, timecode, duplicati o diritti non conformi. I gate degli altri articoli restano attivi. Nessun download, miniatura, allegato X o nuova autorizzazione.
+- Dipendenze esaminate: contatori guide/foto e verifiche browser/post-deploy aggiornati a 12/60; il template Jack of Hearts ora include il pannello mappa opt-in già previsto nell'inventario delle 72 pagine, senza nuovi pin/coordinate. Test dedicati per player, 36 carte, mappa, sitemap, conservazione #192 e caricamento su clic a 390/1440 px. Correzione atomica di 6 file, nessun push diretto su main del sito.
+- Nuova QA [46195331727](https://github.com/xFederiko11/gta-6/actions/runs/46195331727) in_progress sullo head esatto 9f9cb62571e2ab3ab10dbeef19d892e042d49d27 all'ultimo controllo; PR non integrata. Un solo run automatico nuovo, nessun rerun/dispatch manuale. Test nuovi e deploy ancora da confermare: integrare esclusivamente dopo esito positivo, quindi verificare pubblicazione di Jack of Hearts e persistenza video meditazioni #192. Nessuna sessione WORK, Buffer/X o costo aggiuntivo avviati.
+
+---
+
 ## 28 novembre 2026, 23:04 CET — controllo unico QA #193 (LOW USAGE)
 
 - [QA 46194735227](https://github.com/xFederiko11/gta-6/actions/runs/46194735227) completed/failure sullo head `b520b657c236398f467b0af9b5002f1bfdfcdedf`. Il gruppo iniziale di 95 test passa (8 skip); generazione VISUAL_SITE_BUILT con 12 guide completata, quindi il precedente blocco di esportazione mappe è superato.
