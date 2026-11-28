@@ -1,3 +1,12 @@
+## 28 novembre 2026, 22:48 CET — diagnosi mirata Editorial Autopilot #881
+
+- [Run #881](https://github.com/xFederiko11/federiko-gta-playstation-bot/actions/runs/46188750175), job 141114489135: 224 test OK; il messaggio BUFFER_QUEUE_PAUSED precede la fine dei test e NON costituisce un dato live. Il preflight live alle 20:54:00Z conferma il canale X, QUICK_TIPS_READY e non segnala pausa. Otto feed, 76 elementi, 26 idonei al filtro editoriale preliminare, nove candidati bloccati per assenza di foto revisionata, RESERVE count=0 e DELIVERY_NOT_ATTEMPTED.
+- Registro photo-rights-review-v1.json: zero record. Il solo video ufficiale esattamente autorizzato è già nel ledger come sent, con ricevuta del 28/11 09:20:47Z; non reinviare. Immagine e visibilità X indipendente non confermate.
+- [PR #221](https://github.com/xFederiko11/federiko-gta-playstation-bot/pull/221), head 7b1c67844feb98d559aeda8c5fabd6330f1d3a8a: diagnostica esplicita media hold e output fixture unittest separato, regressione test aggiornata; QA 46193463800 in coda al controllo, non integrata. Nessun allentamento di gate foto, deduplicazione, quote o frequenza. Nessuna chiamata diretta a Buffer, invio forzato o costo aggiuntivo.
+- Prossimo passo limitato: verificare una sola volta QA #221 e integrare se verde; il blocco pubblicazioni ordinarie resta corretto fino a disponibilità di media con riuso documentato. Non riaprire automaticamente il percorso RSS senza foto.
+
+---
+
 ## Sessione 28 novembre 2026, 16:37 CET — #219 integrata e controlli successivi
 
 - PR [#219](https://github.com/xFederiko11/federiko-gta-playstation-bot/pull/219) integrata via squash nel commit `d492ee7821703d6f1f8da67d0c01ecd7069b27a9`; il genitore diretto è `133fd4bdc1832af5359718071ee304de51358b97`, quindi la raccolta di stato del Monitor #397 è conservata. Il nuovo `safe_x_url` lega gli owner numerici solo all’handle Buffer verificato; 15 test mirati e `py_compile` OK. La CI #877 sul ramo checkpoint ha superato `italian_qa`, publisher skipped. Post-merge #878 (`46160645903`) ha superato `italian_qa`, job editoriale skipped: nessuna chiamata Buffer/X causata dal push.
