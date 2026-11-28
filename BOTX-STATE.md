@@ -1,3 +1,11 @@
+## 28 novembre 2026 — controllo unico QA PR #221 (LOW USAGE)
+
+- [PR #221](https://github.com/xFederiko11/federiko-gta-playstation-bot/pull/221), head invariato `7b1c67844feb98d559aeda8c5fabd6330f1d3a8a`, ancora aperta, non integrata; mergeability restituita false al controllo.
+- [Editorial Autopilot](https://github.com/xFederiko11/federiko-gta-playstation-bot/actions/runs/46193463800) success; [Crescita X organica](https://github.com/xFederiko11/federiko-gta-playstation-bot/actions/runs/46193463706) success; [Rockstar Support regression QA](https://github.com/xFederiko11/federiko-gta-playstation-bot/actions/runs/46193463683) in_progress. Gate complessivo non ancora verde: nessun merge, nessun polling o rerun.
+- Nessun nuovo invio Buffer, nessuna chiamata diretta a Buffer, nessun avvio manuale di workflow o sessione WORK. Prossimo controllo unico: verificare i tre esiti sullo stesso head e integrare soltanto se tutti verdi e PR integrabile.
+
+---
+
 ## 28 novembre 2026, 22:48 CET — diagnosi mirata Editorial Autopilot #881
 
 - [Run #881](https://github.com/xFederiko11/federiko-gta-playstation-bot/actions/runs/46188750175), job 141114489135: 224 test OK; il messaggio BUFFER_QUEUE_PAUSED precede la fine dei test e NON costituisce un dato live. Il preflight live alle 20:54:00Z conferma il canale X, QUICK_TIPS_READY e non segnala pausa. Otto feed, 76 elementi, 26 idonei al filtro editoriale preliminare, nove candidati bloccati per assenza di foto revisionata, RESERVE count=0 e DELIVERY_NOT_ATTEMPTED.
