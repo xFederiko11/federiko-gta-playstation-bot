@@ -1,3 +1,12 @@
+## 28 novembre 2026 — PR #221 integrata (LOW USAGE)
+
+- Controllo unico sullo head `7b1c67844feb98d559aeda8c5fabd6330f1d3a8a`: [Editorial Autopilot](https://github.com/xFederiko11/federiko-gta-playstation-bot/actions/runs/46193463800), [Crescita X organica](https://github.com/xFederiko11/federiko-gta-playstation-bot/actions/runs/46193463706) e [Rockstar Support regression QA](https://github.com/xFederiko11/federiko-gta-playstation-bot/actions/runs/46193463683) tutti completed/success; PR integrabile.
+- [PR #221](https://github.com/xFederiko11/federiko-gta-playstation-bot/pull/221) integrata via squash, SHA `bfb5e06b94dbf6ded63c70c26e1a9dd4c422cf17`, conferma merge GitHub. Diagnostica esplicita media hold e separazione output fixture/live, senza modifiche ai gate di pubblicazione.
+- Nessun invio Buffer avviato, nessuna chiamata diretta Buffer, nessun workflow manuale, nessun polling post-merge. Esito dei workflow automatici conseguenti al merge non verificato in questa sessione.
+- Resta il blocco legittimo dei contenuti senza foto con riuso documentato. Non ripubblicare il video ufficiale già registrato come sent. Prossimo controllo: leggere il prossimo run naturale di Editorial Autopilot, senza forzare pubblicazioni.
+
+---
+
 ## 28 novembre 2026 — controllo unico QA PR #221 (LOW USAGE)
 
 - [PR #221](https://github.com/xFederiko11/federiko-gta-playstation-bot/pull/221), head invariato `7b1c67844feb98d559aeda8c5fabd6330f1d3a8a`, ancora aperta, non integrata; mergeability restituita false al controllo.
