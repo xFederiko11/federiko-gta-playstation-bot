@@ -1,3 +1,11 @@
+## 28 novembre 2026, 23:46 CET — #193 pubblicata e #192 preservata (LOW USAGE)
+
+- [Deploy 46198162695](https://github.com/xFederiko11/gta-6/actions/runs/46198162695) completed/success alle 22:46:04Z sullo SHA `0a9de6390e4a72640ad8ac68df1f0a0200fb755e`; build, deploy e controlli pubblici superati.
+- Log job 141144295529: PUBLIC_JACK_REVIEWED_GUIDE_OK e PUBLIC_ADAPTIVE_READER_DEPLOY_OK per [Jack of Hearts](https://xfederiko11.github.io/gta-6/guide-e-tutorial/jack-of-hearts-36-cards/), PUBLIC_EDITORIAL_RELEASE_OK e PUBLIC_ADAPTIVE_READER_DEPLOY_OK per [meditazioni](https://xfederiko11.github.io/gta-6/guide-e-tutorial/meditazione-capitolo-1/), verifiche sitemap superate. #192 preservata nel codice e nei controlli HTTP. #193 chiusa, nessuna ulteriore correzione richiesta dal deploy.
+- Controllo browser post-merge saltato dal workflow; nessuna verifica visuale indipendente o playback effettivo in questa sessione. Nessun polling, nuovo workflow manuale, sessione WORK, invio Buffer o costo aggiuntivo avviato.
+
+---
+
 ## 28 novembre 2026, 23:44 CET — PR #193 integrata (LOW USAGE)
 
 - [QA 46195331727](https://github.com/xFederiko11/gta-6/actions/runs/46195331727) completed/success alle 22:16:24Z sullo head `9f9cb62571e2ab3ab10dbeef19d892e042d49d27`. [PR #193](https://github.com/xFederiko11/gta-6/pull/193) clean, squash merge confermato da GitHub sullo SHA `0a9de6390e4a72640ad8ac68df1f0a0200fb755e`.
