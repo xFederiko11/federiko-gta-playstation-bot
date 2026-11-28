@@ -1,3 +1,11 @@
+## 28 novembre 2026 — sito #192 integrata, QA #193 corretta (LOW USAGE)
+
+- [PR sito #192](https://github.com/xFederiko11/gta-6/pull/192), QA [46162235499](https://github.com/xFederiko11/gta-6/actions/runs/46162235499) completed/success sullo head `66d104e186dab06b3ccbcab396fb9b0dd9386efd`; squash merge confermato `73ce1f877a436efaece32ad65bf7f3a03df3b232`. Video Rockstar ufficiale An Extended Look, contestuale alle meditazioni, player opt-in; non prova delle tappe, nessun fotogramma copiato. Deploy [46194393820](https://github.com/xFederiko11/gta-6/actions/runs/46194393820) in_progress all'ultimo controllo; non ancora verificato live.
+- [PR sito #193](https://github.com/xFederiko11/gta-6/pull/193): log QA [46168106912](https://github.com/xFederiko11/gta-6/actions/runs/46168106912) documenta tre aspettative obsolete: pagine mappa 71→72, ruoli foto 55→60, descrizioni geografiche 18→19. Verificati 12×5 ruoli nel JSON, 19 descrizioni con nuova voce source-guide/described, formula conteggio mappe. Commit atomico `23e7cc076bf10b0efdc8b4daeca6be38514bb19b` sul ramo PR modifica solo tre file di test (incluse aspettative post-build equivalenti e verifiche specifiche Jack of Hearts); nessuna modifica a contenuti, prove foto o regole coordinate. Nuova QA [46194454640](https://github.com/xFederiko11/gta-6/actions/runs/46194454640) in_progress; PR non integrata.
+- Prossimo controllo limitato: verificare deploy #192 e QA #193 sullo head esatto; integrare #193 solo dopo esito positivo e verificare relativo deploy. Nessun avvio manuale di workflow, nessuna sessione WORK, nessuna chiamata Buffer/X a pagamento, nessun nuovo costo.
+
+---
+
 ## 28 novembre 2026, 22:56 CET — Control Room v1 integrata, primo dispatch verificato
 
 - [PR #220](https://github.com/xFederiko11/federiko-gta-playstation-bot/pull/220) integrata via squash, SHA `b8379694dbdb40069937a1b2ecc7f9b9efb9d663`. QA preventiva [46164921364](https://github.com/xFederiko11/federiko-gta-playstation-bot/actions/runs/46164921364) success sullo head `9e7ead12bf90b3a685923d17b8b9e611d5b92f90`. Run di inizializzazione idle [46194072430](https://github.com/xFederiko11/federiko-gta-playstation-bot/actions/runs/46194072430) success.
