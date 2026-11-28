@@ -1,3 +1,13 @@
+## 28 novembre 2026, 22:56 CET — Control Room v1 integrata, primo dispatch verificato
+
+- [PR #220](https://github.com/xFederiko11/federiko-gta-playstation-bot/pull/220) integrata via squash, SHA `b8379694dbdb40069937a1b2ecc7f9b9efb9d663`. QA preventiva [46164921364](https://github.com/xFederiko11/federiko-gta-playstation-bot/actions/runs/46164921364) success sullo head `9e7ead12bf90b3a685923d17b8b9e611d5b92f90`. Run di inizializzazione idle [46194072430](https://github.com/xFederiko11/federiko-gta-playstation-bot/actions/runs/46194072430) success.
+- Un solo comando remoto `grafica` registrato nel mailbox `.github/control-room/request.json`, commit `c61aa383bc93932417f8ea42fd5a0043e89f56b2`, timestamp 21:56:03Z. Controller [46194084625](https://github.com/xFederiko11/federiko-gta-playstation-bot/actions/runs/46194084625) completed/success; log job 141131231342: 12 test OK, CONTROL_ROOM_DISPATCH_ACCEPTED gta6-photo-review-inbox-v1.yml preview/read-only.
+- Avvio effettivo del workflow destinatario [46194094429](https://github.com/xFederiko11/federiko-gta-playstation-bot/actions/runs/46194094429), evento workflow_dispatch, stesso commit, 21:56:16Z; in_progress all'ultimo controllo. Dispatch end-to-end confermato, completamento del report foto non ancora verificato. Non ripetere il comando.
+- Comandi ammessi: grafica (preview), community (preview), pubblicazione (preview), sito (read-only). Nessuna nuova credenziale, costo, modifica ai programmi automatici, invio Buffer, risposta X o API X a pagamento avviata. La Control Room non avvia le sessioni WORK. Rispettare cooldown 60 minuti, una richiesta per volta e consultare i risultati esistenti prima di nuovi avvii. Non inserire dati personali o credenziali nel mailbox pubblico.
+- Prossimo controllo limitato: esito finale 46194094429 e report foto; poi usare la Control Room per controlli mirati evitando duplicazioni. Blocco foto e priorità editoriali invariati.
+
+---
+
 ## 28 novembre 2026 — PR #221 integrata (LOW USAGE)
 
 - Controllo unico sullo head `7b1c67844feb98d559aeda8c5fabd6330f1d3a8a`: [Editorial Autopilot](https://github.com/xFederiko11/federiko-gta-playstation-bot/actions/runs/46193463800), [Crescita X organica](https://github.com/xFederiko11/federiko-gta-playstation-bot/actions/runs/46193463706) e [Rockstar Support regression QA](https://github.com/xFederiko11/federiko-gta-playstation-bot/actions/runs/46193463683) tutti completed/success; PR integrabile.
