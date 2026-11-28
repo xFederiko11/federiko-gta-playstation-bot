@@ -1,3 +1,12 @@
+## 28 novembre 2026, dopo le 23:01 CET — verifica unica sito #192/#193 (LOW USAGE)
+
+- [Deploy #192](https://github.com/xFederiko11/gta-6/actions/runs/46194393820) completed/success sullo SHA `73ce1f877a436efaece32ad65bf7f3a03df3b232`, 22:01:47Z. Build e deploy verdi, controlli pubblici del workflow superati. Non eseguita una nuova verifica visuale indipendente o playback video.
+- [QA #193](https://github.com/xFederiko11/gta-6/actions/runs/46194454640) completed/failure sullo head `23e7cc076bf10b0efdc8b4daeca6be38514bb19b`. Il primo gruppo di 94 test ora passa (8 skip); il build successivo fallisce con ValueError "Cannot export invalid map rollout". Conferma dal codice sullo stesso head: interactive_article_maps_v1.py, as_json(), riga 315 circa, contiene ancora pages_with_interactive_map != 71, mentre il nuovo inventario produce 72. PR resta aperta, non integrata, deploy saltato.
+- Prossimo intervento mirato: correggere il contratto di esportazione mappe e i relativi consumatori/asserzioni direttamente dipendenti dal vecchio conteggio, preservando validazione schema e regole anti-pin inventati; una sola nuova QA, merge solo se verde, verifica pubblicazione. Non alterare contenuti o gate media.
+- Nessun polling, rerun, nuovo workflow manuale, sessione WORK, invio Buffer o costo aggiuntivo. In questa sessione solo verifica e checkpoint.
+
+---
+
 ## 28 novembre 2026 — sito #192 integrata, QA #193 corretta (LOW USAGE)
 
 - [PR sito #192](https://github.com/xFederiko11/gta-6/pull/192), QA [46162235499](https://github.com/xFederiko11/gta-6/actions/runs/46162235499) completed/success sullo head `66d104e186dab06b3ccbcab396fb9b0dd9386efd`; squash merge confermato `73ce1f877a436efaece32ad65bf7f3a03df3b232`. Video Rockstar ufficiale An Extended Look, contestuale alle meditazioni, player opt-in; non prova delle tappe, nessun fotogramma copiato. Deploy [46194393820](https://github.com/xFederiko11/gta-6/actions/runs/46194393820) in_progress all'ultimo controllo; non ancora verificato live.
