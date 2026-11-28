@@ -1,3 +1,12 @@
+## 28 novembre 2026, 23:44 CET — PR #193 integrata (LOW USAGE)
+
+- [QA 46195331727](https://github.com/xFederiko11/gta-6/actions/runs/46195331727) completed/success alle 22:16:24Z sullo head `9f9cb62571e2ab3ab10dbeef19d892e042d49d27`. [PR #193](https://github.com/xFederiko11/gta-6/pull/193) clean, squash merge confermato da GitHub sullo SHA `0a9de6390e4a72640ad8ac68df1f0a0200fb755e`.
+- Verificato build_visual_site.py direttamente sul commit integrato: conserva il blocco meditazione-video-rockstar, il video ufficiale tJbzMqJGH4k e gli asset opt-in della #192; contiene il renderer Jack of Hearts. Nessuna modifica ulteriore al codice.
+- [Deploy 46198162695](https://github.com/xFederiko11/gta-6/actions/runs/46198162695) avviato automaticamente sul commit di merge, in_progress al controllo. Non ancora confermata la pubblicazione HTTP delle 36 carte o la persistenza del video meditazioni sulla pagina live. Prossimo controllo: esito finale del deploy e marcatori pubblici, senza nuovo avvio.
+- Nessun polling della QA, workflow manuale, sessione WORK, invio Buffer o costo aggiuntivo avviato.
+
+---
+
 ## 28 novembre 2026, 23:10 CET — controllo unico QA #193 (LOW USAGE)
 
 - [QA 46195331727](https://github.com/xFederiko11/gta-6/actions/runs/46195331727) ancora in_progress al controllo unico, sullo head atteso `9f9cb62571e2ab3ab10dbeef19d892e042d49d27`. Nessun esito finale disponibile; PR #193 aperta, integrabile ma unstable, base `73ce1f877a436efaece32ad65bf7f3a03df3b232` (#192). Nessun merge o nuovo deploy.
