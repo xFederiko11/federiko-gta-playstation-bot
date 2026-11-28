@@ -1,3 +1,11 @@
+## 29 novembre 2026 — PR #222 fonti Glitch integrata (LOW USAGE)
+
+- [PR #222](https://github.com/xFederiko11/federiko-gta-playstation-bot/pull/222) squash merge confermato sullo SHA `32b866c6849ce1192a3b3f5e62e12d2781932aa4`. Le tre QA 46200673193, 46200673194 e 46200673202 sono tutte completed/success sullo head `2c2453d61fccbad019582464797a1416c6299f6d`.
+- Verificato community-research-sources-v1.json sul commit integrato: entrambe le nuove fonti sono community/manual_review, nessun feed nuovo, policy auto_publish false. Non ancora monitoraggio automatico delle due fonti; Se7enSins bloccato al crawler e shortlink Reddit non risolto. Nessuna autorizzazione foto o conferma di funzionamento dei glitch.
+- Run automatici post-merge [46202599848](https://github.com/xFederiko11/federiko-gta-playstation-bot/actions/runs/46202599848) ricerca e [46202599874](https://github.com/xFederiko11/federiko-gta-playstation-bot/actions/runs/46202599874) Editorial in_progress all'unico controllo. Esito da verificare, senza polling. Nessun avvio manuale, WORK, invio forzato o costo aggiuntivo avviato.
+
+---
+
 ## 29 novembre 2026, 00:15 CET — nuove fonti Glitch (LOW USAGE)
 
 - Utente ha fornito https://www.se7ensins.com/forums/forums/grand-theft-auto-6-glitches.1059/ e https://www.reddit.com/r/gtaglitches/s/JNgZMvVGmu. Se7enSins non accessibile al crawler; shortlink Reddit non risolto. Ricerca indicizzata ha trovato separatamente il thread del 24/11 https://www.reddit.com/r/gtaglitches/comments/1y4gvl1/gta_6_working_glitches_thread/ (segnalazioni community, non prove di funzionamento o compatibilità trofei).
