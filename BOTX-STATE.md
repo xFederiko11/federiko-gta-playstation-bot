@@ -1,3 +1,11 @@
+## 28 novembre 2026 — #193 contratto esportazione mappe corretto (LOW USAGE)
+
+- [PR #193](https://github.com/xFederiko11/gta-6/pull/193) head precedente `23e7cc076bf10b0efdc8b4daeca6be38514bb19b`. Commit atomico [b520b65](https://github.com/xFederiko11/gta-6/commit/b520b657c236398f467b0af9b5002f1bfdfcdedf) modifica soltanto interactive_article_maps_v1.py e test_interactive_article_maps_v1.py: as_json calcola il totale coerente con inventario, controlla schema, 12 guide, 55 trofei, 70 articoli, 72 pagine, 19 descrizioni geografiche, 157 collezionabili, provider consentiti e flag anti-pin/autoload. Aggiunto test round-trip e rifiuto di nove valori alterati. Nessuna modifica ai dati editoriali, diritti fotografici o comportamento dei player.
+- Nuova QA [46194735227](https://github.com/xFederiko11/gta-6/actions/runs/46194735227) in_progress sullo head `b520b657c236398f467b0af9b5002f1bfdfcdedf`; PR aperta, non integrata. Controlli mirati delle dipendenze del vecchio conteggio 71, nessun altro riferimento operativo individuato nei file pertinenti esaminati. Il test aggiunto non è ancora confermato dalla CI.
+- Prossimo controllo unico: esito QA 46194735227, merge solo se verde, verifica deploy sullo SHA del merge. Nessun nuovo avvio manuale, nessuna sessione WORK, chiamata Buffer o costo aggiuntivo.
+
+---
+
 ## 28 novembre 2026, dopo le 23:01 CET — verifica unica sito #192/#193 (LOW USAGE)
 
 - [Deploy #192](https://github.com/xFederiko11/gta-6/actions/runs/46194393820) completed/success sullo SHA `73ce1f877a436efaece32ad65bf7f3a03df3b232`, 22:01:47Z. Build e deploy verdi, controlli pubblici del workflow superati. Non eseguita una nuova verifica visuale indipendente o playback video.
