@@ -357,9 +357,22 @@ class EditorialV137Tests(unittest.TestCase):
              patch('game_photo_policy_v1.active', return_value=True), \
              patch('game_photo_policy_v1.scan_kind', return_value=False), \
              patch('per_item_media_policy_v1.launch_video_candidate', return_value=None), \
+             patch('photo_rights_v1.load', return_value={}), \
+             patch('builtins.print') as output, \
              patch.dict(os.environ, {'GITHUB_RUN_ID':'source-link-fallback'}):
             bot.reserve()
             self.assertEqual(bot.load_state()['entries'], {})
+            output.assert_any_call('NO POST:', 'no_valid_reviewed_photo_records')
+            diagnostics = [args[1] for args, _ in output.call_args_list
+                           if len(args) == 2 and args[0] == 'EDITORIAL_MEDIA_GATE_HOLD']
+            self.assertEqual(len(diagnostics), 1)
+            import json
+            self.assertEqual(json.loads(diagnostics[0]), {
+                'reason': 'no_valid_reviewed_photo_records',
+                'reviewed_photo_records': 0,
+                'ordinary_source_links_allowed': False,
+                'official_video_fallback': 'unavailable_or_already_recorded',
+            })
 
     def test_unreviewed_photo_can_fall_back_to_exact_official_video_item(self):
         now = datetime(2026, 11, 27, 12, 0, tzinfo=timezone.utc)
