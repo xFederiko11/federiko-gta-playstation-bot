@@ -1,3 +1,11 @@
+## 29 novembre 2026, 00:15 CET — nuove fonti Glitch (LOW USAGE)
+
+- Utente ha fornito https://www.se7ensins.com/forums/forums/grand-theft-auto-6-glitches.1059/ e https://www.reddit.com/r/gtaglitches/s/JNgZMvVGmu. Se7enSins non accessibile al crawler; shortlink Reddit non risolto. Ricerca indicizzata ha trovato separatamente il thread del 24/11 https://www.reddit.com/r/gtaglitches/comments/1y4gvl1/gta_6_working_glitches_thread/ (segnalazioni community, non prove di funzionamento o compatibilità trofei).
+- [PR #222](https://github.com/xFederiko11/federiko-gta-playstation-bot/pull/222), head `2c2453d61fccbad019582464797a1416c6299f6d`: aggiunti Se7enSins GTA 6 Glitches e Reddit r/gtaglitches in community-research-sources-v1.json come manual_review/community; mantenuti i 4 feed esistenti, nessun feed nuovo non verificato, no scraping/RSS Reddit, no API a pagamento, no invio automatico. Test offline aggiunto per verificare assenza di fetch e di pubblicazione. Escludere GTA V/Online, verificare patch/versione/piattaforma/riproducibilita e rischi salvataggio/trofei, classificare ogni glitch separatamente da strategie legittime.
+- QA sullo head: [Ricerca indipendente 46200673193](https://github.com/xFederiko11/federiko-gta-playstation-bot/actions/runs/46200673193) in_progress; [Editorial 46200673194](https://github.com/xFederiko11/federiko-gta-playstation-bot/actions/runs/46200673194) in_progress; [Reddit inbox 46200673202](https://github.com/xFederiko11/federiko-gta-playstation-bot/actions/runs/46200673202) success. PR aperta: integrare solo dopo QA verde. Nessun workflow manuale, WORK, invio X/Buffer o nuovo costo avviato. L'inserimento nel registro non equivale a monitoraggio automatico delle due fonti.
+
+---
+
 ## 28 novembre 2026, 23:46 CET — #193 pubblicata e #192 preservata (LOW USAGE)
 
 - [Deploy 46198162695](https://github.com/xFederiko11/gta-6/actions/runs/46198162695) completed/success alle 22:46:04Z sullo SHA `0a9de6390e4a72640ad8ac68df1f0a0200fb755e`; build, deploy e controlli pubblici superati.
