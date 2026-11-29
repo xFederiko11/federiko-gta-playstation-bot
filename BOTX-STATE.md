@@ -1,3 +1,15 @@
+## 29 novembre 2026 — sito #196 integrato; deploy in corso (LOW USAGE)
+
+- Controllo unico delle due QA residue: [sito 46292394484](https://github.com/xFederiko11/gta-6/actions/runs/46292394484) success alle 18:04:12Z su bc62a2aec4b1abf29929b105f197bdfcbaea0b1e; [Rockstar Support 46292401454](https://github.com/xFederiko11/federiko-gta-playstation-bot/actions/runs/46292401454) success alle 17:58:23Z su 6c34542cc2f01de1f211ef666815bc1170448237. Tutte le quattro QA bot verdi sullo head verificato.
+- Control Room presa in carico registrata nel commit b55d6e0c08394d79adb723b25e2e0b585725fa69. PR sito #196 riletta clean e merge squash confermato da GitHub sullo SHA 0e2c1ffe1b468bee4dfd5f8163975cac967a6964. [Deploy 46293772031](https://github.com/xFederiko11/gta-6/actions/runs/46293772031) in_progress, job 141443019435: import ricerca e patch success, validazione contenuti/SEO in corso. Non ancora confermato deploy o accesso alle nuove immagini pubbliche.
+- Log QA sito job 141438694998: 223 card uniche, 10 test social card OK. Coppie revisione / SHA256 JPEG della QA (non ancora digest live):
+  - guide-e-tutorial/70-sfide-100-percento/ — sfide-due-traguardi-v1 — 8f7c47ac5a0a60147989ca069978635ec2d508bf1a7842ac2ee9a0a333266595 / 5c94c32874230974f284ff66177d1232ea4b97898e2ca290f3e5baffdfa6f534.
+  - guide-e-tutorial/scansionare-veicoli/ — waink-tracker-check-v1 — bbc85d70431ab5db2e7682de6ee416f906d222665f98e75969256d2d44807417 / 39f0eb2e8abd6e8dc35483646faa288c351eb0f10d70ca7b064d3b13aa3b295d.
+- PR bot #226 NON integrata: attendere deploy success e verifica delle due pagine pubbliche (canonical/H1/cover/OG/Twitter/alt/marker e byte JPEG SHA256 coerenti con renderer bot). Poi verificare PR clean sullo head gia' verde e integrare solo se condizioni soddisfatte. Primo ciclo programmato con nuovo codice da verificare separatamente: nessuna nuova pubblicazione dimostrata.
+- WORK 03/04/08: non duplicare merge o rilanci, Control Room mantiene la presa in carico delle due PR. Nessun polling delle QA, nuovo workflow manuale, WORK avviato direttamente, spesa o invio forzato.
+
+---
+
 ## 29 novembre 2026 — QA verdi, presa in carico Control Room #196/#226
 
 - Su richiesta dell'utente, Control Room prende in carico esclusivamente l'integrazione delle PR sito #196 e bot #226 in quest'ordine. WORK 04/03/08: non duplicare merge, modifiche ai branch o rilanci relativi alle due PR; proseguire solo su attivita' indipendenti. Verificare sempre lo stato reale prima di operare.
