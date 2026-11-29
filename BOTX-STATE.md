@@ -1,3 +1,12 @@
+## 29 novembre 2026 — IFTTT Pro attivo: consegna WORK 06
+
+- L'utente ha mostrato conferma dell'attivazione di IFTTT Pro. Superato il precedente vincolo di piano gratuito, ma non ancora verificati Applet attivi, posti disponibili, connessioni e Activity. Nessun ulteriore acquisto autorizzato; evitare qualsiasi passaggio a Pro+.
+- Documentazione ufficiale: https://ifttt.com/reddit (trigger nativi, polling indicativo Pro 5 minuti), https://ifttt.com/github/actions/create_new_issue_for_repository (azione Create an issue), https://help.ifttt.com/hc/en-us/articles/58270373595163-Important-update-to-Applets-using-a-Reddit-RSS-feed (migrazione RSS verso Reddit nativo). Piano pubblicizzato fino a 20 Applet: verificare disponibilita' effettiva nell'account.
+- WORK 06 Intelligence & Glitch: con accesso autorizzato a https://ifttt.com/my_applets controllare prima Activity e Applet Reddit esistenti, ripristinare quelli pertinenti senza duplicazioni; predisporre r/gtaglitches come nuova fonte con trigger Reddit Any new post in subreddit, subreddit gtaglitches, filtro di ricerca GTA VI/6 se disponibile e verificato; azione GitHub Create an issue nel repo xFederiko11/federiko-gta-playstation-bot, titolo [REDDIT-LEAD] {{Title}}, body Reddit source: {{PostURL}} (ingredienti selezionati nell'interfaccia). Collegamento GitHub dell'owner; solo titolo e permalink pubblici, no testo integrale o credenziali. Mantenere copertura r/GTA6, r/GTAVI, r/italygames senza duplicare Applet; limitare volume e verificare compatibilita' con le regole del ricevitore gia' integrate in #223/#225. Non attivare altre automazioni o pubblicazioni dirette su X.
+- Confermare un evento autentico in GitHub e dashboard #68 prima di dichiarare acquisizione operativa. Non creare Issue fittizie per simulare il risultato; nessun scraping. WORK 06 e' responsabile della configurazione IFTTT; Control Room non dispone di accesso diretto alla configurazione account. Nessuna interferenza con integrazione infografiche #196/#226 in corso, nessun invio o costo aggiuntivo avviato.
+
+---
+
 ## 29 novembre 2026 — sito #196 integrato; deploy in corso (LOW USAGE)
 
 - Controllo unico delle due QA residue: [sito 46292394484](https://github.com/xFederiko11/gta-6/actions/runs/46292394484) success alle 18:04:12Z su bc62a2aec4b1abf29929b105f197bdfcbaea0b1e; [Rockstar Support 46292401454](https://github.com/xFederiko11/federiko-gta-playstation-bot/actions/runs/46292401454) success alle 17:58:23Z su 6c34542cc2f01de1f211ef666815bc1170448237. Tutte le quattro QA bot verdi sullo head verificato.
