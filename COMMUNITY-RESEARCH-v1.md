@@ -94,3 +94,22 @@ Il motore `guide_claim_evidence_gate.py` legge `data/guide-claim-dossiers-v1.jso
 Il file iniziale contiene `claims: []`. È intenzionale: non inseriamo prove o affermazioni inesistenti solo per mostrare contenuti. Il bot continua comunque a generare automaticamente la coda delle guide da controllare, con collegamenti a fonti, date, patch/trofei da verificare e relative pagine.
 
 **Limite attuale dichiarato:** si automatizzano scoperta, indicizzazione, controlli, collegamenti e QA; la riscrittura fattuale delle istruzioni richiede una fonte verificata nel contenuto, non solo nel titolo. Non è abilitato alcun auto-edit potenzialmente distruttivo delle procedure.
+
+### Glitch: ingresso Reddit r/gtaglitches (solo revisione)
+
+Il ricevitore esistente `reddit_intake_v1.py` accetta ora il permalink canonico
+di r/gtaglitches da Issue del proprietario, con prefisso `[REDDIT-LEAD]`.
+Sono ammessi solo titoli con GTA VI/6 esplicito e tema glitch; GTA V/5,
+GTA Online e titoli generici restano esclusi. La priorità P1 non significa
+che la procedura sia funzionante o trophy-safe.
+
+Per acquisire automaticamente i nuovi post occorre configurare, **solo se
+compreso nel piano esistente**, il trigger Reddit autorizzato di IFTTT
+(Any new post in subreddit, subreddit `gtaglitches`) verso la stessa azione
+GitHub Create Issue, stesso repository, titolo `[REDDIT-LEAD] {{Title}}`,
+corpo `Reddit source: {{PostURL}}`. Non cambiare gli Applet esistenti senza
+verificarne la copertura. Nessun acquisto e nessuna nuova credenziale nel repo.
+Il ricevitore non dimostra l'attivazione dell'Applet: verificare un evento
+autentico proveniente dal subreddit prima di dichiarare la fonte automatizzata.
+La fonte Se7enSins resta manuale fino alla verifica di un feed pubblico consentito.
+Nessuno scraping, download di immagini, pubblicazione o interazione automatica.
