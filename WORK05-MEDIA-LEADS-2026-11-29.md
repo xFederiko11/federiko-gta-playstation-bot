@@ -26,3 +26,11 @@ Lead esclusivamente per valutazione editoriale futura: potrebbe illustrare un ev
 
 ## Attività svolte in questa verifica
 Nessun download o modifica immagine; nessun inserimento in `photo-rights-review-v1.json`; nessun cambiamento al layout o al gate; nessun post o contatto ai titolari/creator.
+
+## Second lead examined — New York, hold/rejected
+
+- Scheda: https://commons.wikimedia.org/wiki/File:2026-11-23_GTA-Ad_Jakwaka-02.jpg — advertising at Port Authority Bus Terminal, NYC; own-work attribution to Jakwaka / Allison Baker; original 6.240 × 4.160 px; CC BY-SA 4.0 declared on the page, with attribution and share-alike conditions.
+- Critical new evidence on the same page: a deletion nomination dated 26/11/2026 says the uploader did not realize the policies around US freedom of panorama and video-game art and asks for deletion. The nomination was still open when checked on 29/11/2026. This directly flags the separate rights problem with the GTA artwork in the photographed ad.
+- Status: **REJECTED / HOLD** pending resolution of the Commons deletion request and any required rights from the artwork holder. Do not use, download, transform, host or attach to X. Do not treat the photographer's CC declaration as clearing the artwork. No photo gate or registry changes.
+- It is a genuine newly discovered photograph with a documented photographic license claim, but it is not a usable media asset for Bot X under the current gate.
+
