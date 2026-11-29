@@ -1,3 +1,16 @@
+## 29 novembre 2026 — stato post-ciclo e WORK 01–04
+
+- Stato X effettivo: il primo ciclo Editorial Autopilot dopo #226 ha pubblicato tramite Buffer il post con infografica WAiNK. Run [46309224062](https://github.com/xFederiko11/federiko-gta-playstation-bot/actions/runs/46309224062) success; `MEDIA_FALLBACK_REVIEWED_ORIGINAL_INFOGRAPHIC waink-tracker-check-v1`; ricevuta Buffer `sent`, immagine confermata, sent 2026-11-29 20:55:56Z. Bridge read-only [46312640038](https://github.com/xFederiko11/federiko-gta-playstation-bot/actions/runs/46312640038) ha riconciliato il permalink pubblico https://x.com/xFederiko11/status/2127144550317662272. Questo prova almeno un post end-to-end; non prova ancora la frequenza giornaliera.
+- Stato sito effettivo: guida nuova `comandi-nascosti-ps5` pubblica, deploy [46303779951](https://github.com/xFederiko11/gta-6/actions/runs/46303779951) success e scheduled build [46312465491](https://github.com/xFederiko11/gta-6/actions/runs/46312465491) success. La creazione continuativa di articoli resta non autonoma: l'integrazione editoriale è read-only; la pagina era una PR preesistente (#195).
+- Health #35 è ancora open/stale, ultimo report alle 18:55Z, precedente al post WAiNK e al nuovo permalink bridge. Non chiuderla manualmente; rivalutare al prossimo health schedule e aggiornare l’evidenza se il ledger delle guide continua a non conteggiare correttamente le infografiche.
+- WORK 01 Grafica: screenshot/video/infografiche, resa mobile, coerenza cover e diritti; non creare immagini di gameplay IA o fingere foto.
+- WORK 02 Community X: trova conversazioni pubbliche autentiche e prepara risposte manuali contestuali con URL verificati; non pubblicare risposte automatiche.
+- WORK 03 Pubblicazione X: controlla Buffer/X e ricevute/permalink; coda/deduplica/media; nessun retry di esito incerto; continua il monitoraggio del ritmo.
+- WORK 04 Sito web: implementa writer autonomo da fonti allowlist con deduplica, attribuzioni, media con diritti, QA SEO/responsive e deploy pubblico; non inventare, non aggiungere costi e non fare merge indiscriminati.
+- Preferenza permanente: ad ogni richiesta di Bot X riportare status X e sito (output effettivi), autonomia reale e nuovi prompt WORK brevi e specifici. Il checkpoint non sostituisce le prove live.
+
+---
+
 ## 29 novembre 2026 — controllo richiesto: X / nuovi articoli
 
 - Preferenza permanente utente: in ogni report Bot X dare sempre stato esplicito X e sito (post realmente pubblicati e nuovi articoli effettivi), distinguere workflow attivo da consegna riuscita e includere prompt WORK breve e specifico aggiornato. Se uno dei due flussi è fermo, intervenire subito in sicurezza; mai forzare retry, media non autorizzati o contenuti non verificati.
