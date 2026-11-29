@@ -1,3 +1,13 @@
+## 29 novembre 2026 — WORK 04 · pubblicazione quotidiana sul sito
+
+- Implementata e integrata la [PR sito #200](https://github.com/xFederiko11/gta-6/pull/200) sul commit `1d5e944aa36dd75e63ba872180eb71fa1b8a2f92`. Il workflow pianificato seleziona al massimo un articolo al giorno dalla coda revisionata, ruota temi e categorie, dà priorità a domande pubbliche riscontrabili, verifica fonti HTTPS in allowlist e salta candidati duplicati o bloccati. Data della fonte e data di verifica sono distinte.
+- Prima scheda in coda: GTA VI su PS5, controllo del salvataggio cloud e differenza dal backup USB della console. Verificate due pagine ufficiali PlayStation in italiano. Copertina originale GTA VI Italia da 1200 × 630 con SHA-256 `452a4cd8d888dc425847d93d33731eeaf39b9ac235835cf451a95125c0bc6dc4`. Nessun nuovo screenshot di gioco.
+- [QA 46318295910](https://github.com/xFederiko11/gta-6/actions/runs/46318295910) verde sullo head esatto `8b66e4dd59a9e263679ca16e4a7423eee76851d7`. Il candidato reale è stato generato nell'anteprima CI e ha passato browser a 390, 768 e 1440 px, URL canonico, sitemap, link e digest cover. [Deploy 46318950018](https://github.com/xFederiko11/gta-6/actions/runs/46318950018) verde sul merge, evento push; il job di registrazione articoli risulta saltato come previsto.
+- Autonomia effettiva: produzione della pagina provata in anteprima QA; pubblicazione autonoma di un nuovo articolo non ancora osservata. Il prossimo slot naturale è il 30 novembre alle 01:45 CET, salvo ritardi Actions. Attendere evento `schedule`; controllare il commit del ledger, deploy, HTTP 200, sitemap e JPEG sul percorso previsto `articoli/salvataggi-gta-vi-ps5-cloud-usb/`. Alimentazione automatica della coda da fonti ammesse e domande reali ancora da completare.
+- X, ultimo invio accertato in questo checkpoint: WAiNK, [run editoriale 46309224062](https://github.com/xFederiko11/federiko-gta-playstation-bot/actions/runs/46309224062) e [permalink](https://x.com/xFederiko11/status/2127144550317662272).
+
+---
+
 ## 29 novembre 2026 — WORK 01 · ampliamento archivio grafico
 
 - Registri verificati prima di intervenire: `data/approved_screenshots_v4.json` (sito) e `photo-rights-review-v1.json` (bot) contengono 0 foto approvate. Le piste già vagliate da WORK 05 restano chiuse. I rimandi mappa e i video del registro sito mantengono il loro ambito di link o embed.
