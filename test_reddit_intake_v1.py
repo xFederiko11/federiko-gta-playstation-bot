@@ -84,6 +84,16 @@ class RedditIntakeTests(unittest.TestCase):
         self.assertIn("non dimostra da sola un guasto",report)
         self.assertIn("ricezione reale non ancora dimostrate",report)
 
+    def test_workflow_batches_public_issues_and_keeps_fixed_dashboard(self):
+        from pathlib import Path
+        workflow=Path(".github/workflows/gta6-reddit-intake-v1.yml").read_text(encoding="utf-8")
+        self.assertNotIn("\n  issues:",workflow)
+        self.assertIn("40 7,12,17 * * *",workflow)
+        self.assertIn("--author xFederiko11",workflow)
+        self.assertIn("sort:created-desc",workflow)
+        self.assertIn("gh issue edit 68 --body-file",workflow)
+        self.assertNotIn("gh issue create",workflow)
+
     def test_owner_marker_and_title_required(self):
         self.assertEqual(parse_issue(issue(),NOW)["reddit_url"],URL)
         self.assertIsNone(parse_issue(issue(author={"login":"untrusted-user"}),NOW))
