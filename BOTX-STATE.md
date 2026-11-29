@@ -1,3 +1,11 @@
+## 29 novembre 2026 — WORK 06 Intelligence & Glitch (LOW USAGE)
+
+- Letto BOTX-STATE.md e la consegna WORK06 direttamente da GitHub. Nuova pista: glitch Xbox Quick Resume, emerso su Reddit e misurato da Digital Foundry (Series X, media ~36 FPS nella prima ora; gameplay/animazioni accelerati). L’autore documenta la build 01.002.001; la patch ufficiale 01.002.002 del 23/11 non menziona il glitch. Attuale patch, Series S, trofei e salvataggi non verificati; non definirlo funzionante o sicuro.
+- Controllo anti-duplicato: `data/articles.json` (177 righe) senza riferimenti Quick Resume/FPS; ricerca repository e sito senza articolo corrispondente. Bozza originale per WORK 04 e risposta manuale per WORK 02 aggiunte a [WORK06-INTELLIGENCE-2026-11-29.md](WORK06-INTELLIGENCE-2026-11-29.md), commit [395adad](https://github.com/xFederiko11/federiko-gta-playstation-bot/commit/395adade1fdd36648de8773b6717e47f8525cbad); file riletto e sezione verificata.
+- IFTTT non modificato: login manuale ancora pendente, quindi Activity, piano e Applet Reddit non controllati; r/gtaglitches non attivato. Nessun invio Reddit/X, scraping, media acquisito, costo o workflow manuale. Nessuna modifica al sito/deploy.
+
+---
+
 ## 29 novembre 2026 — ripresa WORK 05 Media & Copyright (LOW USAGE)
 
 - Checkpoint e handoff WORK 05 letti da GitHub; nessuna copia locale consultata. Non ripetute ricerche già concluse. Confermati i registri correnti: sito `approved_screenshots_v4.json` con `photos: []`; bot `photo-rights-review-v1.json` con `records: []`.
