@@ -1,3 +1,13 @@
+## 29 novembre 2026, WORK 05 — consegna per guide e canali (LOW USAGE)
+
+- Checkpoint letto direttamente da GitHub, senza copia locale. Nessuna ricerca ripetuta: fonti ufficiali, press kit, fan site e Commons restano negli esiti già registrati; nessun nuovo segnale di concessione specifica. Registri riletti: sito `data/approved_screenshots_v4.json` con `photos: []`; bot `photo-rights-review-v1.json` con `records: []`. Zero nuovi asset approvati per sito/X.
+- Aggiornata la consegna condivisa [WORK05-MEDIA-LEADS-2026-11-29.md](WORK05-MEDIA-LEADS-2026-11-29.md), commit [c2cc3e7](https://github.com/xFederiko11/federiko-gta-playstation-bot/commit/c2cc3e7df82693f7289f2a159ec0c9e3c2194352), contenuto riletto e verificato. Per WORK 01: dieci ruoli fotografici associati ai passaggi effettivi di salvare-auto e glitch prima persona; Respray/Register separati, ruolo diverso da step_number. Per Jack separati ruolo, numero carta e tappa/checkpoint. Sono richieste per file futuri, non foto acquisite o mancanti certificate. Toronto/NYC non assegnabili a tutorial; restano HOLD, solo pertinenza potenziale a un eventuale articolo sulle campagne pubblicitarie.
+- Per WORK 01/03: tabella degli otto riferimenti video già registrati (sei Southside, due Jack) con ambito per canale e limiti; non nuove fotografie né nuovi permessi. Nessun allegato X pronto; i link video non sbloccano i normali post senza foto approvata. Nessun download, contatto, generazione immagini, modifica layout/gate/registri, workflow manuale, pubblicazione o costo. Solo documentazione nel bot, nessun deploy del sito. Aggiornamento del checkpoint con blob SHA corrente, preservando il contenuto preesistente.
+
+**Ripresa WORK 05:** «Su xFederiko11/federiko-gta-playstation-bot leggi da GitHub BOTX-STATE.md e WORK05-MEDIA-LEADS-2026-11-29.md; coordina con xFederiko11/gta-6. Non ripetere le piste concluse. Riprendi solo su un nuovo asset/prova applicabile: verifica provenienza, diritti distinti sito/X, qualità del file e associazione all'istruzione reale. Nessun contatto o costo; mantieni i gate e aggiorna il checkpoint preservando modifiche concorrenti.»
+
+---
+
 ## 29 novembre 2026, WORK 05 — seconda verifica lead media (LOW USAGE)
 
 - Un secondo lead nuovo, pubblicità GTA VI al Port Authority Bus Terminal di New York, è stato esaminato: https://commons.wikimedia.org/wiki/File:2026-11-23_GTA-Ad_Jakwaka-02.jpg. La scheda dichiara foto originale di Jakwaka / Allison Baker, CC BY-SA 4.0, 6.240 × 4.160 px. Ma la pagina include una nomination alla cancellazione del 26/11: l'uploader dichiara di non aver considerato i problemi di freedom of panorama USA e artwork videogame e chiede la cancellazione. Il 29/11 la nomination risultava aperta. Lead respinto/in hold, non usare.
