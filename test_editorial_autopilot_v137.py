@@ -356,6 +356,7 @@ class EditorialV137Tests(unittest.TestCase):
              patch('site_article_rotation_v1.candidate', return_value=None), \
              patch('game_photo_policy_v1.active', return_value=True), \
              patch('game_photo_policy_v1.scan_kind', return_value=False), \
+             patch('infographic_policy_v1.candidate', return_value=None), \
              patch('per_item_media_policy_v1.launch_video_candidate', return_value=None), \
              patch('photo_rights_v1.load', return_value={}), \
              patch('builtins.print') as output, \

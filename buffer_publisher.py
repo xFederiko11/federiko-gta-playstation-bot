@@ -225,7 +225,10 @@ class BufferClient:
             for index, message in enumerate(messages):
                 if has_image(message):
                     if not message_attachments_allowed(message):
-                        raise BufferAPIError("Invio bloccato: diritti della foto non documentati per questo contenuto",
+                        from infographic_policy_v1 import message_allowed as original_diagram_allowed
+                        if thread is None and original_diagram_allowed(message):
+                            continue
+                        raise BufferAPIError("Invio bloccato: media non revisionato per questo contenuto",
                                              status=400, outcome_unknown=False)
                 elif thread is not None and parent_has_photo and index > 0:
                     # A source/context reply in our own photo-anchored thread

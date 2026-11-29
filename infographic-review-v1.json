@@ -1,0 +1,91 @@
+{
+  "schema": "botx-original-infographics-v1",
+  "cards": [
+    {
+      "id": "waink-tracker-check-v1",
+      "guide_id": "scansionare-veicoli",
+      "headline": "WAiNK: controlla il tracker",
+      "subtitle": "PS5 • Prima di prendere un veicolo",
+      "rows": [
+        [
+          "01  SCANSIONA",
+          "Tieni premuto SU, inquadra il mezzo, tieni R1."
+        ],
+        [
+          "02  CONTROLLA",
+          "Leggi No Tracker, Standard o Advanced."
+        ],
+        [
+          "03  VERIFICA",
+          "Controlla allarme, Key Cloner e costo di registrazione."
+        ]
+      ],
+      "footer": "La scansione non rende il veicolo tuo.",
+      "copy": "🚘 GTA VI | Prima di prendere un'auto, apri WAiNK: leggi il tipo di tracker, controlla allarme, Key Cloner e costo di registrazione. Scansionarla non la rende tua. Fonte: PowerPyx / GTABase.",
+      "path": "guide-e-tutorial/scansionare-veicoli/",
+      "reviewed_on": "2026-11-29",
+      "valid_through": "2026-12-13",
+      "basis": {
+        "id": "scansionare-veicoli",
+        "source_url": "https://www.powerpyx.com/gta-6-how-to-study-animals-scan-vehicles/",
+        "summary": "Scansiona auto, moto, barche e aerei con WAiNK. Controlla i tracker prima di rubare un mezzo e registra 200 modelli base per il 100%.",
+        "steps": [
+          "Tieni premuto ↑ sulla croce direzionale del DualSense per aprire direttamente WAiNK.",
+          "Inquadra un veicolo visibile; puoi scansionarlo anche senza salirci.",
+          "Tieni premuto R1 finché WAiNK mostra la scheda del mezzo.",
+          "Leggi il tracker: No Tracker, Standard o Advanced. Verifica anche allarme, eventuale Key Cloner necessario e costo di registrazione indicato dal gioco.",
+          "Apri Progressi → Veicoli e controlla il numero di modelli base scansionati; cambia zona e scansiona anche barche e aerei."
+        ],
+        "benefit": "Per il completamento al 100% servono 200 dei 277 modelli base (contano anche barche e velivoli), non tutti i 280 veicoli speciali Standout. Separatamente, la checklist richiede 100 WAiNK Locations: sono punti d'interesse, non automobili. Per il trofeo A Long Road conta il progresso del 100%.",
+        "caution": "Nelle missioni iniziali Moses accetta auto senza tracker; quelle con tracker Standard segnalano alla polizia il luogo del furto e quelle con tracker Advanced possono segnalare la posizione quando rallenti. Il Key Cloner per alcune auto avanzate si sblocca nella missione Clonin' Keys, Makin' GS del Capitolo 3. Controlla sempre la scheda WAiNK e i requisiti della missione, che possono variare; la scansione da sola non rende l'auto di tua proprietà.",
+        "extra_sources": [
+          "https://www.powerpyx.com/gta-6-100-completion-checklist-guide/",
+          "https://www.powerpyx.com/gta-6-moses-take-a-vehicle-to-moses-walkthrough/",
+          "https://www.powerpyx.com/gta-6-how-to-get-key-cloner/",
+          "https://www.gtabase.com/articles/gta-6/gta-6-car-stealing-guide-how-to-steal-sell-keep-vehicles"
+        ]
+      }
+    },
+    {
+      "id": "sfide-due-traguardi-v1",
+      "guide_id": "70-sfide-100-percento",
+      "headline": "Sfide: due traguardi diversi",
+      "subtitle": "PS5 • Checklist del completamento",
+      "rows": [
+        [
+          "50  SFIDE",
+          "Trofeo One Last Thing."
+        ],
+        [
+          "70  SFIDE",
+          "Quota delle sfide per il 100%."
+        ],
+        [
+          "80  TOTALI",
+          "8 categorie: controlla le spunte in Progressi."
+        ]
+      ],
+      "footer": "Gli altri requisiti del 100% restano separati.",
+      "copy": "🏆 GTA VI | Non confondere i due traguardi: 50 sfide per One Last Thing, 70 su 80 per la quota del 100%. Controlla le spunte in Progressi → Sfide. Fonte: PowerPyx.",
+      "path": "guide-e-tutorial/70-sfide-100-percento/",
+      "reviewed_on": "2026-11-29",
+      "valid_through": "2026-12-13",
+      "basis": {
+        "id": "70-sfide-100-percento",
+        "source_url": "https://www.powerpyx.com/gta-6-all-challenges-guide/",
+        "summary": "Completa 50 sfide per il trofeo e 70 su 80 per il 100%: puoi lasciare indietro le dieci più difficili.",
+        "steps": [
+          "Apri Progressi → Sfide. Le prove sono divise in otto categorie, da dieci sfide ciascuna.",
+          "Scorri le sfide e cerca la spunta di completamento in basso a destra per distinguere quelle già concluse.",
+          "Completa prima le altre attività del platino: molte sfide avanzano durante il gioco. Poi torna alle sfide ancora aperte.",
+          "Raggiungi 50 sfide per il trofeo One Last Thing, quindi completa altre prove fino a 70 su 80 per la checklist del 100%."
+        ],
+        "benefit": "Per il trofeo specifico bastano 50 sfide; per il completamento al 100% ne servono 70. Le sfide sono disponibili dall’inizio; la checklist globale si sblocca dopo la storia.",
+        "caution": "Non è necessario completare tutte le 80 sfide. Le altre attività e i trofei hanno requisiti separati.",
+        "extra_sources": [
+          "https://www.powerpyx.com/gta-6-100-completion-checklist-guide/"
+        ]
+      }
+    }
+  ]
+}
