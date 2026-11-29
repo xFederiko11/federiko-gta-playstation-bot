@@ -1,3 +1,12 @@
+## 29 novembre 2026 — PR #223 Reddit Glitch integrata (LOW USAGE)
+
+- [PR #223](https://github.com/xFederiko11/federiko-gta-playstation-bot/pull/223): [QA Reddit 46208632077](https://github.com/xFederiko11/federiko-gta-playstation-bot/actions/runs/46208632077) completed/success alle 00:54:33Z e [QA Editorial 46208632090](https://github.com/xFederiko11/federiko-gta-playstation-bot/actions/runs/46208632090) completed/success alle 00:54:39Z sullo head `d1d4fa46209e91e6785d298e4fa94651fba238a4`. PR clean, squash merge confermato da GitHub sullo SHA `4091cdbfe911d603cc6ca8c82369dab2b0c18296`.
+- Verificato reddit_intake_v1.py sul commit integrato: r/gtaglitches presente, filtro esplicito GTA VI/6 e glitch, esclusione altri GTA, reuse_authorized False. Ricevitore predisposto, non ancora prova di acquisizione reale da r/gtaglitches.
+- Run automatico post-merge non ancora visibile al controllo del ramo main e del nuovo SHA; non effettuato polling né rilancio. Verificare esito del workflow Reddit discovery inbox al prossimo controllo.
+- Blocco esterno invariato: serve verificare in IFTTT il trigger r/gtaglitches disponibile nel piano esistente e la ricezione di un evento reale; Se7enSins resta manual_review. Nessuna sessione WORK, workflow manuale, invio forzato o costo aggiuntivo avviato.
+
+---
+
 ## 29 novembre 2026 — predisposizione acquisizione Glitch Reddit #223 (LOW USAGE)
 
 - [PR #223](https://github.com/xFederiko11/federiko-gta-playstation-bot/pull/223), commit unico `d1d4fa46209e91e6785d298e4fa94651fba238a4`. Esteso reddit_intake_v1.py al subreddit r/gtaglitches: accetta Issue del proprietario con permalink canonico, prefisso [REDDIT-LEAD], titolo esplicito GTA VI/6 e tema glitch; esclude GTA V/5/Online, titoli generici, eventi scaduti e non autorizzati. Restano deduplicazione, limite di risoluzione shortlink, revisione P1, nessun diritto foto implicito e nessuna pubblicazione automatica. Test offline e documentazione COMMUNITY-RESEARCH-v1.md aggiunti.
