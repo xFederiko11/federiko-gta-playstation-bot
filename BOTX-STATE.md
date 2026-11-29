@@ -1,8 +1,7 @@
-## 29 novembre 2026, 13:45 CET — Guida evergreen 20 comandi DualSense (LOW USAGE)
+## 29 novembre 2026, 13:47 CET — Guida evergreen 20 comandi DualSense (LOW USAGE)
 
-- Sito PR [#195](https://github.com/xFederiko11/gta-6/pull/195), branch `codex/gta6-20-hidden-controls`, head `0c7b1b9a537255ccfe6cd651ea49558d30453de1). Nuova guida strutturata in 20 voci numerate, quattro categorie, simboli DualSense, fonti MeriStation/Push Square/Rockstar e post X originale; nessuna immagine di gioco copiata. Verifica e filtri per evitare di trattare la guida di riferimento come guida geografica o richiesta foto.
-- QA precedente #46263167520 fallita per le prime regressioni d’integrazione; correzioni aggiunte. Al checkpoint, run #46263429880 era ancora in corso su un head precedente e #46263435767 era pending sull’head attuale. Nessun merge o deploy dichiarato. Prossimo passo: una verifica finale della QA; se verde, integrare #195 e controllare pagina, sitemap e deploy. Nessuna attività Buffer/X.
-
+- Sito PR [#195](https://github.com/xFederiko11/gta-6/pull/195), branch `codex/gta6-20-hidden-controls`, ultimo commit `970c9e353e46afcfdd56c6294e160982fbbfae61`. La guida contiene le 20 voci numerate del post X, distinte in quattro categorie, con fonti MeriStation/Push Square/Rockstar e infografica DualSense; nessuna immagine di gioco copiata.
+- QA #46263435767 ha superato la suite iniziale ma il build è fallito perché la allowlist di `build_visual_site.py` ometteva il dominio verificato `as.com`. Aggiunti `as.com` e `www.as.com` e conservate le esclusioni della guida di riferimento dai registri mappa/foto. CI sul nuovo head avviata, esito non verificato; nessun merge o deploy dichiarato. Prossimo passo: attendere una conclusione della QA, quindi integrare #195 e verificare guida, sitemap e deploy se verde. Nessuna attività Buffer/X.
 ---
 
 ## 29 novembre 2026 — ricerca mirata nuove fonti fotografiche (LOW USAGE)
