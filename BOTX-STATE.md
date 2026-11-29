@@ -1,3 +1,11 @@
+## 29 novembre 2026 — verifica finale PR #224 (LOW USAGE)
+
+- Workflow fotografico [46254580644](https://github.com/xFederiko11/federiko-gta-playstation-bot/actions/runs/46254580644) completed/success alle 10:54:34Z sullo SHA integrato ad804106142156a23ac83dbbba0c77a4f493ea87. Log job 141320193137: 19 test OK, PHOTO_DISCOVERY_OK archive 189 roles 60 registry 0 exact_models 0 context 37 source_links 63 new_approvals=0 downloads=0 buffer_posts=0. 62 riferimenti veicoli, 12 titoli gallery solo link, 189 originali senza concessione specifica registrata e 10 screenshot legacy con permesso non documentato. X API disattivata, nessun link manuale o candidato X. Correzione inventario #224 verificata end-to-end.
+- [Editorial post-merge 46254580651](https://github.com/xFederiko11/federiko-gta-playstation-bot/actions/runs/46254580651) success 10:54:42Z, italian_qa success/editorial skipped. Ultimo ciclo editoriale programmato visibile [46247149899](https://github.com/xFederiko11/federiko-gta-playstation-bot/actions/runs/46247149899), 09:23:46Z: Buffer preflight OK, 78 titoli/21 recenti/17 quality_eligible; no_valid_reviewed_photo_records, nessuna prenotazione o tentativo invio. Ultima ricevuta storica 28/11 09:20:47Z, immagine non confermata; nessuna nuova pubblicazione dimostrata.
+- Priorità residua: acquisire prove specifiche di riuso sito e X e foto pertinenti; non confondere riferimenti e ruoli editoriali con fotografie approvate. Nessun polling, rerun, WORK, invio o costo aggiuntivo avviato.
+
+---
+
 ## 29 novembre 2026, 11:12 CET — PR #224 integrata (LOW USAGE)
 
 - [PR #224](https://github.com/xFederiko11/federiko-gta-playstation-bot/pull/224): QA [46250845382](https://github.com/xFederiko11/federiko-gta-playstation-bot/actions/runs/46250845382) e [46250845383](https://github.com/xFederiko11/federiko-gta-playstation-bot/actions/runs/46250845383) completed/success sullo head `96139d554f3848d09912bc430734e3980634d4cd` alle 10:08:56Z e 10:08:59Z. Merge squash confermato sullo SHA `ad804106142156a23ac83dbbba0c77a4f493ea87`.
