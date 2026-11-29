@@ -1,3 +1,11 @@
+## 29 novembre 2026, 17:31 CET — verifica mirata nuove dichiarazioni di riuso (LOW USAGE)
+
+- Ricerca aggiuntiva limitata a dichiarazioni specifiche di licenza, press release e screenshot con licenza esplicita, senza nuova scansione dell'archivio. Nuova pista GTA Atlas https://gta-atlas.com/media: estratto indicizzato dichiara il press kit gratuito per uso editoriale/fan con credito; apertura diretta fallita, nessuna prova della concessione del titolare o dell'ambito sito + X. Non approvare. Leonida Ledger https://paksights.com/media-credits.html: estratto esplicitamente non rivendica licenza generale o diritto di redistribuzione. NiaDB https://meowdb.com/gta6/sources: l'estratto consente riuso dei dati ma riserva le immagini ai rispettivi titolari. Aperture dirette non riuscite. Le altre attribuzioni di fan site non sono sublicenze.
+- La pagina ufficiale https://www.rockstargames.com/VI/launch-gallery indicizzata invita a scaricare e condividere i materiali; non e' stata verificata una concessione specifica per riproduzione editoriale su sito e allegato X. La policy del titolare (https://support.rockstargames.com/articles/7bNaeoMFTV0iUDGhStTXvz/policy-on-posting-copyrighted-rockstar-games-material) distingue l'uso occasionale non commerciale dei fan dalla pubblicazione digitale. Non dedurre dalla dicitura di un aggregatore un'autorizzazione del titolare.
+- Esito zero nuovi screenshot con prova di riuso richiesta. Nessun download, modifica registro, nuovo workflow, richiesta al titolare/creator, invio X, WORK o costo. Non ripetere queste ricerche senza un nuovo segnale concreto (permesso specifico, materiale nuovo con condizioni verificabili); proseguire con le altre priorita' indipendenti solo su richiesta. Nessuna modifica al gate media.
+
+---
+
 ## 29 novembre 2026 — Guida evergreen 20 comandi DualSense (LOW USAGE; checkpoint 2026-11-29 13:20:30)
 
 - PR sito [#195](https://github.com/xFederiko11/gta-6/pull/195), head verificato `41d52f253a59f10b52f80d2cc0c8f78460627136`. La QA del nuovo head è ancora in corso: [run #46266648450](https://github.com/xFederiko11/gta-6/actions/runs/46266648450), job build #141358000011. Le correzioni batch distinguono la guida comandi dai tutorial lineari e dagli audit screenshot.
