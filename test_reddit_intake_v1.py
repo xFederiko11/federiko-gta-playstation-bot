@@ -5,7 +5,7 @@ from datetime import datetime,timezone
 from unittest.mock import Mock,patch
 from urllib.error import HTTPError
 from reddit_intake_v1 import expand_ift_link
-from reddit_intake_v1 import canonical_url,parse_issue,select,select_visual,markdown,expand_short_links
+from reddit_intake_v1 import canonical_url,parse_issue,select,select_visual,markdown,expand_short_links,intake_freshness
 
 NOW=datetime(2026,11,20,14,0,tzinfo=timezone.utc)
 URL="https://www.reddit.com/r/GTA6/comments/abc123/"
@@ -50,6 +50,39 @@ class RedditIntakeTests(unittest.TestCase):
         self.assertIsNone(parse_issue(issue(title=valid["title"],body=body,createdAt="2026-10-01T10:00:00Z"),NOW))
         short=issue(title=valid["title"],body="Reddit source: https://ift.tt/abcde123")
         self.assertEqual(select(expand_short_links([short],resolve=lambda _:link),NOW)[0]["reddit_url"],link)
+
+    def test_intake_freshness_counts_receipts_not_verified_content(self):
+        old=issue(createdAt="2026-11-17T13:00:00Z")
+        recent=issue(title="[REDDIT-LEAD] A completely unrelated headline",
+                     url="https://github.com/xFederiko11/federiko-gta-playstation-bot/issues/998",
+                     body="Reddit source: https://www.reddit.com/r/gtaglitches/comments/glitch6/",
+                     createdAt="2026-11-20T13:30:00Z")
+        result=intake_freshness([old,recent,recent],NOW)
+        self.assertEqual(result["observed"],2)
+        self.assertEqual(result["overall"]["status"],"recent")
+        self.assertEqual(result["sources"]["gta6"]["status"],"stale")
+        self.assertEqual(result["sources"]["gtaglitches"]["status"],"recent")
+        self.assertEqual(result["sources"]["gtavi"]["status"],"not_observed")
+        self.assertIsNone(parse_issue(recent,NOW))
+        self.assertIn("Non è una verifica dello stato live",markdown([old,recent],NOW))
+
+    def test_intake_freshness_never_infers_missing_source_or_outage(self):
+        old=issue(createdAt="2026-11-17T13:00:00Z")
+        future=issue(url="https://github.com/xFederiko11/federiko-gta-playstation-bot/issues/997",
+                     createdAt="2026-11-21T13:00:00Z")
+        fake=issue(author={"login":"other"})
+        short=issue(url="https://github.com/xFederiko11/federiko-gta-playstation-bot/issues/996",
+                    body="Reddit source: https://ift.tt/abcde123")
+        result=intake_freshness([old,future,fake,short],NOW)
+        self.assertEqual(result["observed"],2)
+        self.assertEqual(result["unattributed"],1)
+        self.assertEqual(result["sources"]["gtaglitches"]["status"],"not_observed")
+        self.assertEqual(intake_freshness([old],NOW)["overall"]["status"],"stale")
+        self.assertEqual(intake_freshness([],NOW)["overall"]["status"],"not_observed")
+        report=markdown([old],NOW)
+        self.assertIn("Activity dell'Applet IFTTT",report)
+        self.assertIn("non dimostra da sola un guasto",report)
+        self.assertIn("ricezione reale non ancora dimostrate",report)
 
     def test_owner_marker_and_title_required(self):
         self.assertEqual(parse_issue(issue(),NOW)["reddit_url"],URL)

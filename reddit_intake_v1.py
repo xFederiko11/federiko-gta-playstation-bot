@@ -18,6 +18,7 @@ OWNER="xfederiko11"
 PREFIX="[REDDIT-LEAD]"
 SUBS={"gta6":"r/GTA6","gtavi":"r/GTAVI","italygames":"r/italygames","gtaglitches":"r/gtaglitches"}
 MAX_AGE=timedelta(days=7)
+INTAKE_FRESHNESS=timedelta(hours=48)
 MAX_ITEMS=18
 PHOTO_MAX_ITEMS=8
 LINK=re.compile(r"https://(?:www\.)?reddit\.com/r/[A-Za-z0-9_]+/comments/[A-Za-z0-9]+(?:/[A-Za-z0-9_%-]+)?/?",re.I)
@@ -250,6 +251,89 @@ def select_visual(rows,now):
         item["created_at"]),reverse=True)[:PHOTO_MAX_ITEMS]
 
 
+def intake_freshness(rows,now):
+    """Observe recent owner-created Issues, not IFTTT service status.
+
+    All genuine-format incoming Issues count even if their titles are irrelevant.
+    Attribute a subreddit only from a single canonical permalink already present.
+    Do not expand any additional short links or query external services.
+    """
+    now=now.astimezone(timezone.utc)
+    latest=None
+    per_sub={sub:None for sub in SUBS}
+    observed=0
+    unattributed=0
+    seen=set()
+    for row in (rows if isinstance(rows,list) else [])[:100]:
+        if not isinstance(row,dict):
+            continue
+        author=row.get("author")
+        if not isinstance(author,dict) or str(author.get("login","")).lower()!=OWNER:
+            continue
+        title=row.get("title")
+        issue_url=row.get("url")
+        if (not isinstance(title,str) or not title.startswith(PREFIX+" ")
+                or not isinstance(issue_url,str)
+                or not re.fullmatch(r"https://github\.com/xFederiko11/federiko-gta-playstation-bot/issues/[0-9]+",issue_url)
+                or issue_url in seen):
+            continue
+        try:
+            when=datetime.fromisoformat(str(row.get("createdAt") or "").replace("Z","+00:00"))
+            if when.tzinfo is None:
+                continue
+            when=when.astimezone(timezone.utc)
+        except (ValueError,TypeError):
+            continue
+        if when>now:
+            continue
+        seen.add(issue_url)
+        observed+=1
+        latest=when if latest is None else max(latest,when)
+        urls=set()
+        for candidate in LINK.findall(str(row.get("body") or "")):
+            try:
+                url=canonical_url(candidate)
+            except ValueError:
+                continue
+            if url:
+                urls.add(url)
+        if len(urls)!=1:
+            unattributed+=1
+            continue
+        sub=urlsplit(next(iter(urls))).path.split("/")[2].lower()
+        per_sub[sub]=when if per_sub[sub] is None else max(per_sub[sub],when)
+    def status(when):
+        return {"last_utc":when.isoformat() if when is not None else None,
+                "status":("not_observed" if when is None else
+                          "stale" if now-when>INTAKE_FRESHNESS else "recent")}
+    return {"observed":observed,"unattributed":unattributed,
+            "overall":status(latest),"sources":{sub:status(when) for sub,when in per_sub.items()}}
+
+
+def freshness_markdown(rows,now):
+    data=intake_freshness(rows,now)
+    labels={"not_observed":"nessun evento osservato",
+            "stale":"nessun evento recente (oltre 48 ore)",
+            "recent":"evento recente osservato (entro 48 ore)"}
+    def describe(item):
+        last=item["last_utc"]
+        return labels[item["status"]]+(" · ultimo UTC: "+last if last else "")
+    lines=["## Freschezza del collegamento Reddit → GitHub","",
+           "Campione: fino a 100 Issue aperte; autore e formato verificati. "
+           "Le date sono quelle di creazione delle Issue, non dei post Reddit. "
+           "Non è una verifica dello stato live o della configurazione IFTTT.",
+           "- Ingresso complessivo: "+describe(data["overall"]),
+           "- Eventi osservati nel campione: "+str(data["observed"])+" · senza subreddit attribuibile: "+str(data["unattributed"])]
+    for sub,item in data["sources"].items():
+        lines.append("- "+SUBS[sub]+": "+describe(item))
+    if data["overall"]["status"]!="recent":
+        lines.append("**Da controllare:** Activity dell'Applet IFTTT, ultimo evento e piano disponibile. "
+                     "L'assenza di eventi nel campione non dimostra da sola un guasto.")
+    if data["sources"]["gtaglitches"]["status"]=="not_observed":
+        lines.append("**r/gtaglitches:** attivazione e ricezione reale non ancora dimostrate da questo campione.")
+    return lines+[""]
+
+
 def markdown(rows,now):
     selected=select(rows,now)
     received=sum(1 for item in (rows if isinstance(rows,list) else [])
@@ -287,6 +371,7 @@ def markdown(rows,now):
       f"priorità revisione P1/P2/P3/P4: {priorities[1]}/{priorities[2]}/{priorities[3]}/{priorities[4]} · "
       f"link IFTTT da risolvere: {shortened} · "
       "nessuna metrica X o Reddit disponibile.",""]
+    lines+=freshness_markdown(rows,now)
     # A standalone, proof-only opportunity list uses previously trusted
     # owner-created Issue links. It NEVER scrapes Reddit posts or downloads
     # image bytes, and it cannot promise contributor rights or even an image.
@@ -312,7 +397,7 @@ def markdown(rows,now):
         ])
     lines.append("")
     if not selected:
-        reason=("La connessione IFTTT → GitHub è verificata: sono arrivati eventi, ma "
+        reason=("Sono stati ricevuti eventi in passato, ma "
                 "nessuno supera per ora i controlli di pertinenza e permalink."
                 if received else
                 "Nessun evento Reddit ancora ricevuto. Controlla l'Activity dell'Applet.")
