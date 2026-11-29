@@ -1,3 +1,14 @@
+## 29 novembre 2026 — controllo richiesto: X / nuovi articoli
+
+- Preferenza permanente utente: in ogni report Bot X dare sempre stato esplicito X e sito (post realmente pubblicati e nuovi articoli effettivi), distinguere workflow attivo da consegna riuscita e includere prompt WORK breve e specifico aggiornato. Se uno dei due flussi è fermo, intervenire subito in sicurezza; mai forzare retry, media non autorizzati o contenuti non verificati.
+- Nuovo articolo: PR sito #195 integrata dopo review fonti e QA build/responsive, commit `6d5c4d5d30c8927c0e8cb25c176bc192690a3833`. Deploy [46303779951](https://github.com/xFederiko11/gta-6/actions/runs/46303779951) concluso success. Pagina pubblica verificata: https://xfederiko11.github.io/gta-6/guide-e-tutorial/comandi-nascosti-ps5/ — titolo, 20 schede interattive, infografica originale, fonti e checklist visibili; sitemap pubblica 213 URL. Il deploy automatico funziona.
+- Generazione continuativa articoli: ancora NON autonoma. `.github/workflows/site-editorial-integration-v1.yml` è read-only (contents: read, verifica del feed); il nuovo articolo è arrivato da una PR già preparata, poi merge/deploy. Non dichiarare che nuove guide vengano generate in autonomia finché non c'è un writer verificato, con fonti, dedupe, qualità, media e percorso sicuro di release.
+- X: nessun ciclo Editorial schedule successivo alle PR #226/#264 osservato alle 21:01 Europe/Rome. Ultimo ciclo schedule verificato [46295512417](https://github.com/xFederiko11/federiko-gta-playstation-bot/actions/runs/46295512417) ha pubblicato zero, correttamente, per assenza di foto revisionate. PR #226 è integrata e aggiunge fallback limitato alle due infografiche originali approvate, ma l'invio X dopo il merge non è ancora confermato. Prossimo slot configurato: 21:10 Europe/Rome; verificare Buffer Sent e permalink su X dopo la run naturale. Nessun invio manuale.
+- Health #35: `UNKNOWN/no_recent_owned_receipt`; Buffer preflight e fonti ufficiali sani, consegna guida recente non dimostrata.
+- Prossime azioni: (1) controllare la run X naturale e ricevuta reale; (2) WORK 04 progetta/implementa pipeline autonoma site article da fonti allowlist, con QA e media rights, no contenuti inventati/auto-merge indiscriminato; (3) aggiornare questo checkpoint dopo risultati verificati.
+
+---
+
 ## 29 novembre 2026 — controllo dopo merge: attesa ciclo naturale
 
 - Dopo i merge #226 e #264 non è ancora comparso un nuovo evento `schedule` per l’Editorial Autopilot. I run push successivi sono stati QA/inbox; non contano come ciclo editoriale né come prova di pubblicazione. Il workflow programmato prevede il prossimo slot alle 21:10 Europe/Rome.
