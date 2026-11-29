@@ -1,3 +1,11 @@
+## 29 novembre 2026 — controllo unico QA #197 (LOW USAGE)
+
+- [QA 46295895505](https://github.com/xFederiko11/gta-6/actions/runs/46295895505) in_progress, ultimo aggiornamento 18:33:21Z, head esatto 159feca08795a87406a90dd0f7b743fccb5b1c21. [PR sito #197](https://github.com/xFederiko11/gta-6/pull/197) aperta, mergeable true/unstable, base 0e2c1ffe1b468bee4dfd5f8163975cac967a6964. Esito QA non ancora definitivo; nessun merge.
+- [PR bot #226](https://github.com/xFederiko11/federiko-gta-playstation-bot/pull/226) ancora aperta, head invariato 6c34542cc2f01de1f211ef666815bc1170448237. Nessun nuovo deploy #197, digest pubblici non ancora verificati, nessuna ripresa delle pubblicazioni dimostrata. Condizioni di integrazione precedenti invariate.
+- Control Room mantiene presa in carico #197/#226. Un solo controllo QA richiesto dall'utente, nessun polling, rerun, WORK avviato, modifica codice, invio forzato o costo. Prossimo controllo mirato: QA #197 e merge se verde, deploy completo e marker PUBLIC_ORIGINAL_INFOGRAPHIC_SHA256_OK per entrambi i digest attesi; solo dopo integrare #226 se invariata e clean.
+
+---
+
 ## 29 novembre 2026 — PR sito #197: contratto pubblico infografiche (LOW USAGE)
 
 - [PR #197](https://github.com/xFederiko11/gta-6/pull/197), unico commit 159feca08795a87406a90dd0f7b743fccb5b1c21, base 0e2c1ffe1b468bee4dfd5f8163975cac967a6964. Tre file: .github/workflows/deploy-site.yml, public_cover_contract_v1.py e test_public_cover_contract_v1.py. Correzione circoscritta al controllo che ha bloccato deploy 46293772031, nessuna modifica a renderer, manifest, contenuti, archivi foto, gate media del bot, calendario o altre PR (#195 preservata).
