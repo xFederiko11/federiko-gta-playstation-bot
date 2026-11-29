@@ -1,3 +1,12 @@
+## 29 novembre 2026 — verifica media e contratto fotografico #224 (LOW USAGE)
+
+- Editorial [46237051872](https://github.com/xFederiko11/federiko-gta-playstation-bot/actions/runs/46237051872): Buffer preflight OK, 79 titoli, 24 recenti, 20 quality_eligible, 9 hold foto, registro valido 0; NO POST: no_valid_reviewed_photo_records, nessuna prenotazione/invio. Ultima ricevuta storica 28/11 09:20:47Z, immagine non confermata; non nuovo post. Health [46238804636](https://github.com/xFederiko11/federiko-gta-playstation-bot/actions/runs/46238804636) success ma ultimo Sent verificato nel ledger associato al sito 26/11 12:44:40Z, non prova pubblicazione recente.
+- Sito SHA 0a9de6390e4a72640ad8ac68df1f0a0200fb755e: 12 guide, 60 ruoli, zero foto nuove nel registro approvato. Bot photo_discovery_v1.py ancora vincolato a 11/55, incompatibile. [PR #224](https://github.com/xFederiko11/federiko-gta-playstation-bot/pull/224), head 96139d554f3848d09912bc430734e3980634d4cd, valida schemi e identità, baseline 12, 5 ruoli distinti, limite 200 guide, conteggio derivato; test 60/65 e fail-closed. Nessun accesso al backlog JSON protetto; vecchio photo_gap_digest non attivo nel workflow di discovery. QA 46250845382 e 46250845383 in_progress.
+- 12 piste precedenti identificate nel file data/official-gallery-leads-v1.json: Vintage Vice City Pack, 4 Stanier, 5 outfit/acconciature, pattern arma; solo link promozionali, non diritti di riuso. Nessun nuovo media approvato, nessun download o invio. Registro photo-rights-review-v1.json vuoto. Se7enSins/IFTTT restano con i limiti gia documentati.
+- Prossimo controllo unico QA #224, merge se verdi, verifica workflow post-merge e conteggio 60. Nessun rerun manuale, WORK, spesa o aggiramento gate.
+
+---
+
 ## 29 novembre 2026 — verifica finale post-merge #223 (LOW USAGE)
 
 - [Reddit Discovery Inbox 46208850439](https://github.com/xFederiko11/federiko-gta-playstation-bot/actions/runs/46208850439) completed/success alle 00:57:22Z sullo SHA integrato `4091cdbfe911d603cc6ca8c82369dab2b0c18296`. Job 141177740088: test offline, lettura Issue del proprietario, digest review-only e aggiornamento della dashboard persistente tutti success.
