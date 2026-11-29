@@ -1,3 +1,11 @@
+## 29 novembre 2026, 01:51 CET — verifica finale fonti Glitch #222 (LOW USAGE)
+
+- Run automatici post-merge sullo SHA `32b866c6849ce1192a3b3f5e62e12d2781932aa4`: [ricerca 46202599848](https://github.com/xFederiko11/federiko-gta-playstation-bot/actions/runs/46202599848) completed/success alle 23:39:19Z del 28/11; validazione, preview read-only, artifact e aggiornamento della issue persistente completati. [Editorial 46202599874](https://github.com/xFederiko11/federiko-gta-playstation-bot/actions/runs/46202599874) completed/success alle 23:39:04Z, italian_qa success, job editorial skipped (push, nessuna pubblicazione).
+- PR #222 chiusa e verificata. Se7enSins e r/gtaglitches rimangono fonti community/manual_review: non è stata eseguita acquisizione automatica da queste due fonti né verificato alcun glitch nuovo. Per eventuale automazione serve un feed pubblico consentito o integrazione autorizzata; nessun bypass o costo non approvato.
+- Nessun polling, rerun, sessione WORK, invio X/Buffer o costo aggiuntivo avviato in questo controllo.
+
+---
+
 ## 29 novembre 2026 — PR #222 fonti Glitch integrata (LOW USAGE)
 
 - [PR #222](https://github.com/xFederiko11/federiko-gta-playstation-bot/pull/222) squash merge confermato sullo SHA `32b866c6849ce1192a3b3f5e62e12d2781932aa4`. Le tre QA 46200673193, 46200673194 e 46200673202 sono tutte completed/success sullo head `2c2453d61fccbad019582464797a1416c6299f6d`.
