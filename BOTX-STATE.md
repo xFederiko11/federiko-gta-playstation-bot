@@ -1,3 +1,11 @@
+## 29 novembre 2026 — QA verdi, presa in carico Control Room #196/#226
+
+- Su richiesta dell'utente, Control Room prende in carico esclusivamente l'integrazione delle PR sito #196 e bot #226 in quest'ordine. WORK 04/03/08: non duplicare merge, modifiche ai branch o rilanci relativi alle due PR; proseguire solo su attivita' indipendenti. Verificare sempre lo stato reale prima di operare.
+- QA sito [46292394484](https://github.com/xFederiko11/gta-6/actions/runs/46292394484) completed/success alle 18:04:12Z sullo head bc62a2aec4b1abf29929b105f197bdfcbaea0b1e, PR aperta clean, base 1f64cd53702cff934e9d9775872799b06502b966. QA Rockstar Support [46292401454](https://github.com/xFederiko11/federiko-gta-playstation-bot/actions/runs/46292401454) completed/success alle 17:58:23Z sullo head bot 6c34542cc2f01de1f211ef666815bc1170448237; le altre tre QA gia' verificate verdi sul medesimo head. Nessun nuovo merge ancora eseguito.
+- Condizione bot invariata: prima merge/deploy #196 e verifica pubblica delle due infografiche con digest coerente; poi eventuale merge #226 sullo head verificato. Nessun invio forzato.
+
+---
+
 ## 29 novembre 2026 — controllo QA infografiche #196/#226 (LOW USAGE)
 
 - [PR sito #196](https://github.com/xFederiko11/gta-6/pull/196) ancora aperta, head bc62a2aec4b1abf29929b105f197bdfcbaea0b1e, base main 1f64cd53702cff934e9d9775872799b06502b966. [QA 46292394484](https://github.com/xFederiko11/gta-6/actions/runs/46292394484), job 141438694998: build pagine e generazione schede 1200x630 (compresi test della fase) completed/success; controllo browser responsive in_progress. Errore iniziale del renderer superato nella fase di generazione, QA complessiva non ancora conclusa. Nessun merge/deploy nuovo.
