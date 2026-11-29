@@ -1,3 +1,15 @@
+## 30 novembre 2026 — WORK 02: commenti mirati su video e post X
+
+Obiettivo: crescita organica di @xFederiko11 partecipando a conversazioni GTA VI con un dettaglio utile o una domanda precisa. Preparare un commento originale per post nella lingua della conversazione (italiano o inglese), con priorità a clip recenti e contenuti pertinenti al sito. Per thread di terzi resta la revisione manuale. Usare un link al sito solo se risponde direttamente alla domanda. Registrare eventuale permalink della risposta solo dopo invio effettivo. Nessuna API a consumo o automazione browser attivata.
+
+| Post X | Bozza per revisione manuale | Provenienza |
+|---|---|---|
+| [GameVerse · missione a Capri, 28/11](https://x.com/TheGameVerse/status/2126757518101590264) | “Beacon Circle is the detail worth saving. GTABase lists it as the trigger location in Chapter 3, and says the encounter can happen with either Jason or Lucia. Has anyone seen the opening play out differently with Lucia?” | [Video incorporato da DigitalNexus](https://digitalnexus.pl/en/gta-6/capri-police-cage-mission/) e [guida GTABase](https://www.gtabase.com/gta-6/strangers/by-invitation-only). |
+| [Pulcy · casa di Mandy, 28/11](https://x.com/Pulcys/status/2126801523371889012) | “The phone prompts just before Jason gets inside are the interesting bit. The clip cuts past the exact input. Has anyone reproduced it and recorded the whole sequence in one take?” | [Video incorporato e descritto da DigitalNexus](https://digitalnexus.pl/en/gta-6/mandy-house-glitch/). La sequenza dei comandi resta incerta. |
+| [Digital Foundry · frame rate su Series X, 23/11](https://x.com/digitalfoundry/status/2124926164078612790) | “The 36fps average was more interesting than the 60fps peaks. I’d love to see the frame-time graph for a busy Vice City drive. That seems like a better test of whether a 40fps mode could hold up.” | [Post linkato da GTA6 FEED](https://gta6-feed.com/news/336) e [misure riportate da Pure Xbox](https://www.purexbox.com/news/2026/11/digital-foundry-analyses-whether-gta-6-could-benefit-from-40fps-on-xbox-series-x). |
+
+I permalink provengono dalle fonti collegate. X ha restituito HTTP 403 all'apertura diretta. Controllare nell'app che il post corrisponda, sia ancora attivo e non abbia già una risposta di @xFederiko11. Nessun commento inviato e nessuna ricevuta.
+
 ## 29 novembre 2026 — WORK 02: verifica risposte X e bozze manuali
 
 **Esito:** nessuna integrazione programmatica già autorizzata e senza nuovi costi verificata per ricevere richieste e rispondere in thread come @xFederiko11. Risposte automatiche non implementate né attivate. Nessuna interazione inviata, nessuna chiamata alle API X a consumo, nessuna automazione browser o modifica dei workflow.
