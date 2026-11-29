@@ -1,3 +1,12 @@
+## 29 novembre 2026 — controllo media e freschezza Reddit #225 (LOW USAGE)
+
+- Registro photo-rights-review-v1.json ancora vuoto; nessun nuovo permesso specifico di riuso trovato. Il video di lancio T95WGWkx7P0 è già registrato; An Extended Look è presente in due storici bootstrap con status scheduled, non prova di pubblicazione effettiva. Non riprogrammato per evitare duplicazioni. Nessun gate media modificato.
+- Issue #68 aggiornata 08:32:57Z: 58 eventi Reddit, 2 pertinenti con URL, 0 piste fotografiche. Gli ultimi lead visibili risalgono al 22 novembre. Non dimostrata l'attivazione di r/gtaglitches né un guasto IFTTT.
+- [PR #225](https://github.com/xFederiko11/federiko-gta-playstation-bot/pull/225), head 096549df0561b4c086f1637924d04eb1ad3e3ce5: diagnostica freschezza su massimo 100 Issue aperte del proprietario, deduplica, timestamp di creazione, stato recente/oltre 48 ore/non osservato per subreddit con permalink canonico; segnala eventi non attribuibili, non presume uptime IFTTT. Test offline aggiunti. Nessuna chiamata di rete aggiuntiva, modifica schedule o pubblicazione. QA non ancora visibile al controllo; integrare solo dopo esito positivo.
+- Prossimo: verificare QA #225 e post-merge dashboard; verificare Activity IFTTT con accesso autorizzato nel piano esistente; acquisire foto autentiche con diritto documentato. Nessun WORK, workflow manuale, nuovo costo o invio forzato.
+
+---
+
 ## 29 novembre 2026 — verifica finale PR #224 (LOW USAGE)
 
 - Workflow fotografico [46254580644](https://github.com/xFederiko11/federiko-gta-playstation-bot/actions/runs/46254580644) completed/success alle 10:54:34Z sullo SHA integrato ad804106142156a23ac83dbbba0c77a4f493ea87. Log job 141320193137: 19 test OK, PHOTO_DISCOVERY_OK archive 189 roles 60 registry 0 exact_models 0 context 37 source_links 63 new_approvals=0 downloads=0 buffer_posts=0. 62 riferimenti veicoli, 12 titoli gallery solo link, 189 originali senza concessione specifica registrata e 10 screenshot legacy con permesso non documentato. X API disattivata, nessun link manuale o candidato X. Correzione inventario #224 verificata end-to-end.
