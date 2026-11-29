@@ -653,6 +653,9 @@
       "url": "https://powerpyx.com/gta-6-grand-theft-auto-vi-trophy-guide-roadmap"
     },
     "8b6dcaea4ff9b2f1e901db61": {
+      "attempted_utc": "2026-11-29T20:55:54.718893+00:00",
+      "buffer_id": "6b0c915b3e3c740122e68db2",
+      "completed_utc": "2026-11-29T20:55:56.331980+00:00",
       "cover_sha256": "39f0eb2e8abd6e8dc35483646faa288c351eb0f10d70ca7b064d3b13aa3b295d",
       "infographic_id": "waink-tracker-check-v1",
       "infographic_revision": "bbc85d70431ab5db2e7682de6ee416f906d222665f98e75969256d2d44807417",
@@ -663,7 +666,7 @@
       "reserved_utc": "2026-11-29T20:55:50.504630+00:00",
       "run_id": "46309224062",
       "source": "Infografiche GTA VI Italia",
-      "status": "reserved",
+      "status": "sent",
       "text": "🚘 GTA VI | Prima di prendere un'auto, apri WAiNK: leggi il tipo di tracker, controlla allarme, Key Cloner e costo di registrazione. Scansionarla non la rende tua. Fonte: PowerPyx / GTABase.\n\nhttps://xfederiko11.github.io/gta-6/guide-e-tutorial/scansionare-veicoli/\n#GTAVI",
       "thread": null,
       "tip_id": null,
