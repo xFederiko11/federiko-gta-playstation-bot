@@ -1,3 +1,11 @@
+## 29 novembre 2026, 11:12 CET — PR #224 integrata (LOW USAGE)
+
+- [PR #224](https://github.com/xFederiko11/federiko-gta-playstation-bot/pull/224): QA [46250845382](https://github.com/xFederiko11/federiko-gta-playstation-bot/actions/runs/46250845382) e [46250845383](https://github.com/xFederiko11/federiko-gta-playstation-bot/actions/runs/46250845383) completed/success sullo head `96139d554f3848d09912bc430734e3980634d4cd` alle 10:08:56Z e 10:08:59Z. Merge squash confermato sullo SHA `ad804106142156a23ac83dbbba0c77a4f493ea87`.
+- Verificato photo_discovery_v1.py sul commit integrato: baseline Jack of Hearts, validate_request_catalog e conteggio derivato presenti. Workflow automatico fotografico [46254580644](https://github.com/xFederiko11/federiko-gta-playstation-bot/actions/runs/46254580644) e Editorial [46254580651](https://github.com/xFederiko11/federiko-gta-playstation-bot/actions/runs/46254580651) in_progress al controllo unico. Non ancora confermato il conteggio live di 60 ruoli; verificare esito e log una sola volta al prossimo controllo.
+- Nessuna nuova fotografia approvata o pubblicazione X verificata in questa sessione; gate media invariato. Nessun polling delle QA, workflow manuale, WORK, invio forzato o costo aggiuntivo avviato.
+
+---
+
 ## 29 novembre 2026 — verifica media e contratto fotografico #224 (LOW USAGE)
 
 - Editorial [46237051872](https://github.com/xFederiko11/federiko-gta-playstation-bot/actions/runs/46237051872): Buffer preflight OK, 79 titoli, 24 recenti, 20 quality_eligible, 9 hold foto, registro valido 0; NO POST: no_valid_reviewed_photo_records, nessuna prenotazione/invio. Ultima ricevuta storica 28/11 09:20:47Z, immagine non confermata; non nuovo post. Health [46238804636](https://github.com/xFederiko11/federiko-gta-playstation-bot/actions/runs/46238804636) success ma ultimo Sent verificato nel ledger associato al sito 26/11 12:44:40Z, non prova pubblicazione recente.
