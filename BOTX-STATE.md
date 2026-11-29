@@ -1,3 +1,11 @@
+## 29 novembre 2026 — controllo dopo merge: attesa ciclo naturale
+
+- Dopo i merge #226 e #264 non è ancora comparso un nuovo evento `schedule` per l’Editorial Autopilot. I run push successivi sono stati QA/inbox; non contano come ciclo editoriale né come prova di pubblicazione. Il workflow programmato prevede il prossimo slot alle 21:10 Europe/Rome.
+- Verifica pre-ciclo: il registro `photo-rights-review-v1.json` è vuoto (0 screenshot di gioco autorizzati/revisionati). Il manifest `infographic-review-v1.json` contiene due infografiche originali revisionate fino al 13/12/2026, entrambe con digest live verificati nel deploy #46296607783. Il ledger editoriale non contiene ancora invii in modalità infographic; gli ultimi post sugli stessi due URL risalgono al 20/11, oltre il cooldown di sette giorni. Entrambe possono essere considerate dal fallback #226 se non viene selezionato un contenuto ordinario con media revisionato; il ciclo resta il solo test end-to-end, non anticipare un esito.
+- La Issue Health #35 è aperta e segnala `UNKNOWN / no_recent_owned_receipt`; Buffer preflight e fonti ufficiali sono sani. Nessun post/retry manuale eseguito. Al prossimo controllo verificare esclusivamente il run schedule naturale, l’esito del gate infographic, ricevuta Buffer Sent e permalink X; mantenere i gate fotografici.
+
+---
+
 ## 29 novembre 2026, 19:56 Europe/Berlin — autonomia: deploy verificato, integrazioni concluse
 
 Questo aggiornamento supersede gli snapshot operativi precedenti più sotto; conservarli come cronologia.
