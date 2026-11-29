@@ -118,3 +118,42 @@ Dopo login:
 WORK 04: controllo delta duplicati, fonti e piattaforma/build; chiarire pt-22, mantenere etichette e gate media. Integrare soltanto i fatti supportati, poi QA e verifica live nel proprio flusso; nessun deploy svolto qui. WORK 02: regole e contesto del thread prima di ogni intervento manuale; nessun invio autorizzato da questo file.
 
 Ripresa copiabile: «Sei WORK 06 del progetto Bot X. Leggi direttamente da GitHub xFederiko11/federiko-gta-playstation-bot/BOTX-STATE.md e WORK06-INTELLIGENCE-2026-11-29.md. Riprendi dal login IFTTT nel Cloud Browser già autorizzato per ifttt.ai; verifica Activity e piano prima di modificare gli Applet. Nessun costo, scraping Reddit o risposta automatica. Consegna ATM a WORK 04, mantieni Right Wing pt-22 e glitch munizioni in HOLD fino a prove adeguate. Controlla delta duplicati e aggiorna il checkpoint con blob SHA corrente preservando modifiche concorrenti.»
+
+
+## 29 novembre 2026 — nuova pista Xbox Quick Resume (WORK 06, LOW USAGE)
+
+### WORK 04 — proposta di articolo, non pubblicata
+
+**Titolo:** GTA VI: glitch Quick Resume su Xbox, frame rate sbloccato ma gameplay accelerato  
+**Slug proposto:** `glitch-xbox-quick-resume-fps/` (controllo delta prima di riservare).  
+**Etichette:** Community; benchmark indipendente. Nessuna conferma ufficiale Rockstar.  
+**Stato:** pista verificata con un test tecnico esterno, ma riproducibilità sulla patch attuale non verificata dal progetto.
+
+**Bozza originale:**
+
+Un glitch segnalato dalla community usa Quick Resume per rimuovere il limite di 30 FPS su Xbox Series X. Il risultato non è un vero modo a 60 FPS: nel test di Digital Foundry la media è stata circa 36 FPS nella prima ora, con valori più alti solo in scene leggere. Quando il frame rate sale, anche animazioni e simulazione accelerano: il controllo può diventare incoerente.
+
+La procedura originariamente documentata dall’autore richiede Xbox Series X e schermo a 120 Hz: imposta l’uscita della console a 60 Hz, avvia GTA VI, torna a 120 Hz quando compaiono le sei stelle nella sequenza iniziale, avvia a freddo un altro gioco dal Guide senza chiudere GTA VI e rientra con Quick Resume. L’autore riferiva la prova sulla versione 01.002.001. Non dichiarava la compatibilità con Series S; la versione successiva 01.002.002 è uscita il 23 novembre. Il team non ha ripetuto la procedura.
+
+**Non provarlo durante missioni, combattimenti o azioni che possono influire sul progresso.** Nessuna fonte consultata documenta sicurezza per trofei o salvataggi; non presentarlo come trophy-safe. Non sappiamo se funziona ancora con 01.002.002 né se Rockstar lo correggerà.
+
+1. Verifica modello Xbox e disponibilità di un display 120 Hz; la prova tecnica pubblicata riguarda Series X.
+2. Considera la procedura come non confermata per la patch installata e per Series S.
+3. Se consulti il filmato di Digital Foundry, valuta frame time e velocità del gameplay insieme al contatore: il solo refresh rate del display non prova il frame rate renderizzato.
+4. Per tornare al comportamento normale, non aggiungere istruzioni finché una fonte affidabile non documenta il ripristino per questa versione.
+
+**Fonti lette:** post originale Reddit con passaggi e versione dichiarata (01.002.001); test di Digital Foundry rilanciato nel thread; note Rockstar del 23/11 per 01.002.002, che non citano questo glitch. Il silenzio delle note non prova che il glitch funzioni ancora.
+
+**Media:** link/embed al test originale di Digital Foundry solo se la policy editoriale del sito consente l’incorporamento. Nessuno screenshot scaricato o autorizzazione d’uso verificata; non creare una copertina generica come prova.
+
+**Controllo duplicati:** ricerca GitHub `Quick Resume frame rate Xbox glitch` senza risultati nel repository; `data/articles.json` controllato direttamente (177 righe, nessun match Quick Resume/FPS/frame rate); ricerca pubblica del dominio del sito senza pagina trovata. Nessun duplicato individuato al controllo del 29/11. Ripetere il delta prima dell’integrazione.
+
+### WORK 02 — opportunità di interazione manuale
+
+Thread originale: https://www.reddit.com/r/gtaglitches/comments/1y1t7u1/gta_vi_fps_unlock_glitch_gta_6/  
+Risposta pronta, da usare solo manualmente se ancora pertinente: “Digital Foundry ha misurato circa 36 FPS di media su Series X nella prima ora e ha osservato che la simulazione accelera con il frame rate. L’autore del post indicava 01.002.001: qualcuno ha ripetuto il test su 01.002.002? Non ho trovato prove sul rischio per salvataggi o trofei.”  
+Nessuna risposta inviata. Riferimenti: thread Reddit e test Digital Foundry collegato nei commenti.
+
+### IFTTT
+
+Nessun nuovo accesso effettuato. Il login manuale resta pendente; nessun Applet/Activity o piano è stato consultato e nessuna modifica al flusso Reddit è stata applicata. La procedura resta sospesa fino al completamento del login da parte dell’utente.
