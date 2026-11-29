@@ -124,6 +124,39 @@ class BotHealthTests(unittest.TestCase):
             self.assertEqual(result["api_error"],"github_runs_api_ConnectionError")
             self.assertIn("GitHub API",note.read_text(encoding="utf-8"))
 
+    def test_green_workflows_do_not_prove_delivery(self):
+        from bot_health_v1 import apply_publication_evidence
+        for status,expected in (("recent_owned_receipt","healthy"),
+                                ("no_recent_owned_receipt","unknown"),
+                                ("unavailable","unknown"),
+                                ("unresolved_attempts","degraded")):
+            check=assess([run(x,60) for x in REQUIRED],"BUFFER_PREFLIGHT_OK",0,NOW,heartbeat())
+            result=apply_publication_evidence(check,{"status":status})
+            self.assertEqual(result["overall"],expected)
+            self.assertFalse(result["autonomy"]["full_editorial_target_verified"])
+            self.assertFalse(result["autonomy"]["automatic_retry_uncertain_posts"])
+
+    def test_owned_receipts_are_bounded_evidence_and_unresolved_attempts_alert(self):
+        from bot_health_v1 import assess_publication_evidence
+        with tempfile.TemporaryDirectory() as temp:
+            root=Path(temp)
+            receipt=root/"receipts.json"
+            ledger=root/"editorial-autopilot-v137.json"
+            self.assertEqual(assess_publication_evidence(NOW,root,receipt)["status"],"unavailable")
+            now=datetime(2026,11,29,18,tzinfo=timezone.utc)
+            receipt.write_text(json.dumps({"schema":"verified-buffer-x-permalinks-v1","posts":[{
+                "buffer_id":"6afffbef738ce4635f9850a7",
+                "article_url":"https://xfederiko11.github.io/gta-6/trofei/",
+                "x_url":"https://x.com/xFederiko11/status/2123685579590139924",
+                "sent_at":(now-timedelta(hours=26)).isoformat(),
+                "verified_by":"Buffer sent Post.externalLink on verified @xFederiko11 channel"}]}))
+            ledger.write_text('{"entries":{}}')
+            result=assess_publication_evidence(now,root,receipt)
+            self.assertEqual(result["status"],"no_recent_owned_receipt")
+            ledger.write_text(json.dumps({"entries":{"pending":{"status":"uncertain",
+                "reserved_utc":(now-timedelta(hours=1)).isoformat()}}}))
+            self.assertEqual(assess_publication_evidence(now,root,receipt)["status"],"unresolved_attempts")
+
     def test_timezone_required(self):
         with self.assertRaises(ValueError):
             assess([],"BUFFER_PREFLIGHT_OK",0,datetime(2026,11,19,12))

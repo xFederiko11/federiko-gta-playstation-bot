@@ -9,8 +9,8 @@ on:
       - 'reddit_intake_v1.py'
       - 'test_reddit_intake_v1.py'
       - '.github/workflows/gta6-reddit-intake-v1.yml'
-  issues:
-    types: [opened]
+  # Batch incoming Issues in the existing scheduled runs. Public Issue bursts
+  # must not cancel production jobs or launch a runner for every arrival.
   schedule:
     # 08:40, 13:40, 18:40 Rome in winter; never publishes Reddit content.
     - cron: '40 7,12,17 * * *'
@@ -29,7 +29,6 @@ concurrency:
   cancel-in-progress: true
 jobs:
   inbox:
-    if: github.event_name != 'issues' || startsWith(github.event.issue.title, '[REDDIT-LEAD] ')
     runs-on: ubuntu-latest
     timeout-minutes: 6
     permissions:
@@ -54,7 +53,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p .runtime
-          gh issue list --state open --limit 100 --json author,title,body,url,createdAt > .runtime/reddit-issues.json
+          gh issue list --state open --author xFederiko11 --search 'in:title "REDDIT-LEAD" sort:created-desc' --limit 100 --json author,title,body,url,createdAt > .runtime/reddit-issues.json
       - name: Create a safe review-only digest
         if: github.event_name != 'pull_request'
         run: |
@@ -70,13 +69,8 @@ jobs:
           GH_REPO: ${{ github.repository }}
         run: |
           set -euo pipefail
-          existing="$(gh issue list --state open --limit 100 --json number,title \
-            --jq '.[] | select(.title == "GTA VI - Opportunita Reddit (review only)") | .number' | head -n 1)"
-          if [ -n "$existing" ]; then
-            gh issue edit "$existing" --body-file .runtime/reddit-review.md
-            echo "Updated Reddit research dashboard #$existing" >> "$GITHUB_STEP_SUMMARY"
-          else
-            gh issue create --title 'GTA VI - Opportunita Reddit (review only)' \
-              --body-file .runtime/reddit-review.md
-            echo "Created Reddit research dashboard" >> "$GITHUB_STEP_SUMMARY"
-          fi
+          # The dashboard identity is fixed, independent of the lead volume.
+          title="$(gh issue view 68 --json title --jq .title)"
+          test "$title" = 'GTA VI - Opportunita Reddit (review only)'
+          gh issue edit 68 --body-file .runtime/reddit-review.md
+          echo "Updated Reddit research dashboard #68" >> "$GITHUB_STEP_SUMMARY"

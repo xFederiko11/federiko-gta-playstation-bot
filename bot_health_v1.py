@@ -14,8 +14,8 @@ import sys
 import requests
 
 RUNS_APIS = (
-    "https://api.github.com/repos/xFederiko11/federiko-gta-playstation-bot/actions/runs?per_page=100",
-    "https://api.github.com/repos/xFederiko11/gta-6/actions/runs?per_page=30",
+    "https://api.github.com/repos/xFederiko11/federiko-gta-playstation-bot/actions/runs?branch=main&event=schedule&per_page=100",
+    "https://api.github.com/repos/xFederiko11/gta-6/actions/runs?branch=main&per_page=30",
 )
 REQUIRED = (
     "GTA Monitor gratuito",
@@ -157,6 +157,54 @@ def assess(runs: list[dict], buffer_output: str, buffer_code: int, now: datetime
             "publication": "read_only_diagnostics"}
 
 
+def assess_publication_evidence(now, root=Path(".state"), receipt_path=Path("data/x-permalinks-v1.json")):
+    """Use existing receipts and ledgers only; never retry a publication.
+
+    Owned-guide receipts are a lower bound, not all X posts. A stale or
+    missing receipt requires investigation, not an assertion of an outage.
+    """
+    from publishing_health_v1 import delivery_freshness
+    try:
+        evidence=delivery_freshness(now, root, receipt_path)
+        unresolved=evidence["unresolved_recent_attempts"]
+        if unresolved:
+            status="unresolved_attempts"
+        elif evidence["status"]!="available" or evidence.get("ledger_diagnostic"):
+            status="unavailable"
+        elif evidence["over_24h"]:
+            status="no_recent_owned_receipt"
+        else:
+            status="recent_owned_receipt"
+        return {"status":status,
+                "last_verified_sent_at":evidence["last_verified_sent_at"],
+                "age_hours":evidence["age_hours"],
+                "verified_owned_guide_receipts":evidence["verified_first_posts"],
+                "unresolved_recent_attempts":unresolved,
+                "note":"Ricevute delle guide, non totale X; nessun retry o pubblicazione."}
+    except (OSError,ValueError,TypeError,KeyError,AttributeError,OverflowError):
+        return {"status":"unavailable","last_verified_sent_at":None,
+                "age_hours":None,"verified_owned_guide_receipts":None,
+                "unresolved_recent_attempts":None,
+                "note":"Prova di consegna non leggibile; nessun retry."}
+
+
+def apply_publication_evidence(result,evidence):
+    result["publication_evidence"]=evidence
+    # Keep confirmed operational faults degraded. Lack of a receipt is an
+    # unknown outcome, not proof of zero posts or a reason to bypass media.
+    if evidence["status"]=="unresolved_attempts":
+        result["overall"]="degraded"
+    elif evidence["status"]!="recent_owned_receipt" and result["overall"]=="healthy":
+        result["overall"]="unknown"
+    result["autonomy"]={
+        "status":"recent_evidence" if result["overall"]=="healthy" else "attention_required",
+        "scope":"scheduled workflows, official sources, Buffer preflight and stored guide receipts",
+        "full_editorial_target_verified":False,
+        "automatic_retry_uncertain_posts":False,
+    }
+    return result
+
+
 def fetch_runs(token: str | None = None) -> list[dict]:
     headers = {"Accept": "application/vnd.github+json", "User-Agent": "FederikoGTA6BotHealth/1"}
     if token:
@@ -200,7 +248,8 @@ def main() -> None:
         snapshot = json.loads(args.monitor_health.read_text(encoding="utf-8"))
     except (OSError, ValueError, UnicodeError):
         snapshot = None
-    result = assess(runs, lines, code, now, snapshot)
+    result = apply_publication_evidence(assess(runs, lines, code, now, snapshot),
+                                        assess_publication_evidence(now))
     if api_error:
         result["overall"] = "degraded"
         result["api_error"] = api_error
@@ -224,6 +273,16 @@ def main() -> None:
                   f"**{result['buffer']['status']}** — {result['buffer']['reason']}", "",
                   "Per ripristinare un canale scollegato serve conferma manuale; non riattivare i Quick Tips senza controllare i post su X.",
                   "Se questa issue viene chiusa, le prossime verifiche potranno riaprirla su nuovi errori."]
+        evidence=result["publication_evidence"]
+        lines += ["", "## Autonomia e risultati documentati", "",
+                  "**"+result["autonomy"]["status"]+"** — "+evidence["status"],
+                  "Ultima ricevuta guida UTC: "+str(evidence["last_verified_sent_at"] or "non disponibile"),
+                  "Tentativi recenti irrisolti: "+str(evidence["unresolved_recent_attempts"]),
+                  evidence["note"],
+                  "L'assenza di una ricevuta recente non prova un guasto o zero post. "
+                  "Controllare disponibilita' dei media revisionati, calendario, coda e ricevute; "
+                  "non aggirare i gate e non riprovare invii incerti. "
+                  "La ripresa dei cicli programmati non richiede ChatGPT."]
         args.issue_output.write_text("\n".join(lines) + "\n", encoding="utf-8")
     print("GTA6_BOT_HEALTH", result["overall"])
     for job in result["workflows"]:
@@ -233,6 +292,7 @@ def main() -> None:
     for row in coverage["sources"]:
         print("SOURCE_CHECK", row["id"], row["status"], row["reason"])
     print("BUFFER", result["buffer"]["status"], result["buffer"]["reason"])
+    print("AUTONOMY_EVIDENCE",json.dumps(result["publication_evidence"],sort_keys=True))
     # Do not leak Buffer tokens, IDs or the unredacted diagnostic log.
     if result["overall"] == "degraded":
         sys.exit(2)
