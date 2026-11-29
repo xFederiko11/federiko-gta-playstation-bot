@@ -1,7 +1,7 @@
-## 29 novembre 2026 alle ore 14:14 CET — Guida evergreen 20 comandi DualSense (LOW USAGE)
+## 29 novembre 2026 — Guida evergreen 20 comandi DualSense (LOW USAGE; checkpoint 2026-11-29 13:20:30)
 
-- Sito PR [#195](https://github.com/xFederiko11/gta-6/pull/195), head `97e2bc4039478d9eb0bfa484b5788cfa0e2a28c7`. Articolo con 20 schede, quattro categorie, infografica vettoriale DualSense e fonti MeriStation/Push Square/Rockstar. Il visual build lo renderizza nel layout Sunset; nessuna foto gameplay copiata.
-- Adeguati i test che presumevano che ogni pagina fosse un tutorial lineare con richieste foto; l'audit media esclude le schede di comandi prive di slot screenshot. Rimossa la data dal registro storico finché non esiste una prova del deploy. QA sul nuovo head avviata, non ancora verificata; nessun merge o deploy. Prossimo passo: attendere l'esito CI, integrare e verificare la pagina pubblica soltanto se verde. Nessuna attività Buffer/X.
+- PR sito [#195](https://github.com/xFederiko11/gta-6/pull/195), head verificato `41d52f253a59f10b52f80d2cc0c8f78460627136`. La QA del nuovo head è ancora in corso: [run #46266648450](https://github.com/xFederiko11/gta-6/actions/runs/46266648450), job build #141358000011. Le correzioni batch distinguono la guida comandi dai tutorial lineari e dagli audit screenshot.
+- Nessun merge o deploy confermato. Riprendere la verifica quando la QA termina; integrare solo con esito positivo, poi verificare URL live, canonical e rendering. Nessuna attività Buffer/X.
 ---
 
 ## 29 novembre 2026 — ricerca mirata nuove fonti fotografiche (LOW USAGE)
