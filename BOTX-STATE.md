@@ -1,3 +1,11 @@
+## 29 novembre 2026 — ripresa WORK 05 Media & Copyright (LOW USAGE)
+
+- Checkpoint e handoff WORK 05 letti da GitHub; nessuna copia locale consultata. Non ripetute ricerche già concluse. Confermati i registri correnti: sito `approved_screenshots_v4.json` con `photos: []`; bot `photo-rights-review-v1.json` con `records: []`.
+- Nessun nuovo file originale o nuova prova di riuso specifica sito+X è emersa nel materiale condiviso. Foto statiche pronte per WORK 01/03: 0. Toronto e New York restano HOLD; nessun asset è assegnabile ai passaggi delle guide. Riferimenti video Southside e Jack restano embed/link limitati e non diventano fotografie né allegati X.
+- Mappature future, criteri di revisione per WORK 01 e requisiti per WORK 03 restano nel documento [WORK05-MEDIA-LEADS-2026-11-29.md](WORK05-MEDIA-LEADS-2026-11-29.md). Gate, registri e pubblicazioni non modificati. Riprendere solo con un nuovo originale accompagnato da prova applicabile o con condizioni di riuso nuove e verificabili.
+
+---
+
 ## 29 novembre 2026, WORK 06 — Intelligence & Glitch, consegna e login IFTTT (LOW USAGE)
 
 - Checkpoint letto direttamente da GitHub tramite connettore. Consegna a WORK 04 e WORK 02 salvata e riletta integralmente in [WORK06-INTELLIGENCE-2026-11-29.md](WORK06-INTELLIGENCE-2026-11-29.md), commit [7f0ee06](https://github.com/xFederiko11/federiko-gta-playstation-bot/commit/7f0ee06a8cf4cea2c222a123d3b6277091586f05). Una bozza nuova ATM/Yasmani (PowerPyx 27/11 + GTABase pagina 28/11), aggiornamento breve Right Wing per atlante esistente, due proposte di interazione manuale. Nessuna pubblicazione o prova console: patch/build/piattaforma specifica e sicurezza trofei/salvataggi non dimostrate.
