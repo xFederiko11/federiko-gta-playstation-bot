@@ -1,3 +1,11 @@
+## 29 novembre 2026, WORK 05 — seconda verifica lead media (LOW USAGE)
+
+- Un secondo lead nuovo, pubblicità GTA VI al Port Authority Bus Terminal di New York, è stato esaminato: https://commons.wikimedia.org/wiki/File:2026-11-23_GTA-Ad_Jakwaka-02.jpg. La scheda dichiara foto originale di Jakwaka / Allison Baker, CC BY-SA 4.0, 6.240 × 4.160 px. Ma la pagina include una nomination alla cancellazione del 26/11: l'uploader dichiara di non aver considerato i problemi di freedom of panorama USA e artwork videogame e chiede la cancellazione. Il 29/11 la nomination risultava aperta. Lead respinto/in hold, non usare.
+- WORK 01 handoff aggiornato in [WORK05-MEDIA-LEADS-2026-11-29.md](WORK05-MEDIA-LEADS-2026-11-29.md), commit `c6c792d95a0361006dabd59d2b5ed2aa7d4d1688`: include la prova CC BY-SA per entrambe le fotografie e distingue chiaramente i diritti delle fotografie dai diritti sull'artwork promozionale. Nessun asset approvato.
+- Nessun download, cambio layout, pubblicazione, modifica al gate o al registro photo-rights-review-v1.json; nessun contatto esterno.
+
+---
+
 ## 29 novembre 2026, WORK 05 — lead fotografico CC BY-SA, gate mantenuto (LOW USAGE)
 
 - Nuovo lead verificato per fotografie autentiche: pubblicità GTA VI nella stazione Bloor–Yonge, Toronto, scatto di Dillan Payne del 13/11/2026. La scheda Wikimedia Commons riporta file originale 6.683 × 4.455, fonte Flickr, attribuzione e licenza CC BY-SA 4.0; dichiara che la licenza Flickr è stata verificata il 17/11/2026. Fonti: https://commons.wikimedia.org/wiki/File:GTA_6_Advertisements_at_Bloor-Yonge_Station,_November_13_2026_(03).jpg e https://www.flickr.com/photos/197171168@N04/55655291606/. Consultate il 29/11.
