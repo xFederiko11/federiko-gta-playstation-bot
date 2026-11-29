@@ -16,7 +16,7 @@ from html import escape
 
 OWNER="xfederiko11"
 PREFIX="[REDDIT-LEAD]"
-SUBS={"gta6":"r/GTA6","gtavi":"r/GTAVI","italygames":"r/italygames"}
+SUBS={"gta6":"r/GTA6","gtavi":"r/GTAVI","italygames":"r/italygames","gtaglitches":"r/gtaglitches"}
 MAX_AGE=timedelta(days=7)
 MAX_ITEMS=18
 PHOTO_MAX_ITEMS=8
@@ -31,6 +31,9 @@ SCORE=(
   ("foto",r"\b(?:screenshots?|screen[ -]?shots?|screencaps?|captures?|photomode|photos?|pics?|foto(?:grafi[ae])?|immagin[ei]|mappe|maps?|clips?|gameplay[ -]?footage)\b"),
 )
 GTA_TITLE=re.compile(r"\b(?:gta[ -]?(?:6|vi)|grand theft auto[ -]?(?:6|vi))\b",re.I)
+OTHER_GTA_TITLE=re.compile(
+    r"\b(?:gta|grand theft auto)[ -]?(?:5|v|online)\b|"
+    r"\b(?:gta|grand theft auto)[ -]?(?:6|vi)[ -]+online\b",re.I)
 PHOTO_HUB="https://xfederiko11.github.io/gta-6/screenshot-ps5/"
 
 QUESTION_START=re.compile(r"^(?:how\s+(?:do|can)\s+i\b|where\s+(?:do|can)\s+i\b|anyone\s+know\b|is\s+there\s+a\s+way\b|come\s+(?:faccio|si\s+fa|posso|arrivo)\b|dove\s+(?:trovo|si\s+trova|posso)\b)",re.I)
@@ -180,6 +183,13 @@ def parse_issue(row,now):
     topics=title_topics(candidate)
     url=next(iter(urls))
     subreddit=urlsplit(url).path.split("/")[2]
+    # The mixed-game glitch subreddit is not GTA VI evidence by itself.
+    # Require explicit GTA VI in the title; exclude GTA V/Online and generic
+    # claims. Even accepted titles are only community research leads.
+    if subreddit.lower()=="gtaglitches":
+        if (not GTA_TITLE.search(candidate) or OTHER_GTA_TITLE.search(candidate)
+                or "glitch" not in topics):
+            return None
     generic=False
     if not topics:
         if generic_question(candidate) and subreddit.lower() in ("gta6","gtavi"):
@@ -329,6 +339,9 @@ def markdown(rows,now):
       "Account Reddit e GitHub già collegati in IFTTT secondo lo screenshot del 20 novembre; non ripetere la configurazione. In assenza di segnalazioni controlla l'Activity dell'Applet.",
       "Applet: Reddit (nuovo post pertinente in r/GTA6/r/GTAVI/r/italygames, "
       "secondo i trigger disponibili) → GitHub Create Issue nel repo del bot.",
+      "r/gtaglitches: ricevitore predisposto; solo titoli con GTA VI/6 esplicito "
+      "e tema glitch, esclusi GTA V/Online. L'attivazione dell'Applet e la ricezione "
+      "di un evento reale da questo subreddit devono essere verificate separatamente.",
       "Prefisso titolo: `[REDDIT-LEAD]` seguito dal titolo del post; body con il permalink completo "
       "https://www.reddit.com/r/.../comments/ID/. Senza URL valido o autore del "
       "repository, la segnalazione viene scartata.",

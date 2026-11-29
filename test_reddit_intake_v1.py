@@ -26,6 +26,31 @@ class RedditIntakeTests(unittest.TestCase):
                      "https://www.reddit.com/r/GTA6/comments/abc123/?ref=spam",
                      "https://www.reddit.com/r/GTA6/comments/abc123/%2fsecret"):
             self.assertIsNone(canonical_url(link),link)
+    def test_gtaglitches_only_explicit_gta_vi_review_leads(self):
+        link="https://www.reddit.com/r/gtaglitches/comments/glitch6/"
+        body="Reddit source: "+link
+        valid=issue(title="[REDDIT-LEAD] GTA 6 money duplication glitch PS5",body=body)
+        self.assertEqual(canonical_url(link),link)
+        row=parse_issue(valid,NOW)
+        self.assertEqual(row["subreddit"],"gtaglitches")
+        self.assertEqual(row["review_priority"],1)
+        self.assertIn("glitch",row["topics"])
+        self.assertFalse(row["photo_reviewed"])
+        self.assertFalse(row["reuse_authorized"])
+        self.assertEqual(len(select([valid,valid],NOW)),1)
+        self.assertIn("NON contenuto verificato",markdown([valid],NOW))
+        for title in ("GTA V money glitch", "GTA 5 money glitch PS5",
+                      "GTA Online money glitch", "GTA VI Online glitch",
+                      "GTA VI vs GTA V money glitch",
+                      "New money glitch PS5", "GTA VI car location",
+                      "How do I reach this item?"):
+            with self.subTest(title=title):
+                self.assertIsNone(parse_issue(issue(title="[REDDIT-LEAD] "+title,body=body),NOW))
+        self.assertIsNone(parse_issue(issue(title=valid["title"],body=body,author={"login":"not-owner"}),NOW))
+        self.assertIsNone(parse_issue(issue(title=valid["title"],body=body,createdAt="2026-10-01T10:00:00Z"),NOW))
+        short=issue(title=valid["title"],body="Reddit source: https://ift.tt/abcde123")
+        self.assertEqual(select(expand_short_links([short],resolve=lambda _:link),NOW)[0]["reddit_url"],link)
+
     def test_owner_marker_and_title_required(self):
         self.assertEqual(parse_issue(issue(),NOW)["reddit_url"],URL)
         self.assertIsNone(parse_issue(issue(author={"login":"untrusted-user"}),NOW))
