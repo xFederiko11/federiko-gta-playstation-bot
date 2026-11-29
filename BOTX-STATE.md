@@ -1,7 +1,7 @@
-## 29 novembre 2026 alle ore 13:54 CET — Guida evergreen 20 comandi DualSense (LOW USAGE)
+## 29 novembre 2026 alle ore 13:58 CET — Guida evergreen 20 comandi DualSense (LOW USAGE)
 
-- Sito PR [#195](https://github.com/xFederiko11/gta-6/pull/195), branch `codex/gta6-20-hidden-controls`, ultimo commit `0c543c1acc3f4892824ff20f3077f5529910f4b3`. Guida con le 20 voci numerate del post X, quattro categorie, infografica DualSense e fonti MeriStation/Push Square/Rockstar; nessuna immagine di gioco copiata.
-- Le regressioni dei registri mappa/foto e il build host `as.com` sono stati corretti; escluso anche il brief pre-avvio e il pannello geografico dalla guida di riferimento senza luoghi. QA precedente ha raggiunto il build e segnalato quest'ultimo accoppiamento; nuova QA sul commit corrente non ancora verificata. Nessun merge o deploy. Prossimo passo: attendere la conclusione QA e, se verde, integrare e verificare il deploy. Nessuna attività Buffer/X.
+- Sito PR [#195](https://github.com/xFederiko11/gta-6/pull/195), branch `codex/gta6-20-hidden-controls`, ultimo commit `f9ff899ab31a847dccce111c895d5a69f247a036`. Guida strutturata con le 20 voci del post X, quattro categorie, infografica DualSense e fonti MeriStation/Push Square/Rockstar; nessuna immagine di gioco copiata.
+- Registri mappa/foto/brief ora escludono solo la guida di riferimento senza luoghi o richieste foto; il build visuale preserva la pagina specializzata già prodotta da `build_site.py` e non la sovrascrive con un tutorial generico o una mappa. La QA precedente ha raggiunto il rendering e ha trovato che la mappa cercava riferimenti geografici assenti; correzione appena inviata, nuova QA da verificare. Nessun merge o deploy. Prossimo passo: attendere il risultato CI e poi integrare/verificare se verde. Nessuna attività Buffer/X.
 ---
 
 ## 29 novembre 2026 — ricerca mirata nuove fonti fotografiche (LOW USAGE)
