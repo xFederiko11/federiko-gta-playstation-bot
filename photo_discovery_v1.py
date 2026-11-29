@@ -26,6 +26,17 @@ INPUTS={
     "archive":"site/assets/rockstar/gta-vi/manifest.json",
 }
 MAX_BYTES=2_000_000
+# Minimum reviewed inventory from site PR #193. Additions under the same schema
+# do not require a bot release; missing existing guides still fail closed.
+BASELINE_GUIDES={
+    "soldi-2500-three-sheets-liquor","soldi-facili-capitolo-1",
+    "scansionare-veicoli","studiare-animali","70-sfide-100-percento",
+    "meditazione-capitolo-1","viaggio-rapido-taxi","poligoni-concentrazione",
+    "jack-of-hearts-36-cards","registrare-auto-personale",
+    "sportive-randy-posizioni","prima-persona-glitch-ps5",
+}
+MAX_GUIDES=200
+ROLES_PER_GUIDE=5
 HIGH={"meditazione-capitolo-1","prima-persona-glitch-ps5","poligoni-concentrazione","soldi-facili-capitolo-1"}
 MEDIUM={"70-sfide-100-percento","soldi-2500-three-sheets-liquor","registrare-auto-personale","scansionare-veicoli"}
 # Broad topic leads are deliberately distinct from exact vehicle identities.
@@ -77,11 +88,36 @@ def safe_source(value):
 def normalize(text):
     return " ".join(re.findall(r"[a-z0-9]+",str(text).casefold()))
 
+def validate_request_catalog(data):
+    primary,visual,requests_doc=data["guides"],data["visual_guides"],data["requests"]
+    if (primary.get("schema")!="gta-6-guide-v1" or visual.get("schema")!="visual-guides-v1"
+            or requests_doc.get("schema")!="gta6-visual-contribution-requests-v1"
+            or not isinstance(primary.get("guides"),list)
+            or not isinstance(visual.get("guides"),list)
+            or not isinstance(requests_doc.get("guides"),dict)):
+        raise ValueError("Unrecognized guide or request schema")
+    rows=primary["guides"]+visual["guides"]
+    if not len(BASELINE_GUIDES)<=len(rows)<=MAX_GUIDES:
+        raise ValueError("Incomplete or oversized guide catalog")
+    guides={}
+    for guide in rows:
+        gid=guide.get("id") if isinstance(guide,dict) else None
+        if not isinstance(gid,str) or not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*",gid) or len(gid)>120 or gid in guides:
+            raise ValueError("Invalid or duplicate guide identity")
+        guides[gid]=guide
+    requests_by_guide=requests_doc["guides"]
+    if not BASELINE_GUIDES<=set(guides) or set(guides)!=set(requests_by_guide):
+        raise ValueError("Guide and request inventories disagree")
+    for roles in requests_by_guide.values():
+        if (not isinstance(roles,list) or len(roles)!=ROLES_PER_GUIDE
+                or any(not isinstance(x,str) or not x.strip() or len(x)>500 for x in roles)
+                or len({x.strip() for x in roles})!=ROLES_PER_GUIDE):
+            raise ValueError("Each guide needs five distinct documented roles")
+    return guides,requests_by_guide
+
+
 def discover(data):
-    guides={g["id"]:g for g in data["guides"]["guides"]+data["visual_guides"]["guides"]}
-    requests_by_guide=data["requests"]["guides"]
-    if set(guides)!=set(requests_by_guide) or len(guides)!=11 or any(len(v)!=5 for v in requests_by_guide.values()):
-        raise ValueError("Guide requests changed; review schema")
+    guides,requests_by_guide=validate_request_catalog(data)
     registry=data["approved"]
     if registry.get("schema")!="gta6-approved-screenshots-v4" or not isinstance(registry.get("photos"),list):
         raise ValueError("Invalid approval registry")
@@ -160,7 +196,7 @@ def discover(data):
             if (gid,i) not in recorded:
                 tasks.append({"guide":gid,"role":i,"description":desc,"priority":priority})
     tasks.sort(key=lambda x:({"alta":0,"media":1,"normale":2}[x["priority"]],x["guide"],x["role"]))
-    return {"archive_count":len(assets),"requested_roles":55,"registry_rows":len(registry["photos"]),
+    return {"archive_count":len(assets),"requested_roles":sum(len(roles) for roles in requests_by_guide.values()),"registry_rows":len(registry["photos"]),
             "roles_with_recorded_approval":len(recorded),"unrecorded_roles":len(tasks),
             "exact_model_leads":exact,"context_leads":topic,"source_references":refs,"tasks":tasks,
             "vehicle_source_references":vehicle_refs,"rights_metadata_audit":audit,
