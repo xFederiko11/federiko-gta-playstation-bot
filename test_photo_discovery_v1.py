@@ -1,11 +1,13 @@
 import copy,unittest
-from photo_discovery_v1 import discover,snapshot,report,API,RAW,INPUTS
+from photo_discovery_v1 import discover,snapshot,report,API,RAW,INPUTS,BASELINE_GUIDES
 
 def sample():
-    ids=["registrare-auto-personale","scansionare-veicoli","studiare-animali"]+["sample-"+str(i) for i in range(8)]
+    ids=sorted(BASELINE_GUIDES)
     asset=lambda subject,digest:{"subject":subject,"title":subject+" 01","sha256":digest*64,"credit":"Rockstar Games","width":3840,"height":2160}
-    return {"guides":{"guides":[{"id":gid} for gid in ids]},"visual_guides":{"guides":[]},
-            "requests":{"guides":{gid:["Ruolo fotografico "+str(i) for i in range(5)] for gid in ids}},
+    return {"guides":{"schema":"gta-6-guide-v1","guides":[{"id":gid} for gid in ids]},
+            "visual_guides":{"schema":"visual-guides-v1","guides":[]},
+            "requests":{"schema":"gta6-visual-contribution-requests-v1",
+                        "guides":{gid:["Ruolo fotografico "+str(i) for i in range(5)] for gid in ids}},
             "approved":{"schema":"gta6-approved-screenshots-v4","photos":[]},
             "archive":{"asset_count":3,"assets":[asset("Grotti Cheetah","a"),asset("Rideout Customs","b"),asset("Leonida Keys","c")]},
             "vehicles":{"items":[{"name":"Grotti Cheetah","status":"Verificata","spoiler":False},
@@ -17,7 +19,9 @@ def sample():
 class PhotoDiscoveryTests(unittest.TestCase):
     def test_candidates_never_become_approval_and_no_model_substitution(self):
         d=sample();before=copy.deepcopy(d);result=discover(d)
-        self.assertEqual(result["unrecorded_roles"],55)
+        self.assertEqual(result["requested_roles"],60)
+        self.assertEqual(result["unrecorded_roles"],60)
+        self.assertEqual(sum(x["guide"]=="jack-of-hearts-36-cards" for x in result["tasks"]),5)
         self.assertEqual([x["model"] for x in result["exact_model_leads"]],["Grotti Cheetah"])
         self.assertEqual(len(result["context_leads"]),3)
         self.assertEqual(len(result["source_references"]),1)
@@ -26,6 +30,29 @@ class PhotoDiscoveryTests(unittest.TestCase):
         self.assertEqual(result["posts"],0)
         self.assertEqual(before,d)
         self.assertIn("non verifica del deploy",report(result,"a"*40))
+    def test_new_guides_extend_catalog_without_inferred_approvals(self):
+        d=sample()
+        d["visual_guides"]["guides"].append({"id":"new-tutorial"})
+        d["requests"]["guides"]["new-tutorial"]=["Screenshot del passaggio "+str(i) for i in range(1,6)]
+        r=discover(d)
+        self.assertEqual(r["requested_roles"],65)
+        self.assertEqual(r["unrecorded_roles"],65)
+        self.assertEqual(r["new_approvals"],0)
+        self.assertEqual(r["downloaded_images"],0)
+        self.assertEqual(r["posts"],0)
+
+    def test_catalog_rejects_missing_baseline_duplicate_roles_or_schema_drift(self):
+        d=sample()
+        d["guides"]["guides"]=[g for g in d["guides"]["guides"] if g["id"]!="jack-of-hearts-36-cards"]
+        del d["requests"]["guides"]["jack-of-hearts-36-cards"]
+        with self.assertRaises(ValueError):discover(d)
+        d=sample();d["visual_guides"]["guides"].append(d["guides"]["guides"][0])
+        with self.assertRaises(ValueError):discover(d)
+        d=sample();d["requests"]["guides"]["jack-of-hearts-36-cards"]=["Duplicato"]*5
+        with self.assertRaises(ValueError):discover(d)
+        d=sample();d["requests"]["schema"]="unknown"
+        with self.assertRaises(ValueError):discover(d)
+
     def test_guide_sources_and_insider_links_stay_link_only(self):
         d=sample();g=d["guides"]["guides"][0]
         g["source_url"]="https://insider-gaming.com/example/"
@@ -101,6 +128,6 @@ class PhotoDiscoveryTests(unittest.TestCase):
     def test_duplicate_hash_or_changed_schema_holds(self):
         d=sample();d["archive"]["assets"][1]["sha256"]="a"*64
         with self.assertRaises(ValueError):discover(d)
-        d=sample();d["requests"]["guides"].pop("sample-0")
+        d=sample();d["requests"]["guides"].pop("jack-of-hearts-36-cards")
         with self.assertRaises(ValueError):discover(d)
 if __name__=="__main__":unittest.main()
