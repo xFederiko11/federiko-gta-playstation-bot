@@ -34,3 +34,67 @@ Nessun download o modifica immagine; nessun inserimento in `photo-rights-review-
 - Status: **REJECTED / HOLD** pending resolution of the Commons deletion request and any required rights from the artwork holder. Do not use, download, transform, host or attach to X. Do not treat the photographer's CC declaration as clearing the artwork. No photo gate or registry changes.
 - It is a genuine newly discovered photograph with a documented photographic license claim, but it is not a usable media asset for Bot X under the current gate.
 
+
+## Consegna operativa a WORK 01 e WORK 03
+
+Aggiornamento WORK 05 del 29 novembre 2026, limitato ai registri e alle associazioni editoriali già presenti su GitHub. Nessuna nuova ricerca su piste concluse. **Foto statiche pronte per l'integrazione: 0.** Le associazioni sotto sono richieste per futuri file originali, non immagini disponibili o approvate.
+
+### Registri e limiti attuali
+
+- [Sito approved_screenshots_v4.json](https://github.com/xFederiko11/gta-6/blob/main/data/approved_screenshots_v4.json): `photos: []`.
+- [Bot photo-rights-review-v1.json](https://github.com/xFederiko11/federiko-gta-playstation-bot/blob/main/photo-rights-review-v1.json): `records: []`.
+- Il catalogo [visual_requests.json](https://github.com/xFederiko11/gta-6/blob/main/data/visual_requests.json) contiene 12 guide e 60 esempi di ruoli fotografici. **Il numero del ruolo non è il numero del passaggio della guida.** Le 60 richieste non certificano 60 foto mancanti.
+- Toronto e New York restano HOLD per entrambi i canali. Pertinenza potenziale: un eventuale articolo sulle rispettive campagne pubblicitarie nel mondo reale; nessun articolo esistente assegnato, nessun passaggio tutorial. Dimensioni e licenza sono quelle dichiarate dalle schede già esaminate; qualità visiva del file e SHA-256 non verificati in questa sessione.
+- Gli inventari precedenti di 189 promozionali e 10 legacy non costituiscono un insieme autorizzato. Nessuna nuova approvazione deriva da fonte, credito, risoluzione o integrità del file.
+
+### Associazioni fotografiche da verificare sul file futuro
+
+Mappatura editoriale ricavata dai passaggi in [visual_guides.json](https://github.com/xFederiko11/gta-6/blob/main/data/visual_guides.json). Stato di ogni riga: **file non acquisito; sito HOLD; allegato X HOLD**. Il revisore dovrà confermare il `step_number` sull'istruzione pubblicata prima dell'inserimento.
+
+| Guida | Ruolo del catalogo | Passaggio effettivo | Contenuto da documentare |
+| --- | --- | --- | --- |
+| [Salvare auto](https://xfederiko11.github.io/gta-6/salvare-auto/) | 1 | 1 | Ingresso Watkins Auto Parts e marcatore MW riconoscibili. |
+| Salvare auto | 2 | 2 | WAiNK e dicitura No Tracker sul mezzo esaminato. |
+| Salvare auto | 3 | 3 | Slim Jim sulla Montagne XL, con barra leggibile; non basta la foto della vettura. |
+| Salvare auto | 4 | 5 e 6, da separare | Respray e Register sono azioni distinte: richiedono file/mappature distinti se si vogliono illustrare entrambi. La schermata deve mostrare l'azione e l'eventuale prezzo reale. |
+| Salvare auto | 5 | 7 | Scooter Bros, mezzo registrato, Request e tariffa mostrata. |
+| [Glitch prima persona](https://xfederiko11.github.io/gta-6/guide-e-tutorial/glitch-prima-persona-ps5/) | 1 | 2 | Impostazioni del controller in gioco con Camera (2/2); il catalogo dice “Impostazioni PS5”, da non confondere con le impostazioni di sistema della console. |
+| Glitch prima persona | 2 | 3 e 4, contesto da confermare | Personaggio al volante con telefono aperto; una singola schermata non dimostra la sequenza degli input. |
+| Glitch prima persona | 3 | 5 | Momento della chiusura del telefono; una foto statica non certifica pressione del touchpad o tempismo. |
+| Glitch prima persona | 4 | 6 | Confronto con due catture originali identificate, prima/dopo; nessuna ricostruzione del gameplay. |
+| Glitch prima persona | 5 | 6 | Ritorno visibile alla terza persona; nessuna deduzione su trofei o compatibilità con patch non documentate. |
+
+Per Jack of Hearts mantenere separati **ruolo fotografico, numero carta nel menu e ordine della tappa**. I ruoli 3 e 4 richiedono rispettivamente carta menu 3 e 13: associare il futuro file usando checkpoint `pt-12` e `pt-32`, poi confermare tappa e istruzione reali. Non usare automaticamente “passo 3” o “passo 4”. Nessuna foto di questi checkpoint è approvata qui.
+
+### Riferimenti visivi già registrati per i passaggi
+
+Sono materiali di consultazione con ambito limitato, non fotografie riutilizzabili. Non richiedono una nuova ricerca; non attestano playback o verifica personale del gameplay.
+
+| Articolo e passaggio | Fonte esatta | Ambito registrato |
+| --- | --- | --- |
+| [Southside Storage](https://xfederiko11.github.io/gta-6/garage-gratuiti/southside-storage/), passo 2, Loophole Architecture | [PowerPyx 0:06](https://www.youtube.com/watch?v=mu_VCQKeXvM&t=6s) | Player opt-in e link sito; link X. |
+| Southside Storage, passo 3, Compliance Theater | [PowerPyx 1:10](https://www.youtube.com/watch?v=mu_VCQKeXvM&t=70s) | Come sopra. |
+| Southside Storage, passo 4, Extraction Service | [PowerPyx 2:52](https://www.youtube.com/watch?v=mu_VCQKeXvM&t=172s) | Come sopra. |
+| Southside Storage, passo 5, Privatized Pains | [PowerPyx 4:54](https://www.youtube.com/watch?v=mu_VCQKeXvM&t=294s) | Come sopra. |
+| Southside Storage, passo 6, Terms and Conditions | [PowerPyx 4:15](https://www.youtube.com/watch?v=mu_VCQKeXvM&t=255s) | Come sopra; ordine del video diverso da quello della guida. |
+| Southside Storage, passo 7, garage/ricompensa | [PowerPyx 5:23](https://www.youtube.com/watch?v=mu_VCQKeXvM&t=323s) | Come sopra. |
+| [Jack of Hearts](https://xfederiko11.github.io/gta-6/guide-e-tutorial/jack-of-hearts-36-cards/), checkpoint pt-12, carta menu 3 | [GTA Series Videos 9:37](https://www.youtube.com/watch?v=LTbw8B0DQHA&t=577s) | Solo player opt-in e link sito nel registro. |
+| Jack of Hearts, checkpoint pt-32, carta menu 13 | [GTA Series Videos 19:43](https://www.youtube.com/watch?v=LTbw8B0DQHA&t=1183s) | Solo player opt-in e link sito; corrispondenza “Deep Red” / “Rosso” non verificata. |
+
+Fonte operativa: [editorial_media_registry_v1.json](https://github.com/xFederiko11/gta-6/blob/main/data/editorial_media_registry_v1.json), blob `bec6903b0439dccf6edf34feedfd2bfd069214d3`; vincoli Jack confermati in [jack_of_hearts_guide_v1.py](https://github.com/xFederiko11/gta-6/blob/main/jack_of_hearts_guide_v1.py). Per tutti: niente download, miniature copiate, estrazione di fotogrammi, ri-ospitalità o allegati X. Se il creator disabilita l'embed, mantenere il link originale. Nessun ampliamento dei permessi o modifica ai player richiesto.
+
+### Criteri di ingresso per WORK 01
+
+Un futuro asset richiede fonte esatta, autore, prova di riuso applicabile e ambito per canale; distinguere i diritti del fotografo/catturatore da quelli sulle opere raffigurate. Conservare piattaforma e patch se note, contesto, spoiler, dimensioni reali e associazione al passaggio. Controllare leggibilità sul telefono, soggetto pertinente, assenza di dati personali e assenza di manipolazioni del gameplay. Non assegnare qualità o risoluzione sulla sola anteprima.
+
+Solo dopo la revisione prevista dal sito: file locale sanificato e ottimizzato, hash del file effettivo, consenso/diritti documentati e record approvato con `guide_id`, `role` e `step_number` indipendente. Inserimento sotto l'istruzione corretta con attribuzione; non generare riempitivi. Non è un'autorizzazione a contattare autori o titolari.
+
+### Consegna a WORK 03
+
+Nessun allegato pronto da questo pacchetto. Il link X già registrato per Southside resta un riferimento e non sblocca la pubblicazione ordinaria senza foto. I due lead Commons non vanno allegati; i riferimenti video non vanno convertiti in immagini.
+
+Per un futuro allegato, il bot richiede la pagina esatta e il SHA-256 dei byte pubblicati, tipo ammesso, prova esterna specifica, `scope=site_and_social` e `review_status=documented_reuse_reviewed`, oltre ai controlli esistenti fra copertina della pagina e allegato. Lo schema è in [photo_rights_v1.py](https://github.com/xFederiko11/federiko-gta-playstation-bot/blob/main/photo_rights_v1.py). Una foto approvata solo per il sito non autorizza X; questa consegna GitHub non è una prova di concessione dei diritti.
+
+### Ripresa senza duplicazioni
+
+Non riaprire le piste già concluse nel checkpoint. Riprendere su un nuovo file originale accompagnato da prova pertinente o su condizioni di riuso nuove e verificabili per l'asset/canale. Nessun asset acquisito, pubblicazione o modifica dei gate deriva da questa consegna.
