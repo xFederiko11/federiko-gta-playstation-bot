@@ -1,3 +1,12 @@
+## 29 novembre 2026 — predisposizione acquisizione Glitch Reddit #223 (LOW USAGE)
+
+- [PR #223](https://github.com/xFederiko11/federiko-gta-playstation-bot/pull/223), commit unico `d1d4fa46209e91e6785d298e4fa94651fba238a4`. Esteso reddit_intake_v1.py al subreddit r/gtaglitches: accetta Issue del proprietario con permalink canonico, prefisso [REDDIT-LEAD], titolo esplicito GTA VI/6 e tema glitch; esclude GTA V/5/Online, titoli generici, eventi scaduti e non autorizzati. Restano deduplicazione, limite di risoluzione shortlink, revisione P1, nessun diritto foto implicito e nessuna pubblicazione automatica. Test offline e documentazione COMMUNITY-RESEARCH-v1.md aggiunti.
+- QA sullo head: [Reddit inbox 46208632077](https://github.com/xFederiko11/federiko-gta-playstation-bot/actions/runs/46208632077) in_progress; [Editorial 46208632090](https://github.com/xFederiko11/federiko-gta-playstation-bot/actions/runs/46208632090) in_progress. PR aperta: merge solo dopo entrambe verdi.
+- Blocco esterno: ricevitore predisposto, non ancora acquisizione live. Collegamento IFTTT esistente documentato dall'Issue #69; non verificato lo stato dell'Applet o disponibilita di un ulteriore trigger nel piano corrente. Nessun accesso diretto disponibile per configurarlo in questa chat. Per r/gtaglitches serve trigger autorizzato nel piano esistente verso GitHub Create Issue, stesso formato [REDDIT-LEAD] {{Title}} / Reddit source: {{PostURL}}, poi conferma di un evento reale; non attivare costi o modificare Applet esistenti senza verificarne copertura. Se7enSins resta manual_review fino a feed pubblico consentito verificato.
+- Nessun workflow manuale, WORK, invio X/Buffer, scraping Reddit o nuovo costo avviato. Prossimo controllo unico QA #223, integrare se verde e verificare esecuzione post-merge; nessuna affermazione di acquisizione reale senza prova.
+
+---
+
 ## 29 novembre 2026, 01:51 CET — verifica finale fonti Glitch #222 (LOW USAGE)
 
 - Run automatici post-merge sullo SHA `32b866c6849ce1192a3b3f5e62e12d2781932aa4`: [ricerca 46202599848](https://github.com/xFederiko11/federiko-gta-playstation-bot/actions/runs/46202599848) completed/success alle 23:39:19Z del 28/11; validazione, preview read-only, artifact e aggiornamento della issue persistente completati. [Editorial 46202599874](https://github.com/xFederiko11/federiko-gta-playstation-bot/actions/runs/46202599874) completed/success alle 23:39:04Z, italian_qa success, job editorial skipped (push, nessuna pubblicazione).
