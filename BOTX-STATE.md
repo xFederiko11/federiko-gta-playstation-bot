@@ -1,3 +1,10 @@
+## 29 novembre 2026, 13:45 CET — Guida evergreen 20 comandi DualSense (LOW USAGE)
+
+- Sito PR [#195](https://github.com/xFederiko11/gta-6/pull/195), branch `codex/gta6-20-hidden-controls`, head `0c7b1b9a537255ccfe6cd651ea49558d30453de1). Nuova guida strutturata in 20 voci numerate, quattro categorie, simboli DualSense, fonti MeriStation/Push Square/Rockstar e post X originale; nessuna immagine di gioco copiata. Verifica e filtri per evitare di trattare la guida di riferimento come guida geografica o richiesta foto.
+- QA precedente #46263167520 fallita per le prime regressioni d’integrazione; correzioni aggiunte. Al checkpoint, run #46263429880 era ancora in corso su un head precedente e #46263435767 era pending sull’head attuale. Nessun merge o deploy dichiarato. Prossimo passo: una verifica finale della QA; se verde, integrare #195 e controllare pagina, sitemap e deploy. Nessuna attività Buffer/X.
+
+---
+
 ## 29 novembre 2026 — ricerca mirata nuove fonti fotografiche (LOW USAGE)
 
 - Ricerca limitata a nuovi canali e licenze esplicite: Games Press (https://www.gamespress.com/uk-UA/FAQ---Use-of-Assets), Snapmatic (https://snapmatic.org/terms), VI Creator Lab (https://www.gta6-creatorlab.com/medias?lang=en) e Wikimedia Commons (https://commons.wikimedia.org/wiki/Category:Grand_Theft_Auto_VI). Dai risultati indicizzati: Games Press distribuisce asset PR ma non garantisce il diritto alla riproduzione, nessun asset GTA VI con concessione specifica sito+X identificato; Snapmatic concede licenza di hosting/display alla propria piattaforma, non a terzi; Creator Lab indica provenienza/crediti, non un diritto di sublicenza. Accesso diretto alle prime tre pagine non riuscito nel controllo; non trattare gli estratti indicizzati come prova di autorizzazione. Commons: risultati indicizzati di fotografie promozionali reali con licenze per singolo file, ma pagina direttamente aperta risultata snapshot precedente; nessuno screenshot di gameplay idoneo individuato. La licenza del fotografo non risolve necessariamente i diritti sull'artwork del gioco ritratto (https://commons.wikimedia.org/wiki/Commons:Screenshots).
