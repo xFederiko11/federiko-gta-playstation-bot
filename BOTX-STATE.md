@@ -1271,3 +1271,6 @@ Report breve: completato, verificato, da risolvere, massimo tre priorità. Aggio
 - Non scrivere su WORK 04 o WORK 01 tramite commenti esterni: il coordinamento per merge e deploy resta sul checkpoint condiviso. WORK 04: dopo la ricrawl controllare le URL sconosciute e la #195 prima di merge/deploy; WORK 01: nessuna regressione visiva rilevata dai controlli disponibili.
 
 **Ripresa WORK 08:** «Leggi direttamente da GitHub BOTX-STATE.md. Dopo il 30 novembre, acquisisci Search Console solo per date complete e usa query/pagine reali; ricontrolla indicizzazione delle URL elencate sopra. Non ripetere il crawl già fatto salvo audit aggiornato o maggior budget gratuito disponibile. Controlla stato merge/deploy #195 con WORK 04, esamina i soli title/description ancora problematici e crea una PR dedicata solo se la correzione non si sovrappone a lavori aperti. Test responsive 390/768/1440 e canonical/sitemap/robots prima dell’integrazione; niente crediti a pagamento o statistiche inventate.»
+
+
+- Ricerca live e tag verificati: 29/11: la ricerca interna per “Southside” restituisce cinque risultati pertinenti e include Southside Storage; l’archivio tag apre correttamente “Auto e veicoli” con 45 articoli. Nessun errore di navigazione osservato.
