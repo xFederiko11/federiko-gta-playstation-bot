@@ -748,6 +748,14 @@ def reserve():
                 break  # one editorial reservation, never a batch
             except (KeyError,ValueError,TypeError) as exc:
                 print('THREAD_HOLD_UNVERIFIED',item.get('source','unknown'),type(exc).__name__)
+        # Original diagrams are a separate, explicitly reviewed media path.
+        # They consume the same ordinary slot, never a new publication quota.
+        if not converted and photo_required and not launch_active(now):
+            from infographic_policy_v1 import candidate as infographic_candidate
+            diagram=infographic_candidate(state,now)
+            if diagram and media_thread_preflight(diagram):
+                converted.append(diagram)
+                print("MEDIA_FALLBACK_REVIEWED_ORIGINAL_INFOGRAPHIC",diagram["infographic_id"])
         # No ordinary source-only fallback: a reviewed image is required.
         # The separate one-time exact official video link remains allowed.
         if not converted:
@@ -791,6 +799,9 @@ def reserve():
             'trophy_number': item.get('trophy_number'),
             'thread': item.get('thread'), 'tip_id': item.get('tip_id')
         }
+        if item.get('media_mode')=='approved_original_infographic':
+            for field in ('key','infographic_id','infographic_revision','cover_sha256'):
+                state['entries'][item['key']][field]=item[field]
         if item.get('photo_kind'):
             state['entries'][item['key']]['photo_kind'] = item['photo_kind']
             state['entries'][item['key']]['cover_sha256'] = item.get('cover_sha256')
@@ -856,6 +867,13 @@ def deliver():
                 entry['status']='held_invalid_official_link'
                 save_state(state)
                 print('BUFFER_OFFICIAL_LINK_HOLD: source or link changed')
+                continue
+        elif media_mode == 'approved_original_infographic':
+            from infographic_policy_v1 import verify_entry
+            if not verify_entry(entry,clock):
+                entry['status']='held_invalid_original_infographic'
+                save_state(state)
+                print('BUFFER_INFOGRAPHIC_HOLD: exact reviewed card or copy unavailable')
                 continue
         elif media_mode == 'source_link_only':
             from per_item_media_policy_v1 import verify_source_link_entry
