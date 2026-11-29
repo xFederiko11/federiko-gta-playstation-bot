@@ -1418,3 +1418,10 @@ Report breve: completato, verificato, da risolvere, massimo tre priorità. Aggio
 
 
 - Ricerca live e tag verificati: 29/11: la ricerca interna per “Southside” restituisce cinque risultati pertinenti e include Southside Storage; l’archivio tag apre correttamente “Auto e veicoli” con 45 articoli. Nessun errore di navigazione osservato.
+
+## 29 novembre 2026 — WORK 01 Grafica: tag mobile
+
+- PR sito [#198](https://github.com/xFederiko11/gta-6/pull/198) aperta sul commit `295b6f39f98d9aa8b4f4407771d16844a631d741`, base `6d5c4d5d30c8927c0e8cb25c176bc192690a3833`. Unica modifica: sotto 700px i tag nei singoli articoli raggiungono min-height 44px e hanno più spaziatura; desktop invariato. Nessun merge o deploy effettuato.
+- Verifica live pre-modifica: homepage e guida `comandi-nascosti-ps5` aperte; schermata desktop mostra cover originale etichettata come illustrazione, contenuto e navigazione. Nessuna foto di gameplay aggiunta.
+- [QA PR 46315928069](https://github.com/xFederiko11/gta-6/actions/runs/46315928069): controlli contenuti, SEO e continuità pagine completati success; al controllo del 29/11 22:10Z il job build era ancora in corso sul passo browser “Check responsive theme, visible spoiler notices and zoom in a real browser”. Attendere l’esito prima di ogni merge/deploy.
+- Stato progetto al controllo: sito pubblicato, ultimo deploy schedulato [46312465491](https://github.com/xFederiko11/gta-6/actions/runs/46312465491) success; generazione continuativa di nuovi articoli non autonoma. X: pubblicazione WAiNK con immagine confermata e permalink [2127144550317662272](https://x.com/xFederiko11/status/2127144550317662272), run [46309224062](https://github.com/xFederiko11/federiko-gta-playstation-bot/actions/runs/46309224062); ciò prova un invio end-to-end, non il ritmo giornaliero.
