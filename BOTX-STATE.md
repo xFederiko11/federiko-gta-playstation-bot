@@ -1,3 +1,11 @@
+## 29 novembre 2026 — PR #225 integrata (LOW USAGE)
+
+- [PR #225](https://github.com/xFederiko11/federiko-gta-playstation-bot/pull/225): [QA Reddit 46255534238](https://github.com/xFederiko11/federiko-gta-playstation-bot/actions/runs/46255534238) e [QA Editorial 46255534216](https://github.com/xFederiko11/federiko-gta-playstation-bot/actions/runs/46255534216) completed/success sullo head `096549df0561b4c086f1637924d04eb1ad3e3ce5` alle 11:06:02Z e 11:06:08Z. Merge squash confermato sullo SHA `0c1cb37963c830029f0ceb6d9de20b5234d9cf29`.
+- Controllo unico post-merge: Editorial [46255658519](https://github.com/xFederiko11/federiko-gta-playstation-bot/actions/runs/46255658519) queued; nuovo run Reddit non ancora visibile. Dashboard [Issue #68](https://github.com/xFederiko11/federiko-gta-playstation-bot/issues/68) ancora aggiornata alle 08:32:57Z, 58 eventi, 2 pertinenti, 0 piste fotografiche; nuova sezione freschezza non ancora pubblicata. Verificare al prossimo controllo, senza rilancio manuale.
+- Nessun nuovo media autorizzato o pubblicazione X dimostrata; attivazione IFTTT r/gtaglitches non verificata. Nessun polling delle QA, workflow manuale, WORK, invio forzato o costo aggiuntivo avviato.
+
+---
+
 ## 29 novembre 2026 — controllo media e freschezza Reddit #225 (LOW USAGE)
 
 - Registro photo-rights-review-v1.json ancora vuoto; nessun nuovo permesso specifico di riuso trovato. Il video di lancio T95WGWkx7P0 è già registrato; An Extended Look è presente in due storici bootstrap con status scheduled, non prova di pubblicazione effettiva. Non riprogrammato per evitare duplicazioni. Nessun gate media modificato.
