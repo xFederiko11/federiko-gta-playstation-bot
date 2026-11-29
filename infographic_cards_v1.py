@@ -13,7 +13,7 @@ import re
 MANIFEST=Path(__file__).with_name("infographic-review-v1.json")
 BASE="https://xfederiko11.github.io/gta-6/"
 LABEL="Infografica originale GTA VI Italia"
-RENDERER="botx-diagram-v1"
+RENDERER="botx-diagram-v2"
 SCHEMA="botx-original-infographics-v1"
 FIELDS={"id","guide_id","path","headline","subtitle","rows","footer","copy",
         "reviewed_on","valid_through","basis"}
@@ -76,7 +76,7 @@ def render(c):
     d.rounded_rectangle((24,24,1176,606),radius=28,fill="#151b2d",outline="#36415e",width=2)
     d.rectangle((48,49,56,145),fill="#fa9ec5")
     def put(x,y,text,size,limit,bold=False,fill="#f6f7ff",minimum=22):
-        for n in range(size,minimum-1,-1):
+        for n in range(size,min(size,minimum)-1,-1):
             f=_font(n,bold)
             if d.textlength(text,font=f)<=limit:
                 d.text((x,y),text,font=f,fill=fill)
