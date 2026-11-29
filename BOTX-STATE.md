@@ -1,3 +1,12 @@
+## 29 novembre 2026, WORK 05 — lead fotografico CC BY-SA, gate mantenuto (LOW USAGE)
+
+- Nuovo lead verificato per fotografie autentiche: pubblicità GTA VI nella stazione Bloor–Yonge, Toronto, scatto di Dillan Payne del 13/11/2026. La scheda Wikimedia Commons riporta file originale 6.683 × 4.455, fonte Flickr, attribuzione e licenza CC BY-SA 4.0; dichiara che la licenza Flickr è stata verificata il 17/11/2026. Fonti: https://commons.wikimedia.org/wiki/File:GTA_6_Advertisements_at_Bloor-Yonge_Station,_November_13_2026_(03).jpg e https://www.flickr.com/photos/197171168@N04/55655291606/. Consultate il 29/11.
+- La licenza del fotografo non concede i diritti sull’advertising/artwork Rockstar visibile. Non verificata una licenza del titolare specifica per riuso editoriale sul sito e allegato a X; inoltre CC BY-SA richiede valutare share-alike e compatibilità del caricamento su X. Foto reale, ma non gameplay. Stato: HOLD; non scaricare, modificare, ri-ospitare, usare o approvare.
+- Preparata la consegna per WORK 01 in [WORK05-MEDIA-LEADS-2026-11-29.md](WORK05-MEDIA-LEADS-2026-11-29.md), commit `a9e0c6f24530f0e7e0a60137b022ad124ad396cf`. La prova è registrata come lead con licenza fotografica e blocco sui diritti separati, non come approvazione.
+- Nessun inserimento in photo-rights-review-v1.json (resta vuoto); nessuna modifica a layout/gate, download o pubblicazione. Nessuna ricerca precedente ripetuta.
+
+---
+
 ## 29 novembre 2026, 17:31 CET — verifica mirata nuove dichiarazioni di riuso (LOW USAGE)
 
 - Ricerca aggiuntiva limitata a dichiarazioni specifiche di licenza, press release e screenshot con licenza esplicita, senza nuova scansione dell'archivio. Nuova pista GTA Atlas https://gta-atlas.com/media: estratto indicizzato dichiara il press kit gratuito per uso editoriale/fan con credito; apertura diretta fallita, nessuna prova della concessione del titolare o dell'ambito sito + X. Non approvare. Leonida Ledger https://paksights.com/media-credits.html: estratto esplicitamente non rivendica licenza generale o diritto di redistribuzione. NiaDB https://meowdb.com/gta6/sources: l'estratto consente riuso dei dati ma riserva le immagini ai rispettivi titolari. Aperture dirette non riuscite. Le altre attribuzioni di fan site non sono sublicenze.
