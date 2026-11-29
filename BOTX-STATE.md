@@ -1,7 +1,7 @@
-## 29 novembre 2026 alle ore 14:05 CET — Guida evergreen 20 comandi DualSense (LOW USAGE)
+## 29 novembre 2026 alle ore 14:14 CET — Guida evergreen 20 comandi DualSense (LOW USAGE)
 
-- Sito PR [#195](https://github.com/xFederiko11/gta-6/pull/195), branch `codex/gta6-20-hidden-controls`, ultimo commit `a71aaecf9e6562f99767d5f8884e64c870b8a5e3`. Guida con 20 voci verificate, quattro categorie, infografica DualSense e fonti MeriStation/Push Square/Rockstar; nessuna immagine di gioco copiata.
-- QA ha raggiunto la trasformazione Sunset Magazine; la versione prodotta dal builder base non aveva il wrapper richiesto. `build_visual_site.py` ora renderizza la guida specializzata con il layout Sunset, card, fonti e blocco approfondimenti compatibile con il sidebar e la navigazione. QA sul nuovo head da verificare; nessun merge o deploy. Prossimo passo: controllare l’esito CI e, se verde, integrare e verificare pagina/sitemap. Nessuna attività Buffer/X.
+- Sito PR [#195](https://github.com/xFederiko11/gta-6/pull/195), head `97e2bc4039478d9eb0bfa484b5788cfa0e2a28c7`. Articolo con 20 schede, quattro categorie, infografica vettoriale DualSense e fonti MeriStation/Push Square/Rockstar. Il visual build lo renderizza nel layout Sunset; nessuna foto gameplay copiata.
+- Adeguati i test che presumevano che ogni pagina fosse un tutorial lineare con richieste foto; l'audit media esclude le schede di comandi prive di slot screenshot. Rimossa la data dal registro storico finché non esiste una prova del deploy. QA sul nuovo head avviata, non ancora verificata; nessun merge o deploy. Prossimo passo: attendere l'esito CI, integrare e verificare la pagina pubblica soltanto se verde. Nessuna attività Buffer/X.
 ---
 
 ## 29 novembre 2026 — ricerca mirata nuove fonti fotografiche (LOW USAGE)
