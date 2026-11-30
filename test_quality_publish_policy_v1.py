@@ -88,15 +88,16 @@ class QualityFirstPolicyTests(unittest.TestCase):
                "title":"GTA VI patch hotfix"}
         with TemporaryDirectory() as temp,patch.dict("os.environ",{"EDITORIAL_DIRECTOR_V142_ENABLED":"true"}):
             root=Path(temp)
-            self.assertEqual(allowed(stamp(5),root=root,kind="official_breaking"),(True,"verified_official_breaking"))
-            note_monitor_attempt(event,stamp(5),root=root,kind="official_breaking")
-            self.assertEqual(allowed(stamp(5,10),root=root,kind="official_breaking"),
+            self.assertEqual(allowed(stamp(5),root=root,kind="official_breaking"),(False,"outside_ordinary_07_23_rome"))
+            self.assertEqual(allowed(stamp(6),root=root,kind="official_breaking"),(True,"verified_official_breaking"))
+            note_monitor_attempt(event,stamp(6),root=root,kind="official_breaking")
+            self.assertEqual(allowed(stamp(7,59),root=root,kind="official_breaking"),
                              (False,"verified_breaking_minimum_gap"))
-            self.assertEqual(allowed(stamp(5,40),root=root,kind="official_breaking"),
+            self.assertEqual(allowed(stamp(8),root=root,kind="official_breaking"),
                              (True,"verified_official_breaking"))
             with patch.dict("os.environ",{"GITHUB_RUN_ID":"different"}):
-                note_monitor_attempt(event,stamp(5,40),root=root,kind="official_breaking")
-            self.assertEqual(allowed(stamp(6,40),root=root,kind="official_breaking"),
+                note_monitor_attempt(event,stamp(8),root=root,kind="official_breaking")
+            self.assertEqual(allowed(stamp(10),root=root,kind="official_breaking"),
                              (False,"verified_breaking_safety_cap"))
             self.assertEqual(allowed(stamp(13),root=root),(True,"quality_ordinary_ready"))
             with self.assertRaisesRegex(ValueError,"Unverified event"):

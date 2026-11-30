@@ -156,14 +156,14 @@ def allowed(now:datetime, *,root:Path|None=None, gap:timedelta|None=None,
     clock=now.astimezone(timezone.utc)
     if quality_local(clock).date() >= QUALITY_START:
         recent=[x for x in entries if clock-ROLLING_WINDOW<=x["at"]<=clock]
+        if not ordinary_hours(clock):
+            return False,"outside_ordinary_07_23_rome"
         if kind=="official_breaking":
             if sum(x.get("kind")=="official_breaking" for x in recent)>=URGENT_LIMIT_24H:
                 return False,"verified_breaking_safety_cap"
             if recent and clock-max(x["at"] for x in recent)<URGENT_MIN_GAP:
                 return False,"verified_breaking_minimum_gap"
             return True,"verified_official_breaking"
-        if not ordinary_hours(clock):
-            return False,"outside_ordinary_07_23_rome"
         ordinary=[x for x in recent if x.get("kind")!="official_breaking"]
         # Users count original posts (one thread = one post); retain an
         # independent hard ceiling on X messages to avoid noisy threads.

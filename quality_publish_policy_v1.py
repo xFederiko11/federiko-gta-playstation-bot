@@ -25,7 +25,7 @@ HOUR_START = time(7, 0)
 HOUR_END = time(23, 0)
 ORDINARY_MIN_GAP = timedelta(minutes=120)
 URGENT_LIMIT_24H = 2
-URGENT_MIN_GAP = timedelta(minutes=30)
+URGENT_MIN_GAP = ORDINARY_MIN_GAP
 URGENT_RE = re.compile(
     r"\b(?:hotfix|patch|update|aggiornament[oi]|server(?:s)?\s+(?:down|offline)|"
     r"outage|interruzion[ei]|rinviat[oa]|postponed|delayed|"
