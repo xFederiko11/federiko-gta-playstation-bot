@@ -1,3 +1,12 @@
+## 30 novembre 2026, WORK 06 — IFTTT verificato da schermate utente e messo in pausa
+
+- Schermate Safari del Mac fornite dall'utente: un solo Applet Reddit New post from search → GitHub Create issue, ID eGTY36LQ; ricerca corrente `subreddit:GTA6 (garage OR glitch OR money OR trophy)`. Activity mostra esecuzione riuscita 30/11 09:19 ora mostrata: trigger 15 crediti + azione GitHub 20 = 35 per quell'evento; ulteriore run 08:59. Non presumere 15 crediti per ogni controllo senza evento, né moltiplicare tutti i 118 run storici per la tariffa attuale. Screenshot non prova da solo ricezione/corretto formato nel bot.
+- Su preoccupazione utente per i crediti, Applet disattivato manualmente: schermate 09:23 e 09:25 mostrano Connect e scheda grigia. Nessuna nuova automazione attivata. Screenshot Create 09:24 mostra 17.935/20.000 crediti residui, 2.065 usati complessivamente, non tutti attribuibili all'Applet. Piano, rinnovo, ricariche/addebiti e periodo non ancora verificati. Ricezione ora intenzionalmente in pausa; non dichiararla ripristinata o guasta.
+- Utente chiede istruzioni complete per gli Applet necessari. Proposta LOW USAGE: modificare l'esistente con una sola ricerca Reddit selettiva su GTA6/GTAVI/italygames/gtaglitches, GTA VI esplicito nel titolo e termini mirati; GitHub stesso repo, titolo [REDDIT-LEAD] {{Title}}, body Reddit source: {{PostURL}}. Verificare salvataggio ingredienti, account proprietario, risultati della ricerca, piano e costi prima dell'attivazione. Nessuna pubblicazione Reddit/X, upgrade, ricarica o prova a pagamento. Nessun Applet duplicato per fonti già gestite. La configurazione proposta non è stata applicata.
+- Il nuovo stato supera il precedente blocco login: utente è autenticato nel proprio Safari, guida basata sulle sue schermate. Conservare WORK06-INTELLIGENCE-2026-11-29.md come consegna storica; attività IFTTT e pausa riportate qui. Aggiornamento con SHA corrente preservando tutto il checkpoint precedente.
+
+---
+
 ## 30 novembre 2026 — BOT X · produzione verificabile, calendario e metriche
 
 - **Ripresa:** checkpoint letto all’avvio; controllati entrambi i repository, PR, workflow, log, piano, evidenze Buffer e permalink. Nessun run manuale, post di prova, retry, risposta automatica o costo nuovo. La rilettura tecnica finale del file è servita esclusivamente a conservarne integralmente il contenuto durante l’aggiornamento via GitHub, dopo la disconnessione del computer cloud.
