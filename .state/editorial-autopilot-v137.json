@@ -1201,6 +1201,29 @@
       "trophy_number": null,
       "url": "https://videogameschronicle.com/guide/gta-6-whats-in-the-bag-walkthrough"
     },
+    "f3a9ceb42ea55d817b4aaa7c": {
+      "cover_sha256": "5c94c32874230974f284ff66177d1232ea4b97898e2ca290f3e5baffdfa6f534",
+      "evergreen": true,
+      "infographic_id": "sfide-due-traguardi-v1",
+      "infographic_revision": "8f7c47ac5a0a60147989ca069978635ec2d508bf1a7842ac2ee9a0a333266595",
+      "key": "f3a9ceb42ea55d817b4aaa7c",
+      "kind": "ordinary",
+      "media_mode": "approved_original_infographic",
+      "media_url": "https://xfederiko11.github.io/gta-6/assets/social-cards/2fbf16b1f5e06847.jpg",
+      "official_video_url": null,
+      "reserved_utc": "2026-11-30T18:23:58.220671+00:00",
+      "run_id": "46483771951",
+      "source": "Infografiche GTA VI Italia",
+      "source_url": null,
+      "status": "reserved",
+      "text": "🏆 GTA VI | Non confondere i due traguardi: 50 sfide per One Last Thing, 70 su 80 per la quota del 100%. Controlla le spunte in Progressi → Sfide. Fonte: PowerPyx.\n\nhttps://xfederiko11.github.io/gta-6/guide-e-tutorial/70-sfide-100-percento/\n#GTAVI",
+      "thread": null,
+      "tip_id": null,
+      "title": "Sfide: due traguardi diversi",
+      "trophy_number": null,
+      "trust": null,
+      "url": "https://xfederiko11.github.io/gta-6/guide-e-tutorial/70-sfide-100-percento/"
+    },
     "f5eec3d9e5be69ccc89edf10": {
       "attempted_utc": "2026-11-26T06:27:34.138231+00:00",
       "buffer_id": "6b07d156f13f49a925990eda",
@@ -1685,6 +1708,13 @@
       "feeds_relevant": 84,
       "reserved": 1,
       "run": "46460686462"
+    },
+    {
+      "at": "2026-11-30T18:23:58.220671+00:00",
+      "errors": [],
+      "feeds_relevant": 80,
+      "reserved": 1,
+      "run": "46483771951"
     }
   ],
   "schema": "v13.7",
