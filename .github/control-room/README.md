@@ -8,6 +8,7 @@ The chat can inspect GitHub directly. The GitHub connector cannot directly creat
 | community | gta6-x-verified-social-radar-v1.yml | preview (no paid X API, manual drafts only) |
 | pubblicazione | gta6-editorial-autopilot-v137.yml | preview (no Buffer calls or posting) |
 | sito | site-editorial-integration-v1.yml | read-only site verification |
+| video | gta6-video-guide-v1.yml | one caption/local-CPU draft preview; no site/X publishing or timer |
 
 Only the repository's authenticated main-branch writers can send a command. No public comment, issue, arbitrary workflow, branch, shell, or input is accepted. A main-branch commit changing the mailbox triggers one bounded GitHub job. It uses GitHub's ephemeral token with actions:write only in the dispatch job. The PR validation job is read-only. The target workflows retain their normal safety and permissions.
 

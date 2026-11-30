@@ -56,7 +56,10 @@ xFederiko11/gta-6. Leggi da GitHub le prime sezioni di BOTX-STATE.md e
 VIDEO-GUIDE-LOW-USAGE.md. Riprendi dalla PR/commit lì registrati, senza rifare
 l'audit e senza proporre upload manuali. Verifica QA sull'head corrente.
 Prova una sola esecuzione del workflow gta6-video-guide-v1.yml se non esiste
-già un artifact utile: nessun invio Buffer. Verifica trascrizione realmente
+già un artifact utile: nessun invio Buffer. Per avviarla dal connettore usa
+il comando video della Control Room esistente (request.json con SHA corrente,
+una sola richiesta UTC; verifica dispatch e risultato, senza retry incerti).
+Verifica trascrizione realmente
 acquisita, inferenza CPU, tempi, memoria, qualità italiana e ogni passo contro
 le frasi sorgente. Non confondere i test sintetici con una guida reale.
 Se il primo candidato non è accessibile, lascia al codice il secondo tentativo;
