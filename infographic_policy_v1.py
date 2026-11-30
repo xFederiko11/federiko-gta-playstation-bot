@@ -99,6 +99,7 @@ def eligible(item,state,now):
     """One new card every 20h; a reviewed new angle on an old guide after 7 days.
     Never repeat an ID, byte digest, exact text, or pending same-page reservation.
     """
+    from quality_publish_policy_v1 import is_evergreen
     entries=state.get("entries")
     if not isinstance(entries,dict) or item["key"] in entries:return False
     for row in entries.values():
@@ -106,7 +107,7 @@ def eligible(item,state,now):
         if (row.get("infographic_id")==item["infographic_id"]
                 or row.get("cover_sha256")==item["cover_sha256"]
                 or row.get("text")==item["text"]):return False
-        if row.get("media_mode")==MODE:
+        if is_evergreen(item) and is_evergreen(row) and row.get("media_mode")==MODE:
             at=stamp(row.get("reserved_utc"))
             if not at or at>now or now-at<GAP or row.get("status") in PENDING:return False
         if row.get("url")==item["url"]:

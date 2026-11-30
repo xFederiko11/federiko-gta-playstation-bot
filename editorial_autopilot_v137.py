@@ -20,7 +20,7 @@ import xml.etree.ElementTree as ET
 import requests
 from editorial_language_it import italian_title, TranslationUnavailable
 from editorial_director_v142 import priority, allowed as director_allowed, evergreen_allowed
-from quality_publish_policy_v1 import is_evergreen
+from quality_publish_policy_v1 import is_evergreen, is_priority_news
 from launch_cadence_v1 import (active as launch_active, in_hours as launch_in_hours,
     count_local_day as launch_day_count, TARGET_MAX as LAUNCH_DAILY_CAP)
 from editorial_double_threads_v1 import double as launch_double
@@ -637,10 +637,13 @@ def reserve():
              if e.get('reserved_utc')]
     prior = [dt for dt in prior if dt is not None]
     local_hold = bool(prior and now - max(prior) < timedelta(minutes=MIN_SPACING_MIN))
+    from patch_social_v1 import candidate as patch_candidate
+    priority_item = None if local_hold else patch_candidate(state,now)
+    priority_kind = 'official_breaking' if priority_item else None
     spotlight = None if local_hold else powerpyx_spotlight(state, now)
     ok, why = ((False, 'editorial_local_spacing') if local_hold else
-               director_allowed(now,kind='launch_thread' if launch_active(now) else None))
-    if ok and editorial_day_slots(state['entries'],now)[0]>=editorial_day_slots(state['entries'],now)[1]:
+               director_allowed(now,kind='launch_thread' if launch_active(now) else priority_kind))
+    if ok and not priority_item and editorial_day_slots(state['entries'],now)[0]>=editorial_day_slots(state['entries'],now)[1]:
         ok, why = False, 'editorial_daily_capacity'
     if not ok:
         print("DIRECTOR_HOLD", why)
@@ -711,12 +714,12 @@ def reserve():
                         if item['key'] not in {x['key'] for x in selected})
         from social_media_gate_v2 import prepare as prepare_media
         converted=[]
-        if photo_required and not launch_active(now) and evergreen_allowed(now)[0]:
-            from patch_social_v1 import candidate as patch_candidate
-            patch_item=patch_candidate(state,now)
+        if photo_required and not launch_active(now):
+            patch_item=priority_item
             if patch_item and media_thread_preflight(patch_item):
                 converted.append(patch_item)
                 print("PATCH_PRIORITY_REVIEWED",patch_item["infographic_id"])
+        selected.sort(key=is_priority_news,reverse=True)
         for item in selected:
             if converted:break
             try:
@@ -768,6 +771,7 @@ def reserve():
             from infographic_policy_v1 import candidate as infographic_candidate
             diagram=infographic_candidate(state,now)
             evergreen_ok,evergreen_reason=evergreen_allowed(now)
+            if diagram and is_priority_news(diagram):evergreen_ok=True
             if diagram and not evergreen_ok:
                 hold_reason=evergreen_reason
                 print("EVERGREEN_HOLD",evergreen_reason)
@@ -803,7 +807,7 @@ def reserve():
             # The director counts a parent post and separately checks X message units.
             msg=selected[0].get("thread")
             units=len(msg) if isinstance(msg,list) and len(msg)>1 else 1
-            permitted,reason=director_allowed(now,kind="ordinary",units=units)
+            permitted,reason=director_allowed(now,kind="official_breaking" if is_priority_news(selected[0]) else "ordinary",units=units)
             if not permitted:
                 print("DIRECTOR_HOLD_AFTER_FORMAT",reason,"X_messages",units)
                 hold_reason = "director_after_format:" + str(reason)
@@ -812,6 +816,8 @@ def reserve():
         state['entries'][item['key']] = {
             'status': 'reserved', 'run_id': run, 'reserved_utc': now.isoformat(),
             'evergreen': is_evergreen(item),
+            'trust': item.get('trust'), 'source_url': item.get('source_url'),
+            'kind': 'official_breaking' if is_priority_news(item) else 'ordinary',
             'url': item['url'], 'source': item['source'], 'title': item['title'], 'text': item['text'],
             'media_url': item.get('media_url'), 'media_mode': item.get('media_mode'),
             'official_video_url': item.get('official_video_url'),

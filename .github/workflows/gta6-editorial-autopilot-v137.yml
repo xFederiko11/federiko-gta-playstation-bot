@@ -12,25 +12,11 @@ on:
       - 'site-article-rotation-v1.json'
       - '.github/workflows/gta-monitor.yml'
       - '.github/workflows/gta6-editorial-autopilot-v137.yml'
-  # Buffer rate budget: seven attempts per day, spread > 120 minutes apart.
-  # Former 34+ daily scheduled runs consumed many preflight API reads even
-  # when no item was published. A confirmed official urgent news workflow
-  # remains separate; never add filler posts to meet the daily goal.
-  # GitHub's timezone-aware cron handles CET/CEST; Python remains final gate.
+  # Check priority news every 15 minutes; publication still obeys 07-23 Rome,
+  # 120-minute global spacing and existing quality/deduplication gates.
+  # GitHub may delay schedules: this is not a guaranteed publication time.
   schedule:
-    - cron: '10 7 * * *'
-      timezone: Europe/Rome
-    - cron: '30 9 * * *'
-      timezone: Europe/Rome
-    - cron: '50 11 * * *'
-      timezone: Europe/Rome
-    - cron: '10 14 * * *'
-      timezone: Europe/Rome
-    - cron: '30 16 * * *'
-      timezone: Europe/Rome
-    - cron: '50 18 * * *'
-      timezone: Europe/Rome
-    - cron: '10 21 * * *'
+    - cron: '*/15 7-22 * * *'
       timezone: Europe/Rome
   push:
     branches: [main]
@@ -120,10 +106,28 @@ jobs:
       - name: Preview feeds without publication
         if: github.event_name == 'workflow_dispatch' && inputs.action == 'preview'
         run: python editorial_autopilot_v137.py --mode preview
+      - name: Read local cadence before network publication checks
+        id: cadence
+        env:
+          EDITORIAL_DIRECTOR_V142_ENABLED: 'true'
+        run: |
+          python - <<'PYCODE'
+          import os
+          from datetime import datetime,timezone
+          from editorial_director_v142 import allowed
+          now=datetime.now(timezone.utc)
+          ordinary=allowed(now)
+          urgent=allowed(now,kind='official_breaking')
+          ready=ordinary[0] or urgent[0]
+          print('CADENCE',ordinary[1],urgent[1])
+          with open(os.environ['GITHUB_OUTPUT'],'a') as f:
+              f.write('ready='+str(ready).lower()+'\n')
+          PYCODE
       - name: Verify Buffer X destination before reservation
         if: >-
-          github.event_name == 'schedule' ||
-          (github.event_name == 'workflow_dispatch' && inputs.action == 'run')
+          steps.cadence.outputs.ready == 'true' &&
+          (github.event_name == 'schedule' ||
+          (github.event_name == 'workflow_dispatch' && inputs.action == 'run'))
         env:
           TIPS_REAUTH_CONFIRMED_V149: ${{ vars.TIPS_REAUTH_CONFIRMED_V149 || 'true' }}
         run: python buffer_status_summary_v151.py
@@ -137,8 +141,9 @@ jobs:
           GTA6_PORTAL_LINKS_ENABLED: 'true'
           TIPS_REAUTH_CONFIRMED_V149: ${{ vars.TIPS_REAUTH_CONFIRMED_V149 || 'true' }}
         if: >-
-          github.event_name == 'schedule' ||
-          (github.event_name == 'workflow_dispatch' && inputs.action == 'run')
+          steps.cadence.outputs.ready == 'true' &&
+          (github.event_name == 'schedule' ||
+          (github.event_name == 'workflow_dispatch' && inputs.action == 'run'))
         run: |
           git pull --rebase origin "${{ github.event.repository.default_branch }}"
           python editorial_autopilot_v137.py --mode reserve

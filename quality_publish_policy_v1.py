@@ -95,8 +95,15 @@ EVERGREEN_SOURCES = frozenset({
 })
 
 
+def is_priority_news(item: dict) -> bool:
+    """Source-verified urgency is editorial metadata, independent of media."""
+    return verified_urgent(item)
+
+
 def is_evergreen(item: dict) -> bool:
     """Classify curated guide families conservatively; live source news is separate."""
+    if is_priority_news(item):
+        return False
     return (item.get("source") in EVERGREEN_SOURCES
             or item.get("media_mode") == "approved_original_infographic"
             or "rotation_variant" in item or item.get("evergreen") is True)

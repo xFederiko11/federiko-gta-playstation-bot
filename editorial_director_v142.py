@@ -171,7 +171,7 @@ def allowed(now:datetime, *,root:Path|None=None, gap:timedelta|None=None,
             return False,"ordinary_six_post_cap"
         if sum(x.get("units",1) for x in ordinary)+units>ORDINARY_LIMIT_MESSAGES_24H:
             return False,"ordinary_twelve_message_safety_cap"
-        latest=max((x["at"] for x in ordinary),default=None)
+        latest=max((x["at"] for x in recent),default=None)
         if latest and clock-latest<max(ORDINARY_MIN_GAP,gap or ORDINARY_MIN_GAP):
             return False,"ordinary_minimum_gap"
         return True,"quality_ordinary_ready"
