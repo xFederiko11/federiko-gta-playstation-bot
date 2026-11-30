@@ -10,7 +10,7 @@ OFFICIAL='https://support.rockstargames.com/articles/2Xfk96a8GyQSMKFrogTzNL/gtav
 VERSION='930.087.001'
 DIGEST='eb4a59292cf6fb583649858408db23d5778c9ec7e9026b51ae1d3715021d69e2'
 ID='patch-930-087-001'
-COPY='Patch 930.087.001\nStatus|Nome Glitch|Link\n🟢*|Borse|https://xfederiko11.github.io/gta-6/patch/2026-11-30/#duplicazione-borse\n🟡?|Auto vendita|https://xfederiko11.github.io/gta-6/patch/2026-11-30/#glitch-dopo-patch\n🔴|Blocco visuale|https://xfederiko11.github.io/gta-6/patch/2026-11-30/#glitch-dopo-patch\n🔴|FPS Xbox ripresa|https://xfederiko11.github.io/gta-6/patch/2026-11-30/#glitch-dopo-patch\n*Community; ?da verificare; 🔴fix'
+COPY='Patch 930.087.001\nStatus|Nome Glitch|Link\n🟢*|Borse|https://xfederiko11.github.io/gta-6/patch/2026-11-30/#duplicazione-borse\n🟡?|Auto vendita|https://xfederiko11.github.io/gta-6/patch/2026-11-30/#glitch-dopo-patch\n🔴|Blocco visuale|https://xfederiko11.github.io/gta-6/patch/2026-11-30/#glitch-dopo-patch\n🔴|FPS Xbox ripresa|https://xfederiko11.github.io/gta-6/patch/2026-11-30/#glitch-dopo-patch\n*Community; ?da verificare;🔴fix'
 
 def item():
  return dict(key=hashlib.sha256(('official-patch:'+VERSION+URL).encode()).hexdigest()[:24],sig='',url=URL,source='Patch ufficiali GTA VI Italia',title='Patch GTA VI '+VERSION,trust='official',source_url=OFFICIAL,text=COPY,thread=None,media_url=cover_for(URL),media_mode='approved_original_infographic',infographic_id=ID,infographic_revision=DIGEST,cover_sha256=DIGEST)
