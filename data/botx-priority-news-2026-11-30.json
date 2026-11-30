@@ -1,0 +1,52 @@
+{
+  "date": "2026-11-30",
+  "pr": 296,
+  "head": "b70f0e1cba858697853d85bc843ce1e38375e45b",
+  "merge": "06a37ccb548904983de82263cfb0ac66afe4660d",
+  "merged_at": "2026-11-30T15:13:57Z",
+  "tests": {
+    "discovered": 654,
+    "skipped": 1,
+    "result": "OK"
+  },
+  "qa": [
+    46447334524,
+    46447334580,
+    46447334577,
+    46447334411
+  ],
+  "policy": {
+    "news_media_independent": true,
+    "evergreen_gap_applies_to_news": false,
+    "window": "07:00-23:00 Europe/Rome",
+    "minimum_gap_minutes": 120,
+    "unchanged_daily_limits": {
+      "ordinary_posts_24h": 6,
+      "ordinary_messages_24h": 12,
+      "official_breaking_24h": 2
+    },
+    "check_cron": "*/15 7-22 * * *",
+    "cron_timezone": "Europe/Rome",
+    "publication_time_not_guaranteed": true,
+    "local_cadence_before_buffer": true,
+    "queue_check": "duplicates across Sent/Scheduled/Error; 120min vs Sent/Scheduled; unknown/truncated coverage holds, unrelated compatible entries allowed",
+    "dedup": "same immutable version key; no retry or reset"
+  },
+  "patch_before_change": {
+    "reserved": false,
+    "queued": "not independently available",
+    "sent": "no new evidence"
+  },
+  "live_site_and_media": true,
+  "copy_weight": 235,
+  "real_media_preflight": true,
+  "latency": {
+    "official_available_at": "not available; only date known",
+    "availability_to_x": "not measurable; no observed new X publication"
+  },
+  "manual_dispatches": 0,
+  "manual_posts": 0,
+  "retries": 0,
+  "costs_added": 0,
+  "natural_after_merge": "not yet observed"
+}
