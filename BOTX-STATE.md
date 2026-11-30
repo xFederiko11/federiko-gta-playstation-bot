@@ -1,3 +1,12 @@
+## 30 novembre 2026, 08:27 CET — WORK 01/03/04 · controllo dopo la finestra delle 08:18
+
+- **Editorial Autopilot:** una nuova lettura dell’elenco recente GitHub Actions per il repository bot non mostra run successive alle 08:18 CET; nessun evento naturale `schedule` post-merge #275 è quindi disponibile. Nessun job in corso osservato. Il controllo dei gate media/deduplica, delle ricevute Buffer e dei permalink X resta **non osservabile**, non prova che non siano avvenuti post.
+- **Sito:** l’elenco recente GitHub Actions del repository sito non mostra run successive alle 08:18 CET; il prossimo ciclo editoriale naturale non è ancora osservabile. L’ultimo deploy completo documentato resta [46369304662](https://github.com/xFederiko11/gta-6/actions/runs/46369304662).
+- Nessun run manuale, invio o retry; nessuna modifica alla coda Buffer.
+
+**Prossimo controllo:** al successivo controllo, verificare una sola volta il primo run naturale `schedule` dopo #275 e il primo ciclo `schedule` del sito successivo a questa finestra. Aggiornare ricevute e permalink solo se presenti. LOW USAGE.
+
+---
 ## 30 novembre 2026, 08:18 CET — WORK 01/03/04 · controllo naturale dopo #275
 
 - **Bot X:** dopo il merge di #275 (`0ff7e923`), l’API Actions non mostra run `schedule` del workflow Editorial Autopilot sulla branch `main`. Il run schedulato visibile successivo al merge è GTA Monitor [46370544028](https://github.com/xFederiko11/federiko-gta-playstation-bot/actions/runs/46370544028), non un ciclo editoriale. Il run [46369625093](https://github.com/xFederiko11/federiko-gta-playstation-bot/actions/runs/46369625093) è evento `push`: QA verde, job editoriale saltato. Di conseguenza gate media/deduplica del ciclo, ricevuta Buffer e permalink X post-merge **non osservabili**; non si deduce che la coda Buffer sia vuota o che non siano usciti post.
