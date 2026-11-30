@@ -39,5 +39,35 @@
   },
   "manual_runs": 0,
   "manual_posts": 0,
-  "costs_added": 0
+  "costs_added": 0,
+  "public": {
+    "checked_at": "2026-11-30T14:53:37.611300+00:00",
+    "url": "https://xfederiko11.github.io/gta-6/patch/2026-11-30/",
+    "http": 200,
+    "canonical": true,
+    "sitemap_count": 1,
+    "table_rows": 4,
+    "links": [
+      {
+        "label": "Link",
+        "href": "#duplicazione-borse"
+      },
+      {
+        "label": "Link",
+        "href": "https://www.reddit.com/r/gtaglitches/comments/1y8rhg2/gta_6_unlimited_car_duplication_glitch/"
+      },
+      {
+        "label": "Link",
+        "href": "https://support.rockstargames.com/articles/2Xfk96a8GyQSMKFrogTzNL/gtavi-title-update-930-087-001-notes-ps5-xbox-series-x-or-s"
+      },
+      {
+        "label": "Link",
+        "href": "https://support.rockstargames.com/articles/2Xfk96a8GyQSMKFrogTzNL/gtavi-title-update-930-087-001-notes-ps5-xbox-series-x-or-s"
+      }
+    ],
+    "media_sha256": "eb4a59292cf6fb583649858408db23d5778c9ec7e9026b51ae1d3715021d69e2"
+  },
+  "site_merge": "c5c9168c844cb3214d874bbbe7925b4c0e0ee16f",
+  "site_qa": 46442030522,
+  "site_deploy": 46443597562
 }
