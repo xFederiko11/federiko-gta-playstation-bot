@@ -25,7 +25,7 @@ HOUR_START = time(7, 0)
 HOUR_END = time(23, 0)
 ORDINARY_MIN_GAP = timedelta(minutes=120)
 URGENT_LIMIT_24H = 2
-URGENT_MIN_GAP = timedelta(minutes=30)
+URGENT_MIN_GAP = ORDINARY_MIN_GAP
 URGENT_RE = re.compile(
     r"\b(?:hotfix|patch|update|aggiornament[oi]|server(?:s)?\s+(?:down|offline)|"
     r"outage|interruzion[ei]|rinviat[oa]|postponed|delayed|"
@@ -86,3 +86,17 @@ def report(now: datetime) -> dict:
         "filler_posts": False,
         "automatic_external_replies": False,
     }
+
+
+EVERGREEN_MIN_GAP = timedelta(hours=20)
+EVERGREEN_SOURCES = frozenset({
+    "Guide GTA VI Italia", "Rilanci GTA VI Italia", "Infografiche GTA VI Italia",
+    "PowerPyx Tips", "Trofei GTA VI",
+})
+
+
+def is_evergreen(item: dict) -> bool:
+    """Classify curated guide families conservatively; live source news is separate."""
+    return (item.get("source") in EVERGREEN_SOURCES
+            or item.get("media_mode") == "approved_original_infographic"
+            or "rotation_variant" in item or item.get("evergreen") is True)

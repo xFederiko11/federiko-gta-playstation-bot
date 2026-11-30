@@ -88,15 +88,16 @@ class QualityFirstPolicyTests(unittest.TestCase):
                "title":"GTA VI patch hotfix"}
         with TemporaryDirectory() as temp,patch.dict("os.environ",{"EDITORIAL_DIRECTOR_V142_ENABLED":"true"}):
             root=Path(temp)
-            self.assertEqual(allowed(stamp(5),root=root,kind="official_breaking"),(True,"verified_official_breaking"))
-            note_monitor_attempt(event,stamp(5),root=root,kind="official_breaking")
-            self.assertEqual(allowed(stamp(5,10),root=root,kind="official_breaking"),
+            self.assertEqual(allowed(stamp(5),root=root,kind="official_breaking"),(False,"outside_ordinary_07_23_rome"))
+            self.assertEqual(allowed(stamp(6),root=root,kind="official_breaking"),(True,"verified_official_breaking"))
+            note_monitor_attempt(event,stamp(6),root=root,kind="official_breaking")
+            self.assertEqual(allowed(stamp(7,59),root=root,kind="official_breaking"),
                              (False,"verified_breaking_minimum_gap"))
-            self.assertEqual(allowed(stamp(5,40),root=root,kind="official_breaking"),
+            self.assertEqual(allowed(stamp(8),root=root,kind="official_breaking"),
                              (True,"verified_official_breaking"))
             with patch.dict("os.environ",{"GITHUB_RUN_ID":"different"}):
-                note_monitor_attempt(event,stamp(5,40),root=root,kind="official_breaking")
-            self.assertEqual(allowed(stamp(6,40),root=root,kind="official_breaking"),
+                note_monitor_attempt(event,stamp(8),root=root,kind="official_breaking")
+            self.assertEqual(allowed(stamp(10),root=root,kind="official_breaking"),
                              (False,"verified_breaking_safety_cap"))
             self.assertEqual(allowed(stamp(13),root=root),(True,"quality_ordinary_ready"))
             with self.assertRaisesRegex(ValueError,"Unverified event"):
@@ -131,6 +132,64 @@ class QualityFirstPolicyTests(unittest.TestCase):
             self.assertEqual(allowed(stamp(15),root=root),(False,"ordinary_minimum_gap"))
             self.assertEqual(allowed(stamp(16),root=root),(True,"quality_ordinary_ready"))
             self.assertEqual(allowed(stamp(22),root=root),(False,"outside_ordinary_07_23_rome"))
+
+class SharedEvergreenTests(unittest.TestCase):
+    def test_cross_family_twenty_hours_and_delivery_excludes_only_itself(self):
+        from editorial_director_v142 import evergreen_allowed
+        from quality_publish_policy_v1 import is_evergreen
+        now=stamp(13,day=30)
+        families=[{"source":source} for source in (
+            "Guide GTA VI Italia","Rilanci GTA VI Italia","Infografiche GTA VI Italia",
+            "PowerPyx Tips","Trofei GTA VI")]
+        families.append({"media_mode":"approved_original_infographic"})
+        for family in families:
+            self.assertTrue(is_evergreen(family))
+            with self.subTest(family=family),TemporaryDirectory() as temp:
+                root=Path(temp)
+                row={**family,"status":"sent","reserved_utc":(now-timedelta(hours=20)).isoformat()}
+                path=root/"editorial-autopilot-v137.json"
+                path.write_text(json.dumps({"entries":{"older":row}}))
+                self.assertEqual(evergreen_allowed(now,root=root),(True,"evergreen_ready"))
+                row["completed_utc"]=(now-timedelta(hours=20)+timedelta(seconds=1)).isoformat()
+                path.write_text(json.dumps({"entries":{"older":row}}))
+                self.assertEqual(evergreen_allowed(now,root=root),(False,"evergreen_twenty_hour_gap"))
+                self.assertEqual(evergreen_allowed(now,root=root,exclude=(path.name,"older")),(True,"evergreen_ready"))
+                # A second workflow's gallery also consumes the same capacity.
+                (root/"special-campaign-v139.json").write_text(json.dumps({"entries":{
+                    "gallery":{"kind":"gallery","status":"scheduled","reserved_utc":now.isoformat()}}}))
+                self.assertFalse(evergreen_allowed(now,root=root,exclude=(path.name,"older"))[0])
+
+    def test_uncertain_failures_missing_times_and_news_are_separate(self):
+        from editorial_director_v142 import evergreen_allowed
+        now=stamp(13,day=30)
+        with TemporaryDirectory() as temp,patch.dict("os.environ",{"EDITORIAL_DIRECTOR_V142_ENABLED":"true"}):
+            root=Path(temp);path=root/"editorial-autopilot-v137.json"
+            for status in ("uncertain","error","attempted","accepted_pending","reserved","held_evergreen_gap"):
+                with self.subTest(status=status):
+                    row={"source":"Guide GTA VI Italia","status":status,
+                         "reserved_utc":(now-timedelta(hours=3)).isoformat()}
+                    path.write_text(json.dumps({"entries":{"older":row}}))
+                    self.assertEqual(evergreen_allowed(now,root=root),
+                                     (False,"evergreen_twenty_hour_gap" if status=="held_evergreen_gap" else "evergreen_unresolved_delivery"))
+                    if status!="held_evergreen_gap":
+                        row["reserved_utc"]=(now-timedelta(days=8)).isoformat()
+                        path.write_text(json.dumps({"entries":{"older":row}}))
+                        self.assertEqual(evergreen_allowed(now,root=root),(False,"evergreen_unresolved_delivery"))
+                    # Source news follows its own 120-minute gap, never the evergreen gap.
+                    self.assertEqual(allowed(now,root=root),(True,"quality_ordinary_ready"))
+                    row.pop("reserved_utc")
+                    path.write_text(json.dumps({"entries":{"older":row}}))
+                    self.assertEqual(evergreen_allowed(now,root=root),(False,"evergreen_unverified_timestamp"))
+                    self.assertEqual(allowed(now,root=root,kind="official_breaking"),(True,"verified_official_breaking"))
+            row={"source":"Guide GTA VI Italia","status":"rejected"}
+            path.write_text(json.dumps({"entries":{"older":row}}))
+            self.assertTrue(evergreen_allowed(now,root=root)[0])
+            row={"source":"VGC","status":"sent","reserved_utc":now.isoformat()}
+            path.write_text(json.dumps({"entries":{"news":row}}))
+            self.assertTrue(evergreen_allowed(now,root=root)[0])
+            path.write_text("{invalid")
+            self.assertEqual(evergreen_allowed(now,root=root),(False,"evergreen_unreadable_ledger"))
+
 
 if __name__=="__main__":
     unittest.main()
