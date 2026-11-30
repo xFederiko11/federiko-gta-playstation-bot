@@ -17,21 +17,13 @@ def schedule_times(name):
 
 
 class BufferApiBudgetScheduleTests(unittest.TestCase):
-    def test_editorial_attempts_seven_spaced_local_slots(self):
+    def test_editorial_checks_frequently_but_skips_buffer_when_cadence_closed(self):
         text, expressions = schedule_times("gta6-editorial-autopilot-v137.yml")
-        self.assertEqual(len(expressions), 7)
-        minutes = []
-        for expression in expressions:
-            fields = expression.split()
-            self.assertEqual(len(fields), 5)
-            self.assertEqual(fields[2:], ["*", "*", "*"])
-            minutes.append(int(fields[1]) * 60 + int(fields[0]))
-        self.assertEqual(minutes, sorted(minutes))
-        self.assertGreaterEqual(minutes[0], 7 * 60)
-        self.assertLess(minutes[-1], 23 * 60)
-        self.assertGreaterEqual(min(b - a for a, b in zip(minutes, minutes[1:])), 120)
-        self.assertEqual(text.count("timezone: Europe/Rome"), len(expressions))
-        self.assertIn("vars.AUTO_PUBLISH == 'true'", text)
+        self.assertEqual(expressions, ["*/15 7-22 * * *"])
+        self.assertIn("timezone: Europe/Rome",text)
+        self.assertIn("vars.AUTO_PUBLISH == 'true'",text)
+        self.assertLess(text.index("id: cadence"),text.index("name: Verify Buffer X destination"))
+        self.assertEqual(text.count("steps.cadence.outputs.ready == 'true'"),2)
 
     def test_read_only_buffer_workflows_one_daily_scan_each(self):
         for name in (
