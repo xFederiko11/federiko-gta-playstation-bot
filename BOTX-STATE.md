@@ -1,3 +1,12 @@
+## 30 novembre 2026, 08:18 CET — WORK 01/03/04 · controllo naturale dopo #275
+
+- **Bot X:** dopo il merge di #275 (`0ff7e923`), l’API Actions non mostra run `schedule` del workflow Editorial Autopilot sulla branch `main`. Il run schedulato visibile successivo al merge è GTA Monitor [46370544028](https://github.com/xFederiko11/federiko-gta-playstation-bot/actions/runs/46370544028), non un ciclo editoriale. Il run [46369625093](https://github.com/xFederiko11/federiko-gta-playstation-bot/actions/runs/46369625093) è evento `push`: QA verde, job editoriale saltato. Di conseguenza gate media/deduplica del ciclo, ricevuta Buffer e permalink X post-merge **non osservabili**; non si deduce che la coda Buffer sia vuota o che non siano usciti post.
+- **Sito:** l’API Actions non mostra run `schedule` del workflow sito successivi alla finestra del merge. L’ultimo deploy completo noto resta [46369304662](https://github.com/xFederiko11/gta-6/actions/runs/46369304662), avviato da push e con controlli pubblici verdi. Nessun nuovo ciclo editoriale naturale del sito da verificare in questa finestra.
+- Nessun run manuale, invio, retry o modifica alla coda. Il checkpoint registra la distinzione fra prove assenti e prova di assenza.
+
+**Prossimo controllo:** attendere il primo run naturale `schedule` post-merge del workflow Editorial Autopilot e il prossimo run naturale del sito; verificare ricevute solo se il ciclo X è effettivamente partito. LOW USAGE.
+
+---
 ## 30 novembre 2026 — WORK 02 · accesso X e opportunità manuali
 
 - **Accesso X:** blocco confermato nelle evidenze disponibili. Il [Social Radar #48](https://github.com/xFederiko11/federiko-gta-playstation-bot/issues/48) resta in sola lettura e con l'API a consumo disattivata. [Listino X](https://docs.x.com/x-api/getting-started/pricing): anche leggere le proprie menzioni è a consumo. La [documentazione pubblica Buffer](https://developers.buffer.com/guides/getting-started.html) non elenca operazioni per l'inbox Community o per rispondere a un post X di terzi. Nessuna nuova integrazione autorizzata a costo zero verificata per @xFederiko11; accesso autenticato e ruolo Community non verificati. Nessuna modifica a credenziali, workflow o code, nessun invio automatico o via browser.
