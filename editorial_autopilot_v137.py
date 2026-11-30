@@ -711,7 +711,14 @@ def reserve():
                         if item['key'] not in {x['key'] for x in selected})
         from social_media_gate_v2 import prepare as prepare_media
         converted=[]
+        if photo_required and not launch_active(now) and evergreen_allowed(now)[0]:
+            from patch_social_v1 import candidate as patch_candidate
+            patch_item=patch_candidate(state,now)
+            if patch_item and media_thread_preflight(patch_item):
+                converted.append(patch_item)
+                print("PATCH_PRIORITY_REVIEWED",patch_item["infographic_id"])
         for item in selected:
+            if converted:break
             try:
                 ready=launch_double(item) if launch_active(now) and not photo_required else item
                 if is_evergreen(ready):

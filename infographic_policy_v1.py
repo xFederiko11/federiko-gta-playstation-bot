@@ -122,6 +122,9 @@ def candidate(state,now):
         if now.tzinfo is None:return None
         from quality_publish_policy_v1 import local
         if local(now).date()<START:return None
+        from patch_social_v1 import candidate as patch_candidate
+        patch=patch_candidate(state,now)
+        if patch:return patch
         tried=0
         for c in inf.load().values():
             if not in_review(c,now):continue
@@ -140,6 +143,8 @@ def verify_entry(entry,now):
     try:
         if not isinstance(entry,dict) or entry.get("thread") is not None or entry.get("photo_kind"):
             return False
+        from patch_social_v1 import ID,verify
+        if entry.get('infographic_id')==ID:return verify(entry,now)
         for c in inf.load().values():
             if entry.get("infographic_id")!=c["id"] or not in_review(c,now):continue
             expected=item_for(c)
