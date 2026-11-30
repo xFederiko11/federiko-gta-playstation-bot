@@ -736,6 +736,9 @@
       "url": "https://xfederiko11.github.io/gta-6/collezionabili/percorsi/"
     },
     "9c6c19f76bd986c1420f3784": {
+      "attempted_utc": "2026-11-30T16:20:33.259011+00:00",
+      "buffer_id": "6b0da2523980056ac11eae1f",
+      "completed_utc": "2026-11-30T16:20:35.134933+00:00",
       "cover_sha256": "eb4a59292cf6fb583649858408db23d5778c9ec7e9026b51ae1d3715021d69e2",
       "evergreen": false,
       "infographic_id": "patch-930-087-001",
@@ -749,7 +752,7 @@
       "run_id": "46460686462",
       "source": "Patch ufficiali GTA VI Italia",
       "source_url": "https://support.rockstargames.com/articles/2Xfk96a8GyQSMKFrogTzNL/gtavi-title-update-930-087-001-notes-ps5-xbox-series-x-or-s",
-      "status": "reserved",
+      "status": "sent",
       "text": "Patch 930.087.001\nStatus|Nome Glitch|Link\n🟢*|Borse|https://xfederiko11.github.io/gta-6/patch/2026-11-30/#duplicazione-borse\n🟡?|Auto vendita|https://xfederiko11.github.io/gta-6/patch/2026-11-30/#glitch-dopo-patch\n🔴|Blocco visuale|https://xfederiko11.github.io/gta-6/patch/2026-11-30/#glitch-dopo-patch\n🔴|FPS Xbox ripresa|https://xfederiko11.github.io/gta-6/patch/2026-11-30/#glitch-dopo-patch\n*Community; ?da verificare;🔴fix",
       "thread": null,
       "tip_id": null,
