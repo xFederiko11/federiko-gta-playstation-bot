@@ -86,6 +86,131 @@
           "https://www.powerpyx.com/gta-6-100-completion-checklist-guide/"
         ]
       }
+    },
+    {
+      "id": "meditazione-progressi-v1",
+      "guide_id": "meditazione-capitolo-1",
+      "headline": "Meditazioni: controlla i progressi",
+      "subtitle": "Jason e Lucia • Checklist del 100%",
+      "rows": [
+        [
+          "01  TROVA",
+          "Segui i simboli viola sulla mappa."
+        ],
+        [
+          "02  RIPETI",
+          "Nei luoghi 2–9 usa entrambi i protagonisti."
+        ],
+        [
+          "03  CONTROLLA",
+          "Apri Progressi → Collezioni → Esplorazione."
+        ]
+      ],
+      "footer": "Per il 100% bastano 15 sessioni su 18.",
+      "copy": "🧘 GTA VI | Per il 100% bastano 15 meditazioni su 18. Nei luoghi dal 2 al 9 medita con Jason e con Lucia, poi controlla il conteggio in Progressi. Fonte: PowerPyx.",
+      "path": "guide-e-tutorial/meditazione-capitolo-1/",
+      "reviewed_on": "2026-11-29",
+      "valid_through": "2026-12-13",
+      "basis": {
+        "id": "meditazione-capitolo-1",
+        "source_url": "https://www.powerpyx.com/gta-6-all-meditation-spot-locations/",
+        "summary": "18 sessioni in 10 luoghi: segui le posizioni con il video e spunta i progressi di Jason e Lucia. Per il 100% ne bastano 15.",
+        "steps": [
+          "CAPITOLO 1, occasione iniziale. Una mattina, a casa di Jason a Key Lento, parla con Lucia in cucina. La proposta può arrivare dopo Down to Earth; il momento varia.",
+          "Quando Lucia propone di meditare, seguila sul balcone. Usa L2 per interagire e scegli Accetta. Se hai già superato questa occasione, usa la lezione alternativa indicata al passo 4.",
+          "Durante le meditazioni segui l’indicatore: usa L2 e R2 lentamente per inspirare ed espirare e, quando perdi la concentrazione, riporta le due levette nelle zone evidenziate. Aspetta l’animazione finale e verifica +1 nel contatore.",
+          "Nel Capitolo 2 completa Coffee Break per usare entrambi i protagonisti. Se hai saltato la sessione iniziale, cerca Learn to Meditate Together: secondo GTABase Lucia contatta Jason e il luogo alternativo è a Port Gellhorn. Segui il marcatore per sbloccare gli altri luoghi. Filtra Mappa > Esplorazione > Medita intorno a Leonida.",
+          "Per i luoghi dal 2 al 9 esegui la meditazione una volta con Jason e una con Lucia, poi verifica il contatore nel menu Progressi > Collezioni > Esplorazione > Meditazioni. Spunta separatamente i due personaggi nella checklist qui sotto.",
+          "Dopo le altre meditazioni cerca il nuovo simbolo viola: Ascent Mountain, sulla vetta di Mount Kalaga. GTABase indica di usare entrambi i protagonisti per questa sessione. Segui il prompt e controlla il trofeo PS5."
+        ],
+        "benefit": "18 sessioni in 10 luoghi; 15/18 per il 100%. PowerPyx indica che la prima occasione è facoltativa per Positive Mental Attitude. GTABase conferma il luogo alternativo sulla mappa, ma la sua scheda trofei mantiene una riserva.",
+        "caution": "Se hai saltato la prima sessione, non ricominciare soltanto per questo: secondo la versione aggiornata di PowerPyx e Maka91Productions, esiste una lezione alternativa. Non abbiamo ripetuto personalmente la prova. Le spunte restano nel browser e non certificano i trofei.",
+        "extra_sources": null
+      }
+    },
+    {
+      "id": "taxi-supplemento-v1",
+      "guide_id": "viaggio-rapido-taxi",
+      "headline": "Paradise Taxi: salta il tragitto",
+      "subtitle": "PS5 • Disponibile dopo Gone Fishing",
+      "rows": [
+        [
+          "01  CHIAMA",
+          "Cerca Paradise Taxi nei contatti del telefono."
+        ],
+        [
+          "02  IMPOSTA",
+          "Metti un segnaposto raggiungibile su strada."
+        ],
+        [
+          "03  SALTA",
+          "A bordo, tieni L2 e seleziona Salta tragitto."
+        ]
+      ],
+      "footer": "Il salto costa 100 GTA$ oltre alla corsa.",
+      "copy": "🚕 GTA VI | Dopo Gone Fishing, chiama Paradise Taxi e scegli una meta raggiungibile su strada. Saltare il tragitto costa 100 GTA$ oltre alla corsa.",
+      "path": "guide-e-tutorial/viaggio-rapido-taxi/",
+      "reviewed_on": "2026-11-29",
+      "valid_through": "2026-12-13",
+      "basis": {
+        "id": "viaggio-rapido-taxi",
+        "source_url": "https://www.powerpyx.com/gta-6-how-to-fast-travel/",
+        "summary": "Salta il tragitto con Paradise Taxi pagando 100 GTA$ oltre al prezzo della corsa.",
+        "steps": [
+          "Dopo Gone Fishing, raggiungi una strada accessibile. Premi ↑ per aprire il telefono e scegli Contatti → Tutti i contatti → Paradise Taxi.",
+          "Apri la mappa e imposta il segnaposto nel luogo in cui vuoi arrivare.",
+          "Cerca l’icona dell’auto bianca sulla minimappa (premi ↓ se è nascosta) e sali sul taxi quando arriva.",
+          "Durante la corsa tieni premuto L2 per interagire con il conducente e usa △ sul comando Salta tragitto. Conferma il supplemento di 100 GTA$."
+        ],
+        "benefit": "Puoi saltare il tragitto pagando 100 GTA$ in aggiunta alla tariffa della corsa, secondo PowerPyx.",
+        "caution": "Il taxi deve poterti raggiungere e accetta denaro contante. Controlla tariffa, supplemento e destinazione prima di confermare; non è un teletrasporto libero sulla mappa.",
+        "extra_sources": [
+          "https://www.gtabase.com/gta-6/articles/how-to-fast-travel-in-gta-6",
+          "https://www.gamesradar.com/games/grand-theft-auto/gta-6-how-to-fast-travel/"
+        ]
+      }
+    },
+    {
+      "id": "poligoni-conteggio-ori-v1",
+      "guide_id": "poligoni-concentrazione",
+      "headline": "Poligoni: dove trovare i 42 ori",
+      "subtitle": "The Shootist • Requisito del 100%",
+      "rows": [
+        [
+          "01  ACCEDI",
+          "Compra il Waiver Pass per 5 GTA$."
+        ],
+        [
+          "02  GRIFFIN",
+          "Ottieni 18 medaglie d’oro."
+        ],
+        [
+          "03  RODGERS",
+          "Ottieni 24 medaglie d’oro."
+        ]
+      ],
+      "footer": "Controlla il totale nella sezione Progressi.",
+      "copy": "🏅 GTA VI | Per The Shootist e il 100% servono 42 ori: 18 a Griffin e 24 a Rodgers Ranch. Il Waiver Pass da 5 GTA$ sblocca le prove. Fonte: PowerPyx.",
+      "path": "guide-e-tutorial/poligoni-concentrazione/",
+      "reviewed_on": "2026-11-29",
+      "valid_through": "2026-12-13",
+      "basis": {
+        "id": "poligoni-concentrazione",
+        "source_url": "https://www.powerpyx.com/gta-6-all-shooting-range-gold-medal-challenges/",
+        "summary": "Aumenta la Concentrazione allenandoti; per il trofeo The Shootist e il 100% servono tutte le 42 medaglie Oro.",
+        "steps": [
+          "Raggiungi Griffin Shooting Range oppure Rodgers Ranch: controlla il nome del poligono sulla mappa.",
+          "Parla con l’addetto del negozio al poligono e acquista il pass Waiver Pass per 5 GTA$: sblocca le prove sulla mappa.",
+          "Scegli una prova disponibile. Usa l’arma richiesta oppure noleggiala per 10 GTA$, secondo la guida PowerPyx.",
+          "Per allenare la Concentrazione completa una prova o esci da essa e controlla il progresso della barra viola.",
+          "Per il trofeo e il 100%, ripeti le prove fino a ottenere l’Oro in ciascuna di quelle richieste, in entrambi i poligoni."
+        ],
+        "benefit": "PowerPyx descrive un aumento permanente della Concentrazione dopo le prove, anche se interrotte. La raccolta delle 42 medaglie Oro resta un requisito distinto.",
+        "caution": "Non abbiamo verificato personalmente il metodo. Non confondere i percorsi, le singole prove e i livelli di medaglia; il riferimento operativo per il 100% è il totale di 42 Ori.",
+        "extra_sources": [
+          "https://www.powerpyx.com/gta-6-100-completion-checklist-guide/"
+        ]
+      }
     }
   ]
 }

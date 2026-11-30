@@ -17,16 +17,23 @@ class InfographicTests(unittest.TestCase):
 
     def test_exact_card_budget_and_review_window(self):
         cards=inf.load()
-        self.assertEqual(len(cards),2)
+        self.assertEqual({c["id"] for c in cards.values()}, {
+            "waink-tracker-check-v1",
+            "sfide-due-traguardi-v1",
+            "meditazione-progressi-v1",
+            "taxi-supplemento-v1",
+            "poligoni-conteggio-ori-v1",
+        })
+        digests=set()
         for c in cards.values():
             item=p.item_for(c)
             self.assertEqual(item["media_mode"],p.MODE)
             self.assertEqual(len(item["cover_sha256"]),64)
+            digests.add(item["cover_sha256"])
             self.assertIsNone(item["thread"])
             self.assertTrue(p.in_review(c,NOW))
             self.assertFalse(p.in_review(c,NOW+timedelta(days=30)))
-        self.assertNotEqual(p.item_for(list(cards.values())[0])["cover_sha256"],
-                            p.item_for(list(cards.values())[1])["cover_sha256"])
+        self.assertEqual(len(digests),len(cards))
 
     def test_dedup_and_evergreen_gap(self):
         empty={"entries":{}}
