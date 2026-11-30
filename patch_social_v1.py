@@ -1,0 +1,58 @@
+"""Exact reviewed patch card; read-only Buffer reconciliation before eligibility."""
+from datetime import datetime,timezone,date
+import hashlib
+import requests
+from site_article_rotation_v1 import ArticleCover
+from game_photo_policy_v1 import probe_cover_digest
+from social_media_gate_v2 import cover_for
+URL='https://xfederiko11.github.io/gta-6/patch/2026-11-30/'
+OFFICIAL='https://support.rockstargames.com/articles/2Xfk96a8GyQSMKFrogTzNL/gtavi-title-update-930-087-001-notes-ps5-xbox-series-x-or-s'
+VERSION='930.087.001'
+DIGEST='eb4a59292cf6fb583649858408db23d5778c9ec7e9026b51ae1d3715021d69e2'
+ID='patch-930-087-001'
+COPY='GTA VI | Patch930.087.001: Rockstar corregge blocchi delle missioni, crash e problemi di interfaccia su PS5 e Xbox Series X|S. Sintesi italiana: '+URL
+
+def item():
+ return dict(key=hashlib.sha256(('official-patch:'+VERSION+URL).encode()).hexdigest()[:24],sig='',url=URL,source='Patch ufficiali GTA VI Italia',title='Patch GTA VI '+VERSION,text=COPY,thread=None,media_url=cover_for(URL),media_mode='approved_original_infographic',infographic_id=ID,infographic_revision=DIGEST,cover_sha256=DIGEST)
+
+def live(row,now):
+ try:
+  if now.tzinfo is None or not date(2026,11,30)<=now.date()<=date(2026,12,7):return False
+  expected=item()
+  if any(row.get(k)!=v for k,v in expected.items() if k not in ('sig','thread')):return False
+  r=requests.get(URL,timeout=(3,7),allow_redirects=False)
+  if r.status_code!=200 or r.url!=URL or len(r.content)>1500000:return False
+  p=ArticleCover();p.feed(r.text)
+  if not p.valid(URL) or VERSION not in r.text or OFFICIAL not in r.text:return False
+  return probe_cover_digest(expected['media_url'],DIGEST)
+ except (ValueError,TypeError,requests.RequestException):return False
+
+def queue_clear(client=None):
+ """No mutations; unknown/truncated recent coverage or any scheduled item holds."""
+ try:
+  from buffer_publisher import BufferClient,ORGANIZATIONS_QUERY
+  from buffer_queue_health_v1 import POST_QUERY
+  c=client or BufferClient(expected_username='xFederiko11');dest=c.verify_destination()
+  if dest.get('isQueuePaused'):return False
+  orgs=c._graphql(ORGANIZATIONS_QUERY,{})['account']['organizations']
+  if len(orgs)!=1:return False
+  q=POST_QUERY.replace('id status dueAt sentAt externalLink','id status dueAt sentAt externalLink text').replace('id status dueAt externalLink','id status dueAt externalLink text')
+  data=c._graphql(q,{'orgId':orgs[0]['id'],'channelId':c.channel_id})
+  for state in ('scheduled','error'):
+   if data[state]['edges']:return False
+  posts=[e['node'] for e in data['sent']['edges']]
+  for p in posts:
+   if not isinstance(p.get('text'),str) or not p.get('sentAt'):return False
+   if VERSION in p['text'] or URL in p['text'] or OFFICIAL in p['text']:return False
+  if len(posts)>=15 and not any(datetime.fromisoformat(p['sentAt'].replace('Z','+00:00')).date()<date(2026,11,30) for p in posts):return False
+  return True
+ except Exception as exc:
+  print('PATCH_QUEUE_HOLD',type(exc).__name__);return False
+
+def candidate(state,now):
+ from infographic_policy_v1 import eligible
+ row=item()
+ if eligible(row,state,now) and live(row,now) and queue_clear():return row
+ return None
+
+def verify(row,now):return live(row,now) and queue_clear()

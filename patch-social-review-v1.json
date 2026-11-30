@@ -1,0 +1,14 @@
+{
+  "reviewed_on": "2026-11-30",
+  "valid_through": "2026-12-07",
+  "article": "https://xfederiko11.github.io/gta-6/patch/2026-11-30/",
+  "media_scope": [
+    "site:patch/2026-11-30/",
+    "X:xFederiko11:patch-930-087-001"
+  ],
+  "author": "GTA VI Italia",
+  "basis": "Original typographic diagram owned by project; no external game images.",
+  "sha256": "eb4a59292cf6fb583649858408db23d5778c9ec7e9026b51ae1d3715021d69e2",
+  "exact_copy": "GTA VI | Patch930.087.001: Rockstar corregge blocchi delle missioni, crash e problemi di interfaccia su PS5 e Xbox Series X|S. Sintesi italiana: https://xfederiko11.github.io/gta-6/patch/2026-11-30/",
+  "policy": "Existing publisher,20h diagram cooldown, live queue and persistent version dedupe retained."
+}
