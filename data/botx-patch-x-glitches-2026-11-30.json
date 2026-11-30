@@ -1,0 +1,42 @@
+{
+  "checked_at": "2026-11-30T14:09:59.337460+00:00",
+  "patch_url": "https://xfederiko11.github.io/gta-6/patch/2026-11-30/",
+  "http": 200,
+  "canonical": true,
+  "sitemap_count": 1,
+  "glitch_rows": [
+    "🟢 Segnalato funzionante dalla community · Duplicazione del valore nelle borse Insider Gaming riferisce una prova dopo l’aggiornamento del30/11. Piattaforma e build della prova non documentate: non è una conferma Rockstar né un nostro test. Non dimostra che aumenti la quantità di droga. Fonte e contesto ↗ · Procedura sul sito ↓",
+    "🟡 Non verificato sulla patch attuale · Duplicazione auto per vendita Thread pubblico con procedura, ma nessuna prova di build930.087.001 acquisita. Non promuoviamo il metodo come funzionante dopo la patch. Fonte e contesto ↗",
+    "🔴 Correzione ufficiale del problema specifico · Visuale prima persona bloccata dopo il telefono Rockstar dichiara corretto questo blocco. Non prova che tutte le varianti community della prima persona siano impossibili. La vecchia procedura del sito non è riconfermata sulla nuova patch. Fonte e contesto ↗",
+    "🔴 Correzione ufficiale del problema specifico · Framerate anomalo Xbox dopo ripresa Le note correggono il framerate errato dopo la ripresa su Series X/S. Non annunciano una modalità60fps né verificano tutte le tecniche community. Fonte e contesto ↗"
+  ],
+  "bag_guide_anchor": true,
+  "first_person_warning_updated": true,
+  "media_sha256": "eb4a59292cf6fb583649858408db23d5778c9ec7e9026b51ae1d3715021d69e2",
+  "natural_after_pr293": {
+    "api": "https://api.github.com/repos/xFederiko11/federiko-gta-playstation-bot/actions/workflows/gta6-editorial-autopilot-v137.yml/runs?event=schedule&branch=main&created=%3E2026-11-30T13%3A53%3A48Z",
+    "count": 0,
+    "runs": []
+  },
+  "deploy_run": 46435193565,
+  "deploy_status": "published; final unrelated asset HTTP check returned 503; no rerun",
+  "buffer_new_receipt": null,
+  "new_x_permalink": null,
+  "x_visibility": "not observed",
+  "bot_integration": {
+    "pr": 293,
+    "merge": "994a31b64079c9cc09ddff558e7548b3ec71f4b9",
+    "tests": "645 passed; 1 skipped",
+    "queue_live_verified": false,
+    "media_scope": "original project diagram; exact approved copy/digest only",
+    "dedup": "immutable official version key; ledger attempted/sent/uncertain block; no automatic retry",
+    "gates": "existing cadence, 20h original infographic cooldown, live page/media digest, read-only Buffer queue+Sent coverage; fail closed"
+  },
+  "site": {
+    "pr": 208,
+    "merge": "43bc1acbc406c048e0498adae3cb01b2f7dc14be",
+    "qa": 46433866134,
+    "deploy": 46435193565,
+    "followup_pr": 209
+  }
+}
