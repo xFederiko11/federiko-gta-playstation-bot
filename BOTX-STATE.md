@@ -6,7 +6,7 @@
   - [taxi-supplemento-v1](https://xfederiko11.github.io/gta-6/assets/social-cards/5fbd0f0f90420785.jpg) · `50abf929bcb09ea56a62430297f76ab795acb8b1e2963f8f0a67518a03aed6f4`
   - [poligoni-conteggio-ori-v1](https://xfederiko11.github.io/gta-6/assets/social-cards/4b60e1ff27d79f3c.jpg) · `65cec28a7b4b7ed3260a76674e53e5ef03d2830477938b79db06f9e328e80f61`
 - Bot [#275](https://github.com/xFederiko11/federiko-gta-playstation-bot/pull/275) integrato dopo la verifica HTTPS e la [QA verde 46317214811](https://github.com/xFederiko11/federiko-gta-playstation-bot/actions/runs/46317214811). Commit `0ff7e923462e5803f9011b4dc26cde0d05a288d8`. Gate foto, prova pubblica, deduplica e limite di rotazione conservati.
-- Primo Editorial Autopilot naturale con #275: in attesa al controllo delle 07:55 CET. Verificare la prima run `schedule` main contenente il merge. Registrare eventuale blocco media/deduplica o ricevuta con permalink se disponibile. Nessun lancio o retry manuale.
+- Primo Editorial Autopilot naturale con #275: alle **08:05 CET del 30/11** l’[API GitHub](https://api.github.com/repos/xFederiko11/federiko-gta-playstation-bot/actions/workflows/gta6-editorial-autopilot-v137.yml/runs?event=schedule&branch=main&created=%3E%3D2026-11-30T06%3A53%3A00Z&per_page=20) restituiva 0 run `schedule` su main dalla finestra del merge. L’[ultimo ciclo disponibile](https://github.com/xFederiko11/federiko-gta-playstation-bot/actions/runs/46309224062) è precedente a #275. Gate media non ancora osservabile per #275. Nessuna ricevuta Buffer o permalink X attribuibile a un ciclo post-merge. Nessun lancio o retry manuale.
 
 ---
 
