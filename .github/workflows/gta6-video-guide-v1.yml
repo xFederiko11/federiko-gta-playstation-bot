@@ -1,0 +1,140 @@
+name: GTA VI - Guide da video (anteprima autonoma)
+
+on:
+  workflow_dispatch:
+  schedule:
+    # One bounded preview daily; reuses the existing research artifact.
+    - cron: '35 5 * * *'
+  pull_request:
+    paths:
+      - 'video_guide_pipeline_v1.py'
+      - 'test_video_guide_pipeline_v1.py'
+      - '.github/workflows/gta6-video-guide-v1.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'video_guide_pipeline_v1.py'
+      - 'test_video_guide_pipeline_v1.py'
+      - '.github/workflows/gta6-video-guide-v1.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: gta6-video-guide-preview-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12'
+      - run: python -m unittest -v test_video_guide_pipeline_v1
+
+  preview:
+    needs: test
+    if: >-
+      github.repository == 'xFederiko11/federiko-gta-playstation-bot' &&
+      github.event.repository.private == false && github.ref == 'refs/heads/main' &&
+      (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12'
+      - name: Reuse latest successful scheduled research, without rescanning sources
+        id: research
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          mkdir -p previews/video-guides
+          run_id="$(gh run list --workflow gta6-community-research-v1.yml --branch main --event schedule --status success --limit 1 --json databaseId --jq '.[0].databaseId // empty')"
+          if [ -z "$run_id" ]; then
+            echo '{"schema":"botx-video-guide-preview-v1","bundle":null,"reason":"research_unavailable"}' > previews/video-guides/report.json
+            exit 0
+          fi
+          gh run download "$run_id" --name gta6-community-research --dir .runtime/video-research
+          test -s .runtime/video-research/community-research-digest.json
+          echo 'available=true' >> "$GITHUB_OUTPUT"
+      - name: Acquire public captions from at most two candidates
+        id: captions
+        if: steps.research.outputs.available == 'true'
+        timeout-minutes: 2
+        run: |
+          python -m pip install 'youtube-transcript-api==1.2.3'
+          python video_guide_pipeline_v1.py --input .runtime/video-research/community-research-digest.json --acquire-only
+      - name: Install local CPU inference only when actual evidence exists
+        if: steps.captions.outputs.evidence == 'true'
+        timeout-minutes: 5
+        env:
+          CMAKE_ARGS: '-DGGML_CUDA=OFF -DGGML_NATIVE=OFF'
+          CMAKE_BUILD_PARALLEL_LEVEL: '2'
+        run: python -m pip install 'llama-cpp-python==0.3.16'
+      - name: Download official Qwen GGUF, without an inference account or paid API
+        if: steps.captions.outputs.evidence == 'true'
+        timeout-minutes: 3
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          from urllib.request import urlopen
+          from video_guide_pipeline_v1 import MODEL_REPO, MODEL_FILE
+          target=Path('.runtime/model.gguf')
+          url='https://huggingface.co/'+MODEL_REPO+'/resolve/main/'+MODEL_FILE
+          total=0
+          with urlopen(url,timeout=30) as source, target.open('wb') as output:
+              while part:=source.read(1024*1024):
+                  total+=len(part)
+                  if total>1_500_000_000:
+                      raise ValueError('model exceeds preview budget')
+                  output.write(part)
+          if not 500_000_000<total<1_500_000_000:
+              raise ValueError('unexpected model size')
+          with target.open('rb') as source:
+              if source.read(4)!=b'GGUF':
+                  raise ValueError('model is not GGUF')
+          PY
+      - name: Generate one grounded Italian draft locally
+        if: steps.captions.outputs.evidence == 'true'
+        timeout-minutes: 5
+        run: |
+          python video_guide_pipeline_v1.py --input .runtime/video-research/community-research-digest.json --evidence previews/video-guides/evidence.json --model .runtime/model.gguf
+      - name: Explain the actual preview outcome
+        if: always()
+        run: |
+          python - <<'PY'
+          import json,os
+          from pathlib import Path
+          path=Path('previews/video-guides/report.json')
+          report=json.loads(path.read_text()) if path.exists() else {}
+          bundle=report.get('bundle')
+          with open(os.environ['GITHUB_STEP_SUMMARY'],'a') as out:
+              out.write('## Anteprima guide da video\n\n')
+              out.write(('Bozza generata: '+bundle['source']['url'] if bundle else 'Nessuna bozza generata; consultare esito del job e report.json.')+'\n\n')
+              out.write('Sito: nessun articolo pubblicato. X: nessun invio. Fotogrammi: non acquisiti.\n')
+              out.write('La verifica semantica su contenuto reale precede il collegamento alla pubblicazione.\n')
+          PY
+      - name: Retain preview only, never the full transcript or model
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: gta6-video-guide-preview
+          path: |
+            previews/video-guides/report.json
+            previews/video-guides/guide.md
+          if-no-files-found: warn
+          retention-days: 7
