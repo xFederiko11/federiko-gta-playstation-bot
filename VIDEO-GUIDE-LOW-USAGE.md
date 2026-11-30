@@ -21,8 +21,10 @@ segmenti inesistenti, alcuni numeri/pulsanti non presenti nelle frasi citate,
 output troncati, azioni duplicate, frasi troppo lunghe e affermazioni di test
 personali. Questi controlli non provano da soli l'accuratezza semantica.
 
-Il workflow `gta6-video-guide-v1.yml` esegue test su PR/push e una anteprima al
-giorno alle 05:35 UTC dopo l'integrazione in main. Riusa l'ultimo artifact di
+Il workflow `gta6-video-guide-v1.yml` esegue test su PR/push e una anteprima
+con `workflow_dispatch` dopo l'integrazione in main. Non ha ancora un timer:
+la prima prova reale deve misurare qualità e runtime prima di una attivazione
+ricorrente. Riusa l'ultimo artifact di
 ricerca programmata; scarica modello e dipendenze solo se acquisisce una
 trascrizione. Runner standard, repository pubblico obbligatorio, timeout15min,
 nessun runner a pagamento. Non vengono configurati acquisti, GPU o servizi AI.
@@ -39,7 +41,7 @@ fotogrammi `not_acquired`. La trascrizione non prova riproduzione del video,
 compatibilità con patch o diritti. Non viene caricata integralmente negli
 artifact; report e bozza non espongono i sottotitoli completi.
 
-Restano: prova di inferenza reale, valutazione semantica, fotogrammi reali,
+Restano: prova di inferenza reale, valutazione semantica, timer automatico, fotogrammi reali,
 stato persistente/idempotenza fra run, articolo nel sito e post tramite il
 publisher Buffer esistente. Il motore non assegna licenze o consensi fittizi e
 non modifica i gate di pubblicazione preesistenti. L'eccezione editoriale
@@ -62,6 +64,7 @@ non aggirare accessi negati. Correggi il primo errore concreto, riesegui solo
 i test pertinenti, fissa revisione/SHA del modello effettivamente accettato.
 Registra prova, limiti e prossimo passo nel checkpoint preservando modifiche
 concorrenti. Nessun nuovo costo, API AI a pagamento o workflow duplicato.
+Non attivare il timer mentre qualità e durata non sono verificate.
 ```
 
 ## Prompt 2 Fotogrammi e articolo sul sito
@@ -101,7 +104,9 @@ visibile. Registra l'esito e il residuo nel checkpoint preservando le altre WORK
 
 ```text
 BOT X LOW USAGE. Leggi da GitHub BOTX-STATE.md e VIDEO-GUIDE-LOW-USAGE.md nei
-repo xFederiko11/federiko-gta-playstation-bot e xFederiko11/gta-6. Verifica il
+repo xFederiko11/federiko-gta-playstation-bot e xFederiko11/gta-6. Usa le misure
+reali già registrate per completare il collegamento al ciclo programmato
+esistente, senza duplicare timer; rispetta il budget verificato. Verifica il
 primo ciclo naturale completo video nuovo→contenuto acquisito→guida semplice
 con evidenze→articolo online→ricevuta X. Un solo controllo dei nuovi risultati,
 nessun polling continuo, reinvio o nuova pipeline. Conferma deduplica fra run,

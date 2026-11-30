@@ -2,9 +2,6 @@ name: GTA VI - Guide da video (anteprima autonoma)
 
 on:
   workflow_dispatch:
-  schedule:
-    # One bounded preview daily; reuses the existing research artifact.
-    - cron: '35 5 * * *'
   pull_request:
     paths:
       - 'video_guide_pipeline_v1.py'
@@ -42,7 +39,7 @@ jobs:
     if: >-
       github.repository == 'xFederiko11/federiko-gta-playstation-bot' &&
       github.event.repository.private == false && github.ref == 'refs/heads/main' &&
-      (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
+      github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
