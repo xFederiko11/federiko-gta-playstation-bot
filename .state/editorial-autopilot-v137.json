@@ -1202,6 +1202,9 @@
       "url": "https://videogameschronicle.com/guide/gta-6-whats-in-the-bag-walkthrough"
     },
     "f3a9ceb42ea55d817b4aaa7c": {
+      "attempted_utc": "2026-11-30T18:24:08.143128+00:00",
+      "buffer_id": "6b0dbf480ed57c27225c6b01",
+      "completed_utc": "2026-11-30T18:24:10.822544+00:00",
       "cover_sha256": "5c94c32874230974f284ff66177d1232ea4b97898e2ca290f3e5baffdfa6f534",
       "evergreen": true,
       "infographic_id": "sfide-due-traguardi-v1",
@@ -1215,7 +1218,7 @@
       "run_id": "46483771951",
       "source": "Infografiche GTA VI Italia",
       "source_url": null,
-      "status": "reserved",
+      "status": "sent",
       "text": "🏆 GTA VI | Non confondere i due traguardi: 50 sfide per One Last Thing, 70 su 80 per la quota del 100%. Controlla le spunte in Progressi → Sfide. Fonte: PowerPyx.\n\nhttps://xfederiko11.github.io/gta-6/guide-e-tutorial/70-sfide-100-percento/\n#GTAVI",
       "thread": null,
       "tip_id": null,
