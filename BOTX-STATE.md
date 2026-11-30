@@ -1,3 +1,15 @@
+## 30 novembre 2026 — WORK 01 · tre infografiche online e bot integrato
+
+- Sito [#199](https://github.com/xFederiko11/gta-6/pull/199) integrato con commit `4628e1b6a9213e5c4a6aa24065332b8062c60192`. [QA 46317330934](https://github.com/xFederiko11/gta-6/actions/runs/46317330934) e [deploy 46369304662](https://github.com/xFederiko11/gta-6/actions/runs/46369304662) verdi.
+- Verifica diretta dei byte HTTPS e delle tre pagine: ID, SHA-256 dichiarato, og:image e twitter:image corrispondono ai JPEG pubblici. Digest calcolati:
+  - [meditazione-progressi-v1](https://xfederiko11.github.io/gta-6/assets/social-cards/d2aee743e20857b1.jpg) · `937c36868e9c0220695857e2bcbec545733cae9d287f107f2e2a3fd03d44f8e8`
+  - [taxi-supplemento-v1](https://xfederiko11.github.io/gta-6/assets/social-cards/5fbd0f0f90420785.jpg) · `50abf929bcb09ea56a62430297f76ab795acb8b1e2963f8f0a67518a03aed6f4`
+  - [poligoni-conteggio-ori-v1](https://xfederiko11.github.io/gta-6/assets/social-cards/4b60e1ff27d79f3c.jpg) · `65cec28a7b4b7ed3260a76674e53e5ef03d2830477938b79db06f9e328e80f61`
+- Bot [#275](https://github.com/xFederiko11/federiko-gta-playstation-bot/pull/275) integrato dopo la verifica HTTPS e la [QA verde 46317214811](https://github.com/xFederiko11/federiko-gta-playstation-bot/actions/runs/46317214811). Commit `0ff7e923462e5803f9011b4dc26cde0d05a288d8`. Gate foto, prova pubblica, deduplica e limite di rotazione conservati.
+- Primo Editorial Autopilot naturale con #275: in attesa al controllo delle 07:55 CET. Verificare la prima run `schedule` main contenente il merge. Registrare eventuale blocco media/deduplica o ricevuta con permalink se disponibile. Nessun lancio o retry manuale.
+
+---
+
 ## 30 novembre 2026 — WORK 04 · Pillow prima della verifica post-deploy
 
 - **Correzione su main.** Il [commit `3b206301`](https://github.com/xFederiko11/gta-6/commit/3b206301d252cd2e9fe17ae8866d946021ea48be) sposta l'installazione esistente di `Pillow>=11,<13` in uno step del job deploy immediatamente prima di `daily_editorial.py verify-live`. Il resto del workflow, inclusi tutti i controlli media, è identico.
