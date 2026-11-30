@@ -51,3 +51,10 @@ class PriorityNews(unittest.TestCase):
   with TemporaryDirectory() as tmp,patch.dict(os.environ,{'EDITORIAL_DIRECTOR_V142_ENABLED':'true'}):
    root=Path(tmp);(root/'monitor-publication-v142.json').write_text(json.dumps({'entries':{'urgent':{'reserved_utc':(NOW-timedelta(minutes=119)).isoformat(),'kind':'official_breaking','status':'sent'}}}))
    self.assertEqual(allowed(NOW,root=root),(False,'ordinary_minimum_gap'))
+
+ def test_actual_reviewed_photo_copy_fits_existing_budget(self):
+  from editorial_autopilot_v137 import media_thread_preflight
+  import json
+  from pathlib import Path
+  self.assertTrue(media_thread_preflight(p.item()))
+  self.assertEqual(json.loads(Path('patch-social-review-v1.json').read_text())['exact_copy'],p.COPY)
