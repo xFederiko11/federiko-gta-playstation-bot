@@ -1,0 +1,26 @@
+{
+  "checked_utc": "2026-11-30T13:35:31.490766+00:00",
+  "article": "https://xfederiko11.github.io/gta-6/patch/2026-11-30/",
+  "http": 200,
+  "canonical_count": 1,
+  "sitemap_matches": 1,
+  "summary_themes": 12,
+  "official_version": "930.087.001",
+  "cover_url": "https://xfederiko11.github.io/gta-6/assets/social-cards/6bdb8248a0f9d6ae.jpg",
+  "cover_sha256": "eb4a59292cf6fb583649858408db23d5778c9ec7e9026b51ae1d3715021d69e2",
+  "meditation_instructions_online": true,
+  "qa_run": 46427881451,
+  "deploy_run": 46429398177,
+  "first_bot_natural": {
+    "run": 46394836495,
+    "reservation_count": 0,
+    "current_run_attempted": false,
+    "buffer_receipt_date": "2026-11-29",
+    "online_x_verified": false
+  },
+  "first_site_natural": {
+    "run": 46395513083,
+    "daily_status": "ALREADY RECORDED",
+    "pending_candidates": 1
+  }
+}
