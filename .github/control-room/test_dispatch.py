@@ -13,11 +13,12 @@ class SafeDispatchTests(unittest.TestCase):
         return plan(current, previous or req("idle", -120), latest or current, runs or [], NOW)
 
     def test_exact_allowlist(self):
-        self.assertEqual(set(TARGETS), {"grafica", "community", "pubblicazione", "sito"})
+        self.assertEqual(set(TARGETS), {"grafica", "community", "pubblicazione", "sito", "video"})
         self.assertEqual(self.plan("grafica")[0], ("gta6-photo-review-inbox-v1.yml", {"mode": "preview"}))
         self.assertEqual(self.plan("community")[0], ("gta6-x-verified-social-radar-v1.yml", {"action": "preview"}))
         self.assertEqual(self.plan("pubblicazione")[0], ("gta6-editorial-autopilot-v137.yml", {"action": "preview"}))
         self.assertEqual(self.plan("sito")[0], ("site-editorial-integration-v1.yml", {}))
+        self.assertEqual(self.plan("video")[0], ("gta6-video-guide-v1.yml", {}))
 
     def test_idle(self):
         self.assertIsNone(self.plan("idle")[0])

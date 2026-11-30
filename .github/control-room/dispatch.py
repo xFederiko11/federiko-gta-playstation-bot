@@ -13,6 +13,7 @@ TARGETS = {
     "community": ("gta6-x-verified-social-radar-v1.yml", {"action": "preview"}),
     "pubblicazione": ("gta6-editorial-autopilot-v137.yml", {"action": "preview"}),
     "sito": ("site-editorial-integration-v1.yml", {}),
+    "video": ("gta6-video-guide-v1.yml", {}),
 }
 TTL = timedelta(minutes=30)
 COOLDOWN = timedelta(minutes=60)
