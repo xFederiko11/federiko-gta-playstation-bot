@@ -106,6 +106,45 @@ def read_reservations(root:Path|None=None):
             raise RuntimeError("Publication ledger cannot be read: "+filename)
     return result
 
+def evergreen_allowed(now:datetime, *,root:Path|None=None,
+                      exclude:tuple[str,str]|None=None)->tuple[bool,str]:
+    """One evergreen across all journals every 20h; never mutate or retry history.
+
+    Delivery excludes only its own durable reservation, never an entire run.
+    Missing/future timestamps and uncertain outcomes cannot reopen capacity.
+    Definitive rejections did not publish; their original dedupe stays intact.
+    """
+    from quality_publish_policy_v1 import is_evergreen, EVERGREEN_MIN_GAP
+    if quality_local(now).date()<QUALITY_START:return True,"legacy_evergreen_policy"
+    root=root or STATE_DIR
+    names={"editorial-autopilot-v137.json":"entries",
+           "special-campaign-v139.json":"entries", "launch-watch-v134.json":"posts",
+           "trophies-v142.json":"entries", "monitor-publication-v142.json":"entries"}
+    clock=now.astimezone(timezone.utc)
+    for filename,field in names.items():
+        path=root/filename
+        if not path.exists():continue
+        try:
+            rows=json.loads(path.read_text(encoding="utf-8")).get(field,{})
+            if not isinstance(rows,dict):return False,"evergreen_unreadable_ledger"
+            for key,row in rows.items():
+                if exclude==(filename,key):continue
+                if not isinstance(row,dict):return False,"evergreen_unreadable_ledger"
+                if not (is_evergreen(row) or filename in {"special-campaign-v139.json","trophies-v142.json"}):continue
+                if row.get("status")=="rejected":continue
+                dates=[_dt(row.get(name)) for name in ("reserved_utc","reserved_at","attempted_utc","completed_utc","sent_at","verified_sent_at") if row.get(name)]
+                if not dates or any(at is None or at>clock for at in dates):
+                    return False,"evergreen_unverified_timestamp"
+                if row.get("status") in {"reserved","attempted","accepted","accepted_pending",
+                                         "scheduled","uncertain","review","error","unknown_review_buffer"}:
+                    return False,"evergreen_unresolved_delivery"
+                if clock-max(dates)<EVERGREEN_MIN_GAP:
+                    return False,"evergreen_twenty_hour_gap"
+        except (OSError,ValueError,TypeError,AttributeError):
+            return False,"evergreen_unreadable_ledger"
+    return True,"evergreen_ready"
+
+
 def allowed(now:datetime, *,root:Path|None=None, gap:timedelta|None=None,
             kind:str|None=None, units:int=1)->tuple[bool,str]:
     if os.getenv("EDITORIAL_DIRECTOR_V142_ENABLED","false").lower()!="true":

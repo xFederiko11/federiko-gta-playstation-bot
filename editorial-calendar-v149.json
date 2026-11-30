@@ -1,4 +1,17 @@
 {
+  "status": "Superato",
+  "superseded_on": "2026-11-23",
+  "current_policy": {
+    "source": "quality_publish_policy_v1.py",
+    "goal_posts_per_day": [
+      5,
+      6
+    ],
+    "hours_timezone": "07:00–23:00 Europe/Rome",
+    "minimum_gap_minutes": 120,
+    "evergreen_minimum_gap_hours": 20,
+    "schedule_note": "Questo file è un archivio storico, non una coda attiva. Gli orari actual_today sono ricevute del 20 novembre, non una programmazione corrente. Nessun orario di pubblicazione è dedotto dal cron."
+  },
   "schema": "gta6-editorial-calendar-v149",
   "timezone": "Europe/Rome",
   "created_for": "2026-11-19 through 2026-12-02 (14 calendar days inclusive)",

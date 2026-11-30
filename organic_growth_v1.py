@@ -15,7 +15,7 @@ from urllib.parse import urlsplit
 import re
 
 from editorial_autopilot_v137 import weight_x
-from growth_metrics_v142 import report as growth_report
+from growth_metrics_v142 import report as growth_report, seven_day_markdown
 from editorial_director_v142 import read_reservations, current_limits
 from x_community_review_v1 import plan as conversation_plan, markdown as conversation_markdown
 from growth_social_desk_v2 import render_file as render_social_desk
@@ -187,7 +187,7 @@ def make_plan(*, now: datetime | None = None, ledger_root=Path(".state"),
         raise ValueError("Timezone-aware timestamp required")
     day = max(0, (now.astimezone(timezone.utc).date() - START_DATE).days)
     upcoming = [dict(DRAFTS[(day+i) % len(DRAFTS)]) for i in range(3)]
-    metrics = growth_report(ledger_path=ledger_root, manual_path=manual_path)
+    metrics = growth_report(ledger_path=ledger_root, manual_path=manual_path,now=now)
     profile = load_profile_status(profile_path)
     pace = cadence_snapshot(now, ledger_root)
     limit, gap = current_limits(now)
@@ -213,6 +213,7 @@ def make_plan(*, now: datetime | None = None, ledger_root=Path(".state"),
         "delivery_status": metrics["by_status"],
         "actual_x_metrics_available": metrics["actual_x_metrics_available"],
         "x_metrics_count": len(metrics["x_metrics"]),
+        "seven_day_metrics":metrics["seven_day_metrics"],
         "warning": "Buffer sent is not impressions or followers. Never infer growth.",
     }
 
@@ -360,6 +361,7 @@ def markdown(plan: dict, *, radar_report: Path | str | None = None) -> str:
         "e https://help.x.com/en/rules-and-policies/authenticity", "",
         "_Questa coda propone attività di qualità ma non garantisce follower._"
     ])
+    lines.extend(["",seven_day_markdown(plan["seven_day_metrics"])])
     return "\n".join(lines) + "\n"
 
 

@@ -19,7 +19,8 @@ from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 import xml.etree.ElementTree as ET
 import requests
 from editorial_language_it import italian_title, TranslationUnavailable
-from editorial_director_v142 import priority, allowed as director_allowed
+from editorial_director_v142 import priority, allowed as director_allowed, evergreen_allowed
+from quality_publish_policy_v1 import is_evergreen
 from launch_cadence_v1 import (active as launch_active, in_hours as launch_in_hours,
     count_local_day as launch_day_count, TARGET_MAX as LAUNCH_DAILY_CAP)
 from editorial_double_threads_v1 import double as launch_double
@@ -713,6 +714,12 @@ def reserve():
         for item in selected:
             try:
                 ready=launch_double(item) if launch_active(now) and not photo_required else item
+                if is_evergreen(ready):
+                    evergreen_ok,evergreen_reason=evergreen_allowed(now)
+                    if not evergreen_ok:
+                        hold_reason=evergreen_reason
+                        print("EVERGREEN_HOLD",evergreen_reason)
+                        continue
                 if photo_required:
                     if not scan_kind(ready.get('url')):
                         print('MEDIA_HOLD_NO_REVIEWED_GAME_PHOTO',str(item.get('source','unknown')))
@@ -753,7 +760,11 @@ def reserve():
         if not converted and photo_required and not launch_active(now):
             from infographic_policy_v1 import candidate as infographic_candidate
             diagram=infographic_candidate(state,now)
-            if diagram and media_thread_preflight(diagram):
+            evergreen_ok,evergreen_reason=evergreen_allowed(now)
+            if diagram and not evergreen_ok:
+                hold_reason=evergreen_reason
+                print("EVERGREEN_HOLD",evergreen_reason)
+            if diagram and evergreen_ok and media_thread_preflight(diagram):
                 converted.append(diagram)
                 print("MEDIA_FALLBACK_REVIEWED_ORIGINAL_INFOGRAPHIC",diagram["infographic_id"])
         # No ordinary source-only fallback: a reviewed image is required.
@@ -793,6 +804,7 @@ def reserve():
     for item in selected:
         state['entries'][item['key']] = {
             'status': 'reserved', 'run_id': run, 'reserved_utc': now.isoformat(),
+            'evergreen': is_evergreen(item),
             'url': item['url'], 'source': item['source'], 'title': item['title'], 'text': item['text'],
             'media_url': item.get('media_url'), 'media_mode': item.get('media_mode'),
             'official_video_url': item.get('official_video_url'),
@@ -852,6 +864,14 @@ def deliver():
     from social_media_gate_v2 import probe_image
     for entry in mine:
         clock=datetime.now(timezone.utc)
+        if is_evergreen(entry):
+            own_key=next(key for key,value in state['entries'].items() if value is entry)
+            evergreen_ok,evergreen_reason=evergreen_allowed(clock,exclude=("editorial-autopilot-v137.json",own_key))
+            if not evergreen_ok:
+                entry['status']='held_evergreen_gap'
+                save_state(state)
+                print("BUFFER_EVERGREEN_HOLD",evergreen_reason)
+                continue
         from site_article_rotation_v1 import SOURCE as ROTATION_SOURCE, delivery_authorized
         if entry.get("source")==ROTATION_SOURCE and not delivery_authorized(entry,state,clock):
             entry["status"]="held_rotation_recheck"

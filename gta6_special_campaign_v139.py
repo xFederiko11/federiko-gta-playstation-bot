@@ -185,7 +185,7 @@ def reserve():
     if not run:
         raise RuntimeError("Expected GitHub Actions context")
     data = load()
-    from editorial_director_v142 import allowed as director_allowed
+    from editorial_director_v142 import allowed as director_allowed, evergreen_allowed
     now = datetime.now(timezone.utc)
     ok, reason = director_allowed(now)
     if not ok:
@@ -194,6 +194,10 @@ def reserve():
     selected, reason = select(data, now)
     if not selected:
         print("NO_POST", reason)
+        return
+    evergreen_ok,evergreen_reason=evergreen_allowed(now)
+    if not evergreen_ok:
+        print("EVERGREEN_HOLD",evergreen_reason)
         return
     if selected["kind"] == "gallery":
         for url in selected["images"]:
@@ -206,6 +210,7 @@ def reserve():
         "reserved_utc": datetime.now(timezone.utc).isoformat(),
         "digest": hashlib.sha256(selected["text"].encode()).hexdigest(),
         "kind": selected["kind"],
+        "evergreen": True,
     }
     save(data)
     print("RESERVED", selected["id"], "images=", len(selected.get("images", [])))
@@ -227,6 +232,11 @@ def deliver():
         raise RuntimeError("More than one reservation for current run")
     post = mine[0]
     entry = data["entries"][post["id"]]
+    from editorial_director_v142 import evergreen_allowed
+    evergreen_ok,evergreen_reason=evergreen_allowed(datetime.now(timezone.utc),exclude=("special-campaign-v139.json",post["id"]))
+    if not evergreen_ok:
+        print("BUFFER_EVERGREEN_HOLD",evergreen_reason)
+        return
     client = BufferClient(expected_username="xFederiko11")
     client.verify_destination()
     # No automatic retry after this stage, even if Buffer times out.
