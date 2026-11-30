@@ -1,3 +1,11 @@
+## BOT X — 30 novembre 2026 · testo X per la patch 930.087.001
+
+- Aggiornati `patch_social_v1.py` e `patch-social-review-v1.json`: testo in due blocchi per le correzioni Rockstar e le segnalazioni community, senza assegnare stati ai glitch. Un solo URL alla [sintesi](https://xfederiko11.github.io/gta-6/patch/2026-11-30/) e 230 caratteri pesati su 235 con allegato. Le [note Rockstar](https://support.rockstargames.com/articles/2Xfk96a8GyQSMKFrogTzNL/gtavi-title-update-930-087-001-notes-ps5-xbox-series-x-or-s) confermano le due correzioni specifiche. Le segnalazioni su borse e auto restano attribuite nella sintesi.
+- Pagina e [JPEG approvato](https://xfederiko11.github.io/gta-6/assets/social-cards/6bdb8248a0f9d6ae.jpg) verificati via HTTPS 200. Canonical corrispondente e SHA-256 del JPEG `eb4a59292cf6fb583649858408db23d5778c9ec7e9026b51ae1d3715021d69e2` uguale alla revisione.
+- La [run naturale 46460686462](https://github.com/xFederiko11/federiko-gta-playstation-bot/actions/runs/46460686462) risulta registrata nel ledger come `sent` alle 17:20 CET con ID Buffer `6b0da2523980056ac11eae1f`. Chiave di deduplica della versione `9c6c19f76bd986c1420f3784` conservata. Nessun invio, retry o modifica su X o Buffer durante questa revisione. Permalink e visibilità X non verificati.
+
+---
+
 ## BOT X — 30 novembre 2026, 16:16 CET · news prioritarie indipendenti dal media
 
 - **Correzione completata e unita:** [PR bot #296](https://github.com/xFederiko11/federiko-gta-playstation-bot/pull/296), head `b70f0e1cba858697853d85bc843ce1e38375e45b`, merge `06a37ccb548904983de82263cfb0ac66afe4660d` alle16:13:57 CET. Le news ufficiali verificate non sono evergreen anche se usano un’infografica. La patch930.087.001 precede guide, rotazioni e altri candidati ordinari, usa il percorso urgente già esistente e conserva nel ledger fonte/classificazione. Non sono state resettate chiavi o riprovati contenuti.
