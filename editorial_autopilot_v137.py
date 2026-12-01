@@ -712,6 +712,9 @@ def reserve():
                         candidate_pool=True)
         selected.extend(item for item in backup
                         if item['key'] not in {x['key'] for x in selected})
+        from editorial_buffer_slots_v1 import previously_scheduled_urls
+        claimed_urls=previously_scheduled_urls()
+        selected=[item for item in selected if item.get("url") not in claimed_urls]
         from social_media_gate_v2 import prepare as prepare_media
         converted=[]
         if photo_required and not launch_active(now):

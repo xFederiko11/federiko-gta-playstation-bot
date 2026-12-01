@@ -76,6 +76,7 @@ def read_reservations(root:Path|None=None):
     root=root or STATE_DIR
     names={
         "editorial-autopilot-v137.json":"entries",
+        "editorial-buffer-slots-v1.json":"entries",
         "special-campaign-v139.json":"entries",
         "launch-watch-v134.json":"posts",
         "trophies-v142.json":"entries",
@@ -91,10 +92,12 @@ def read_reservations(root:Path|None=None):
             if not isinstance(records,dict):continue
             for key,entry in records.items():
                 if not isinstance(entry,dict):continue
-                stamp=_dt(entry.get("reserved_utc") or entry.get("reserved_at"))
+                stamp=_dt((entry.get("completed_utc") if entry.get("due_at") and entry.get("status")=="sent" else None) or entry.get("due_at") or entry.get("reserved_utc") or entry.get("reserved_at"))
+                if entry.get("due_at") and stamp is None:raise ValueError("Invalid future reservation")
                 if stamp and entry.get("status") not in ("rejected",):
                     result.append({"at":stamp,"key":key,"workflow":filename,
                                    "status":entry.get("status","reserved"),
+                                   "evergreen":entry.get("evergreen",False),"buffer_id":entry.get("buffer_id"),
                                    "kind":entry.get("kind","ordinary"),
                                    "url":str(entry.get("url") or ""),
                                    "units":entry.get("units") if isinstance(entry.get("units"),int)
@@ -118,6 +121,7 @@ def evergreen_allowed(now:datetime, *,root:Path|None=None,
     if quality_local(now).date()<QUALITY_START:return True,"legacy_evergreen_policy"
     root=root or STATE_DIR
     names={"editorial-autopilot-v137.json":"entries",
+        "editorial-buffer-slots-v1.json":"entries",
            "special-campaign-v139.json":"entries", "launch-watch-v134.json":"posts",
            "trophies-v142.json":"entries", "monitor-publication-v142.json":"entries"}
     clock=now.astimezone(timezone.utc)
@@ -155,6 +159,12 @@ def allowed(now:datetime, *,root:Path|None=None, gap:timedelta|None=None,
     entries=read_reservations(root)
     clock=now.astimezone(timezone.utc)
     if quality_local(clock).date() >= QUALITY_START:
+        # A future Buffer claim must constrain EVERY publisher before and after it.
+        from editorial_buffer_slots_v1 import cadence
+        future=[x for x in entries if x["at"]>clock]
+        if future:
+            okay,reason=cadence(clock,entries,units=units)
+            if not okay:return False,reason
         recent=[x for x in entries if clock-ROLLING_WINDOW<=x["at"]<=clock]
         if not ordinary_hours(clock):
             return False,"outside_ordinary_07_23_rome"
