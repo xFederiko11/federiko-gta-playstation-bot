@@ -13,6 +13,9 @@ def annotate(rows):
           'missing':['reviewed_claims','independent_corroboration','patch_platform_test','specific_media_reuse']}
   if probe:result['source_access']={'http':probe.get('http'),'checked_on':probe['checked_on'],'content_reviewed':False}
   if known:
+   if (known.get('reviewed_originals') is not True or known.get('scope')!='source_coverage_only'
+       or known.get('gameplay_method_ready') is not False):
+    raise ValueError('Invalid source comparison: no implicit factual promotion')
    result.update(status='source_comparison_completed',scope=known['scope'],target_page=known['target_page'],reviewed_on=known['reviewed_on'],
                  source_urls=[known['powerpyx'],known['pushsquare']],finding=known['fact'],limitations=known['conflict'],
                  missing=['patch_platform_test','trophy_safety_for_new_method','specific_media_reuse_for_new_publication'])
