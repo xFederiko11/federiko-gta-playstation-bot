@@ -136,6 +136,13 @@ def expand_short_links(rows,resolve=expand_ift_link,max_lookups=20):
         result.append(item)
     return result
 
+def expand_cached_links(rows,cache,resolve):
+    # Known targets cost no HTTP budget; otherwise the first20cached links
+    # would repeatedly hide later verified targets and new discoveries.
+    primed=expand_short_links(rows,resolve=lambda u:cache.get(u,{}).get('target'),max_lookups=len(rows))
+    return expand_short_links(primed,resolve=resolve)
+
+
 def editorial_priority(topics, *, generic=False):
     """Ranking of REVIEW effort, never a claim about game mechanics.
 
@@ -465,7 +472,7 @@ def main():
         target=expand_ift_link(link)
         cache[link]={'url':link,'target':target,'checked_utc':datetime.now(timezone.utc).isoformat(),'status':'resolved' if target else 'unresolved_no_approved_location'}
         return target
-    rows=expand_short_links(rows,resolve=resolve)
+    rows=expand_cached_links(rows,cache,resolve)
     audit['records']=list(cache.values());audit_path.write_text(json.dumps(audit,indent=2)+'\n')
     Path('.runtime/reddit-expanded.json').write_text(json.dumps(rows,ensure_ascii=False)+'\n')
     now=datetime.now(timezone.utc)

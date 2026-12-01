@@ -34,3 +34,13 @@ class Community(unittest.TestCase):
  def test_no_copy_when_rules_expire(self):
   s=self.state();s['communities']['gta6'].update(status='reviewed',comments_allowed=True,reviewed_by='xFederiko11',checked_on='2026-09-01',evidence='old')
   self.assertFalse(c.opportunities(rows(1),NOW,s)[0]['copy_allowed'])
+
+ def test_verified_link_cache_does_not_consume_network_budget(self):
+  from reddit_intake_v1 import expand_cached_links,select
+  incoming=rows(38);cache={}
+  for i,r in enumerate(incoming):
+   short='https://ift.tt/abc'+str(i);r['body']='Reddit source: '+short
+   cache[short]={'target':f'https://www.reddit.com/r/GTA6/comments/abc{i:04}/'}
+  resolver=unittest.mock.Mock(side_effect=AssertionError('cached URL must not be fetched'))
+  result=expand_cached_links(incoming,cache,resolver)
+  resolver.assert_not_called();self.assertTrue(all('ift.tt' not in r['body'] for r in result))
