@@ -1,0 +1,159 @@
+{
+  "purpose": "Note di revisione per integrare il registro esistente; non nuova coda o contratto.",
+  "reviews": [
+    {
+      "reviewed_on": "2026-12-01",
+      "status": "HOLD",
+      "gameplay_tested_by_us": false,
+      "patch_verified": false,
+      "media_ready": false,
+      "auto_publish": false,
+      "lead_id": "61b6263c5f5de38a5aaa49a1",
+      "topic": "maschere",
+      "source_urls": [
+        "https://www.gtabase.com/gta-6/articles/where-to-buy-masks-in-gta-6-and-how-to-equip-them-for-robberies",
+        "https://www.pcgamer.com/games/grand-theft-auto/gta-6-mask-location/"
+      ],
+      "authors": [
+        "Alan Sahbegovic · 2026-12-01",
+        "Sean Martin · 2026-11-20"
+      ],
+      "reviewed_originals": true,
+      "finding": "Concordano Chuck’s Tackle & Shot in Key Lento, categoria Neckwear, uso della ruota oggetti L1 poi R1 su PS5. PC Gamer descrive Wear Style per alzare la bandana.",
+      "date_discrepancy": "Il feed conservato indica30/11; pagina originale riporta01/12.",
+      "missing": [
+        "versione specifica e conferma dopo patch",
+        "trofei/salvataggi non verificati",
+        "gate finali e eventuali schermate operative autorizzate"
+      ],
+      "draft": "maschere-ps5.md",
+      "intended_action": "new_article",
+      "cover_ready": true,
+      "media_note": "Copertina originale pronta e documentata nel manifesto; nessuno screenshot di gameplay riutilizzato.",
+      "draft_sha256": "f30ef9d279e6f6b41b365a81727b0edf70427a9fe58b2996d6c5f0158c356aba",
+      "reopen_when": "Nuova prova pertinente alla build dopo30/11, riscontro indipendente della stessa affermazione o rettifica della fonte; i cambi di titolo/data sono solo segnali."
+    },
+    {
+      "reviewed_on": "2026-12-01",
+      "status": "HOLD",
+      "gameplay_tested_by_us": false,
+      "patch_verified": false,
+      "media_ready": false,
+      "auto_publish": false,
+      "lead_id": "5e87c8abf885e10fccaf114f",
+      "topic": "fischio e tag",
+      "source_urls": [
+        "https://www.gtabase.com/gta-6/articles/how-to-tag-npcs-and-whistle-in-gta-6",
+        "https://howtovideogame.com/gta-6-whistle/"
+      ],
+      "authors": [
+        "Alan Sahbegovic · 2026-12-01",
+        "Mrs. and Mr. Video Games · 2026-11-20, aggiornato25/11"
+      ],
+      "reviewed_originals": true,
+      "finding": "Concordano L2+Triangolo per fischio PS5 verso ostili. Seconda fonte dichiara registrazione PS5 propria; non equivale a test nostro.",
+      "conflict": "GTABase suggerisce input anche senza prompt; HowToVideoGame avverte che assenza/grigio indica indisponibilità. Workaround escluso. Tag tramite binocolo rimane a fonte singola per ora.",
+      "missing": [
+        "conferma dopo patch e versione",
+        "stato trofei non verificato",
+        "gate finali e eventuali schermate operative autorizzate"
+      ],
+      "draft": "fischio-ps5.md",
+      "intended_action": "new_article",
+      "cover_ready": true,
+      "media_note": "Copertina originale pronta e documentata nel manifesto; nessuno screenshot di gameplay riutilizzato.",
+      "draft_sha256": "83afb663dcdc3a58b649548ce4813c80c1b08344611003c1900be6f041164d0e",
+      "reopen_when": "Nuova prova pertinente alla build dopo30/11, riscontro indipendente della stessa affermazione o rettifica della fonte; i cambi di titolo/data sono solo segnali."
+    },
+    {
+      "reviewed_on": "2026-12-01",
+      "status": "HOLD",
+      "gameplay_tested_by_us": false,
+      "patch_verified": false,
+      "media_ready": false,
+      "auto_publish": false,
+      "lead_id": "e63dfdb8f41ff917f430f973",
+      "topic": "potenziamenti permanenti",
+      "source_urls": [
+        "https://www.gtabase.com/gta-6/articles/all-permanent-stat-boost-missions-in-gta-6",
+        "https://www.videogameschronicle.com/guide/gta-6-mushroom-trip-secret-mission/"
+      ],
+      "authors": [
+        "Simone · 2026-11-27",
+        "Jordan Middler · 2026-11-30 18:25"
+      ],
+      "reviewed_originals": true,
+      "finding": "Concordano Mushroom Trip: container arancione a sud-est Lago Tallaloko, a nord Millport; Stamina permanente e tatuaggio solo al personaggio che avvia. Lettura VGC permette bozza con percorso essenziale. Non convalida tutte le altre missioni del riepilogo GTABase.",
+      "missing": [
+        "versione/patch e conferma dopo30/11",
+        "trofei/salvataggi non verificati",
+        "gate finali e eventuali schermate operative autorizzate"
+      ],
+      "draft": "mushroom-trip.md",
+      "intended_action": "new_article",
+      "cover_ready": true,
+      "media_note": "Copertina originale pronta e documentata nel manifesto; nessuno screenshot di gameplay riutilizzato.",
+      "draft_sha256": "5bcd39403a12b470c09db8997837625d298f2c81ff8c815cd21c0eeb260c9bf4",
+      "reopen_when": "Nuova prova pertinente alla build dopo30/11, riscontro indipendente della stessa affermazione o rettifica della fonte; i cambi di titolo/data sono solo segnali."
+    },
+    {
+      "reviewed_on": "2026-12-01",
+      "status": "HOLD",
+      "gameplay_tested_by_us": false,
+      "patch_verified": false,
+      "media_ready": false,
+      "auto_publish": false,
+      "lead_id": "6030e2485d3d8a164c9e3be1",
+      "topic": "veicoli bonus",
+      "source_urls": [
+        "https://www.gtabase.com/gta-6/articles/can-you-get-rid-of-bonus-vehicles-in-gta-6"
+      ],
+      "authors": [
+        "Alan Sahbegovic · 2026-12-01"
+      ],
+      "reviewed_originals": true,
+      "finding": "Fonte sostiene impossibilità vendita/rimozione permanente dei bonus e garage associati; descrive eccezione narrativa Enduro/Kayak. Eccezione non riprodotta nella bozza per spoiler e assenza riscontro.",
+      "date_discrepancy": "Feed30/11, pagina01/12.",
+      "missing": [
+        "riscontro indipendente sulla stessa affermazione",
+        "versione specifica dopo patch",
+        "gate finali e eventuali schermate operative autorizzate"
+      ],
+      "draft": "veicoli-bonus-faq.md",
+      "intended_action": "update_existing",
+      "target_search": "Articolo Ultimate Edition/guide garage esistenti, preservare canonical della pagina selezionata da CODEX02.",
+      "cover_ready": true,
+      "media_note": "Copertina originale pronta e documentata nel manifesto; nessuno screenshot di gameplay riutilizzato.",
+      "draft_sha256": "d085853bc6cb1ef826777ef5397b070d4b58f01e0d79e531abe0c95b8988d918",
+      "reopen_when": "Nuova prova pertinente alla build dopo30/11, riscontro indipendente della stessa affermazione o rettifica della fonte; i cambi di titolo/data sono solo segnali."
+    },
+    {
+      "reviewed_on": "2026-12-01",
+      "status": "HOLD",
+      "gameplay_tested_by_us": false,
+      "patch_verified": false,
+      "media_ready": false,
+      "auto_publish": false,
+      "lead_id": "e05e3e3bbaa74af7f552c9fa",
+      "topic": "attività fuori storia",
+      "source_urls": [
+        "https://www.gtabase.com/gta-6/articles/best-things-to-do-in-gta-6-outside-main-story"
+      ],
+      "authors": [
+        "Taimoor Zia · 2026-11-30"
+      ],
+      "reviewed_originals": true,
+      "finding": "Indice generico di gare, personalizzazione, palestra, golf, pesca, missioni secondarie. Non ricopiata selezione/struttura. Guide, veicoli, poligoni e collezionabili già coperti nel catalogo locale.",
+      "missing": [
+        "nuovo valore e riscontro specifico",
+        "versione specifica",
+        "media specifici"
+      ],
+      "draft": null,
+      "intended_action": "no_duplicate",
+      "next": "Riattivare solo per nuova scoperta concreta o dati performance che indichino domanda non coperta.",
+      "cover_ready": false,
+      "reopen_when": "Nuova prova pertinente alla build dopo30/11, riscontro indipendente della stessa affermazione o rettifica della fonte; i cambi di titolo/data sono solo segnali."
+    }
+  ]
+}

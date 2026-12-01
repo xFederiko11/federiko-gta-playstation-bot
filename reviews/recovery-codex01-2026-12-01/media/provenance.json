@@ -1,0 +1,274 @@
+{
+  "items": [
+    {
+      "id": "ps5-remote-play-smartphone",
+      "path": "media/ps5-remote-play-smartphone.jpg",
+      "format": "JPEG",
+      "dimensions": [
+        1200,
+        630
+      ],
+      "sha256": "514b67646939b652662211e54f43e5963a791aac4ef32a1eb8033410a0dfef61",
+      "kind": "original_illustration",
+      "credit": "Schema tipografico originale · GTA VI Italia / BOT X",
+      "alt": "Schema originale per la guida Remote Play PS5: configura, collega e controlla la connessione allo smartphone.",
+      "description": "Console → rete → smartphone. Schema editoriale senza immagini di gameplay.",
+      "created_on": "2026-12-01",
+      "reviewed_on": "2026-12-01",
+      "author": "BOT X · CODEX 01 per GTA VI Italia",
+      "rights_basis": "Composizione originale creata per il progetto su incarico dell'utente; solo testo, forme geometriche e caratteri DejaVu Sans. Nessun logo, screenshot, mappa, fotogramma, texture o altro asset esterno.",
+      "source": "create_covers.py",
+      "allowed_channels": [
+        "site",
+        "x"
+      ],
+      "channel_scope": "Uso editoriale della singola copertina per questo articolo e relativo post X; la conformità del media non promuove automaticamente il contenuto o un allegato Buffer.",
+      "font": {
+        "name": "DejaVu Sans",
+        "source": "https://dejavu-fonts.github.io/",
+        "license_file": "media/font-license.txt",
+        "license": "Bitstream Vera / DejaVu changes public domain",
+        "font_bytes_distributed": false
+      },
+      "verification": {
+        "script_bounds_checked": true,
+        "jpeg_dimensions_checked": true,
+        "exif_absent": true,
+        "gameplay_evidence": false,
+        "step_screenshot": false,
+        "visual_review": {
+          "result": "passed",
+          "method": "Contact sheet opened and inspected: headings, labels and footer readable; no clipping observed. Six full-size JPEG outputs also passed script text-bounds assertions.",
+          "reviewer": "BOT X · CODEX 01 media",
+          "reviewed_on": "2026-12-01",
+          "contact_sheet_sha256": "b2a692e5bda7aba0c1deca5fb09fd0e9a884b2422d44e7f5a0b722479d869cab"
+        }
+      }
+    },
+    {
+      "id": "xbox-cloud-remote-play",
+      "path": "media/xbox-cloud-remote-play.jpg",
+      "format": "JPEG",
+      "dimensions": [
+        1200,
+        630
+      ],
+      "sha256": "e6d1f0d3c6dbe15c40910cb6d15a8502140ff62108004a4fd864f0738f64f35e",
+      "kind": "original_illustration",
+      "credit": "Schema tipografico originale · GTA VI Italia / BOT X",
+      "alt": "Schema originale sui due percorsi Xbox: streaming dal cloud o dalla propria console verso un dispositivo.",
+      "description": "Cloud Gaming e Remote Play. Schema editoriale senza immagini di gameplay.",
+      "created_on": "2026-12-01",
+      "reviewed_on": "2026-12-01",
+      "author": "BOT X · CODEX 01 per GTA VI Italia",
+      "rights_basis": "Composizione originale creata per il progetto su incarico dell'utente; solo testo, forme geometriche e caratteri DejaVu Sans. Nessun logo, screenshot, mappa, fotogramma, texture o altro asset esterno.",
+      "source": "create_covers.py",
+      "allowed_channels": [
+        "site",
+        "x"
+      ],
+      "channel_scope": "Uso editoriale della singola copertina per questo articolo e relativo post X; la conformità del media non promuove automaticamente il contenuto o un allegato Buffer.",
+      "font": {
+        "name": "DejaVu Sans",
+        "source": "https://dejavu-fonts.github.io/",
+        "license_file": "media/font-license.txt",
+        "license": "Bitstream Vera / DejaVu changes public domain",
+        "font_bytes_distributed": false
+      },
+      "verification": {
+        "script_bounds_checked": true,
+        "jpeg_dimensions_checked": true,
+        "exif_absent": true,
+        "gameplay_evidence": false,
+        "step_screenshot": false,
+        "visual_review": {
+          "result": "passed",
+          "method": "Contact sheet opened and inspected: headings, labels and footer readable; no clipping observed. Six full-size JPEG outputs also passed script text-bounds assertions.",
+          "reviewer": "BOT X · CODEX 01 media",
+          "reviewed_on": "2026-12-01",
+          "contact_sheet_sha256": "b2a692e5bda7aba0c1deca5fb09fd0e9a884b2422d44e7f5a0b722479d869cab"
+        }
+      }
+    },
+    {
+      "id": "maschere",
+      "path": "media/maschere.jpg",
+      "format": "JPEG",
+      "dimensions": [
+        1200,
+        630
+      ],
+      "sha256": "fe899f570d921b766ed9fd2e519c0cb0242772e2077b8020b8d31c02fc08b04a",
+      "kind": "original_illustration",
+      "credit": "Schema tipografico originale · GTA VI Italia / BOT X",
+      "alt": "Schema editoriale originale per la guida alle maschere: negozio, acquisto e selezione; non è una schermata di gioco.",
+      "description": "Guida alle fonti: acquisto e selezione. Schema editoriale senza immagini di gameplay.",
+      "created_on": "2026-12-01",
+      "reviewed_on": "2026-12-01",
+      "author": "BOT X · CODEX 01 per GTA VI Italia",
+      "rights_basis": "Composizione originale creata per il progetto su incarico dell'utente; solo testo, forme geometriche e caratteri DejaVu Sans. Nessun logo, screenshot, mappa, fotogramma, texture o altro asset esterno.",
+      "source": "create_covers.py",
+      "allowed_channels": [
+        "site",
+        "x"
+      ],
+      "channel_scope": "Uso editoriale della singola copertina per questo articolo e relativo post X; la conformità del media non promuove automaticamente il contenuto o un allegato Buffer.",
+      "font": {
+        "name": "DejaVu Sans",
+        "source": "https://dejavu-fonts.github.io/",
+        "license_file": "media/font-license.txt",
+        "license": "Bitstream Vera / DejaVu changes public domain",
+        "font_bytes_distributed": false
+      },
+      "verification": {
+        "script_bounds_checked": true,
+        "jpeg_dimensions_checked": true,
+        "exif_absent": true,
+        "gameplay_evidence": false,
+        "step_screenshot": false,
+        "visual_review": {
+          "result": "passed",
+          "method": "Contact sheet opened and inspected: headings, labels and footer readable; no clipping observed. Six full-size JPEG outputs also passed script text-bounds assertions.",
+          "reviewer": "BOT X · CODEX 01 media",
+          "reviewed_on": "2026-12-01",
+          "contact_sheet_sha256": "b2a692e5bda7aba0c1deca5fb09fd0e9a884b2422d44e7f5a0b722479d869cab"
+        }
+      }
+    },
+    {
+      "id": "fischio-tag",
+      "path": "media/fischio-tag.jpg",
+      "format": "JPEG",
+      "dimensions": [
+        1200,
+        630
+      ],
+      "sha256": "609146c3b62a277549fc50cad29693ad1877e918b56947d1a2db2ade2f66583e",
+      "kind": "original_illustration",
+      "credit": "Schema tipografico originale · GTA VI Italia / BOT X",
+      "alt": "Schema tipografico originale su fischio e bersagli PS5: comandi, contesto e limiti; nessuna immagine di gameplay.",
+      "description": "Comandi PS5 documentati. Schema editoriale senza immagini di gameplay.",
+      "created_on": "2026-12-01",
+      "reviewed_on": "2026-12-01",
+      "author": "BOT X · CODEX 01 per GTA VI Italia",
+      "rights_basis": "Composizione originale creata per il progetto su incarico dell'utente; solo testo, forme geometriche e caratteri DejaVu Sans. Nessun logo, screenshot, mappa, fotogramma, texture o altro asset esterno.",
+      "source": "create_covers.py",
+      "allowed_channels": [
+        "site",
+        "x"
+      ],
+      "channel_scope": "Uso editoriale della singola copertina per questo articolo e relativo post X; la conformità del media non promuove automaticamente il contenuto o un allegato Buffer.",
+      "font": {
+        "name": "DejaVu Sans",
+        "source": "https://dejavu-fonts.github.io/",
+        "license_file": "media/font-license.txt",
+        "license": "Bitstream Vera / DejaVu changes public domain",
+        "font_bytes_distributed": false
+      },
+      "verification": {
+        "script_bounds_checked": true,
+        "jpeg_dimensions_checked": true,
+        "exif_absent": true,
+        "gameplay_evidence": false,
+        "step_screenshot": false,
+        "visual_review": {
+          "result": "passed",
+          "method": "Contact sheet opened and inspected: headings, labels and footer readable; no clipping observed. Six full-size JPEG outputs also passed script text-bounds assertions.",
+          "reviewer": "BOT X · CODEX 01 media",
+          "reviewed_on": "2026-12-01",
+          "contact_sheet_sha256": "b2a692e5bda7aba0c1deca5fb09fd0e9a884b2422d44e7f5a0b722479d869cab"
+        }
+      }
+    },
+    {
+      "id": "mushroom-trip",
+      "path": "media/mushroom-trip.jpg",
+      "format": "JPEG",
+      "dimensions": [
+        1200,
+        630
+      ],
+      "sha256": "2d85476e47b15e7dfc980338d82cb900f995ad1ef866d34dd8d610b54e8c383a",
+      "kind": "original_illustration",
+      "credit": "Schema tipografico originale · GTA VI Italia / BOT X",
+      "alt": "Schema originale per Mushroom Trip con tre etichette: attività, personaggio e ricompensa; non rappresenta una posizione di gioco.",
+      "description": "Bonus e personaggio attivo. Schema editoriale senza immagini di gameplay.",
+      "created_on": "2026-12-01",
+      "reviewed_on": "2026-12-01",
+      "author": "BOT X · CODEX 01 per GTA VI Italia",
+      "rights_basis": "Composizione originale creata per il progetto su incarico dell'utente; solo testo, forme geometriche e caratteri DejaVu Sans. Nessun logo, screenshot, mappa, fotogramma, texture o altro asset esterno.",
+      "source": "create_covers.py",
+      "allowed_channels": [
+        "site",
+        "x"
+      ],
+      "channel_scope": "Uso editoriale della singola copertina per questo articolo e relativo post X; la conformità del media non promuove automaticamente il contenuto o un allegato Buffer.",
+      "font": {
+        "name": "DejaVu Sans",
+        "source": "https://dejavu-fonts.github.io/",
+        "license_file": "media/font-license.txt",
+        "license": "Bitstream Vera / DejaVu changes public domain",
+        "font_bytes_distributed": false
+      },
+      "verification": {
+        "script_bounds_checked": true,
+        "jpeg_dimensions_checked": true,
+        "exif_absent": true,
+        "gameplay_evidence": false,
+        "step_screenshot": false,
+        "visual_review": {
+          "result": "passed",
+          "method": "Contact sheet opened and inspected: headings, labels and footer readable; no clipping observed. Six full-size JPEG outputs also passed script text-bounds assertions.",
+          "reviewer": "BOT X · CODEX 01 media",
+          "reviewed_on": "2026-12-01",
+          "contact_sheet_sha256": "b2a692e5bda7aba0c1deca5fb09fd0e9a884b2422d44e7f5a0b722479d869cab"
+        }
+      }
+    },
+    {
+      "id": "veicoli-bonus",
+      "path": "media/veicoli-bonus.jpg",
+      "format": "JPEG",
+      "dimensions": [
+        1200,
+        630
+      ],
+      "sha256": "4e69886c94487d9c98191a9b94bbc12058547636e14c5548bff5016b68bcda4d",
+      "kind": "original_illustration",
+      "credit": "Schema tipografico originale · GTA VI Italia / BOT X",
+      "alt": "Schema editoriale originale sui veicoli bonus: edizione, disponibilità e limiti; non è una prova della loro gestione in gioco.",
+      "description": "Cosa verificare prima. Schema editoriale senza immagini di gameplay.",
+      "created_on": "2026-12-01",
+      "reviewed_on": "2026-12-01",
+      "author": "BOT X · CODEX 01 per GTA VI Italia",
+      "rights_basis": "Composizione originale creata per il progetto su incarico dell'utente; solo testo, forme geometriche e caratteri DejaVu Sans. Nessun logo, screenshot, mappa, fotogramma, texture o altro asset esterno.",
+      "source": "create_covers.py",
+      "allowed_channels": [
+        "site",
+        "x"
+      ],
+      "channel_scope": "Uso editoriale della singola copertina per questo articolo e relativo post X; la conformità del media non promuove automaticamente il contenuto o un allegato Buffer.",
+      "font": {
+        "name": "DejaVu Sans",
+        "source": "https://dejavu-fonts.github.io/",
+        "license_file": "media/font-license.txt",
+        "license": "Bitstream Vera / DejaVu changes public domain",
+        "font_bytes_distributed": false
+      },
+      "verification": {
+        "script_bounds_checked": true,
+        "jpeg_dimensions_checked": true,
+        "exif_absent": true,
+        "gameplay_evidence": false,
+        "step_screenshot": false,
+        "visual_review": {
+          "result": "passed",
+          "method": "Contact sheet opened and inspected: headings, labels and footer readable; no clipping observed. Six full-size JPEG outputs also passed script text-bounds assertions.",
+          "reviewer": "BOT X · CODEX 01 media",
+          "reviewed_on": "2026-12-01",
+          "contact_sheet_sha256": "b2a692e5bda7aba0c1deca5fb09fd0e9a884b2422d44e7f5a0b722479d869cab"
+        }
+      }
+    }
+  ]
+}
