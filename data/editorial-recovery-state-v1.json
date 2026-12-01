@@ -4186,6 +4186,9 @@
       "next": "Leggere originale; cercare riscontro indipendente, confrontare pagina esistente e diritti media.",
       "proof": "https://github.com/xFederiko11/federiko-gta-playstation-bot/issues/312",
       "published_utc": "2026-12-01T18:39:26Z",
+      "lead_aliases": [
+        "009cc7753b29e601902b7b06"
+      ],
       "dossier": {
         "gameplay_publishable": false,
         "auto_publish": false,
@@ -4196,10 +4199,7 @@
           "specific_media_reuse"
         ],
         "status": "evidence_incomplete"
-      },
-      "lead_aliases": [
-        "009cc7753b29e601902b7b06"
-      ]
+      }
     },
     {
       "id": "84db9841ca4876e8e3a1cfed",
