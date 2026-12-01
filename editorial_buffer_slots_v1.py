@@ -1,0 +1,215 @@
+"""Schedule exact reviewed owned articles on natural cycles; never retry a mutation.
+
+Only an observed Buffer scheduled receipt confirms a slot. No shareNow fallback.
+"""
+from datetime import date,datetime,time,timedelta,timezone
+from zoneinfo import ZoneInfo
+from pathlib import Path
+import hashlib,json,os,re,subprocess
+import requests
+from bs4 import BeautifulSoup
+from buffer_publisher import BufferClient,BufferAPIError,CREATE_MUTATION,ORGANIZATIONS_QUERY
+from editorial_seo_v135 import x_weight
+from social_media_gate_v2 import BASE,cover_for
+
+ROME=ZoneInfo('Europe/Rome')
+JOURNAL='editorial-buffer-slots-v1.json'
+LEDGER=Path('.state')/JOURNAL
+REVIEWS=Path('daily-article-social-review-v1.json')
+SOURCES='https://raw.githubusercontent.com/xFederiko11/gta-6/main/data/daily_editorial_releases.json'
+GAP=timedelta(minutes=120)
+WINDOW=timedelta(hours=24)
+QUERY='''query Slots($org:OrganizationId!,$channel:ChannelId!) {
+ posts(first:50,after:__CURSOR__,input:{organizationId:$org,filter:{status:[sent,scheduled,sending],channelIds:[$channel]}}) {
+ edges {node {id status channelId text dueAt sentAt externalLink metadata {... on TwitterPostMetadata {thread {text}}}}}
+ pageInfo {hasNextPage endCursor}
+ }}'''
+
+def aware(value):
+ d=datetime.fromisoformat(str(value).replace('Z','+00:00'))
+ if d.tzinfo is None:raise ValueError('Timezone required')
+ return d.astimezone(timezone.utc)
+
+def digest(row):
+ return hashlib.sha256(json.dumps(row,sort_keys=True,ensure_ascii=False).encode()).hexdigest()
+
+def upcoming(now):
+ local=aware(now.isoformat()).astimezone(ROME)
+ return [d for h in (12,20) if timedelta(minutes=20)<=
+         (d:=datetime.combine(local.date(),time(h),ROME))-local<=timedelta(minutes=90)]
+
+def cadence(due,events,*,units=1,evergreen=False):
+ """Both neighbours and every overlapping rolling window include future claims."""
+ due=aware(due.isoformat())
+ rows=[r for r in events if r.get('status')!='rejected']
+ if any(abs(r['at']-due)<GAP for r in rows):return False,'global_120_minute_gap'
+ if evergreen:
+  for r in rows:
+   if not r.get('evergreen'):continue
+   if r.get('status') not in {'sent','scheduled'}:return False,'evergreen_uncertain'
+   if abs(r['at']-due)<timedelta(hours=20):return False,'evergreen_twenty_hour_gap'
+ candidate={'at':due,'units':units,'kind':'ordinary'}
+ for end in [due]+[r['at'] for r in rows if due<r['at']<=due+WINDOW]:
+  window=[r for r in rows+[candidate] if end-WINDOW<=r['at']<=end and r.get('kind')!='official_breaking']
+  if len(window)>6 or sum(r.get('units',1) for r in window)>12:return False,'global_future_rolling_budget'
+ return True,'ready'
+
+def fetch(url,maximum=1_500_000):
+ with requests.get(url,timeout=(3,8),stream=True,allow_redirects=False) as r:
+  if r.status_code!=200 or r.url!=url:raise ValueError('Public URL unavailable')
+  data=bytearray()
+  for chunk in r.iter_content(16384):
+   data.extend(chunk)
+   if len(data)>maximum:raise ValueError('Public response too large')
+  return bytes(data)
+
+def approved(review,row,now,fetcher=fetch):
+ """Exact reviewed facts, source passages, public fingerprint, canonical and media."""
+ raw={k:v for k,v in row.items() if k not in {'published','release_slot'}}
+ if (row['id']!=review['id'] or digest(raw)!=review['article_sha256']
+     or not date.fromisoformat(review['reviewed_on'])<=now.astimezone(ROME).date()<=date.fromisoformat(review['valid_through'])
+     or row['cover']['kind']!='original_illustration' or review['channels']!=['site','x']
+     or row['cover']['sha256']!=review['cover_sha256']):return None
+ url=BASE+'articoli/'+row['id']+'/'
+ media=cover_for(url);text=review['copy']+'\n\n'+url+'\n#GTAVI'
+ if x_weight(text)>235:return None
+ page=BeautifulSoup(fetcher(url).decode(),'html.parser')
+ if ([x.get('href') for x in page.select('link[rel="canonical"]')]!=[url]
+     or [x.get('content') for x in page.select('meta[property="og:image"]')]!=[media]
+     or len(page.select('[data-daily-editorial="'+digest(row)+'"]'))!=1):return None
+ if fetcher(BASE+'sitemap.xml').decode().count('<loc>'+url+'</loc>')!=1:return None
+ if hashlib.sha256(fetcher(media)).hexdigest()!=review['cover_sha256']:return None
+ for source in row['sources']:
+  if not source['url'].startswith('https://www.playstation.com/it-it/support/'):return None
+  soup=BeautifulSoup(fetcher(source['url'],3_000_000).decode(),'html.parser')
+  for el in soup(['script','style']):el.decompose()
+  norm=lambda s:' '.join(re.findall(r'\w+',s.casefold()))
+  if norm(source['evidence']) not in norm(soup.get_text(' ',strip=True)):return None
+ return {'url':url,'title':row['title'],'text':text,'media_url':media,
+         'cover_sha256':review['cover_sha256'],'evergreen':True,'units':1,'kind':'ordinary'}
+
+def remote_events(client):
+ """Complete bounded read, not the dashboard's 15-post sample; refuse truncation."""
+ orgs=client._graphql(ORGANIZATIONS_QUERY,{}).get('account',{}).get('organizations')
+ if not isinstance(orgs,list) or len(orgs)!=1:raise ValueError('Ambiguous organization')
+ events=[];after=None;seen=set()
+ for _ in range(4):
+  data=client._graphql(QUERY.replace('__CURSOR__',json.dumps(after)),{'org':orgs[0]['id'],'channel':client.channel_id})['posts']
+  for edge in data['edges']:
+   r=edge['node']
+   if r['id'] in seen or r['channelId']!=client.channel_id:raise ValueError('Invalid queue identity')
+   seen.add(r['id'])
+   if r['status'] not in {'sent','scheduled'}:raise ValueError('Uncertain Buffer delivery')
+   at=aware(r['sentAt'] if r['status']=='sent' else r['dueAt'])
+   thread=(r.get('metadata') or {}).get('thread') or []
+   events.append({'at':at,'status':r['status'],'key':r['id'],'units':max(1,len(thread)),
+                  'text':' '.join([r.get('text') or '']+[t.get('text') or '' for t in thread]), 'kind':'ordinary','buffer_id':r['id'],'evergreen':True})
+  info=data['pageInfo']
+  if info['hasNextPage'] is False:return events
+  cursor=info.get('endCursor')
+  if not isinstance(cursor,str) or not cursor or cursor==after:raise ValueError('Incomplete Buffer pagination')
+  after=cursor
+ raise ValueError('Buffer queue read truncated: hold, never assume empty')
+
+def persist(state,message):
+ LEDGER.parent.mkdir(exist_ok=True)
+ LEDGER.write_text(json.dumps(state,ensure_ascii=False,indent=2)+'\n')
+ subprocess.run(['git','add','-f',str(LEDGER)],check=True)
+ if subprocess.run(['git','diff','--cached','--quiet']).returncode:
+  subprocess.run(['git','-c','user.name=github-actions[bot]','-c','user.email=41898282+github-actions[bot]@users.noreply.github.com','commit','-m',message],check=True)
+  # A conflicting main stops BEFORE mutation; no rebasing a reservation over another.
+  subprocess.run(['git','push','origin','HEAD:main'],check=True)
+
+def schedule(client,item,due):
+ value={'text':item['text'],'channelId':client.channel_id,'schedulingType':'automatic',
+        'mode':'customScheduled','dueAt':aware(due.isoformat()).isoformat().replace('+00:00','Z'),
+        'assets':[{'image':{'url':client._media_url(item['media_url'])}}]}
+ result=client._graphql(CREATE_MUTATION.replace('channelId externalLink','channelId externalLink dueAt'),{'input':value},mutation=True).get('createPost')
+ if not isinstance(result,dict) or not result.get('post'):
+  raise BufferAPIError('Scheduled result missing',outcome_unknown=not bool(isinstance(result,dict) and result.get('message')))
+ delivery=client._delivery(result['post'])
+ try:confirmed=delivery.status=='scheduled' and aware(result['post'].get('dueAt'))==aware(due.isoformat())
+ except (ValueError,TypeError):confirmed=False
+ if not confirmed:
+  raise BufferAPIError('Unconfirmed Buffer schedule',outcome_unknown=True,post_id=delivery.post_id)
+ return delivery
+
+def previously_scheduled_urls():
+ if not LEDGER.exists():return set()
+ rows=json.loads(LEDGER.read_text())['entries']
+ if not isinstance(rows,dict):raise ValueError('Invalid slot journal')
+ return {e['url'] for e in rows.values()}
+
+def verify(client):
+ destination=client.verify_destination()
+ if destination.get('isQueuePaused') is not False:raise ValueError('Buffer queue paused or unverified')
+
+def run():
+ if os.getenv('GITHUB_EVENT_NAME')!='schedule' or not os.getenv('GITHUB_RUN_ID'):
+  raise RuntimeError('Natural scheduled Actions cycles only')
+ now=datetime.now(timezone.utc)
+ state=json.loads(LEDGER.read_text()) if LEDGER.exists() else {'schema':'editorial-buffer-slots-v1','entries':{}}
+ if state.get('schema')!='editorial-buffer-slots-v1' or not isinstance(state.get('entries'),dict):raise ValueError('Invalid slot journal')
+ client=None
+ # Read receipts by ID only; unknown/failed creates are never resubmitted.
+ for entry in state['entries'].values():
+  if entry['status']!='scheduled' or aware(entry['due_at'])>now:continue
+  if entry.get('checked_utc') and now-aware(entry['checked_utc'])<timedelta(hours=2):continue
+  client=client or BufferClient(expected_username='xFederiko11');verify(client)
+  result=client.delivery_status(entry['buffer_id']);entry['checked_utc']=now.isoformat()
+  entry['buffer_status']=result.status
+  if result.status=='sent':
+   entry['status']='sent';entry['completed_utc']=now.isoformat()
+   from buffer_queue_health_v1 import verified_account_post_link
+   entry['permalink']=verified_account_post_link(result.external_url)
+   entry['public_x_independently_checked']=False
+  elif result.status!='scheduled':entry['status']='uncertain'
+  persist(state,'Record scheduled Buffer receipt without retry')
+ slots=upcoming(now)
+ if not slots:print('BASE_SLOT_HOLD outside 20–90 minute preparation window');return
+ due=slots[0];slot=due.isoformat()
+ if any(e.get('due_at')==slot for e in state['entries'].values()):print('BASE_SLOT_HOLD already claimed');return
+ from editorial_director_v142 import read_reservations,evergreen_allowed
+ events=read_reservations()
+ if not cadence(due,events,evergreen=True)[0] or not evergreen_allowed(now)[0]:
+  print('BASE_SLOT_HOLD global cadence or unresolved evergreen');return
+ reviews=json.loads(REVIEWS.read_text())['items'];rows=json.loads(fetch(SOURCES,300000))
+ if not isinstance(rows,list):raise ValueError('Invalid site release registry')
+ # Permanent content dedupe across ALL states, including rejected and uncertain.
+ recorded=[]
+ for name,field in [(JOURNAL,'entries'),('editorial-autopilot-v137.json','entries'),('special-campaign-v139.json','entries'),('launch-watch-v134.json','posts'),('trophies-v142.json','entries'),('monitor-publication-v142.json','entries')]:
+  p=Path('.state')/name
+  if p.exists():recorded.extend(json.loads(p.read_text())[field].values())
+ for review in reviews:
+  if review['id'] in state['entries']:continue
+  row=next((r for r in rows if r.get('id')==review['id']),None)
+  if not row:continue
+  item=approved(review,row,now)
+  if not item or any(e.get('url')==item['url'] or e.get('text')==item['text'] or e.get('cover_sha256')==item['cover_sha256'] for e in recorded):continue
+  client=client or BufferClient(expected_username='xFederiko11');verify(client)
+  remote=remote_events(client)
+  # Match observed Buffer IDs to persistent claims; unknown remote topics count as evergreen.
+  known_ids={e.get('buffer_id') for e in events if e.get('buffer_id')}
+  combined=events+[e for e in remote if e['buffer_id'] not in known_ids]
+  if not cadence(due,combined,evergreen=True)[0] or any(item['url'] in e['text'] for e in remote):
+   print('BASE_SLOT_HOLD live Buffer cadence or content duplicate');return
+  if due-datetime.now(timezone.utc)<timedelta(minutes=20):print('BASE_SLOT_HOLD late preparation');return
+  entry={**item,'status':'attempted','reserved_utc':now.isoformat(),'attempted_utc':now.isoformat(),
+         'due_at':slot,'run_id':os.environ['GITHUB_RUN_ID'],'public_x_independently_checked':False}
+  state['entries'][review['id']]=entry
+  persist(state,'Reserve exact editorial Buffer slot BEFORE mutation')
+  try:
+   result=schedule(client,item,due)
+  except BufferAPIError as err:
+   entry['status']='uncertain' if err.outcome_unknown else 'rejected';entry['buffer_id']=err.post_id
+  except Exception:
+   # Durable attempted record remains; NEVER create again after an unexpected outcome.
+   entry['status']='uncertain';persist(state,'Record uncertain Buffer schedule without retry');raise
+  else:
+   entry['status']='scheduled';entry['buffer_id']=result.post_id;entry['buffer_status']=result.status
+   entry['queue_confirmed_utc']=datetime.now(timezone.utc).isoformat()
+   print('BUFFER_SLOT_CONFIRMED',slot,result.post_id)
+  persist(state,'Record Buffer scheduling outcome without retry');return
+ print('BASE_SLOT_HOLD no reviewed article visible online')
+
+if __name__=='__main__':run()

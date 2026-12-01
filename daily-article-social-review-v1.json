@@ -1,0 +1,41 @@
+{
+  "schema": "daily-article-social-review-v1",
+  "items": [
+    {
+      "id": "gta-vi-ps5-lucchetto-ripristino-licenze",
+      "article_sha256": "981931bc9c67a3fdec0230187d28b312682f9b8461560173a238f130841ec0ad",
+      "cover_sha256": "f2da296b775bd01a509cab65f0f5fc091a20f116a4bf0d1e4a02dc70020e1176",
+      "channels": [
+        "site",
+        "x"
+      ],
+      "reviewed_on": "2026-12-01",
+      "valid_through": "2026-12-15",
+      "copy": "GTA VI digitale con lucchetto su PS5? Il ripristino licenze è un controllo della console: non cancella i salvataggi e non rinnova PS Plus. Procedura e limiti nella guida.",
+      "rights": "Schema tipografico originale per questo articolo e il relativo post X: testo e geometrie propri, font DejaVu Sans. Nessun logo, screenshot, gameplay o asset di terzi.",
+      "media_source": "https://github.com/xFederiko11/gta-6/blob/main/editorial/media/gta-vi-ps5-lucchetto-ripristino-licenze.jpg",
+      "renderer": "https://github.com/xFederiko11/gta-6/blob/main/editorial/render_support_cards_v1.py",
+      "classification": "Ufficiale",
+      "platform": "PS5",
+      "game_patch": "non applicabile: controlli della console"
+    },
+    {
+      "id": "gta-vi-ps5-aggiornamenti-modalita-riposo",
+      "article_sha256": "ab8f8a3f41539f8eb4153135f80e8265c6d2160a3ea2fc148344319341a0be1b",
+      "cover_sha256": "dbfe32b6984fc704e26b7162059ba2edc6b4809a14a2d2a5296b5e13f14ca496",
+      "channels": [
+        "site",
+        "x"
+      ],
+      "reviewed_on": "2026-12-01",
+      "valid_through": "2026-12-15",
+      "copy": "Aggiornamenti GTA VI su PS5: scaricare e installare durante il riposo sono due scelte diverse. Ecco le impostazioni della console da controllare.",
+      "rights": "Schema tipografico originale per questo articolo e il relativo post X: testo e geometrie propri, font DejaVu Sans. Nessun logo, screenshot, gameplay o asset di terzi.",
+      "media_source": "https://github.com/xFederiko11/gta-6/blob/main/editorial/media/gta-vi-ps5-aggiornamenti-modalita-riposo.jpg",
+      "renderer": "https://github.com/xFederiko11/gta-6/blob/main/editorial/render_support_cards_v1.py",
+      "classification": "Ufficiale",
+      "platform": "PS5",
+      "game_patch": "non applicabile: controlli della console"
+    }
+  ]
+}
