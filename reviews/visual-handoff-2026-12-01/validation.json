@@ -1,0 +1,16 @@
+{
+  "checked_utc": "2026-12-01T23:54:36.196158+00:00",
+  "handoff_json_and_scope_checks": "passed",
+  "photo_rights_existing_unit_tests": {
+    "command": "PYTHONPATH=/workspace/editorial-python-deps python -m unittest test_photo_rights_v1 -q",
+    "tests_passed": 5,
+    "network_calls": "mocked/no media fetch"
+  },
+  "photo_rights_review_records": 0,
+  "media_files_downloaded": 0,
+  "embed_playback_verified": false,
+  "probe_attempts": 2,
+  "probe_retries": 0,
+  "new_workflows": 0,
+  "gate_or_allowlist_changes": 0
+}

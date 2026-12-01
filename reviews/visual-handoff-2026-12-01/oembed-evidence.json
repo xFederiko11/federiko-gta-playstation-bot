@@ -1,0 +1,25 @@
+{
+  "scope": "Provider metadata only; no video, thumbnail or frame downloaded; no playback, age/region or gameplay claim tested",
+  "records": [
+    {
+      "video_id": "VQRLujxTm3c",
+      "request_url": "https://www.youtube.com/oembed?url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3DVQRLujxTm3c&format=json",
+      "checked_utc": "2026-12-01T23:48:53.716715+00:00",
+      "playback_verified": false,
+      "asset_downloaded": false,
+      "asset_sha256": null,
+      "status": "unconfirmed",
+      "error": "URLError: <urlopen error Tunnel connection failed: 403 Forbidden>"
+    },
+    {
+      "video_id": "tJbzMqJGH4k",
+      "request_url": "https://www.youtube.com/oembed?url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3DtJbzMqJGH4k&format=json",
+      "checked_utc": "2026-12-01T23:48:53.736706+00:00",
+      "playback_verified": false,
+      "asset_downloaded": false,
+      "asset_sha256": null,
+      "status": "unconfirmed",
+      "error": "URLError: <urlopen error Tunnel connection failed: 403 Forbidden>"
+    }
+  ]
+}
