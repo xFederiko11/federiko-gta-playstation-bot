@@ -26,6 +26,23 @@ class Consumer(unittest.TestCase):
   reviews=[{'id':'one','cover_sha256':'owned'}]
   self.assertFalse(ready({'rev':{'id':'one','cover_sha256':'owned','state':'READY'}},reviews))
   self.assertTrue(ready({'rev':{'id':'one','cover_sha256':'owned','state':'PUBLISHED_SITE'}},reviews))
+ def test_fast_consumer_processes_each_distinct_ready_article_and_never_resends(self):
+  import json,os
+  from pathlib import Path
+  from tempfile import TemporaryDirectory
+  from unittest.mock import Mock
+  import editorial_buffer_slots_v1 as s
+  now=datetime.now(timezone.utc)
+  with TemporaryDirectory() as d,patch.object(s,'LEDGER',Path(d)/'state.json'),patch.object(s,'REVIEWS',Path(d)/'reviews.json'):
+   s.REVIEWS.write_text(json.dumps({'items':[{'id':'one'},{'id':'two'}]}))
+   client=Mock();client.verify_destination.return_value={'isQueuePaused':False}
+   def approved(review,row,stamp):
+    ident=review['id'];return {'url':s.BASE+'articoli/'+ident+'/','text':'Distinct '+ident,'cover_sha256':ident,'media_url':'https://example.com/'+ident+'.jpg'}
+   def save(state,*a):s.LEDGER.write_text(json.dumps(state))
+   with patch.dict(os.environ,{'GITHUB_EVENT_NAME':'workflow_run','GITHUB_RUN_ID':'fixture'}),patch.object(s,'fetch',return_value=b'[{"id":"one","kind":"news"},{"id":"two","kind":"news"}]'),patch.object(s,'approved',side_effect=approved),patch.object(s,'BufferClient',return_value=client),patch.object(s,'remote_events',return_value=[]),patch('editorial_director_v142.read_reservations',return_value=[]),patch.object(s,'first_opportunity',return_value=(now+timedelta(days=1),'ready')),patch.object(s,'persist',side_effect=save),patch.object(s,'schedule',side_effect=[Mock(post_id='first',status='scheduled'),Mock(post_id='second',status='scheduled')]) as mutation:
+    s.run(fast=True);s.run(fast=True)
+    self.assertEqual(mutation.call_count,2)
+    self.assertEqual(set(json.loads(s.LEDGER.read_text())['entries']),{'one','two'})
  def test_update_never_bypasses_photo_rights_or_exact_content_revision(self):
   import hashlib
   from editorial_buffer_slots_v1 import approved_update,BASE,cover_for
