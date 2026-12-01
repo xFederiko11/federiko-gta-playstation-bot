@@ -3134,7 +3134,7 @@
       "reason": "Metadati di fonte: non prova delle affermazioni o licenza media.",
       "next": "Estrarre fatti verificabili; struttura e valore indipendenti; aggiornare pagina se già coperta.",
       "proof": "https://youtube.com/watch?v=cDDx-9lPIu0",
-      "published_utc": "2026-11-30T21:54:02+00:00",
+      "published_utc": "2026-12-01T22:05:08+00:00",
       "dossier": {
         "gameplay_publishable": false,
         "auto_publish": false,
@@ -4285,6 +4285,17 @@
         ],
         "status": "evidence_incomplete"
       }
+    },
+    {
+      "id": "editorial-buffer-slots-v1.json:gta-vi-ps5-remote-play-smartphone",
+      "title": "GTA VI su PS5: come preparare Remote Play su smartphone e tablet",
+      "url": "https://xfederiko11.github.io/gta-6/articoli/gta-vi-ps5-remote-play-smartphone/",
+      "state": "scheduled",
+      "owner": "WORK 03",
+      "reason": "Esito non conclusivo: conservare prenotazione e verificare ricevuta per ID, senza nuova creazione.",
+      "next": "Controllare ricevuta esistente; eventuale aggiornamento editoriale separato sul sito.",
+      "proof": ".state/editorial-buffer-slots-v1.json",
+      "buffer_id": "6b0f3d7b95da0f91f13a5263"
     }
   ],
   "no_automatic_retry": true,
