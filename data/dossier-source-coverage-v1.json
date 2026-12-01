@@ -1,0 +1,114 @@
+{
+  "schema": "botx-source-coverage-v1",
+  "reviews": [
+    {
+      "lead_id": "bc08cfb7c3222d3106e51df3",
+      "topic": "Los Santos Corkers",
+      "scope": "source_coverage_only",
+      "reviewed_on": "2026-12-01",
+      "target_page": "collezionabili/percorsi/",
+      "set_total": 24,
+      "local_source_keys": [
+        "corkers"
+      ],
+      "powerpyx": "https://www.powerpyx.com/gta-6-los-santos-corkers-collectible-card-set-locations/",
+      "pushsquare": "https://www.pushsquare.com/guides/gta-6-los-santos-corkers-collectible-card-locations",
+      "reviewed_originals": true,
+      "fact": "Le due fonti concordano sul numero di carte del set; la checklist locale include soltanto i punti già descritti.",
+      "platform": "PS5 (contesto della guida Push Square)",
+      "patch": "non documentata nelle fonti consultate",
+      "gameplay_method_ready": false,
+      "media": "Nessun nuovo media: copertina e componenti originali della pagina esistente conservati; nessuna licenza X aggiuntiva.",
+      "conflict": "La carta #2 Victor Maravilla è indicata allo Starlet Motel da Push Square e ad Ambrosia da PowerPyx: posizione e mancabilità non risolte.",
+      "powerpyx_total": 24,
+      "pushsquare_total": 24
+    },
+    {
+      "lead_id": "f21e2329e6ef349d7343b921",
+      "topic": "ED Comics Universe",
+      "scope": "source_coverage_only",
+      "reviewed_on": "2026-12-01",
+      "target_page": "collezionabili/percorsi/",
+      "set_total": 36,
+      "local_source_keys": [
+        "ed",
+        "ed_push"
+      ],
+      "powerpyx": "https://www.powerpyx.com/gta-6-ed-comics-universe-collectible-card-set-locations/",
+      "pushsquare": "https://www.pushsquare.com/guides/gta-6-ed-comics-universe-card-locations",
+      "reviewed_originals": true,
+      "fact": "Le due fonti concordano sul numero di carte del set; la checklist locale include soltanto i punti già descritti.",
+      "platform": "PS5 (contesto della guida Push Square)",
+      "patch": "non documentata nelle fonti consultate",
+      "gameplay_method_ready": false,
+      "media": "Nessun nuovo media: copertina e componenti originali della pagina esistente conservati; nessuna licenza X aggiuntiva.",
+      "conflict": "Confronto limitato al totale e alla copertura; non certifica tutti i luoghi o sicurezza trofei.",
+      "powerpyx_total": 36,
+      "pushsquare_total": 36
+    },
+    {
+      "lead_id": "4c6b7e59293e5bc30c868712",
+      "topic": "Los Santos Pounders",
+      "scope": "source_coverage_only",
+      "reviewed_on": "2026-12-01",
+      "target_page": "collezionabili/percorsi/",
+      "set_total": 24,
+      "local_source_keys": [
+        "pound"
+      ],
+      "powerpyx": "https://www.powerpyx.com/gta-6-los-santos-pounders-collectible-card-set-locations/",
+      "pushsquare": "https://www.pushsquare.com/guides/gta-6-los-santos-pounders-card-locations",
+      "reviewed_originals": true,
+      "fact": "Totali divergenti: PowerPyx indica 24 carte, Push Square 18. Non dichiarare confermato il totale del set.",
+      "platform": "PS5 (contesto della guida Push Square)",
+      "patch": "non documentata nelle fonti consultate",
+      "gameplay_method_ready": false,
+      "media": "Nessun nuovo media: copertina e componenti originali della pagina esistente conservati; nessuna licenza X aggiuntiva.",
+      "conflict": "Totali divergenti: PowerPyx indica 24 carte, Push Square 18. Non dichiarare confermato il totale del set.",
+      "powerpyx_total": 24,
+      "pushsquare_total": 18
+    },
+    {
+      "lead_id": "2348aa5fb829c1c121ae3e38",
+      "topic": "Los Santos Panic",
+      "scope": "source_coverage_only",
+      "reviewed_on": "2026-12-01",
+      "target_page": "collezionabili/percorsi/",
+      "set_total": 24,
+      "local_source_keys": [
+        "los"
+      ],
+      "powerpyx": "https://www.powerpyx.com/gta-6-los-santos-panic-collectible-card-set-locations/",
+      "pushsquare": "https://www.pushsquare.com/guides/gta-6-los-santos-panic-card-locations",
+      "reviewed_originals": true,
+      "fact": "Le due fonti concordano sul numero di carte del set; la checklist locale include soltanto i punti già descritti.",
+      "platform": "PS5 (contesto della guida Push Square)",
+      "patch": "non documentata nelle fonti consultate",
+      "gameplay_method_ready": false,
+      "media": "Nessun nuovo media: copertina e componenti originali della pagina esistente conservati; nessuna licenza X aggiuntiva.",
+      "conflict": "Confronto limitato al totale e alla copertura; non certifica tutti i luoghi o sicurezza trofei.",
+      "powerpyx_total": 24,
+      "pushsquare_total": 24
+    },
+    {
+      "lead_id": "2541b02442384be9667ad7c3",
+      "topic": "Vice City Club de Fútbol",
+      "scope": "source_coverage_only",
+      "reviewed_on": "2026-12-01",
+      "target_page": "collezionabili/percorsi/",
+      "set_total": 30,
+      "local_source_keys": [],
+      "powerpyx": "https://www.powerpyx.com/gta-6-vice-city-club-de-futbol-collectible-card-set-locations/",
+      "pushsquare": "https://www.pushsquare.com/guides/gta-6-vice-city-club-de-futbol-card-locations",
+      "reviewed_originals": true,
+      "fact": "Le due fonti concordano sul numero di carte del set; la checklist locale include soltanto i punti già descritti.",
+      "platform": "PS5 (contesto della guida Push Square)",
+      "patch": "non documentata nelle fonti consultate",
+      "gameplay_method_ready": false,
+      "media": "Nessun nuovo media: copertina e componenti originali della pagina esistente conservati; nessuna licenza X aggiuntiva.",
+      "conflict": "Confronto limitato al totale e alla copertura; non certifica tutti i luoghi o sicurezza trofei.",
+      "powerpyx_total": 30,
+      "pushsquare_total": 30
+    }
+  ]
+}
