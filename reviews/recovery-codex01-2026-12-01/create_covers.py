@@ -28,7 +28,7 @@ def font(size, bold=False):
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     license_path = Path("/usr/share/doc/fonts-dejavu-core/copyright")
-    shutil.copyfile(license_path, OUT / "font-license.txt")
+    (OUT / "font-license.txt").write_text("\n".join(line.rstrip() for line in license_path.read_text().splitlines()) + "\n")
     records = []
     previews = []
     for slug, title, subtitle, accent, labels, note, alt in CARDS:
