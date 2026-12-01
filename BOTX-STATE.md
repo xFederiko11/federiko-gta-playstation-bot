@@ -1,3 +1,41 @@
+## 2026-12-02 — CODEX02: PR315 integrata, dashboard e artifact da push verificati
+
+Registrazione UTC: 2026-12-01T23:32:40.048Z (02/12 Europe/Rome). Ripresa dall'ultimo checkpoint letto una volta; fetch tecnico con SHA corrente per preservare tutto lo storico e le note concorrenti. Nessun run/rerun manuale, retry, commento/voto/follow/messaggio Reddit, conferma manuale simulata, nuovo servizio/credenziale o costo.
+
+### Stato e QA del commit corrente
+
+- [PR315](https://github.com/xFederiko11/federiko-gta-playstation-bot/pull/315), head **eca98ba01b5cf8486338b2c54030015d0c641644**, base/main verificato5c938630e23f0f7821ba8fa12be5ad2bc48519b3: mergeable/clean e tre CI correnti success, senza affidarsi ai vecchi head44e0538/194f6f1.
+- [QA Reddit46761434298](https://github.com/xFederiko11/federiko-gta-playstation-bot/actions/runs/46761434298):30 test; [QA editoriale46761434308](https://github.com/xFederiko11/federiko-gta-playstation-bot/actions/runs/46761434308):684 test, uno skip, più15 test consumer con direttore attivo; [QA ricerca46761433292](https://github.com/xFederiko11/federiko-gta-playstation-bot/actions/runs/46761433292):success.
+- Integrata con metodo merge, mantenendo ascendenza e modifiche concorrenti: **d9d83758cec62969eaf29ae1208f7db083c5c0a1**,01/12 circa23:27:47UTC =02/12 00:27:47Europe/Rome. Nessuna risoluzione distruttiva del checkpoint.
+- Confronto esatto prima/dopo dei record owner WORK03 nel registro editoriale: **17 prima,17 dopo,0 modificati**. Il14 delle vecchie note riguarda il precedente sottoinsieme storico; non eliminati i tre record aggiuntivi già presenti. Registro corrente190 elementi e190 ID unici; Issue312 conserva ID5aae8720d369806a244dbd0d, URL risolto, alias009cc7753b29e601902b7b06 e stato In revisione. Nessun titolo o lead promosso a fatto/READY.
+
+### Integrazione reale da push, distinta dallo schedule richiesto
+
+[Run46769997175](https://github.com/xFederiko11/federiko-gta-playstation-bot/actions/runs/46769997175), evento **push**, creato01/12 23:27:49UTC, head d9d8375, job143080701637 success. È l'esecuzione automatica del merge, **NON il primo schedule successivo**. Il push QA editoriale46769997167 è anch'esso success. Nessun dispatch manuale creato.
+
+- [Dashboard68](https://github.com/xFederiko11/federiko-gta-playstation-bot/issues/68): corpo aggiornato dal workflow alle23:27:57UTC, updated_at23:27:58UTC.126 eventi GitHub storici ricevuti,70 esclusi dal titolo, **2 opportunità correnti**, priorità di revisioneP1/P2=1/1,20 shortlink ancora indicati da risolvere nel report. Non sono nuovi eventi Reddit né prove di nuove attivazioni IFTTT.
+- Il log CLI riporta REDDIT_INTAKE_VALID_REVIEW_ONLY10: è il conteggio dell'intake, non10 contributi copiabili. Dashboard e pannello mostrano2 opportunità nella finestra attuale; le date sono ricezione GitHub, non pubblicazione Reddit.
+- [Artifact Control Center15550134619](https://github.com/xFederiko11/federiko-gta-playstation-bot/actions/runs/46769997175/artifacts/15550134619), nome reddit-control-review,1886byte, non scaduto, retention7giorni. ZIP scaricato tramite connettore dopo403 del downloader Cloud diretto e ispezionato localmente senza browser o sessione Reddit. SHA256 verificato **7e741b325b2ae1b9086c899dd1c86f4dcbf427e4f4f792f93e1254e8c391229c**; presenti reddit-control.html e reddit-control.json.
+- Contenuto effettivo artifact: **2 opportunità**, postID1y9zupd e1yab0w2; **0 copy_allowed**,2 pulsanti entrambi disabled; verified=false, auto_publish=false. Nessun testo di contributo abilitato alla copia.
+- Registro main dopo il push:11 community, **11 regole unavailable**,0 post_reviews e0 interazioni manuali attestate. Selezione persistente del giorno UTC2026-12-01 conserva4 ID; due non compaiono più nella finestra corrente, e non liberano artificialmente il budget giornaliero.
+- Le pagine regole non sono state riaperte né dichiarate verificate. Il supporto software per11 community **non prova nuovi trigger IFTTT attivi**: mancano Activity/configurazione account e ricezioni autentiche delle nuove fonti. I vecchi ingressi GTA6/GTAVI/gtaglitches non sostituiscono quelle prove. Nessuna interazione Reddit è stata eseguita.
+
+### Primo ciclo naturale Reddit successivo: ancora da osservare
+
+La query incrementale dei soli run schedule creati dopo il merge non ha restituito un nuovo Reddit schedule al controllo. Non usare il run push sopra per chiudere questa verifica.
+
+Il cron esistente è rimasto **40 7,12,17 * * *** in UTC: il prossimo slot configurato è **02/12/2026 07:40UTC =08:40Europe/Rome**. È l'orario pianificato del controllo, non una garanzia di avvio/esito; GitHub può ritardare. Nessun nuovo workflow o cron aggiunto, nessuna attivazione IFTTT certificata.
+
+L'integrazione e gli output da push sono provati; il limite giornaliero, la persistenza e l'esclusione dopo attestazione sono coperti da codice/test, ma **non dichiarati dimostrati su cicli scheduled successivi o interazioni reali** prima di quelle prove.
+
+**Unico prossimo controllo utile:** dopo **02/12/2026 ore09:00 Europe/Rome**, osservare soltanto il primo run Reddit con evento schedule successivo al merge d9d8375, e correlare dashboard68 e artifact Control Center a quello stesso run. Se non è disponibile, riportare l'attesa; non creare run, non simulare conferme e non riaprire verifiche già chiuse.
+
+**Prompt esatto da incollare qui, nella sessione CODEX02, dopo02/12/2026 ore09:00 Europe/Rome:**
+
+«BOT X CODEX02, LOW USAGE. Parti dall'ultimo checkpoint. Verifica soltanto il primo ciclo Reddit con evento schedule successivo al merge PR315 d9d8375, con dashboard68 e artifact Control Center dello stesso run. Non ripetere la verifica del push46769997175. Non dichiarare regole verificate o nuovi trigger IFTTT attivi senza prove reali. Nessun run manuale, retry, interazione Reddit o modifica ai rejected. Aggiorna il checkpoint preservando lo storico.»
+
+---
+
 ## CODEX01 — verifica incrementale PR315/309/218 e ciclo Reddit, 1 dicembre2026
 
 Controllo01/12 alle22:30UTC =23:30Europe/Rome. Checkpoint main letto una volta (blob6d03adb), contratto v1 letto; fetch tecnico prima del prepend, aggiornamenti concorrenti preservati. Nessun run/rerun, invio, commento Reddit, voto, follow, messaggio, nuovo accesso o costo.
