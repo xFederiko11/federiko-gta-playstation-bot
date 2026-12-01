@@ -70,6 +70,7 @@ jobs:
           python x_automation_safety_v1.py
           python -m py_compile social_media_gate_v2.py test_social_media_gate_v2.py buffer_failed_diagnostics_v147.py buffer_delivery_receipts_v1.py buffer_status_summary_v151.py portal_links_v148.py launch_cadence_v1.py quality_publish_policy_v1.py test_quality_publish_policy_v1.py growth_conversion_v1.py growth_social_desk_v2.py editorial_double_threads_v1.py editorial_director_v142.py trophy_posts_v142.py build_trophy_site_v142.py editorial_language_it.py editorial_autopilot_v137.py editorial_seo_v135.py online.py video_cards_v12.py quick_tips_v146.py
           env -u GITHUB_STEP_SUMMARY python -m unittest discover -q -b
+          EDITORIAL_DIRECTOR_V142_ENABLED=true python -m unittest -q -b test_editorial_buffer_slots_v1 test_publication_consumer_v1
 
   editorial:
     permissions:

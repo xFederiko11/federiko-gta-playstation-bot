@@ -7,7 +7,7 @@ from publishing_event_wait_v1 import ready
 class Consumer(unittest.TestCase):
  def test_first_opportunity_obeys_both_neighbours_without_base_slot_wait(self):
   now=datetime(2026,12,1,13,tzinfo=timezone.utc)
-  with patch('editorial_director_v142.evergreen_allowed',return_value=(True,'ready')):
+  with patch.dict('os.environ',{'EDITORIAL_DIRECTOR_V142_ENABLED':'true'}),patch('editorial_director_v142.read_reservations',return_value=[]),patch('editorial_director_v142.evergreen_allowed',return_value=(True,'ready')):
    due,why=first_opportunity(now,[])
    self.assertLessEqual(due-now,timedelta(minutes=15))
    due,why=first_opportunity(now,[{'at':now,'status':'sent','units':1}])
