@@ -6,6 +6,10 @@ on:
     branches: [main]
     paths:
       - '.github/workflows/gta6-community-research-v1.yml'
+      - 'dossier_batch_v1.py'
+      - 'test_dossier_batch_v1.py'
+      - 'data/dossier-source-coverage-v1.json'
+      - 'data/dossier-source-access-v1.json'
       - 'editorial_recovery_v1.py'
       - 'test_editorial_recovery_v1.py'
       - 'community_research_v1.py'
@@ -22,6 +26,10 @@ on:
   pull_request:
     branches: [main]
     paths:
+      - 'dossier_batch_v1.py'
+      - 'test_dossier_batch_v1.py'
+      - 'data/dossier-source-coverage-v1.json'
+      - 'data/dossier-source-access-v1.json'
       - 'editorial_recovery_v1.py'
       - 'test_editorial_recovery_v1.py'
       - 'community_research_v1.py'
@@ -68,7 +76,7 @@ jobs:
         run: |
           python -m py_compile community_research_v1.py community_editorial_queue_v1.py guide_evidence_review_v1.py guide_claim_evidence_gate.py
           python community_research_v1.py --mode validate
-          python -m unittest -q test_editorial_recovery_v1 test_gsc_keyword_watch_v1 test_google_keyword_watch_v1 test_community_research_v1 test_community_editorial_queue_v1 test_guide_evidence_review_v1 test_guide_claim_evidence_gate
+          python -m unittest -q test_dossier_batch_v1 test_editorial_recovery_v1 test_gsc_keyword_watch_v1 test_google_keyword_watch_v1 test_community_research_v1 test_community_editorial_queue_v1 test_guide_evidence_review_v1 test_guide_claim_evidence_gate
       - name: Preview public sources (no Buffer, no posts)
         if: github.event_name != 'pull_request'
         run: |
