@@ -22,7 +22,8 @@
       "buffer_id": null,
       "sent_at": null,
       "permalink": null,
-      "delay_reason": "evergreen_twenty_hour_gap"
+      "delay_reason": "evergreen_twenty_hour_gap",
+      "failure": null
     },
     "gta-vi-ps5-aggiornamenti-modalita-riposo": {
       "state": "BLOCKED",
@@ -30,7 +31,8 @@
       "buffer_id": null,
       "sent_at": null,
       "permalink": null,
-      "delay_reason": "evergreen_twenty_hour_gap"
+      "delay_reason": "evergreen_twenty_hour_gap",
+      "failure": null
     }
   },
   "pending": {},

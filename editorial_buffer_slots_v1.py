@@ -63,6 +63,18 @@ def fetch(url,maximum=1_500_000):
    if len(data)>maximum:raise ValueError('Public response too large')
   return bytes(data)
 
+def owned_cover_proof(review,row,fetcher=fetch):
+ """Existing CODEX01 channel-specific review plus exact owned renderer/source JPEG."""
+ ident=row.get('id','')
+ if not re.fullmatch(r'[a-z0-9-]+',ident):return False
+ source='https://github.com/xFederiko11/gta-6/blob/main/editorial/media/'+ident+'.jpg'
+ renderer='https://github.com/xFederiko11/gta-6/blob/main/editorial/render_support_cards_v1.py'
+ if (review.get('channels')!=['site','x'] or not isinstance(review.get('rights'),str)
+     or len(review['rights'].strip())<50 or review.get('media_source')!=source
+     or review.get('renderer')!=renderer):return False
+ original='https://raw.githubusercontent.com/xFederiko11/gta-6/main/editorial/media/'+ident+'.jpg'
+ return hashlib.sha256(fetcher(original,1_600_000)).hexdigest()==review.get('cover_sha256')
+
 def approved(review,row,now,fetcher=fetch):
  """Exact reviewed facts, source passages, public fingerprint, canonical and media."""
  raw={k:v for k,v in row.items() if k not in {'published','release_slot'}}
@@ -70,6 +82,7 @@ def approved(review,row,now,fetcher=fetch):
      or not date.fromisoformat(review['reviewed_on'])<=now.astimezone(ROME).date()<=date.fromisoformat(review['valid_through'])
      or row['cover']['kind'] not in {'original_illustration','approved_gameplay'} or review['channels']!=['site','x']
      or row['cover']['sha256']!=review['cover_sha256']):return None
+ if row['cover']['kind']=='original_illustration' and not owned_cover_proof(review,row,fetcher):return None
  url=BASE+'articoli/'+row['id']+'/'
  media=cover_for(url);text=review['copy']+'\n\n'+url+'\n#GTAVI'
  decorated=('📰 ' if row.get('kind')=='news' else '📖 ')+text
@@ -82,6 +95,7 @@ def approved(review,row,now,fetcher=fetch):
  page=BeautifulSoup(fetcher(url).decode(),'html.parser')
  if ([x.get('href') for x in page.select('link[rel="canonical"]')]!=[url]
      or [x.get('content') for x in page.select('meta[property="og:image"]')]!=[media]
+     or [x.get('content') for x in page.select('meta[name="twitter:image"]')]!=[media]
      or len(page.select('[data-daily-editorial="'+digest(row)+'"]'))!=1):return None
  if fetcher(BASE+'sitemap.xml').decode().count('<loc>'+url+'</loc>')!=1:return None
  if hashlib.sha256(fetcher(media)).hexdigest()!=review['cover_sha256']:return None
@@ -165,7 +179,9 @@ def schedule(client,item,due):
         'assets':[{'image':{'url':client._media_url(item['media_url'])}}]}
  result=client._graphql(CREATE_MUTATION.replace('channelId externalLink','channelId externalLink dueAt'),{'input':value},mutation=True).get('createPost')
  if not isinstance(result,dict) or not result.get('post'):
-  raise BufferAPIError('Scheduled result missing',outcome_unknown=not bool(isinstance(result,dict) and result.get('message')))
+  from buffer_delivery_receipts_v1 import safe_message
+  detail=safe_message(result.get('message')) if isinstance(result,dict) and result.get('message') else 'Scheduled result missing'
+  raise BufferAPIError(detail,outcome_unknown=not bool(isinstance(result,dict) and result.get('message')))
  delivery=client._delivery(result['post'])
  try:confirmed=delivery.status=='scheduled' and aware(result['post'].get('dueAt'))==aware(due.isoformat())
  except (ValueError,TypeError):confirmed=False
@@ -182,6 +198,39 @@ def previously_scheduled_urls():
 def verify(client):
  destination=client.verify_destination()
  if destination.get('isQueuePaused') is not False:raise ValueError('Buffer queue paused or unverified')
+
+def owned_article_message_allowed(message,*,now=None):
+ """Final Buffer barrier for one exact, durable CODEX01-reviewed article attempt.
+
+ Does not authorise generic media, edits to copy, alternate covers or old attempts.
+ """
+ try:
+  if not isinstance(message,dict) or not isinstance(message.get('text'),str):return False
+  assets=message.get('assets')
+  if not isinstance(assets,list) or len(assets)!=1:return False
+  asset=assets[0]
+  if not isinstance(asset,dict) or set(asset)!={'image'} or not isinstance(asset['image'],dict) or set(asset['image'])!={'url'}:return False
+  run=os.getenv('GITHUB_RUN_ID')
+  if not run:return False
+  state=json.loads(LEDGER.read_text())
+  if state.get('schema')!='editorial-buffer-slots-v1':return False
+  mine=[(key,row) for key,row in state['entries'].items() if row.get('run_id')==run and row.get('status')=='attempted']
+  if len(mine)!=1:return False
+  ident,entry=mine[0]
+  if (entry.get('media_mode')!='approved_reviewed_article' or entry.get('text')!=message['text']
+      or entry.get('media_url')!=asset['image']['url']):return False
+  reviews=[r for r in json.loads(REVIEWS.read_text())['items'] if r['id']==ident]
+  if len(reviews)!=1 or digest(reviews[0])!=entry.get('article_review_sha256'):return False
+  review=reviews[0];clock=now or datetime.now(timezone.utc)
+  if aware(entry['due_at']).astimezone(ROME).date()>date.fromisoformat(review['valid_through']):return False
+  if review.get('publication_type')=='substantial_update':item=approved_update(review,clock,fetcher=fetch)
+  else:
+   rows=[r for r in json.loads(fetch(SOURCES,300000)) if r.get('id')==ident]
+   if len(rows)!=1:return False
+   item=approved(review,rows[0],clock,fetcher=fetch)
+  return bool(item and all(item.get(k)==entry.get(k) for k in ('url','title','text','media_url','cover_sha256')))
+ except (requests.RequestException,OSError,ValueError,TypeError,KeyError):return False
+
 
 def public_visible(url,article):
  """Positive owned-post evidence, including X's actual t.co article redirect."""
@@ -299,14 +348,19 @@ def run(fast=False):
     state['pending'][review['id']]={'state':'BLOCKED','reason':'live_buffer_cadence_or_duplicate','checked_utc':now.isoformat()};continue
    print('BASE_SLOT_HOLD live Buffer cadence or content duplicate');return
   if not fast and due-datetime.now(timezone.utc)<timedelta(minutes=20):print('BASE_SLOT_HOLD late preparation');return
-  entry={**item,'site_verified_utc':datetime.now(timezone.utc).isoformat(),'delay_reason':delay_reason if fast else 'base_slot','status':'attempted','reserved_utc':now.isoformat(),'attempted_utc':now.isoformat(),
+  if due.astimezone(ROME).date()>date.fromisoformat(review['valid_through']):
+   state['pending'][review['id']]={'state':'BLOCKED','reason':'review_expires_before_slot','checked_utc':now.isoformat()};continue
+  entry={**item,'media_mode':'approved_reviewed_article','article_review_sha256':digest(review),'site_verified_utc':datetime.now(timezone.utc).isoformat(),'delay_reason':delay_reason if fast else 'base_slot','status':'attempted','reserved_utc':now.isoformat(),'attempted_utc':now.isoformat(),
          'due_at':slot,'run_id':os.environ['GITHUB_RUN_ID'],'public_x_independently_checked':False}
   state['entries'][review['id']]=entry
   persist(state,'Reserve exact editorial Buffer slot BEFORE mutation')
   try:
    result=schedule(client,item,due)
   except BufferAPIError as err:
+   from buffer_delivery_receipts_v1 import safe_message
    entry['status']='uncertain' if err.outcome_unknown else 'rejected';entry['buffer_id']=err.post_id
+   entry['failure']={'reason':safe_message(str(err)),'http_status':err.status,'outcome_unknown':err.outcome_unknown,'stage':'local_policy' if str(err).startswith('Invio bloccato:') else 'buffer_or_receipt'}
+   print('ARTICLE_SCHEDULE_BLOCKED',review['id'],entry['failure']['stage'],entry['failure']['reason'])
   except Exception:
    # Durable attempted record remains; NEVER create again after an unexpected outcome.
    entry['status']='uncertain';persist(state,'Record uncertain Buffer schedule without retry');raise
