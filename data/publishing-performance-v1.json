@@ -1,0 +1,38 @@
+{
+  "schema": "botx-publishing-performance-v1",
+  "day_rome": "2026-12-01",
+  "site_articles_verified_today": 2,
+  "x_sent_receipts_today_observed": 0,
+  "x_publicly_verified_today_observed": 0,
+  "buffer_scheduled_records": 0,
+  "account_total_posts_today": null,
+  "live_buffer_total": null,
+  "site_to_x_seconds_mean": null,
+  "site_to_x_seconds_max": null,
+  "latency_basis": "first observed public verification -> actual Buffer sentAt, not first server availability or queue insertion",
+  "followers": null,
+  "impressions": null,
+  "engagement": null,
+  "clicks": null,
+  "site_sessions": null,
+  "entries": {
+    "gta-vi-ps5-lucchetto-ripristino-licenze": {
+      "state": "BLOCKED",
+      "due_at": "2026-12-02T10:58:00+00:00",
+      "buffer_id": null,
+      "sent_at": null,
+      "permalink": null,
+      "delay_reason": "evergreen_twenty_hour_gap"
+    },
+    "gta-vi-ps5-aggiornamenti-modalita-riposo": {
+      "state": "BLOCKED",
+      "due_at": "2026-12-02T10:58:00+00:00",
+      "buffer_id": null,
+      "sent_at": null,
+      "permalink": null,
+      "delay_reason": "evergreen_twenty_hour_gap"
+    }
+  },
+  "pending": {},
+  "coverage": "New owned-article consumer journal only. Null = unavailable. Counts are not account totals; scheduled records are not a live Buffer inventory."
+}

@@ -4109,6 +4109,50 @@
           "candidate_fingerprint": "9a6a95c80fde48f7668b2da78393b0063673aae04b30cc23c04bd3cf01d8152a"
         }
       }
+    },
+    {
+      "id": "editorial-buffer-slots-v1.json:gta-vi-ps5-lucchetto-ripristino-licenze",
+      "title": "GTA VI digitale su PS5: cosa controllare se compare un lucchetto",
+      "url": "https://xfederiko11.github.io/gta-6/articoli/gta-vi-ps5-lucchetto-ripristino-licenze/",
+      "state": "rejected",
+      "owner": "WORK 03",
+      "reason": "Invio rifiutato: deduplica permanente, non reinviare.",
+      "next": "Controllare ricevuta esistente; eventuale aggiornamento editoriale separato sul sito.",
+      "proof": ".state/editorial-buffer-slots-v1.json",
+      "buffer_id": null
+    },
+    {
+      "id": "editorial-buffer-slots-v1.json:gta-vi-ps5-aggiornamenti-modalita-riposo",
+      "title": "GTA VI su PS5: download e installazione in modalità di riposo",
+      "url": "https://xfederiko11.github.io/gta-6/articoli/gta-vi-ps5-aggiornamenti-modalita-riposo/",
+      "state": "rejected",
+      "owner": "WORK 03",
+      "reason": "Invio rifiutato: deduplica permanente, non reinviare.",
+      "next": "Controllare ricevuta esistente; eventuale aggiornamento editoriale separato sul sito.",
+      "proof": ".state/editorial-buffer-slots-v1.json",
+      "buffer_id": null
+    },
+    {
+      "id": "de0d4f089a11dbef7573fb73",
+      "title": "GTA 6 All Magazines, Books & Comics Locations",
+      "url": "https://powerpyx.com/gta-6-all-magazines-books-comics-locations",
+      "state": "In revisione",
+      "owner": "WORK 02 → WORK 04; media WORK 01",
+      "reason": "Metadati di fonte: non prova delle affermazioni o licenza media.",
+      "next": "Estrarre fatti verificabili; struttura e valore indipendenti; aggiornare pagina se già coperta.",
+      "proof": "https://powerpyx.com/gta-6-all-magazines-books-comics-locations",
+      "published_utc": "2026-12-01T13:00:08+00:00",
+      "dossier": {
+        "gameplay_publishable": false,
+        "auto_publish": false,
+        "missing": [
+          "reviewed_claims",
+          "independent_corroboration",
+          "patch_platform_test",
+          "specific_media_reuse"
+        ],
+        "status": "evidence_incomplete"
+      }
     }
   ],
   "no_automatic_retry": true,
