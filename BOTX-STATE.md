@@ -1,3 +1,12 @@
+## BOT X — nomi dei glitch cliccabili nella pagina patch
+
+- Richiesta utente completata con [PR sito #212](https://github.com/xFederiko11/gta-6/pull/212), merge `3f5ce5ba`. Nella colonna Nome Glitch ogni nome è ora un link alla stessa destinazione del collegamento già associato alla riga. Conservati la colonna Link Articolo, stati e descrizioni. Dove manca una guida dedicata resta la fonte esistente: nessun articolo o destinazione inventati.
+- Sei test patch superati e rendering mirato con quattro nomi cliccabili e URL identici ai link della relativa riga. [QA 46627979717](https://github.com/xFederiko11/gta-6/actions/runs/46627979717) e [deploy automatico 46629304759](https://github.com/xFederiko11/gta-6/actions/runs/46629304759) success.
+- [Pagina pubblica](https://xfederiko11.github.io/gta-6/patch/2026-11-30/) verificata il 01/12 alle11:44 CET: HTTP200, quattro nomi-link corretti, canonical unico, una voce sitemap e copertina invariata. [Prova](data/botx-glitch-name-links.json). La precedente correzione Fully Catered è ancora presente.
+- Nessun run manuale, nuovo invio X, mutazione Buffer, retry, media aggiunto o costo nuovo. Storico conservato.
+
+---
+
 ## BOT X — correzione Fully Catered completata e verificata
 
 - Il successivo «Procedi» dell’utente autorizza la sola correzione nominale proposta: il precedente divieto di merge/pubblicazione è superato esclusivamente per questo intervento. Nessun nuovo invio X autorizzato o effettuato.
