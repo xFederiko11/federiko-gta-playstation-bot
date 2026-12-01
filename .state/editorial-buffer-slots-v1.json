@@ -19,6 +19,24 @@
       "run_id": "46695338274",
       "public_x_independently_checked": false,
       "buffer_id": null
+    },
+    "gta-vi-ps5-aggiornamenti-modalita-riposo": {
+      "url": "https://xfederiko11.github.io/gta-6/articoli/gta-vi-ps5-aggiornamenti-modalita-riposo/",
+      "title": "GTA VI su PS5: download e installazione in modalità di riposo",
+      "text": "📖 Aggiornamenti GTA VI su PS5: scaricare e installare durante il riposo sono due scelte diverse. Ecco le impostazioni della console da controllare.\n\nhttps://xfederiko11.github.io/gta-6/articoli/gta-vi-ps5-aggiornamenti-modalita-riposo/\n#GTAVI",
+      "media_url": "https://xfederiko11.github.io/gta-6/assets/social-cards/3b49213931273025.jpg",
+      "cover_sha256": "dbfe32b6984fc704e26b7162059ba2edc6b4809a14a2d2a5296b5e13f14ca496",
+      "evergreen": true,
+      "units": 1,
+      "kind": "ordinary",
+      "site_verified_utc": "2026-12-01T16:47:22.913760+00:00",
+      "delay_reason": "evergreen_twenty_hour_gap",
+      "status": "attempted",
+      "reserved_utc": "2026-12-01T16:47:12.549896+00:00",
+      "attempted_utc": "2026-12-01T16:47:12.549896+00:00",
+      "due_at": "2026-12-02T10:58:00+00:00",
+      "run_id": "46695338274",
+      "public_x_independently_checked": false
     }
   },
   "pending": {}
