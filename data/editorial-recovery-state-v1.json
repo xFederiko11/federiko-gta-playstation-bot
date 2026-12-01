@@ -4055,7 +4055,23 @@
         "operation": "new_article",
         "handoff": "https://github.com/xFederiko11/federiko-gta-playstation-bot/issues/29#issuecomment-7315086434",
         "classification": "Ufficiale",
-        "gameplay_tested_by_us": false
+        "gameplay_tested_by_us": false,
+        "contract_delivery": {
+          "contract": "CODEX-PUBLISHING-CONTRACT.md",
+          "state": "READY",
+          "reason": "existing_site_queue_and_matching_social_review_prepared",
+          "original_markdown_sha256": "66c7a9e1b74f34c668495576b0223e5b2d98b117c758092209cf8dd7a33814f0",
+          "acknowledgement": "not_observed",
+          "checked_on": "2026-12-01",
+          "article_id": "gta-vi-ps5-remote-play-smartphone",
+          "article_sha256": "70f6382097cb0dd7f53b3c8cb5d3f95d980cd9a881241425c1c6abb5b39b9b76",
+          "cover_sha256": "514b67646939b652662211e54f43e5963a791aac4ef32a1eb8033410a0dfef61",
+          "site_review": "editorial/reviews/production-v1.json",
+          "social_review": "daily-article-social-review-v1.json",
+          "site_pr": "https://github.com/xFederiko11/gta-6/pull/218",
+          "bot_pr": "https://github.com/xFederiko11/federiko-gta-playstation-bot/pull/309",
+          "site_commit": "2d487f8f9e9da9dc5f7ba52a7562e19ec7d0ab91"
+        }
       }
     },
     {
@@ -4076,7 +4092,22 @@
         "operation": "new_article",
         "handoff": "https://github.com/xFederiko11/federiko-gta-playstation-bot/issues/29#issuecomment-7315086434",
         "classification": "Ufficiale",
-        "gameplay_tested_by_us": false
+        "gameplay_tested_by_us": false,
+        "contract_delivery": {
+          "contract": "CODEX-PUBLISHING-CONTRACT.md",
+          "state": "BLOCKED",
+          "reason": "microsoft_source_hosts_not_allowed_by_current_site_and_bot_gates",
+          "owner_to_resolve": "CODEX02",
+          "original_markdown_sha256": "d3cb8b49ae0d73dae281819238885de24c87ccfd1b1881cb942f440b3480cd56",
+          "acknowledgement": "not_observed",
+          "checked_on": "2026-12-01",
+          "site_pr": "https://github.com/xFederiko11/gta-6/pull/218",
+          "bot_pr": "https://github.com/xFederiko11/federiko-gta-playstation-bot/pull/309",
+          "site_commit": "2d487f8f9e9da9dc5f7ba52a7562e19ec7d0ab91",
+          "candidate_path": "editorial/reviews/gta-vi-xbox-cloud-remote-play.blocked.json",
+          "candidate_file_sha256": "9ed1a6b9daae8094e3a310c4d4c966e0db683ac627af6479cc8ec69dc2e7cf14",
+          "candidate_fingerprint": "9a6a95c80fde48f7668b2da78393b0063673aae04b30cc23c04bd3cf01d8152a"
+        }
       }
     }
   ],

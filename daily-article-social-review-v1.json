@@ -36,6 +36,25 @@
       "classification": "Ufficiale",
       "platform": "PS5",
       "game_patch": "non applicabile: controlli della console"
+    },
+    {
+      "id": "gta-vi-ps5-remote-play-smartphone",
+      "article_sha256": "70f6382097cb0dd7f53b3c8cb5d3f95d980cd9a881241425c1c6abb5b39b9b76",
+      "cover_sha256": "514b67646939b652662211e54f43e5963a791aac4ef32a1eb8033410a0dfef61",
+      "channels": [
+        "site",
+        "x"
+      ],
+      "reviewed_on": "2026-12-01",
+      "valid_through": "2026-12-15",
+      "copy": "GTA VI su smartphone con PS Remote Play: prepara la PS5, usa lo stesso account e prova il collegamento vicino alla console. Menu e limiti della rete mobile nella guida.",
+      "rights": "Schema tipografico originale creato per questo articolo e relativo post X: testo e geometrie propri, font DejaVu Sans. Nessun logo, screenshot, gameplay o asset di terzi.",
+      "media_source": "https://github.com/xFederiko11/gta-6/blob/main/editorial/media/gta-vi-ps5-remote-play-smartphone.jpg",
+      "renderer": "https://github.com/xFederiko11/gta-6/blob/main/editorial/media/streaming-cover-renderer-2026-12-01.py",
+      "classification": "Ufficiale",
+      "platform": "PS5 e dispositivi mobili compatibili",
+      "game_patch": "non applicabile: configurazione Sony; nessuna prova di gameplay eseguita",
+      "original_markdown_sha256": "66c7a9e1b74f34c668495576b0223e5b2d98b117c758092209cf8dd7a33814f0"
     }
   ]
 }
