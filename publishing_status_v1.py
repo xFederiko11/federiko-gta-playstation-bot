@@ -5,7 +5,7 @@ from pathlib import Path
 from editorial_buffer_slots_v1 import aware,ROME,LEDGER,fetch,persist
 
 def phase(entry):
- if entry.get('public_x_independently_checked') and entry.get('permalink'):return 'PUBLISHED_X'
+ if entry.get('public_x_independently_checked') and entry.get('permalink') and entry.get('receipt',{}).get('outcome')=='sent_receipt':return 'PUBLISHED_X'
  if entry.get('status')=='sent':return 'SENT_X_UNVERIFIED'
  if entry.get('status')=='scheduled' and entry.get('buffer_id') and entry.get('queue_confirmed_utc'):return 'QUEUED_X'
  return 'BLOCKED'

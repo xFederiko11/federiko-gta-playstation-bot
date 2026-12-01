@@ -19,6 +19,8 @@ class Consumer(unittest.TestCase):
   result=report(None,{'entries':{'one':entry}},now)
   self.assertEqual(result['site_to_x_seconds_mean'],480);self.assertIsNone(result['account_total_posts_today'])
   entry.update(public_x_independently_checked=True,permalink='https://x.com/xFederiko11/status/123456789')
+  self.assertEqual(phase(entry),'SENT_X_UNVERIFIED')
+  entry['receipt']={'outcome':'sent_receipt'}
   self.assertEqual(phase(entry),'PUBLISHED_X')
  def test_no_waiter_permission_from_unverified_event(self):
   reviews=[{'id':'one','cover_sha256':'owned'}]

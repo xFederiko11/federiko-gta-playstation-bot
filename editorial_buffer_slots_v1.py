@@ -233,7 +233,7 @@ def run(fast=False):
    entry['status']='sent';entry.setdefault('completed_utc',now.isoformat())
    from buffer_queue_health_v1 import verified_account_post_link
    entry['buffer_external_url']=observed['external_url']
-   entry['public_x_independently_checked']=public_visible(observed['external_url'],entry['url'])
+   entry['public_x_independently_checked']=observed.get('outcome')=='sent_receipt' and public_visible(observed['external_url'],entry['url'])
    entry['permalink']=observed['external_url'] if entry['public_x_independently_checked'] else None
   elif result.status!='scheduled':entry['status']='uncertain'
   persist(state,'Record scheduled Buffer receipt without retry')
@@ -270,7 +270,7 @@ def run(fast=False):
    state['pending'][review['id']]={'state':'BLOCKED','reason':'public_contract_or_review_not_verified','checked_utc':now.isoformat()}
   if not item or any((e.get('url')==item['url'] and review.get('publication_type')!='substantial_update') or e.get('text')==item['text'] or e.get('cover_sha256')==item['cover_sha256'] for e in recorded):continue
   item['evergreen']=row.get('kind','evergreen')=='evergreen'
-  if fast:item['kind']='official_breaking' if row['kind']=='news' and row.get('status')=='Ufficiale' else 'ordinary'
+  if fast:item['kind']='official_breaking' if row.get('kind')=='news' and row.get('status')=='Ufficiale' else 'ordinary'
   client=client or BufferClient(expected_username='xFederiko11');verify(client)
   remote=remote_events(client)
   # Match observed Buffer IDs to persistent claims; unknown remote topics count as evergreen.
@@ -282,6 +282,8 @@ def run(fast=False):
     state['pending'][review['id']]={'state':'BLOCKED','reason':delay_reason,'checked_utc':now.isoformat()};continue
    slot=due.isoformat()
   if not cadence(due,combined,evergreen=item['evergreen'])[0] or any(item['url'] in e['text'] for e in remote):
+   if fast:
+    state['pending'][review['id']]={'state':'BLOCKED','reason':'live_buffer_cadence_or_duplicate','checked_utc':now.isoformat()};continue
    print('BASE_SLOT_HOLD live Buffer cadence or content duplicate');return
   if not fast and due-datetime.now(timezone.utc)<timedelta(minutes=20):print('BASE_SLOT_HOLD late preparation');return
   entry={**item,'site_verified_utc':datetime.now(timezone.utc).isoformat(),'delay_reason':delay_reason if fast else 'base_slot','status':'attempted','reserved_utc':now.isoformat(),'attempted_utc':now.isoformat(),

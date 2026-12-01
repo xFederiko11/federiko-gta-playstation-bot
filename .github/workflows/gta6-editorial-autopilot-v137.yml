@@ -108,7 +108,7 @@ jobs:
       - name: Preview feeds without publication
         if: github.event_name == 'workflow_dispatch' && inputs.action == 'preview'
         run: python editorial_autopilot_v137.py --mode preview
-      - name: Schedule reviewed linked articles at Rome 12 and 20 (natural cycles only)
+      - name: Queue reviewed public articles at the first globally safe opportunity
         if: github.event_name == 'schedule'
         env:
           EDITORIAL_DIRECTOR_V142_ENABLED: 'true'
