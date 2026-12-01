@@ -1,3 +1,15 @@
+## BOT X — correzione Fully Catered completata e verificata
+
+- Il successivo «Procedi» dell’utente autorizza la sola correzione nominale proposta: il precedente divieto di merge/pubblicazione è superato esclusivamente per questo intervento. Nessun nuovo invio X autorizzato o effettuato.
+- [PR sito #211](https://github.com/xFederiko11/gta-6/pull/211), commit main `8ec20b3d`: sostituito soltanto “Catering Truck” con “Fully Catered” in data/patches_v1.json, come nella fonte Rockstar già letta integralmente. Confronto JSON: nessun’altra differenza. Nessuna modifica a versione, data, media o deduplica X.
+- Sei test esistenti patch passati, diff pulito. [QA 46616968649](https://github.com/xFederiko11/gta-6/actions/runs/46616968649) e [deploy automatico 46618395122](https://github.com/xFederiko11/gta-6/actions/runs/46618395122) success. Nessun workflow_dispatch o rerun.
+- [Pagina pubblica](https://xfederiko11.github.io/gta-6/patch/2026-11-30/) verificata il 01/12 alle10:40 CET: HTTP200, Fully Catered presente e vecchio nome assente, canonical unico, una voce sitemap, copertina JPEG invariata SHA-256 `eb4a59292cf6fb583649858408db23d5778c9ec7e9026b51ae1d3715021d69e2`. [Prova persistente](data/botx-fully-catered-correction.json).
+- Usato worktree separato per preservare modifiche locali preesistenti. Nessuna mutazione Buffer, post, retry, risposta automatica o costo nuovo. Nessun altro audit o ciclo già concluso ripetuto; nessuna nuova metrica acquisita.
+
+**Prossimo passo:** nessun reinvio della stessa patch. Riprendere altri lavori soltanto dalla relativa voce del checkpoint; la correzione del nome missione è chiusa.
+
+---
+
 ## BOT X — verifica patch ufficiale, PR #206 e primi cicli: sola lettura e bozza
 
 - Checkpoint letto all’avvio. Il lavoro patch è già molto più avanzato del precedente report parziale: pagina esistente e invii documentati; nessuna duplicazione o nuova pubblicazione effettuata qui. Le sezioni concorrenti e lo storico sono conservati.
