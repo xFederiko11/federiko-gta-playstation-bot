@@ -13,12 +13,17 @@ def public_url(url):
 def inventory(digest,issues,root=Path('.state')):
  prior=json.loads(STORE.read_text()).get('items',[]) if STORE.exists() else []
  rows={r['id']:r for r in prior}
- def add(key,**row):
+ def add(key,*,recheck_on_metadata_change=False,**row):
   previous=rows.get(key,{})
   rows[key]={'id':key,**row}
   # A refreshed headline/date is not a new factual review. Keep the evidence
   # pointer without changing publisher state or promoting the lead.
-  if 'editorial_review' in previous:rows[key]['editorial_review']=previous['editorial_review']
+  if 'editorial_review' in previous:
+   review=previous['editorial_review']
+   if (recheck_on_metadata_change and isinstance(review,dict)
+       and any(previous.get(field)!=row.get(field) for field in ('title','published_utc'))):
+    review={**review,'needs_recheck':True}
+   rows[key]['editorial_review']=review
  for name,field in PUBLISHERS.items():
   p=root/name
   if not p.exists():continue
@@ -41,7 +46,7 @@ def inventory(digest,issues,root=Path('.state')):
  for item in digest.get('candidates',[]):
   if not public_url(item.get('url')):continue
   key=hashlib.sha256(item['url'].encode()).hexdigest()[:24]
-  add(key,title=item['title'],url=item['url'],state='In revisione',owner='WORK 02 → WORK 04; media WORK 01',reason='Metadati di fonte: non prova delle affermazioni o licenza media.',next='Estrarre fatti verificabili; struttura e valore indipendenti; aggiornare pagina se già coperta.',proof=item['url'],published_utc=item.get('published_utc',''))
+  add(key,recheck_on_metadata_change=True,title=item['title'],url=item['url'],state='In revisione',owner='WORK 02 → WORK 04; media WORK 01',reason='Metadati di fonte: non prova delle affermazioni o licenza media.',next='Estrarre fatti verificabili; struttura e valore indipendenti; aggiornare pagina se già coperta.',proof=item['url'],published_utc=item.get('published_utc',''))
  from dossier_batch_v1 import annotate
  return {'schema':SCHEMA,'items':annotate(list(rows.values())),'no_automatic_retry':True,'coverage':'Tutte le pagine Issues fornite e tutti i registri presenti. Un digest è limitato dalla scansione originaria, non rappresenta tutto il web.'}
 def markdown(report):

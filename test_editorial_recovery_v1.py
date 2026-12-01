@@ -38,9 +38,24 @@ class Recovery(unittest.TestCase):
    self.assertEqual(len(result['items']),1)
    row=result['items'][0]
    self.assertEqual(row['id'],first['items'][0]['id'])
-   self.assertEqual(row['editorial_review'],evidence)
+   self.assertEqual(row['editorial_review'],{**evidence,'needs_recheck':True})
    self.assertEqual(row['title'],refreshed['title'])
    self.assertEqual(row['published_utc'],refreshed['published_utc'])
    self.assertEqual(row['state'],'In revisione')
    self.assertFalse(row['dossier']['auto_publish'])
    self.assertFalse(row['dossier']['gameplay_publishable'])
+ def test_unchanged_feed_metadata_does_not_request_new_review(self):
+  with TemporaryDirectory() as d:
+   store=Path(d)/'store.json';root=Path(d)/'state';root.mkdir()
+   candidate={'title':'Titolo invariato','url':'https://www.gtabase.com/gta-6/articles/unchanged','published_utc':'2026-12-01T10:00:00Z'}
+   with patch.object(module,'STORE',store):
+    first=inventory({'candidates':[candidate]},[],root)
+    evidence={'path':'reviews/unchanged.md','sha256':'b'*64,'status':'HOLD','missing':['patch']}
+    first['items'][0]['editorial_review']=evidence
+    store.write_text(json.dumps(first))
+    result=inventory({'candidates':[candidate]},[],root)
+   row=result['items'][0]
+   self.assertEqual(row['editorial_review'],evidence)
+   self.assertNotIn('needs_recheck',row['editorial_review'])
+   self.assertEqual(row['state'],'In revisione')
+   self.assertFalse(row['dossier']['auto_publish'])
