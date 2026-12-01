@@ -92,7 +92,7 @@ jobs:
           python -m unittest -q test_editorial_schedule_v1 test_map_growth_sync_v1 test_organic_growth_v1 test_growth_funnel_v1 test_x_community_review_v1 test_x_automation_safety_v1 test_editorial_director_v142 test_editorial_autopilot_v137 test_growth_metrics_v142 test_growth_conversion_v1
           python x_automation_safety_v1.py
       - name: Load verified X radar Issue #48 (read-only, zero X API cost)
-        if: github.event_name != 'pull_request'
+        if: github.event_name == 'schedule'
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
@@ -102,20 +102,20 @@ jobs:
           # Read only the existing Buffer diagnostics Issue; no X API, no new posts.
           gh issue view 72 --json body --jq '.body' > .runtime/buffer-insights-status.md || :
       - name: Build original Italian manual-only content pack
-        if: github.event_name != 'pull_request'
+        if: github.event_name == 'schedule'
         run: |
           python organic_growth_v1.py --output previews/organic-growth-v1.md --radar-report .runtime/verified-social-radar-issue.md
           python editorial_schedule_v1.py --append previews/organic-growth-v1.md
           test -s previews/organic-growth-v1.md
           echo "GTA VI growth ideas generated without X or Buffer API calls" >> "$GITHUB_STEP_SUMMARY"
       - name: Add verified map-launch post ideas and conversion metrics to the same Issue
-        if: github.event_name != 'pull_request'
+        if: github.event_name == 'schedule'
         run: |
           python map_growth_sync_v1.py --output previews/gta6-map-growth-v1.md --insert-into previews/organic-growth-v1.md --buffer-status .runtime/buffer-insights-status.md
           test -s previews/gta6-map-growth-v1.md
           echo 'GTA VI Maps: fixed verified first-party JSON, no X paid API calls and no Buffer mutations' >> "$GITHUB_STEP_SUMMARY"
       - name: Save reviewed drafts as artifact
-        if: github.event_name != 'pull_request'
+        if: github.event_name == 'schedule'
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: gta6-organic-x-drafts
@@ -124,7 +124,7 @@ jobs:
             previews/gta6-map-growth-v1.md
           retention-days: 14
       - name: Maintain one persistent organic-growth GitHub Issue
-        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        if: github.event_name == 'schedule' && github.ref == 'refs/heads/main'
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
