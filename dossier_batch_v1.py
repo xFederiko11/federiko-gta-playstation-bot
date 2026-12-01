@@ -11,6 +11,7 @@ def annotate(rows):
  if CLAIMS.exists():
   from guide_claim_evidence_gate import review
   claims=json.loads(CLAIMS.read_text())['claims']
+  if len({c['id'] for c in claims})!=len(claims):raise ValueError('Duplicate method claim across batches')
   for start in range(0,len(claims),30):
    chunk=claims[start:start+30]
    decisions=review({'schema':'gta6-claim-dossiers-v1','claims':chunk})['decisions']
