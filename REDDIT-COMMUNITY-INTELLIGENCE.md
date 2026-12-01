@@ -26,3 +26,9 @@ Il ricevitore esteso non dimostra l'attivazione di nuovi trigger IFTTT. La ricez
 Le regole vanno lette e attestate prima delle conversazioni. In assenza di un testo verificabile, il flusso resta ricerca editoriale e i pulsanti restano bloccati. Ulteriori community richiedono nome esplicito, prova di pertinenza e verifica di accesso/regole; nessuna scansione indiscriminata.
 
 Il cache conserva anche20 riscontri storici aggiuntivi prodotti dalla CLI preesistente durante la prova di integrazione. La CLI ora esclude gli eventi oltre7giorni dai lookup, riusa tutte le destinazioni già verificate prima del budget di20nuove richieste e conserva lo storico senza ripetizioni.
+
+## Ripresa di verifica
+
+PR309 e218 integrate;315 retargettata su main. Ultimo schedule Reddit disponibile46727052784 del01/12 19:30:18UTC usa vecchio codice d4b887c,25test e18segnalazioni; dashboard68 ha scansione19:30:32, non un ciclo dell’estensione. Nessuna regola o nuovo trigger confermato senza nuova evidenza.
+
+Risolta la doppia identità dell’Issue312 generata in parallelo dalla forma ift.tt e dal permalink: ID main conservato, secondoID come lead_aliases,190record unici. Il recupero mantiene ID, URL risolto e origine anche al ritorno di metadati con shortlink e al successivo ingresso dello stesso permalink dal feed.37test pertinenti passati; nessun gate editoriale o stato publisher promosso.
