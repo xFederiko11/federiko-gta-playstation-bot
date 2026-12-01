@@ -68,10 +68,16 @@ def approved(review,row,now,fetcher=fetch):
  raw={k:v for k,v in row.items() if k not in {'published','release_slot'}}
  if (row['id']!=review['id'] or digest(raw)!=review['article_sha256']
      or not date.fromisoformat(review['reviewed_on'])<=now.astimezone(ROME).date()<=date.fromisoformat(review['valid_through'])
-     or row['cover']['kind']!='original_illustration' or review['channels']!=['site','x']
+     or row['cover']['kind'] not in {'original_illustration','approved_gameplay'} or review['channels']!=['site','x']
      or row['cover']['sha256']!=review['cover_sha256']):return None
  url=BASE+'articoli/'+row['id']+'/'
  media=cover_for(url);text=review['copy']+'\n\n'+url+'\n#GTAVI'
+ decorated=('📰 ' if row.get('kind')=='news' else '📖 ')+text
+ if x_weight(decorated)<=235:text=decorated
+ if len(re.findall(r'https://[^\s]+',text))!=1:return None
+ if row['cover']['kind']=='approved_gameplay':
+  from photo_rights_v1 import attachment_allowed
+  if not attachment_allowed(media,url):return None
  if x_weight(text)>235:return None
  page=BeautifulSoup(fetcher(url).decode(),'html.parser')
  if ([x.get('href') for x in page.select('link[rel="canonical"]')]!=[url]
@@ -80,13 +86,46 @@ def approved(review,row,now,fetcher=fetch):
  if fetcher(BASE+'sitemap.xml').decode().count('<loc>'+url+'</loc>')!=1:return None
  if hashlib.sha256(fetcher(media)).hexdigest()!=review['cover_sha256']:return None
  for source in row['sources']:
-  if not source['url'].startswith('https://www.playstation.com/it-it/support/'):return None
+  from urllib.parse import urlsplit
+  if urlsplit(source['url']).hostname not in {'www.playstation.com','www.rockstargames.com','support.rockstargames.com','www.powerpyx.com','www.gtabase.com','www.pcgamer.com','gtaseries.com','www.ign.com','insider-gaming.com'}:return None
   soup=BeautifulSoup(fetcher(source['url'],3_000_000).decode(),'html.parser')
   for el in soup(['script','style']):el.decompose()
   norm=lambda s:' '.join(re.findall(r'\w+',s.casefold()))
   if norm(source['evidence']) not in norm(soup.get_text(' ',strip=True)):return None
  return {'url':url,'title':row['title'],'text':text,'media_url':media,
          'cover_sha256':review['cover_sha256'],'evergreen':True,'units':1,'kind':'ordinary'}
+
+def approved_update(review,now,fetcher=fetch):
+ """Explicit CODEX01 substantial revision, existing media rights gates unchanged."""
+ from social_media_gate_v2 import canonical_page_path
+ if review.get('publication_type')!='substantial_update':return None
+ url=BASE+review['public_path']
+ if canonical_page_path(url) is None or not review.get('substantial_update'):return None
+ if not date.fromisoformat(review['reviewed_on'])<=now.astimezone(ROME).date()<=date.fromisoformat(review['valid_through']):return None
+ selector=review['content_selector']
+ if not re.fullmatch(r'(?:[.#][a-zA-Z][a-zA-Z0-9_-]*|article|main)',selector):return None
+ soup=BeautifulSoup(fetcher(url).decode(),'html.parser');parts=soup.select(selector)
+ if len(parts)!=1:return None
+ content=' '.join(parts[0].stripped_strings)
+ if hashlib.sha256(content.encode()).hexdigest()!=review['content_sha256']:return None
+ media=cover_for(url)
+ if ([x.get('href') for x in soup.select('link[rel="canonical"]')]!=[url]
+     or [x.get('content') for x in soup.select('meta[property="og:image"]')]!=[media]
+     or [x.get('content') for x in soup.select('meta[name="twitter:image"]')]!=[media]):return None
+ if hashlib.sha256(fetcher(media)).hexdigest()!=review['cover_sha256']:return None
+ # Existing independently reproduced diagram OR existing specific photo grant.
+ entry=review.get('approved_media_entry',{})
+ if entry.get('media_mode')=='approved_original_infographic':
+  from infographic_policy_v1 import verify_entry
+  if not verify_entry(entry,now) or entry.get('url')!=url or entry.get('cover_sha256')!=review['cover_sha256']:return None
+  item=dict(entry)
+ else:
+  from photo_rights_v1 import attachment_allowed
+  if not attachment_allowed(media,url):return None
+  item={'url':url,'title':review['title'],'text':review['copy']+'\n\n'+url+'\n#GTAVI','media_url':media,'cover_sha256':review['cover_sha256']}
+ if x_weight(item['text'])>235 or item.get('thread') or len(re.findall(r'https://[^\s]+',item['text']))!=1:return None
+ item.update(evergreen=False,kind='ordinary',units=1,content_revision=review['content_sha256'])
+ return item
 
 def remote_events(client):
  """Complete bounded read, not the dashboard's 15-post sample; refuse truncation."""
@@ -144,34 +183,68 @@ def verify(client):
  destination=client.verify_destination()
  if destination.get('isQueuePaused') is not False:raise ValueError('Buffer queue paused or unverified')
 
-def run():
- if os.getenv('GITHUB_EVENT_NAME')!='schedule' or not os.getenv('GITHUB_RUN_ID'):
+def public_visible(url,article):
+ if not url:return False
+ try:
+  r=requests.get('https://publish.twitter.com/oembed',params={'url':url,'omit_script':'true'},timeout=(3,7),allow_redirects=False)
+  if r.status_code!=200:return False
+  body=r.json();html=body.get('html','');author=body.get('author_url','').lower().rstrip('/')
+  return author in {'https://twitter.com/xfederiko11','https://x.com/xfederiko11'} and url.rsplit('/',1)[-1] in html and article in html
+ except (requests.RequestException,ValueError,TypeError):return False
+
+def first_opportunity(now,events,*,evergreen=False,kind="ordinary"):
+ from editorial_director_v142 import evergreen_allowed,allowed
+ due=(now+timedelta(minutes=5)).replace(second=0,microsecond=0)+timedelta(minutes=1)
+ reason='ready'
+ for _ in range(576):
+  local=due.astimezone(ROME)
+  if 7<=local.hour<23:
+   okay,why=cadence(due,events,evergreen=evergreen)
+   if okay:okay,why=allowed(due,kind=kind)
+   if okay and evergreen:okay,why=evergreen_allowed(due)
+   if okay:return due,reason
+   reason=why
+   if why in {'evergreen_unresolved_delivery','evergreen_unreadable_ledger','evergreen_uncertain'}:return None,why
+  else:reason='outside_07_23_rome'
+  due+=timedelta(minutes=5)
+ return None,reason
+
+def run(fast=False):
+ if os.getenv('GITHUB_EVENT_NAME') not in ({'schedule','workflow_run','repository_dispatch'} if fast else {'schedule'}) or not os.getenv('GITHUB_RUN_ID'):
   raise RuntimeError('Natural scheduled Actions cycles only')
  now=datetime.now(timezone.utc)
  state=json.loads(LEDGER.read_text()) if LEDGER.exists() else {'schema':'editorial-buffer-slots-v1','entries':{}}
  if state.get('schema')!='editorial-buffer-slots-v1' or not isinstance(state.get('entries'),dict):raise ValueError('Invalid slot journal')
+ state.setdefault('pending',{})
  client=None
  # Read receipts by ID only; unknown/failed creates are never resubmitted.
  for entry in state['entries'].values():
-  if entry['status']!='scheduled' or aware(entry['due_at'])>now:continue
+  if entry['status'] not in {'scheduled','sent'} or aware(entry['due_at'])>now:continue
+  if entry['status']=='sent' and entry.get('public_x_independently_checked'):continue
   if entry.get('checked_utc') and now-aware(entry['checked_utc'])<timedelta(hours=2):continue
   client=client or BufferClient(expected_username='xFederiko11');verify(client)
-  result=client.delivery_status(entry['buffer_id']);entry['checked_utc']=now.isoformat()
+  from buffer_delivery_receipts_v1 import QUERY as RECEIPT_QUERY,receipt
+  post=client._graphql(RECEIPT_QUERY,{'id':entry['buffer_id']})['post']
+  observed=receipt(post,channel_id=client.channel_id,post_id=entry['buffer_id'],require_image=True)
+  result=client._delivery(post);entry['checked_utc']=now.isoformat()
+  entry['receipt']=observed;entry['sent_at']=observed['sent_at']
   entry['buffer_status']=result.status
   if result.status=='sent':
-   entry['status']='sent';entry['completed_utc']=now.isoformat()
+   entry['status']='sent';entry.setdefault('completed_utc',now.isoformat())
    from buffer_queue_health_v1 import verified_account_post_link
-   entry['permalink']=verified_account_post_link(result.external_url)
-   entry['public_x_independently_checked']=False
+   entry['buffer_external_url']=observed['external_url']
+   entry['public_x_independently_checked']=observed.get('outcome')=='sent_receipt' and public_visible(observed['external_url'],entry['url'])
+   entry['permalink']=observed['external_url'] if entry['public_x_independently_checked'] else None
   elif result.status!='scheduled':entry['status']='uncertain'
   persist(state,'Record scheduled Buffer receipt without retry')
- slots=upcoming(now)
- if not slots:print('BASE_SLOT_HOLD outside 20–90 minute preparation window');return
- due=slots[0];slot=due.isoformat()
- if any(e.get('due_at')==slot for e in state['entries'].values()):print('BASE_SLOT_HOLD already claimed');return
+ if not fast:
+  slots=upcoming(now)
+  if not slots:print('BASE_SLOT_HOLD outside 20–90 minute preparation window');return
+  due=slots[0];slot=due.isoformat()
+  if any(e.get('due_at')==slot for e in state['entries'].values()):print('BASE_SLOT_HOLD already claimed');return
  from editorial_director_v142 import read_reservations,evergreen_allowed
  events=read_reservations()
- if not cadence(due,events,evergreen=True)[0] or not evergreen_allowed(now)[0]:
+ if not fast and (not cadence(due,events,evergreen=True)[0] or not evergreen_allowed(now)[0]):
   print('BASE_SLOT_HOLD global cadence or unresolved evergreen');return
  reviews=json.loads(REVIEWS.read_text())['items'];rows=json.loads(fetch(SOURCES,300000))
  if not isinstance(rows,list):raise ValueError('Invalid site release registry')
@@ -180,21 +253,40 @@ def run():
  for name,field in [(JOURNAL,'entries'),('editorial-autopilot-v137.json','entries'),('special-campaign-v139.json','entries'),('launch-watch-v134.json','posts'),('trophies-v142.json','entries'),('monitor-publication-v142.json','entries')]:
   p=Path('.state')/name
   if p.exists():recorded.extend(json.loads(p.read_text())[field].values())
+ rows_by_id={r.get('id'):r for r in rows}
+ reviews.sort(key=lambda r:rows_by_id.get(r['id'],{}).get('kind')!='news')
  for review in reviews:
   if review['id'] in state['entries']:continue
   row=next((r for r in rows if r.get('id')==review['id']),None)
-  if not row:continue
-  item=approved(review,row,now)
-  if not item or any(e.get('url')==item['url'] or e.get('text')==item['text'] or e.get('cover_sha256')==item['cover_sha256'] for e in recorded):continue
+  if not row and review.get('publication_type')=='substantial_update':row={'id':review['id'],'kind':'update'}
+  if not row:
+   if fast:state['pending'][review['id']]={'state':'READY','reason':'awaiting_site_publication','checked_utc':now.isoformat()}
+   continue
+  try:item=approved_update(review,now) if row.get('kind')=='update' else approved(review,row,now)
+  except (requests.RequestException,OSError,ValueError,KeyError) as error:
+   if not fast:raise
+   state['pending'][review['id']]={'state':'BLOCKED','reason':'public_or_source_check:'+type(error).__name__,'checked_utc':now.isoformat()};continue
+  if fast and not item:
+   state['pending'][review['id']]={'state':'BLOCKED','reason':'public_contract_or_review_not_verified','checked_utc':now.isoformat()}
+  if not item or any((e.get('url')==item['url'] and review.get('publication_type')!='substantial_update') or e.get('text')==item['text'] or e.get('cover_sha256')==item['cover_sha256'] for e in recorded):continue
+  item['evergreen']=row.get('kind','evergreen')=='evergreen'
+  if fast:item['kind']='official_breaking' if row.get('kind')=='news' and row.get('status')=='Ufficiale' else 'ordinary'
   client=client or BufferClient(expected_username='xFederiko11');verify(client)
   remote=remote_events(client)
   # Match observed Buffer IDs to persistent claims; unknown remote topics count as evergreen.
   known_ids={e.get('buffer_id') for e in events if e.get('buffer_id')}
   combined=events+[e for e in remote if e['buffer_id'] not in known_ids]
-  if not cadence(due,combined,evergreen=True)[0] or any(item['url'] in e['text'] for e in remote):
+  if fast:
+   due,delay_reason=first_opportunity(datetime.now(timezone.utc),combined,evergreen=item['evergreen'],kind=item['kind'])
+   if due is None:
+    state['pending'][review['id']]={'state':'BLOCKED','reason':delay_reason,'checked_utc':now.isoformat()};continue
+   slot=due.isoformat()
+  if not cadence(due,combined,evergreen=item['evergreen'])[0] or any(item['url'] in e['text'] for e in remote):
+   if fast:
+    state['pending'][review['id']]={'state':'BLOCKED','reason':'live_buffer_cadence_or_duplicate','checked_utc':now.isoformat()};continue
    print('BASE_SLOT_HOLD live Buffer cadence or content duplicate');return
-  if due-datetime.now(timezone.utc)<timedelta(minutes=20):print('BASE_SLOT_HOLD late preparation');return
-  entry={**item,'status':'attempted','reserved_utc':now.isoformat(),'attempted_utc':now.isoformat(),
+  if not fast and due-datetime.now(timezone.utc)<timedelta(minutes=20):print('BASE_SLOT_HOLD late preparation');return
+  entry={**item,'site_verified_utc':datetime.now(timezone.utc).isoformat(),'delay_reason':delay_reason if fast else 'base_slot','status':'attempted','reserved_utc':now.isoformat(),'attempted_utc':now.isoformat(),
          'due_at':slot,'run_id':os.environ['GITHUB_RUN_ID'],'public_x_independently_checked':False}
   state['entries'][review['id']]=entry
   persist(state,'Reserve exact editorial Buffer slot BEFORE mutation')
@@ -209,7 +301,13 @@ def run():
    entry['status']='scheduled';entry['buffer_id']=result.post_id;entry['buffer_status']=result.status
    entry['queue_confirmed_utc']=datetime.now(timezone.utc).isoformat()
    print('BUFFER_SLOT_CONFIRMED',slot,result.post_id)
-  persist(state,'Record Buffer scheduling outcome without retry');return
- print('BASE_SLOT_HOLD no reviewed article visible online')
+  state['pending'].pop(review['id'],None)
+  persist(state,'Record Buffer scheduling outcome without retry')
+  if not fast:return
+  events=read_reservations()
+ if fast and state['pending']:persist(state,'Record pending publication prerequisites without Buffer retry')
+ print('PUBLICATION_CONSUMER_CHECK_COMPLETE' if fast else 'BASE_SLOT_HOLD no reviewed article visible online')
 
-if __name__=='__main__':run()
+if __name__=='__main__':
+ import sys
+ run(fast='--fast' in sys.argv)
