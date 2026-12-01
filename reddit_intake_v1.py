@@ -472,7 +472,14 @@ def main():
         target=expand_ift_link(link)
         cache[link]={'url':link,'target':target,'checked_utc':datetime.now(timezone.utc).isoformat(),'status':'resolved' if target else 'unresolved_no_approved_location'}
         return target
-    rows=expand_cached_links(rows,cache,resolve)
+    def recent(row):
+        try:
+            date=datetime.fromisoformat(str(row.get('createdAt','')).replace('Z','+00:00'))
+            return date.tzinfo is not None and timedelta(0)<=datetime.now(timezone.utc)-date<=MAX_AGE
+        except (ValueError,TypeError):return False
+    active=[r for r in rows if isinstance(r,dict) and recent(r)]
+    historical=[r for r in rows if not isinstance(r,dict) or not recent(r)]
+    rows=expand_cached_links(active,cache,resolve)+historical
     audit['records']=list(cache.values());audit_path.write_text(json.dumps(audit,indent=2)+'\n')
     Path('.runtime/reddit-expanded.json').write_text(json.dumps(rows,ensure_ascii=False)+'\n')
     now=datetime.now(timezone.utc)
