@@ -126,7 +126,7 @@ jobs:
           if-no-files-found: ignore
           retention-days: 14
       - name: Save research digest as review artifact
-        if: github.event_name != 'pull_request'
+        if: always() && github.event_name != 'pull_request'
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: gta6-community-research

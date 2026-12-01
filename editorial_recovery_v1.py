@@ -66,6 +66,9 @@ def persist(report):
 
 def main():
  p=argparse.ArgumentParser();p.add_argument('--digest',required=True);p.add_argument('--issues',required=True);p.add_argument('--json',required=True);p.add_argument('--append',required=True);p.add_argument('--persist',action='store_true');a=p.parse_args()
+ if not STORE.exists():
+  initial=Path('data/editorial-recovery-2026-12-01.json')
+  if initial.exists():STORE.write_text(initial.read_text())
  pages=json.loads(Path(a.issues).read_text());issues=[r for page in pages for r in page]
  report=inventory(json.loads(Path(a.digest).read_text()),issues)
  Path(a.json).write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n')
