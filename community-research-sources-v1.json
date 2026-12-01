@@ -229,6 +229,17 @@
       ],
       "language": "en",
       "collection_note": "Use only GTA VI threads, exclude GTA V and GTA Online. User share link https://www.reddit.com/r/gtaglitches/s/JNgZMvVGmu could not be resolved. Independently found GTA 6 Working Glitches Thread (2026-11-24): https://www.reddit.com/r/gtaglitches/comments/1y4gvl1/gta_6_working_glitches_thread/ ; community-curated, not Rockstar verification. Reddit RSS retired; no scraping, no paid API or automated interactions. Review patch, platform, date, independent confirmation and trophy/save risks before any article. Do not copy screenshots or video frames."
+    },
+    {
+      "name": "Xbox Wire",
+      "url": "https://news.xbox.com/en-us/",
+      "tier": "official",
+      "topics": [
+        "GTA VI",
+        "Xbox updates"
+      ],
+      "collection": "manual_review",
+      "collection_note": "RSS /en-us/feed/ returned HTTP403 on 2026-12-01; no bypass. Xbox coverage unavailable automatically until a permitted working original feed is verified. Does not change publishing allowlists."
     }
   ],
   "verification": {
