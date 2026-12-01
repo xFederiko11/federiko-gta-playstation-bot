@@ -16,16 +16,17 @@ from html import escape
 
 OWNER="xfederiko11"
 PREFIX="[REDDIT-LEAD]"
-SUBS={"gta6":"r/GTA6","gtavi":"r/GTAVI","italygames":"r/italygames","gtaglitches":"r/gtaglitches"}
+from reddit_community_v1 import NAMES, DEDICATED
+SUBS={s.lower():"r/"+s for s in NAMES}
 MAX_AGE=timedelta(days=7)
 INTAKE_FRESHNESS=timedelta(hours=48)
-MAX_ITEMS=18
+MAX_ITEMS=10
 PHOTO_MAX_ITEMS=8
 LINK=re.compile(r"https://(?:www\.)?reddit\.com/r/[A-Za-z0-9_]+/comments/[A-Za-z0-9]+(?:/[A-Za-z0-9_%-]+)?/?",re.I)
 SCORE=(
   ("soldi",r"\b(?:money|cash|soldi|farming|guadagn|heist|rapin)\w*\b"),
   ("glitch",r"\b(?:glitch(?:es)?|exploit(?:s)?|bugs?|duplicat(?:e|ion|ions?)|duplicazion\w*)\b"),
-  ("auto",r"\b(?:cars?|auto|veicol|vehicle|garage|save car|salvare|randy|rare car)\w*\b"),
+  ("auto",r"\b(?:cars?|auto(?!r)|veicol\w*|vehicles?|garages?|save car|salvare|randy|rare car)\b"),
   ("platino",r"\b(?:trophy|trophies|trofe|platino|platinum|100%|achievement|missable)\w*\b"),
   ("guida",r"\b(?:mission|missioni|location|posizion|map|mappa|how to|guide|guida|ps5|help|aiuto)\w*\b"),
   # Title-only lead: an image/clip is NOT downloaded, visually inspected or licensed.
@@ -191,6 +192,8 @@ def parse_issue(row,now):
         if (not GTA_TITLE.search(candidate) or OTHER_GTA_TITLE.search(candidate)
                 or "glitch" not in topics):
             return None
+    if subreddit.lower() not in DEDICATED and (not GTA_TITLE.search(candidate) or OTHER_GTA_TITLE.search(candidate)):
+        return None
     generic=False
     if not topics:
         if generic_question(candidate) and subreddit.lower() in ("gta6","gtavi"):
@@ -224,6 +227,10 @@ def select(rows,now):
         if value:
             key=value["reddit_url"]
             if key not in unique or value["created_at"]>unique[key]["created_at"]:unique[key]=value
+    from reddit_community_v1 import STATE,load,identity
+    if STATE.exists():
+        done=load()["interactions"]
+        unique={k:v for k,v in unique.items() if identity(k) not in done}
     # Actionability first (glitch and trophy safety), newest first on ties.
     # No prioritization constitutes validation of a title or gameplay claim.
     return sorted(unique.values(),key=lambda e:(
@@ -335,7 +342,8 @@ def freshness_markdown(rows,now):
 
 
 def markdown(rows,now):
-    selected=select(rows,now)
+    from reddit_community_v1 import opportunities,load
+    selected=opportunities(rows,now,load())
     received=sum(1 for item in (rows if isinstance(rows,list) else [])
         if isinstance(item,dict)
         and str((item.get("author") or {}).get("login","")).lower()==OWNER
@@ -407,6 +415,8 @@ def markdown(rows,now):
         # No user-provided Markdown, links or instructions injected as link destinations.
         title=re.sub(r"([\\\x60*_{}\[\]()#+.!>|])",r"\\\1",title)
         lines.extend([f"### {i}. {title}",
+          "- Data ricezione GitHub (non data post): "+item["created_at"],
+          "- [Regole community]("+item["rules_url"]+") · "+("Contributo revisionato nel pannello." if item["copy_allowed"] else "Contributo bloccato: verificare regole e contesto."),
           "- **Priorità editoriale:** "+item["review_label"]+" (solo revisione, NON contenuto verificato).",
           "- **Primo passo:** "+item["review_hint"],
           "- Subreddit: r/"+item["subreddit"]+" · temi: "+", ".join(item["topics"]),
@@ -420,6 +430,7 @@ def markdown(rows,now):
           "Leggi prima le regole del subreddit e invia manualmente solo se appropriato.",
           "- Non affermare che un glitch funziona, che i trofei sono al sicuro o che il "
           "post è confermato sulla base del titolo.",""])
+    lines += ["## Control Center", "", "[Pannello e istruzioni](https://github.com/xFederiko11/federiko-gta-playstation-bot/tree/main/.github/control-room) · [Artifact aggiornato](https://github.com/xFederiko11/federiko-gta-playstation-bot/actions/workflows/gta6-reddit-intake-v1.yml)", ""]
     lines+=["## Attivazione","",
       "Account Reddit e GitHub già collegati in IFTTT secondo lo screenshot del 20 novembre; non ripetere la configurazione. In assenza di segnalazioni controlla l'Activity dell'Applet.",
       "Applet: Reddit (nuovo post pertinente in r/GTA6/r/GTAVI/r/italygames, "
@@ -445,7 +456,18 @@ def main():
     p.add_argument("--output",type=Path,required=True)
     args=p.parse_args()
     rows=json.loads(args.input.read_text(encoding="utf-8"))
-    rows=expand_short_links(rows)
+    audit_path=Path('data/reddit-link-audit-v1.json')
+    audit=json.loads(audit_path.read_text()) if audit_path.exists() else {'records':[]}
+    cache={r['url']:r for r in audit['records']}
+    def resolve(link):
+        previous=cache.get(link)
+        if previous and datetime.now(timezone.utc)-datetime.fromisoformat(previous['checked_utc'])<timedelta(days=1):return previous.get('target')
+        target=expand_ift_link(link)
+        cache[link]={'url':link,'target':target,'checked_utc':datetime.now(timezone.utc).isoformat(),'status':'resolved' if target else 'unresolved_no_approved_location'}
+        return target
+    rows=expand_short_links(rows,resolve=resolve)
+    audit['records']=list(cache.values());audit_path.write_text(json.dumps(audit,indent=2)+'\n')
+    Path('.runtime/reddit-expanded.json').write_text(json.dumps(rows,ensure_ascii=False)+'\n')
     now=datetime.now(timezone.utc)
     output=markdown(rows,now)
     args.output.parent.mkdir(parents=True,exist_ok=True)

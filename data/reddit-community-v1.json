@@ -1,0 +1,157 @@
+{
+  "communities": {
+    "gta6": {
+      "name": "GTA6",
+      "url": "https://www.reddit.com/r/GTA6/about/rules/",
+      "status": "unavailable",
+      "checked_on": "2026-12-01",
+      "evidence": "Public rules page returned login shell without rules; no bypass; manual verification required",
+      "comments_allowed": false,
+      "intake": "configured_receiver_not_proof_of_IFTTT_trigger",
+      "observed_intake": {
+        "last_utc": "2026-11-30T07:59:26+00:00",
+        "status": "recent"
+      }
+    },
+    "gtavi": {
+      "name": "GTAVI",
+      "url": "https://www.reddit.com/r/GTAVI/about/rules/",
+      "status": "unavailable",
+      "checked_on": "2026-12-01",
+      "evidence": "Public rules page returned login shell without rules; no bypass; manual verification required",
+      "comments_allowed": false,
+      "intake": "configured_receiver_not_proof_of_IFTTT_trigger",
+      "observed_intake": {
+        "last_utc": "2026-12-01T18:39:26+00:00",
+        "status": "recent"
+      }
+    },
+    "gta": {
+      "name": "GTA",
+      "url": "https://www.reddit.com/r/GTA/about/rules/",
+      "status": "unavailable",
+      "checked_on": "2026-12-01",
+      "evidence": "Public rules page returned login shell without rules; no bypass; manual verification required",
+      "comments_allowed": false,
+      "intake": "configured_receiver_not_proof_of_IFTTT_trigger",
+      "observed_intake": {
+        "last_utc": null,
+        "status": "not_observed"
+      }
+    },
+    "gtaglitches": {
+      "name": "gtaglitches",
+      "url": "https://www.reddit.com/r/gtaglitches/about/rules/",
+      "status": "unavailable",
+      "checked_on": "2026-12-01",
+      "evidence": "Public rules page returned login shell without rules; no bypass; manual verification required",
+      "comments_allowed": false,
+      "intake": "configured_receiver_not_proof_of_IFTTT_trigger",
+      "observed_intake": {
+        "last_utc": "2026-12-01T10:29:21+00:00",
+        "status": "recent"
+      }
+    },
+    "gtadupe": {
+      "name": "GTADupe",
+      "url": "https://www.reddit.com/r/GTADupe/about/rules/",
+      "status": "unavailable",
+      "checked_on": "2026-12-01",
+      "evidence": "Public rules page returned login shell without rules; no bypass; manual verification required",
+      "comments_allowed": false,
+      "intake": "configured_receiver_not_proof_of_IFTTT_trigger",
+      "observed_intake": {
+        "last_utc": null,
+        "status": "not_observed"
+      }
+    },
+    "cyberleekk": {
+      "name": "CyberLeekk",
+      "url": "https://www.reddit.com/r/CyberLeekk/about/rules/",
+      "status": "unavailable",
+      "checked_on": "2026-12-01",
+      "evidence": "Public rules page returned login shell without rules; no bypass; manual verification required",
+      "comments_allowed": false,
+      "intake": "configured_receiver_not_proof_of_IFTTT_trigger",
+      "observed_intake": {
+        "last_utc": null,
+        "status": "not_observed"
+      }
+    },
+    "gta6unmoderated": {
+      "name": "GTA6unmoderated",
+      "url": "https://www.reddit.com/r/GTA6unmoderated/about/rules/",
+      "status": "unavailable",
+      "checked_on": "2026-12-01",
+      "evidence": "Public rules page returned login shell without rules; no bypass; manual verification required",
+      "comments_allowed": false,
+      "intake": "configured_receiver_not_proof_of_IFTTT_trigger",
+      "observed_intake": {
+        "last_utc": null,
+        "status": "not_observed"
+      }
+    },
+    "gta6_news": {
+      "name": "GTA6_News",
+      "url": "https://www.reddit.com/r/GTA6_News/about/rules/",
+      "status": "unavailable",
+      "checked_on": "2026-12-01",
+      "evidence": "Public rules page returned login shell without rules; no bypass; manual verification required",
+      "comments_allowed": false,
+      "intake": "configured_receiver_not_proof_of_IFTTT_trigger",
+      "observed_intake": {
+        "last_utc": null,
+        "status": "not_observed"
+      }
+    },
+    "trophies": {
+      "name": "Trophies",
+      "url": "https://www.reddit.com/r/Trophies/about/rules/",
+      "status": "unavailable",
+      "checked_on": "2026-12-01",
+      "evidence": "Public rules page returned login shell without rules; no bypass; manual verification required",
+      "comments_allowed": false,
+      "intake": "configured_receiver_not_proof_of_IFTTT_trigger",
+      "observed_intake": {
+        "last_utc": null,
+        "status": "not_observed"
+      }
+    },
+    "italygames": {
+      "name": "italygames",
+      "url": "https://www.reddit.com/r/italygames/about/rules/",
+      "status": "unavailable",
+      "checked_on": "2026-12-01",
+      "evidence": "Public rules page returned login shell without rules; no bypass; manual verification required",
+      "comments_allowed": false,
+      "intake": "configured_receiver_not_proof_of_IFTTT_trigger",
+      "observed_intake": {
+        "last_utc": null,
+        "status": "not_observed"
+      }
+    },
+    "gtaseries": {
+      "name": "GTASeries",
+      "url": "https://www.reddit.com/r/GTASeries/about/rules/",
+      "status": "unavailable",
+      "checked_on": "2026-12-01",
+      "evidence": "Public rules page returned login shell without rules; no bypass; manual verification required",
+      "comments_allowed": false,
+      "intake": "configured_receiver_not_proof_of_IFTTT_trigger",
+      "observed_intake": {
+        "last_utc": null,
+        "status": "not_observed"
+      }
+    }
+  },
+  "interactions": {},
+  "post_reviews": {},
+  "days": {
+    "2026-12-01": [
+      "1y9zupd",
+      "1y9lhii",
+      "1y9kmlf",
+      "1yab0w2"
+    ]
+  }
+}

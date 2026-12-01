@@ -4153,6 +4153,18 @@
         ],
         "status": "evidence_incomplete"
       }
+    },
+    {
+      "id": "009cc7753b29e601902b7b06",
+      "title": "[GTA 6 TROPHIES]",
+      "url": "https://www.reddit.com/r/GTAVI/comments/1yab0w2/",
+      "proof": "https://github.com/xFederiko11/federiko-gta-playstation-bot/issues/312",
+      "state": "In revisione",
+      "owner": "CODEX01",
+      "reason": "Community, solo metadati ricevuti; nessuna affermazione verificata.",
+      "next": "Verificare originale, piattaforma, patch, riscontri e media; aggiornare pagina se esistente.",
+      "published_utc": "2026-12-01T18:39:26+00:00",
+      "date_basis": "GitHub intake, not Reddit publication date"
     }
   ],
   "no_automatic_retry": true,
