@@ -1,0 +1,24 @@
+{
+  "schema": "editorial-buffer-slots-v1",
+  "entries": {
+    "gta-vi-ps5-lucchetto-ripristino-licenze": {
+      "url": "https://xfederiko11.github.io/gta-6/articoli/gta-vi-ps5-lucchetto-ripristino-licenze/",
+      "title": "GTA VI digitale su PS5: cosa controllare se compare un lucchetto",
+      "text": "📖 GTA VI digitale con lucchetto su PS5? Il ripristino licenze è un controllo della console: non cancella i salvataggi e non rinnova PS Plus. Procedura e limiti nella guida.\n\nhttps://xfederiko11.github.io/gta-6/articoli/gta-vi-ps5-lucchetto-ripristino-licenze/\n#GTAVI",
+      "media_url": "https://xfederiko11.github.io/gta-6/assets/social-cards/ad4a3939a5ec540c.jpg",
+      "cover_sha256": "f2da296b775bd01a509cab65f0f5fc091a20f116a4bf0d1e4a02dc70020e1176",
+      "evergreen": true,
+      "units": 1,
+      "kind": "ordinary",
+      "site_verified_utc": "2026-12-01T16:47:17.320017+00:00",
+      "delay_reason": "evergreen_twenty_hour_gap",
+      "status": "attempted",
+      "reserved_utc": "2026-12-01T16:47:12.549896+00:00",
+      "attempted_utc": "2026-12-01T16:47:12.549896+00:00",
+      "due_at": "2026-12-02T10:58:00+00:00",
+      "run_id": "46695338274",
+      "public_x_independently_checked": false
+    }
+  },
+  "pending": {}
+}
