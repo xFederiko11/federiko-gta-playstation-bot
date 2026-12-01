@@ -1,24 +1,29 @@
 """Inventory every supplied lead and delivery hold, no publication or journal reset."""
-import argparse,hashlib,json,re
+import argparse,base64,hashlib,json,os,re,subprocess
 from pathlib import Path
 from urllib.parse import urlsplit
 from community_editorial_queue_v1 import safe_md
 SCHEMA='botx-editorial-recovery-v1'
+STORE=Path('data/editorial-recovery-state-v1.json')
 PUBLISHERS={'editorial-autopilot-v137.json':'entries','editorial-bridge-v136.json':'entries','launch-watch-v134.json':'posts','launch-pulse-v133.json':'posts','special-campaign-v139.json':'entries','monitor-publication-v142.json':'entries','editorial-buffer-slots-v1.json':'entries'}
 def public_url(url):
  try:
   u=urlsplit(str(url));return u.scheme=='https' and bool(u.hostname) and not u.username and not u.password
  except ValueError:return False
 def inventory(digest,issues,root=Path('.state')):
- rows={}
- def add(key,**row):rows.setdefault(key,{'id':key,**row})
+ prior=json.loads(STORE.read_text()).get('items',[]) if STORE.exists() else []
+ rows={r['id']:r for r in prior}
+ def add(key,**row):rows[key]={'id':key,**row}
  for name,field in PUBLISHERS.items():
   p=root/name
   if not p.exists():continue
   records=json.loads(p.read_text()).get(field,{})
   if not isinstance(records,dict):raise ValueError('Unreadable journal '+name)
   for key,r in records.items():
-   if r.get('status')=='sent':continue
+   if r.get('status')=='sent':
+    old=rows.get(name+':'+key)
+    if old:old.update(state='Inviato',reason='Registro aggiornato a Sent; visibilità pubblica non dedotta.',next='Verificare permalink e visibilità; nessun reinvio.')
+    continue
    status=r.get('status','unknown');rejected=status=='rejected'
    add(name+':'+key,title=r.get('title') or r.get('url') or key,url=r.get('url') if public_url(r.get('url')) else '',state=status,owner='WORK 03',reason='Invio rifiutato: deduplica permanente, non reinviare.' if rejected else 'Esito non conclusivo: conservare prenotazione e verificare ricevuta per ID, senza nuova creazione.',next='Controllare ricevuta esistente; eventuale aggiornamento editoriale separato sul sito.',proof=str(p),buffer_id=r.get('buffer_id'))
  for issue in issues:
@@ -41,11 +46,30 @@ def markdown(report):
   lines.append('| '+safe_md(r['title'])+' | '+safe_md(r['state']+': '+r['reason'])+' | '+safe_md(r['owner'])+' | '+safe_md(r['next'])+' | '+proof+' |')
  lines+=['',f"Inventario completo: {len(report['items'])} elementi nel JSON editorial-recovery.json dell’artifact del workflow; qui sono mostrati solo 24 elementi per rispettare il limite del corpo Issue, non un limite editoriale.",'','Nessun elemento è promosso a Pronto o reinviato da questo inventario. Non rileggere verifiche chiuse auto/taxi/WAiNK/meditazione senza nuove prove. Notizie ufficiali urgenti continuano nel monitor separato; nessun backlog ne cambia la priorità.','']
  return '\n'.join(lines)
+def persist(report):
+ if os.getenv('GITHUB_EVENT_NAME') not in {'schedule','push'}:raise RuntimeError('Automatic research cycles only')
+ repo=os.environ['GITHUB_REPOSITORY'];endpoint='repos/'+repo+'/contents/'+str(STORE)
+ result=subprocess.run(['gh','api',endpoint],capture_output=True,text=True)
+ payload={'message':'Persist complete editorial recovery inventory without publication','branch':'main'}
+ if result.returncode:
+  if 'HTTP 404' not in result.stderr:raise RuntimeError('Recovery store unavailable, no overwrite')
+  previous=[]
+ else:
+  data=json.loads(result.stdout);payload['sha']=data['sha'];previous=json.loads(base64.b64decode(data['content']))['items']
+ merged={r['id']:r for r in previous};merged.update({r['id']:r for r in report['items']})
+ saved={**report,'items':list(merged.values())}
+ raw=json.dumps(saved,ensure_ascii=False,indent=2).encode()
+ if len(raw)>900000:raise RuntimeError('Recovery store exceeds technical bound; archive without dropping leads')
+ payload['content']=base64.b64encode(raw).decode()
+ subprocess.run(['gh','api',endpoint,'--method','PUT','--input','-'],input=json.dumps(payload),text=True,check=True,stdout=subprocess.DEVNULL)
+ print('PERSISTED_RECOVERY',len(merged))
+
 def main():
- p=argparse.ArgumentParser();p.add_argument('--digest',required=True);p.add_argument('--issues',required=True);p.add_argument('--json',required=True);p.add_argument('--append',required=True);a=p.parse_args()
+ p=argparse.ArgumentParser();p.add_argument('--digest',required=True);p.add_argument('--issues',required=True);p.add_argument('--json',required=True);p.add_argument('--append',required=True);p.add_argument('--persist',action='store_true');a=p.parse_args()
  pages=json.loads(Path(a.issues).read_text());issues=[r for page in pages for r in page]
  report=inventory(json.loads(Path(a.digest).read_text()),issues)
  Path(a.json).write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n')
  with Path(a.append).open('a') as f:f.write('\n'+markdown(report))
+ if a.persist:persist(report)
  print('EDITORIAL_RECOVERY',len(report['items']),'NO_PUBLISH_NO_RETRY')
 if __name__=='__main__':main()

@@ -49,6 +49,8 @@ concurrency:
 
 jobs:
   research:
+    permissions:
+      contents: write
     runs-on: ubuntu-latest
     timeout-minutes: 6
     steps:
@@ -97,7 +99,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh api --paginate "repos/$GITHUB_REPOSITORY/issues?state=all&per_page=100" --jq '.[]' | jq -s '[.]' > previews/recovery-issues.json
-          python editorial_recovery_v1.py --digest previews/community-research-digest.json --issues previews/recovery-issues.json --json previews/editorial-recovery.json --append previews/community-editorial-queue.md
+          python editorial_recovery_v1.py --digest previews/community-research-digest.json --issues previews/recovery-issues.json --json previews/editorial-recovery.json --append previews/community-editorial-queue.md --persist
           rm previews/recovery-issues.json
       - name: Check free Google Trends Italy signals (no credentials or paid API)
         if: github.event_name != 'pull_request'
