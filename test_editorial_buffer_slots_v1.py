@@ -27,7 +27,7 @@ class EditorialSlots(unittest.TestCase):
   now=datetime(2026,12,1,11,tzinfo=timezone.utc)
   with TemporaryDirectory() as d:
    p=Path(d)/s.JOURNAL
-   p.write_text(json.dumps({'entries':{'one':{'due_at':(now+timedelta(minutes=60)).isoformat(),'reserved_utc':(now-timedelta(hours=2)).isoformat(),'status':'scheduled','buffer_id':'buffer-123'}}}))
+   p.write_text(json.dumps({'schema':'editorial-buffer-slots-v1','entries':{'one':{'due_at':(now+timedelta(minutes=60)).isoformat(),'reserved_utc':(now-timedelta(hours=2)).isoformat(),'status':'scheduled','buffer_id':'buffer-123'}}}))
    self.assertEqual(director.read_reservations(Path(d))[0]['at'],now+timedelta(hours=1))
    with patch.dict('os.environ',{'EDITORIAL_DIRECTOR_V142_ENABLED':'true'}):
     self.assertFalse(director.allowed(now,root=Path(d))[0])

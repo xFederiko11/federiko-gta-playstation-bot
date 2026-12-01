@@ -88,10 +88,11 @@ def read_reservations(root:Path|None=None):
         if not path.exists():continue
         try:
             data=json.loads(path.read_text(encoding="utf-8"))
+            if filename=="editorial-buffer-slots-v1.json" and data.get("schema")!="editorial-buffer-slots-v1":raise ValueError("Invalid slot journal schema")
             records=data.get(field,{})
-            if not isinstance(records,dict):continue
+            if not isinstance(records,dict):raise ValueError("Invalid publication journal")
             for key,entry in records.items():
-                if not isinstance(entry,dict):continue
+                if not isinstance(entry,dict):raise ValueError("Invalid publication entry")
                 stamp=_dt((entry.get("completed_utc") if entry.get("due_at") and entry.get("status")=="sent" else None) or entry.get("due_at") or entry.get("reserved_utc") or entry.get("reserved_at"))
                 if entry.get("due_at") and stamp is None:raise ValueError("Invalid future reservation")
                 if stamp and entry.get("status") not in ("rejected",):
