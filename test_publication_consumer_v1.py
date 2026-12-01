@@ -43,6 +43,21 @@ class Consumer(unittest.TestCase):
     s.run(fast=True);s.run(fast=True)
     self.assertEqual(mutation.call_count,2)
     self.assertEqual(set(json.loads(s.LEDGER.read_text())['entries']),{'one','two'})
+ def test_public_x_requires_owned_oembed_and_exact_short_link_target(self):
+  from unittest.mock import Mock
+  from editorial_buffer_slots_v1 import public_visible
+  url='https://x.com/xFederiko11/status/2127779101603721386';article='https://xfederiko11.github.io/gta-6/guide/'
+  body={'author_url':'https://x.com/xFederiko11','html':'<a href="https://t.co/owned">article</a><a href="'+url+'">date</a>'}
+  embed=Mock(status_code=200);embed.json.return_value=body
+  redirect=Mock(status_code=301,headers={'Location':article})
+  with patch('editorial_buffer_slots_v1.requests.get',side_effect=[embed,redirect]) as get:
+   self.assertTrue(public_visible(url,article));self.assertEqual(get.call_count,2)
+   self.assertFalse(get.call_args.kwargs['allow_redirects'])
+  redirect.headers['Location']='https://example.com/unrelated'
+  with patch('editorial_buffer_slots_v1.requests.get',side_effect=[embed,redirect]):self.assertFalse(public_visible(url,article))
+  body['author_url']='https://x.com/another'
+  with patch('editorial_buffer_slots_v1.requests.get',return_value=embed) as get:
+   self.assertFalse(public_visible(url,article));self.assertEqual(get.call_count,1)
  def test_update_never_bypasses_photo_rights_or_exact_content_revision(self):
   import hashlib
   from editorial_buffer_slots_v1 import approved_update,BASE,cover_for

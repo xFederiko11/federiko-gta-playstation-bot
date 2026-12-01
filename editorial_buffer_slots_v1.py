@@ -184,12 +184,25 @@ def verify(client):
  if destination.get('isQueuePaused') is not False:raise ValueError('Buffer queue paused or unverified')
 
 def public_visible(url,article):
- if not url:return False
+ """Positive owned-post evidence, including X's actual t.co article redirect."""
+ from urllib.parse import urlsplit
+ from buffer_delivery_receipts_v1 import safe_x_url
+ if not url or safe_x_url(url)!=url:return False
  try:
-  r=requests.get('https://publish.twitter.com/oembed',params={'url':url,'omit_script':'true'},timeout=(3,7),allow_redirects=False)
+  r=requests.get('https://publish.x.com/oembed',params={'url':url,'omit_script':'true'},timeout=(3,7),allow_redirects=False)
   if r.status_code!=200:return False
   body=r.json();html=body.get('html','');author=body.get('author_url','').lower().rstrip('/')
-  return author in {'https://twitter.com/xfederiko11','https://x.com/xfederiko11'} and url.rsplit('/',1)[-1] in html and article in html
+  if author not in {'https://twitter.com/xfederiko11','https://x.com/xfederiko11'} or url.rsplit('/',1)[-1] not in html:return False
+  links=[a.get('href','') for a in BeautifulSoup(html,'html.parser').select('a[href]')]
+  if article in links:return True
+  # Follow no arbitrary redirects: inspect at most three fixed t.co responses.
+  short_links=[link for link in dict.fromkeys(links) if urlsplit(link).hostname=='t.co']
+  for link in short_links[:3]:
+   parsed=urlsplit(link)
+   if parsed.scheme!='https' or parsed.hostname!='t.co' or parsed.username or parsed.password:continue
+   response=requests.get(link,timeout=(3,7),allow_redirects=False)
+   if response.status_code in {301,302,307,308} and response.headers.get('Location')==article:return True
+  return False
  except (requests.RequestException,ValueError,TypeError):return False
 
 def first_opportunity(now,events,*,evergreen=False,kind="ordinary"):
