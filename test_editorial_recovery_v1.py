@@ -59,3 +59,22 @@ class Recovery(unittest.TestCase):
    self.assertNotIn('needs_recheck',row['editorial_review'])
    self.assertEqual(row['state'],'In revisione')
    self.assertFalse(row['dossier']['auto_publish'])
+
+ def test_reddit_redirect_resolution_keeps_origin_id_and_resolved_url(self):
+  import hashlib
+  with TemporaryDirectory() as d:
+   store=Path(d)/'store.json';root=Path(d)/'state';root.mkdir()
+   issue={'title':'[REDDIT-LEAD] GTA 6 trophies','html_url':'https://github.com/xFederiko11/federiko-gta-playstation-bot/issues/312','body':'Reddit source: https://ift.tt/abc123','state':'open'}
+   with patch.object(module,'STORE',store):
+    first=inventory({'candidates':[]},[issue],root);original=first['items'][0]['id'];store.write_text(json.dumps(first))
+    url='https://www.reddit.com/r/GTAVI/comments/1yab0w2/'
+    resolved=inventory({'candidates':[]},[{**issue,'body':'Reddit source: '+url}],root)
+    self.assertEqual(len(resolved['items']),1);self.assertEqual(resolved['items'][0]['id'],original)
+    self.assertIn(hashlib.sha256(url.encode()).hexdigest()[:24],resolved['items'][0]['lead_aliases'])
+    store.write_text(json.dumps(resolved));again=inventory({'candidates':[]},[issue],root)
+    self.assertEqual(len(again['items']),1);self.assertEqual(again['items'][0]['url'],url)
+    self.assertEqual(again['items'][0]['lead_aliases'],resolved['items'][0]['lead_aliases'])
+    self.assertFalse(again['items'][0]['dossier']['auto_publish'])
+    store.write_text(json.dumps(again));feed=inventory({'candidates':[{'title':'GTA 6 trophies','url':url}]},[],root)
+    self.assertEqual(len(feed['items']),1);self.assertEqual(feed['items'][0]['id'],original)
+    self.assertEqual(feed['items'][0]['proof'],issue['html_url'])

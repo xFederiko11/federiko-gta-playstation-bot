@@ -7,6 +7,8 @@ on:
     branches: [main]
     paths:
       - 'reddit_intake_v1.py'
+      - 'reddit_community_v1.py'
+      - 'test_reddit_community_v1.py'
       - 'test_reddit_intake_v1.py'
       - '.github/workflows/gta6-reddit-intake-v1.yml'
   # Batch incoming Issues in the existing scheduled runs. Public Issue bursts
@@ -15,9 +17,12 @@ on:
     # 08:40, 13:40, 18:40 Rome in winter; never publishes Reddit content.
     - cron: '40 7,12,17 * * *'
   pull_request:
-    branches: [main]
+    branches: [main, 'codex01/**']
     paths:
       - 'reddit_intake_v1.py'
+      - 'reddit_community_v1.py'
+      - 'test_reddit_community_v1.py'
+      - 'data/reddit-community-v1.json'
       - 'test_reddit_intake_v1.py'
       - 'community-research-sources-v1.json'
       - 'test_community_research_v1.py'
@@ -32,19 +37,19 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 6
     permissions:
-      contents: read
+      contents: write
       issues: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
-          persist-credentials: false
+          persist-credentials: true
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
         with:
           python-version: '3.12'
       - name: 'Offline tests: never access Reddit account'
         run: |
           python -m py_compile reddit_intake_v1.py
-          python -m unittest -q test_reddit_intake_v1
+          python -m unittest -q test_reddit_intake_v1 test_reddit_community_v1
       - name: Read owner-created public lead issues
         if: github.event_name != 'pull_request'
         env:
@@ -53,15 +58,26 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p .runtime
-          gh issue list --state open --author xFederiko11 --search 'in:title "REDDIT-LEAD" sort:created-desc' --limit 100 --json author,title,body,url,createdAt > .runtime/reddit-issues.json
+          gh issue list --state open --author xFederiko11 --search 'in:title "REDDIT-LEAD" sort:created-desc' --limit 1000 --json author,title,body,url,createdAt > .runtime/reddit-issues.json
       - name: Create a safe review-only digest
         if: github.event_name != 'pull_request'
         run: |
           python reddit_intake_v1.py --input .runtime/reddit-issues.json --output .runtime/reddit-review.md
+          python reddit_community_v1.py --input .runtime/reddit-expanded.json --output .runtime/reddit-control.html
           test -s .runtime/reddit-review.md
       - name: Show digest in action summary
         if: github.event_name != 'pull_request'
         run: cat .runtime/reddit-review.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Preserve manual registry and daily budget before reporting
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add data/reddit-community-v1.json data/reddit-link-audit-v1.json data/editorial-recovery-state-v1.json
+          if ! git diff --cached --quiet; then
+            git commit -m 'Persist Reddit review budget and unverified editorial leads'
+            git push origin HEAD:main
+          fi
       - name: Maintain one Reddit review issue, no Reddit or X writes
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         env:
@@ -74,3 +90,12 @@ jobs:
           test "$title" = 'GTA VI - Opportunita Reddit (review only)'
           gh issue edit 68 --body-file .runtime/reddit-review.md
           echo "Updated Reddit research dashboard #68" >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: github.event_name != 'pull_request'
+        with:
+          name: reddit-control-review
+          path: |
+            .runtime/reddit-control.html
+            .runtime/reddit-control.json
+          retention-days: 7

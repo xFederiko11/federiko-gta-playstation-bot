@@ -14,8 +14,22 @@ def inventory(digest,issues,root=Path('.state')):
  prior=json.loads(STORE.read_text()).get('items',[]) if STORE.exists() else []
  rows={r['id']:r for r in prior}
  def add(key,*,recheck_on_metadata_change=False,**row):
+  if key not in rows:
+   aliased=next((k for k,v in rows.items() if key in v.get('lead_aliases',[])),None)
+   if aliased is not None:
+    key=aliased
+    if str(rows[key].get('proof','')).startswith('https://github.com/xFederiko11/federiko-gta-playstation-bot/issues/'):
+     row['proof']=rows[key]['proof']
+  proof=str(row.get('proof',''))
+  if re.fullmatch(r'https://github\.com/xFederiko11/federiko-gta-playstation-bot/issues/[0-9]+',proof):
+   existing=next((k for k,v in rows.items() if v.get('proof')==proof and v.get('owner')!='WORK 03'),None)
+   if existing is not None and existing!=key:
+    aliases=set(rows[existing].get('lead_aliases',[]));aliases.add(key)
+    rows[existing]['lead_aliases']=sorted(aliases);key=existing
+   if key in rows and not row.get('url') and rows[key].get('url'):row['url']=rows[key]['url']
   previous=rows.get(key,{})
   rows[key]={'id':key,**row}
+  if previous.get('lead_aliases'):rows[key]['lead_aliases']=previous['lead_aliases']
   # A refreshed headline/date is not a new factual review. Keep the evidence
   # pointer without changing publisher state or promoting the lead.
   if 'editorial_review' in previous:

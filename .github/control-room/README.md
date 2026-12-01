@@ -21,3 +21,11 @@ Only the repository's authenticated main-branch writers can send a command. No p
 Requests older than the previous request, expired after 30 minutes, over 2 minutes in the future, superseded, already running, or with a target scheduled/manual run in the last 60 minutes are rejected/skipped. Reruns and force pushes cannot dispatch. An idle request is a no-op. No manual publication, Buffer writes, social replies, paid API scan, or changes to schedules are enabled by this bridge. It does not control ChatGPT WORK sessions.
 
 The mailbox is public; do not put personal information, credentials, or article drafts in it. Never route around a failed authorization. If write permissions or branch rules prevent a request, use the existing GitHub Actions UI or the scheduled run. The controller's result is authoritative only for its own dispatch.
+
+## Reddit Community Intelligence
+
+[Apri il pannello Reddit](reddit.html) · [Dashboard #68](https://github.com/xFederiko11/federiko-gta-playstation-bot/issues/68) · [Ultimi artifact aggiornati](https://github.com/xFederiko11/federiko-gta-playstation-bot/actions/workflows/gta6-reddit-intake-v1.yml). Il file HTML versionato è uno snapshot; ogni ciclo esistente produce il pannello corrente come artifact, senza hosting o nuovo servizio. Aprirlo localmente per utilizzare Copia.
+
+Le nuove community sono ammesse al ricevitore, non dichiarate connesse a IFTTT finché manca un evento autentico. Nessun comando Reddit viene aggiunto alla mailbox di dispatch. Per confermare una risposta già inviata manualmente: `python reddit_community_v1.py --confirm-post POST_URL --comment COMMENT_PERMALINK --actor xFederiko11`, poi rivedere e committare SOLO data/reddit-community-v1.json. Non simulare conferme. Il post è escluso dai cicli successivi anche con slug diverso.
+
+Per abilitare Copia, un revisore registra le regole realmente lette nella voce communities (status reviewed, comments_allowed, reviewed_by, checked_on ed evidence), più la lettura del singolo post in post_reviews[POST_ID] (context_read, reviewed_by, post_url, checked_on e text originale). La scadenza è30giorni per le regole e il giorno UTC corrente per la bozza. Sono attestazioni manuali, non prove certificate dal software. Nessuna autopromozione o URL nella bozza.
