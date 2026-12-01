@@ -3070,6 +3070,24 @@
           "content_reviewed": false
         },
         "status": "evidence_incomplete"
+      },
+      "editorial_review": {
+        "path": "reviews/recovery-codex01-2026-12-01/maschere-ps5.md",
+        "sha256": "f30ef9d279e6f6b41b365a81727b0edf70427a9fe58b2996d6c5f0158c356aba",
+        "status": "HOLD",
+        "reviewed_on": "2026-12-01",
+        "finding": "Concordano Chuck’s Tackle & Shot in Key Lento, categoria Neckwear, uso della ruota oggetti L1 poi R1 su PS5. PC Gamer descrive Wear Style per alzare la bandana.",
+        "sources": [
+          "https://www.gtabase.com/gta-6/articles/where-to-buy-masks-in-gta-6-and-how-to-equip-them-for-robberies",
+          "https://www.pcgamer.com/games/grand-theft-auto/gta-6-mask-location/"
+        ],
+        "missing": [
+          "versione specifica e conferma dopo patch",
+          "trofei/salvataggi non verificati",
+          "gate finali e eventuali schermate operative autorizzate"
+        ],
+        "next": "Nuova prova pertinente alla build dopo30/11, riscontro indipendente della stessa affermazione o rettifica della fonte; i cambi di titolo/data sono solo segnali.",
+        "operation": "new_article"
       }
     },
     {
@@ -3154,6 +3172,24 @@
           "content_reviewed": false
         },
         "status": "evidence_incomplete"
+      },
+      "editorial_review": {
+        "path": "reviews/recovery-codex01-2026-12-01/fischio-ps5.md",
+        "sha256": "83afb663dcdc3a58b649548ce4813c80c1b08344611003c1900be6f041164d0e",
+        "status": "HOLD",
+        "reviewed_on": "2026-12-01",
+        "finding": "Concordano L2+Triangolo per fischio PS5 verso ostili. Seconda fonte dichiara registrazione PS5 propria; non equivale a test nostro.",
+        "sources": [
+          "https://www.gtabase.com/gta-6/articles/how-to-tag-npcs-and-whistle-in-gta-6",
+          "https://howtovideogame.com/gta-6-whistle/"
+        ],
+        "missing": [
+          "conferma dopo patch e versione",
+          "stato trofei non verificato",
+          "gate finali e eventuali schermate operative autorizzate"
+        ],
+        "next": "Nuova prova pertinente alla build dopo30/11, riscontro indipendente della stessa affermazione o rettifica della fonte; i cambi di titolo/data sono solo segnali.",
+        "operation": "new_article"
       }
     },
     {
@@ -3252,6 +3288,23 @@
           "content_reviewed": false
         },
         "status": "evidence_incomplete"
+      },
+      "editorial_review": {
+        "path": "reviews/recovery-codex01-2026-12-01/veicoli-bonus-faq.md",
+        "sha256": "d085853bc6cb1ef826777ef5397b070d4b58f01e0d79e531abe0c95b8988d918",
+        "status": "HOLD",
+        "reviewed_on": "2026-12-01",
+        "finding": "Fonte sostiene impossibilità vendita/rimozione permanente dei bonus e garage associati; descrive eccezione narrativa Enduro/Kayak. Eccezione non riprodotta nella bozza per spoiler e assenza riscontro.",
+        "sources": [
+          "https://www.gtabase.com/gta-6/articles/can-you-get-rid-of-bonus-vehicles-in-gta-6"
+        ],
+        "missing": [
+          "riscontro indipendente sulla stessa affermazione",
+          "versione specifica dopo patch",
+          "gate finali e eventuali schermate operative autorizzate"
+        ],
+        "next": "Nuova prova pertinente alla build dopo30/11, riscontro indipendente della stessa affermazione o rettifica della fonte; i cambi di titolo/data sono solo segnali.",
+        "operation": "update_existing"
       }
     },
     {
@@ -3528,6 +3581,23 @@
           "content_reviewed": false
         },
         "status": "evidence_incomplete"
+      },
+      "editorial_review": {
+        "path": "reviews/recovery-codex01-2026-12-01/evidence-notes.json",
+        "sha256": "34dbf184692859943cd6438ba513d5f544379392f9ffd793021b8a06938814dc",
+        "status": "HOLD",
+        "reviewed_on": "2026-12-01",
+        "finding": "Indice generico di gare, personalizzazione, palestra, golf, pesca, missioni secondarie. Non ricopiata selezione/struttura. Guide, veicoli, poligoni e collezionabili già coperti nel catalogo locale.",
+        "sources": [
+          "https://www.gtabase.com/gta-6/articles/best-things-to-do-in-gta-6-outside-main-story"
+        ],
+        "missing": [
+          "nuovo valore e riscontro specifico",
+          "versione specifica",
+          "media specifici"
+        ],
+        "next": "Nuova prova pertinente alla build dopo30/11, riscontro indipendente della stessa affermazione o rettifica della fonte; i cambi di titolo/data sono solo segnali.",
+        "operation": "no_duplicate"
       }
     },
     {
@@ -3947,6 +4017,66 @@
           "content_reviewed": false
         },
         "status": "evidence_incomplete"
+      },
+      "editorial_review": {
+        "path": "reviews/recovery-codex01-2026-12-01/mushroom-trip.md",
+        "sha256": "5bcd39403a12b470c09db8997837625d298f2c81ff8c815cd21c0eeb260c9bf4",
+        "status": "HOLD",
+        "reviewed_on": "2026-12-01",
+        "finding": "Concordano Mushroom Trip: container arancione a sud-est Lago Tallaloko, a nord Millport; Stamina permanente e tatuaggio solo al personaggio che avvia. Lettura VGC permette bozza con percorso essenziale. Non convalida tutte le altre missioni del riepilogo GTABase.",
+        "sources": [
+          "https://www.gtabase.com/gta-6/articles/all-permanent-stat-boost-missions-in-gta-6",
+          "https://www.videogameschronicle.com/guide/gta-6-mushroom-trip-secret-mission/"
+        ],
+        "missing": [
+          "versione/patch e conferma dopo30/11",
+          "trofei/salvataggi non verificati",
+          "gate finali e eventuali schermate operative autorizzate"
+        ],
+        "next": "Nuova prova pertinente alla build dopo30/11, riscontro indipendente della stessa affermazione o rettifica della fonte; i cambi di titolo/data sono solo segnali.",
+        "operation": "new_article"
+      }
+    },
+    {
+      "id": "3c8591f76ccf085a496d5b40",
+      "title": "GTA VI su PS5: Remote Play su smartphone e tablet",
+      "url": "https://www.playstation.com/it-it/support/games/playstation-remote-play-on-mobile-devices/",
+      "state": "In revisione",
+      "owner": "CODEX 01 → CODEX 02",
+      "reason": "Testo e media pronti editorialmente; consegna nella coda esistente, gate finali di CODEX02 separati.",
+      "next": "Revisione del pacchetto esatto e pubblicazione esclusivamente da CODEX02.",
+      "proof": "https://www.playstation.com/it-it/support/games/playstation-remote-play-on-mobile-devices/",
+      "published_utc": "",
+      "editorial_review": {
+        "path": "reviews/recovery-codex01-2026-12-01/ps5-remote-play-smartphone.md",
+        "sha256": "66c7a9e1b74f34c668495576b0223e5b2d98b117c758092209cf8dd7a33814f0",
+        "status": "READY",
+        "reviewed_on": "2026-12-01",
+        "operation": "new_article",
+        "handoff": "https://github.com/xFederiko11/federiko-gta-playstation-bot/issues/29#issuecomment-7315086434",
+        "classification": "Ufficiale",
+        "gameplay_tested_by_us": false
+      }
+    },
+    {
+      "id": "0d3f3439215854eb881c484e",
+      "title": "GTA VI su Xbox: Cloud Gaming e Remote Play",
+      "url": "https://news.xbox.com/en-us/2026/11/23/grand-theft-auto-vi-xbox-cloud-and-remote-play/",
+      "state": "In revisione",
+      "owner": "CODEX 01 → CODEX 02",
+      "reason": "Testo e media pronti editorialmente; consegna nella coda esistente, gate finali di CODEX02 separati.",
+      "next": "Revisione del pacchetto esatto e pubblicazione esclusivamente da CODEX02.",
+      "proof": "https://news.xbox.com/en-us/2026/11/23/grand-theft-auto-vi-xbox-cloud-and-remote-play/",
+      "published_utc": "",
+      "editorial_review": {
+        "path": "reviews/recovery-codex01-2026-12-01/xbox-cloud-remote-play.md",
+        "sha256": "d3cb8b49ae0d73dae281819238885de24c87ccfd1b1881cb942f440b3480cd56",
+        "status": "READY",
+        "reviewed_on": "2026-12-01",
+        "operation": "new_article",
+        "handoff": "https://github.com/xFederiko11/federiko-gta-playstation-bot/issues/29#issuecomment-7315086434",
+        "classification": "Ufficiale",
+        "gameplay_tested_by_us": false
       }
     }
   ],

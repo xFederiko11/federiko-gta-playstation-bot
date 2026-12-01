@@ -13,7 +13,12 @@ def public_url(url):
 def inventory(digest,issues,root=Path('.state')):
  prior=json.loads(STORE.read_text()).get('items',[]) if STORE.exists() else []
  rows={r['id']:r for r in prior}
- def add(key,**row):rows[key]={'id':key,**row}
+ def add(key,**row):
+  previous=rows.get(key,{})
+  rows[key]={'id':key,**row}
+  # A refreshed headline/date is not a new factual review. Keep the evidence
+  # pointer without changing publisher state or promoting the lead.
+  if 'editorial_review' in previous:rows[key]['editorial_review']=previous['editorial_review']
  for name,field in PUBLISHERS.items():
   p=root/name
   if not p.exists():continue
