@@ -897,6 +897,9 @@
       "x_permalink": "https://x.com/xFederiko11/status/2123847614332280833"
     },
     "babd08c31c249342e81a5f72": {
+      "attempted_utc": "2026-12-01T14:57:23.211011+00:00",
+      "buffer_id": "6b0ee053f3c1cbe2b7410ad3",
+      "completed_utc": "2026-12-01T14:57:26.027663+00:00",
       "cover_sha256": "937c36868e9c0220695857e2bcbec545733cae9d287f107f2e2a3fd03d44f8e8",
       "evergreen": true,
       "infographic_id": "meditazione-progressi-v1",
@@ -910,7 +913,7 @@
       "run_id": "46673260501",
       "source": "Infografiche GTA VI Italia",
       "source_url": null,
-      "status": "reserved",
+      "status": "sent",
       "text": "🧘 GTA VI | Per il 100% bastano 15 meditazioni su 18. Nei luoghi dal 2 al 9 medita con Jason e con Lucia, poi controlla il conteggio in Progressi. Fonte: PowerPyx.\n\nhttps://xfederiko11.github.io/gta-6/guide-e-tutorial/meditazione-capitolo-1/\n#GTAVI",
       "thread": null,
       "tip_id": null,
