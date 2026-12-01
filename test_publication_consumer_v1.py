@@ -34,7 +34,7 @@ class Consumer(unittest.TestCase):
   import editorial_buffer_slots_v1 as s
   now=datetime.now(timezone.utc)
   with TemporaryDirectory() as d,patch.object(s,'LEDGER',Path(d)/'state.json'),patch.object(s,'REVIEWS',Path(d)/'reviews.json'):
-   s.REVIEWS.write_text(json.dumps({'items':[{'id':'one'},{'id':'two'}]}))
+   s.REVIEWS.write_text(json.dumps({'items':[{'id':'one','valid_through':(now+timedelta(days=2)).date().isoformat()},{'id':'two','valid_through':(now+timedelta(days=2)).date().isoformat()}]}))
    client=Mock();client.verify_destination.return_value={'isQueuePaused':False}
    def approved(review,row,stamp):
     ident=review['id'];return {'url':s.BASE+'articoli/'+ident+'/','text':'Distinct '+ident,'cover_sha256':ident,'media_url':'https://example.com/'+ident+'.jpg'}
@@ -58,6 +58,31 @@ class Consumer(unittest.TestCase):
   body['author_url']='https://x.com/another'
   with patch('editorial_buffer_slots_v1.requests.get',return_value=embed) as get:
    self.assertFalse(public_visible(url,article));self.assertEqual(get.call_count,1)
+ def test_final_buffer_barrier_accepts_only_exact_durable_review_and_never_rejected_history(self):
+  import os,json
+  from pathlib import Path
+  from tempfile import TemporaryDirectory
+  from unittest.mock import Mock
+  import editorial_buffer_slots_v1 as s
+  from buffer_publisher import BufferClient,BufferAPIError,CREATE_MUTATION
+  now=datetime.now(timezone.utc);review={'id':'one','valid_through':(now+timedelta(days=2)).date().isoformat()}
+  item={'url':s.BASE+'articoli/one/','title':'One','text':'Exact review','media_url':'https://example.com/owned.jpg','cover_sha256':'owned'}
+  entry={**item,'media_mode':'approved_reviewed_article','article_review_sha256':s.digest(review),'run_id':'fixture','status':'attempted','due_at':(now+timedelta(days=1)).isoformat()}
+  message={'text':item['text'],'assets':[{'image':{'url':item['media_url']}}]}
+  response=Mock(status_code=200,headers={});response.json.return_value={'data':{'createPost':{'post':{'id':'confirmed','status':'scheduled','channelId':'channel-1'}}}}
+  session=Mock();session.post.return_value=response;client=BufferClient('fixture','channel-1','xFederiko11',session=session)
+  with TemporaryDirectory() as d,patch.object(s,'LEDGER',Path(d)/'state.json'),patch.object(s,'REVIEWS',Path(d)/'reviews.json'),patch.dict(os.environ,{'GITHUB_RUN_ID':'fixture'}),patch.object(s,'fetch',return_value=b'[{"id":"one"}]'),patch.object(s,'approved',return_value=item),patch('photo_rights_v1.message_attachments_allowed',return_value=False),patch('infographic_policy_v1.message_allowed',return_value=False):
+   s.REVIEWS.write_text(json.dumps({'items':[review]}))
+   def save(row):s.LEDGER.write_text(json.dumps({'schema':'editorial-buffer-slots-v1','entries':{'one':row}}))
+   save(entry);self.assertTrue(s.owned_article_message_allowed(message,now=now))
+   client._graphql(CREATE_MUTATION,{'input':message},mutation=True);session.post.assert_called_once()
+   session.post.reset_mock()
+   for changed in ({**entry,'status':'rejected'},{**entry,'text':'Changed'},{**entry,'article_review_sha256':'unreviewed'}):
+    save(changed)
+    with self.assertRaises(BufferAPIError):client._graphql(CREATE_MUTATION,{'input':message},mutation=True)
+   session.post.assert_not_called()
+   save(entry);s.REVIEWS.write_text(json.dumps({'items':[{**review,'valid_through':'2020-01-01'}]}))
+   self.assertFalse(s.owned_article_message_allowed(message,now=now))
  def test_update_never_bypasses_photo_rights_or_exact_content_revision(self):
   import hashlib
   from editorial_buffer_slots_v1 import approved_update,BASE,cover_for
