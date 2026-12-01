@@ -1,3 +1,35 @@
+## 2026-12-01 — CODEX02: primo schedule219 verificato, Buffer ancora prima della scadenza
+
+Registrazione UTC: 2026-12-01T22:24:55.316Z. Checkpoint letto una sola volta; fetch tecnico con SHA corrente per aggiungere questa nota conservando tutto lo storico e gli aggiornamenti concorrenti. Solo letture e aggiornamento checkpoint: nessuna modifica al codice o ai rejected, nessun run/rerun manuale, retry, post di prova, risposta automatica o costo nuovo.
+
+### Primo ciclo naturale sito dopo219: verifica conclusa
+
+[Schedule46758459629](https://github.com/xFederiko11/gta-6/actions/runs/46758459629), creato01/12 alle22:19:20UTC = **23:19:20 Europe/Rome**, head a51b10a31dcb7a205378bfe77817fa21e49cb7ad: completed/success. Build143040373430 e deploy143041190777 success; record-editorial143041192403 skipped. Log reale: PUBLICATION_BATCH_READY0 BLOCKS[]. Nessuna nuova release dalla coda editoriale e nessun rilascio duplicato in questo ciclo.
+
+Verifiche pubbliche postdeploy completate; nel log alle22:20:54UTC: PUBLIC_SITEMAP_HTTP_XML_OK222 application/xml e PUBLIC_ROBOTS_SITEMAP_OK. Non ripetuti i controlli manuali delle pagine già conclusi. La verifica del primo schedule dopo219 è ora **chiusa**; non riproporla nel prossimo prompt.
+
+### Buffer6b0f3d7b95da0f91f13a5263: esiti distinti
+
+Il controllo avviene **01/12 circa23:24 Europe/Rome**, prima dell'uscita confermata per **02/12/2026 ore12:00 Europe/Rome** (11:00UTC).
+
+- **Ultimo stato positivo confermato:** Scheduled, dal [consumer46750280013](https://github.com/xFederiko11/federiko-gta-playstation-bot/actions/runs/46750280013); conferma coda01/12 21:34:51UTC. Il journal corrente conserva stesso ID, due_at, status scheduled e nessun sent_at/permalink. Questa è la ricevuta di coda già acquisita, non una nuova lettura autenticata dello stato Scheduled corrente.
+- **Sent:** nessuna nuova ricevuta disponibile per questo ID nelle prove accessibili.
+- **Immagine:** copertina approvata sito e payload X già verificati nel checkpoint precedente; allegato nel modello della ricevuta Sent **non ancora verificabile**. Non equiparare media richiesto a media effettivamente confermato nel post inviato.
+- **Permalink:** non disponibile per questo ID.
+- **Visibilità X:** non verificata; nessun URL pubblico nuovo su cui eseguire il controllo indipendente.
+
+Nuova prova naturale disponibile: [Buffer X permalink bridge46758997307](https://github.com/xFederiko11/federiko-gta-playstation-bot/actions/runs/46758997307), schedule01/12 22:22:21UTC, job143042251612 success. Log: BUFFER_X_PERMALINKS_VERIFIED35 matched_this_run35 queries_bounded5; riconciliazione0 e no_posts_created=true. Il registro data/x-permalinks-v1.json, checked_utc2026-12-01T22:22:31.938350Z, non contiene l'ID richiesto. È una scansione dei Sent, non un inventario completo dei programmati e non prova di0 post sull'account.
+
+I due rejected storici restano tali, senza ID Buffer e senza riapertura. Nessuna ricerca editoriale o nuova promozione READY/HOLD effettuata in questo controllo.
+
+### Prossimo passo preciso
+
+La sola verifica residua richiesta è l'esito del medesimo ID **dopo02/12 ore12:00 Europe/Rome**, nei cicli naturali: sentAt e stato remoto, immagine effettivamente allegata, permalink disponibile e poi visibilità pubblica indipendente. Se rimane pending/incerto non ricrearlo. Il processo di riconciliazione non richiede una sessione ChatGPT aperta; non dichiarare l'orario pianificato come orario effettivo di uscita.
+
+**Prossimo prompt da inviare qui, nella sessione CODEX02 — Publishing & Automation, dopo02/12 ore12:00 Europe/Rome:** «BOT X CODEX02, LOW USAGE. Parti dall'ultimo checkpoint. Verifica soltanto l'esito naturale del Buffer6b0f3d7b95da0f91f13a5263: Sent, immagine, permalink e visibilità separati. Il primo schedule sito dopo219 è già verificato: non ripeterlo. Nessun run manuale, retry o riapertura dei rejected. Aggiorna il checkpoint preservando lo storico.»
+
+---
+
 ## 2026-12-01 — CODEX02: Remote Play pubblicato e coda Buffer confermata
 
 Registrazione UTC: 2026-12-01T21:37:38.336Z. Ripresa dal checkpoint letto una volta; aggiornamento incrementale con SHA tecnico corrente e storico concorrente preservato. Nessun run/rerun manuale, retry X, post di prova, risposta automatica o costo nuovo.
