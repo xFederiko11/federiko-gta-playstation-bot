@@ -1,0 +1,28 @@
+{
+  "schema": "codex-publishing-contract-v1",
+  "timezone": "Europe/Rome",
+  "states": [
+    "DISCOVERED",
+    "VERIFYING",
+    "BLOCKED",
+    "READY",
+    "PUBLISHED_SITE",
+    "QUEUED_X",
+    "PUBLISHED_X",
+    "SENT_X_UNVERIFIED"
+  ],
+  "editor": "CODEX01",
+  "publisher": "CODEX02",
+  "handoff_queue": "data/daily_editorial_queue.json",
+  "release_journal": "data/daily_editorial_releases.json",
+  "site_events": "data/publication-events-v1.json",
+  "x_reviews": "daily-article-social-review-v1.json",
+  "x_journal": ".state/editorial-buffer-slots-v1.json",
+  "metrics": "data/publishing-performance-v1.json",
+  "cross_repo_dispatch_confirmed": false,
+  "publication_latency_goal_minutes": [
+    5,
+    15
+  ],
+  "unavailable_metric": null
+}
