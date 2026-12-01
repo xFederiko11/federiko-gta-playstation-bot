@@ -63,15 +63,26 @@ def fetch(url,maximum=1_500_000):
    if len(data)>maximum:raise ValueError('Public response too large')
   return bytes(data)
 
+# Reviewed owned renderer revisions, never a generic repository/path grant.
+OWNED_RENDERERS={
+ 'editorial/render_support_cards_v1.py':'fc15ef53d1fcb487ba3d16f377d21dec9d17db8a0196afb6fa896cbc65e1826b',
+ 'editorial/media/streaming-cover-renderer-2026-12-01.py':'5500d7a3d1c9a2725665048d7e3bb256a0b14f0730c0966d4b0d9a00ae088feb',
+}
+
 def owned_cover_proof(review,row,fetcher=fetch):
  """Existing CODEX01 channel-specific review plus exact owned renderer/source JPEG."""
  ident=row.get('id','')
  if not re.fullmatch(r'[a-z0-9-]+',ident):return False
  source='https://github.com/xFederiko11/gta-6/blob/main/editorial/media/'+ident+'.jpg'
- renderer='https://github.com/xFederiko11/gta-6/blob/main/editorial/render_support_cards_v1.py'
+ prefix='https://github.com/xFederiko11/gta-6/blob/main/'
+ renderer=review.get('renderer','')
+ path=renderer.removeprefix(prefix) if isinstance(renderer,str) and renderer.startswith(prefix) else ''
+ expected=OWNED_RENDERERS.get(path)
  if (review.get('channels')!=['site','x'] or not isinstance(review.get('rights'),str)
      or len(review['rights'].strip())<50 or review.get('media_source')!=source
-     or review.get('renderer')!=renderer):return False
+     or not expected):return False
+ raw_renderer='https://raw.githubusercontent.com/xFederiko11/gta-6/main/'+path
+ if hashlib.sha256(fetcher(raw_renderer,100000)).hexdigest()!=expected:return False
  original='https://raw.githubusercontent.com/xFederiko11/gta-6/main/editorial/media/'+ident+'.jpg'
  return hashlib.sha256(fetcher(original,1_600_000)).hexdigest()==review.get('cover_sha256')
 
@@ -350,7 +361,7 @@ def run(fast=False):
   if not fast and due-datetime.now(timezone.utc)<timedelta(minutes=20):print('BASE_SLOT_HOLD late preparation');return
   if due.astimezone(ROME).date()>date.fromisoformat(review['valid_through']):
    state['pending'][review['id']]={'state':'BLOCKED','reason':'review_expires_before_slot','checked_utc':now.isoformat()};continue
-  entry={**item,'media_mode':'approved_reviewed_article','article_review_sha256':digest(review),'site_verified_utc':datetime.now(timezone.utc).isoformat(),'delay_reason':delay_reason if fast else 'base_slot','status':'attempted','reserved_utc':now.isoformat(),'attempted_utc':now.isoformat(),
+  entry={**item,'publication_revision':digest(row) if row.get('kind')!='update' else None,'media_mode':'approved_reviewed_article','article_review_sha256':digest(review),'site_verified_utc':datetime.now(timezone.utc).isoformat(),'delay_reason':delay_reason if fast else 'base_slot','status':'attempted','reserved_utc':now.isoformat(),'attempted_utc':now.isoformat(),
          'due_at':slot,'run_id':os.environ['GITHUB_RUN_ID'],'public_x_independently_checked':False}
   state['entries'][review['id']]=entry
   persist(state,'Reserve exact editorial Buffer slot BEFORE mutation')

@@ -15,6 +15,84 @@
 
 ---
 
+## 2026-12-01 — CODEX02: primo schedule219 verificato, Buffer ancora prima della scadenza
+
+Registrazione UTC: 2026-12-01T22:24:55.316Z. Checkpoint letto una sola volta; fetch tecnico con SHA corrente per aggiungere questa nota conservando tutto lo storico e gli aggiornamenti concorrenti. Solo letture e aggiornamento checkpoint: nessuna modifica al codice o ai rejected, nessun run/rerun manuale, retry, post di prova, risposta automatica o costo nuovo.
+
+### Primo ciclo naturale sito dopo219: verifica conclusa
+
+[Schedule46758459629](https://github.com/xFederiko11/gta-6/actions/runs/46758459629), creato01/12 alle22:19:20UTC = **23:19:20 Europe/Rome**, head a51b10a31dcb7a205378bfe77817fa21e49cb7ad: completed/success. Build143040373430 e deploy143041190777 success; record-editorial143041192403 skipped. Log reale: PUBLICATION_BATCH_READY0 BLOCKS[]. Nessuna nuova release dalla coda editoriale e nessun rilascio duplicato in questo ciclo.
+
+Verifiche pubbliche postdeploy completate; nel log alle22:20:54UTC: PUBLIC_SITEMAP_HTTP_XML_OK222 application/xml e PUBLIC_ROBOTS_SITEMAP_OK. Non ripetuti i controlli manuali delle pagine già conclusi. La verifica del primo schedule dopo219 è ora **chiusa**; non riproporla nel prossimo prompt.
+
+### Buffer6b0f3d7b95da0f91f13a5263: esiti distinti
+
+Il controllo avviene **01/12 circa23:24 Europe/Rome**, prima dell'uscita confermata per **02/12/2026 ore12:00 Europe/Rome** (11:00UTC).
+
+- **Ultimo stato positivo confermato:** Scheduled, dal [consumer46750280013](https://github.com/xFederiko11/federiko-gta-playstation-bot/actions/runs/46750280013); conferma coda01/12 21:34:51UTC. Il journal corrente conserva stesso ID, due_at, status scheduled e nessun sent_at/permalink. Questa è la ricevuta di coda già acquisita, non una nuova lettura autenticata dello stato Scheduled corrente.
+- **Sent:** nessuna nuova ricevuta disponibile per questo ID nelle prove accessibili.
+- **Immagine:** copertina approvata sito e payload X già verificati nel checkpoint precedente; allegato nel modello della ricevuta Sent **non ancora verificabile**. Non equiparare media richiesto a media effettivamente confermato nel post inviato.
+- **Permalink:** non disponibile per questo ID.
+- **Visibilità X:** non verificata; nessun URL pubblico nuovo su cui eseguire il controllo indipendente.
+
+Nuova prova naturale disponibile: [Buffer X permalink bridge46758997307](https://github.com/xFederiko11/federiko-gta-playstation-bot/actions/runs/46758997307), schedule01/12 22:22:21UTC, job143042251612 success. Log: BUFFER_X_PERMALINKS_VERIFIED35 matched_this_run35 queries_bounded5; riconciliazione0 e no_posts_created=true. Il registro data/x-permalinks-v1.json, checked_utc2026-12-01T22:22:31.938350Z, non contiene l'ID richiesto. È una scansione dei Sent, non un inventario completo dei programmati e non prova di0 post sull'account.
+
+I due rejected storici restano tali, senza ID Buffer e senza riapertura. Nessuna ricerca editoriale o nuova promozione READY/HOLD effettuata in questo controllo.
+
+### Prossimo passo preciso
+
+La sola verifica residua richiesta è l'esito del medesimo ID **dopo02/12 ore12:00 Europe/Rome**, nei cicli naturali: sentAt e stato remoto, immagine effettivamente allegata, permalink disponibile e poi visibilità pubblica indipendente. Se rimane pending/incerto non ricrearlo. Il processo di riconciliazione non richiede una sessione ChatGPT aperta; non dichiarare l'orario pianificato come orario effettivo di uscita.
+
+**Prossimo prompt da inviare qui, nella sessione CODEX02 — Publishing & Automation, dopo02/12 ore12:00 Europe/Rome:** «BOT X CODEX02, LOW USAGE. Parti dall'ultimo checkpoint. Verifica soltanto l'esito naturale del Buffer6b0f3d7b95da0f91f13a5263: Sent, immagine, permalink e visibilità separati. Il primo schedule sito dopo219 è già verificato: non ripeterlo. Nessun run manuale, retry o riapertura dei rejected. Aggiorna il checkpoint preservando lo storico.»
+
+---
+
+## 2026-12-01 — CODEX02: Remote Play pubblicato e coda Buffer confermata
+
+Registrazione UTC: 2026-12-01T21:37:38.336Z. Ripresa dal checkpoint letto una volta; aggiornamento incrementale con SHA tecnico corrente e storico concorrente preservato. Nessun run/rerun manuale, retry X, post di prova, risposta automatica o costo nuovo.
+
+### Primo schedule dopo sito219
+
+Interrogati solo i nuovi metadati schedule creati dopo01/12 21:11UTC: nessun run disponibile all'ultimo controllo. **Resta da osservare**, senza sostituirlo con un evento push e senza ripetere i controlli già conclusi. La nuova produzione sotto è avvenuta tramite i normali push autorizzati.
+
+### Handoff READY consumato, senza duplicare la redazione
+
+- Individuati [PR sito218](https://github.com/xFederiko11/gta-6/pull/218) e [PR bot309](https://github.com/xFederiko11/federiko-gta-playstation-bot/pull/309), entrambe con QA verde. Un solo nuovo handoff strutturato READY: `gta-vi-ps5-remote-play-smartphone`, fingerprint editoriale70f6382097cb0dd7f53b3c8cb5d3f95d980cd9a881241425c1c6abb5b39b9b76. Xbox resta BLOCKED e i quattro testi HOLD restano fuori dalla produzione; nessun gate Microsoft ampliato o metodo ri-verificato da CODEX02.
+-309 era in conflitto nel solo checkpoint. Risolto in branch CODEX02 conservando integralmente le note main e i25 nuovi inserimenti CODEX01; approvazioni/testi invariati, aggiornamenti automatici e14 record X conservati. [PR316](https://github.com/xFederiko11/federiko-gta-playstation-bot/pull/316), merge0621752ee62b12f1aa533ac06c6ba0066a7690d6, mantiene l'ascendenza editoriale:309 risulta closed/merged, non duplicata.
+- Gate media esteso soltanto al renderer originale consegnato, con URL esatto e SHA256 del codice5500d7a3d1c9a2725665048d7e3bb256a0b14f0730c0966d4b0d9a00ae088feb. Anche il renderer supporto precedente è vincolato al suo hash. Letto il codice e riprodotto localmente il JPEG Remote Play byte per byte:514b67646939b652662211e54f43e5963a791aac4ef32a1eb8033410a0dfef61,1200×630. Provenienza, diritti specifici site+x, licenza font e review visiva CODEX01 già documentati; nessuna licenza presunta o registro editoriale riscritto.
+-678 test locali verdi, uno skip; [QA editoriale46748658476](https://github.com/xFederiko11/federiko-gta-playstation-bot/actions/runs/46748658476) e [QA ricerca46748658475](https://github.com/xFederiko11/federiko-gta-playstation-bot/actions/runs/46748658475) verdi. Integrato prima il bot e subito dopo sito218, con entrambe le QA verdi.
+
+### Pubblicazione sito verificata online
+
+- [Remote Play PS5: pagina pubblica](https://xfederiko11.github.io/gta-6/articoli/gta-vi-ps5-remote-play-smartphone/). [Deploy automatico46748923329](https://github.com/xFederiko11/gta-6/actions/runs/46748923329): build, record-editorial e deploy tutti success.
+- HTTP200, H1, canonical unico, unica voce sitemap, JPEG1200×630 e hash identico514b6764… per pagina/OG/Twitter verificati. Le fonti Sony e i gate editoriali sono passati nella pipeline; nessun test di gameplay dichiarato.
+- Evento persistente PUBLISHED_SITE, revisione4fe19592b44ccac6e9bebd755df8a1c0b594ecee15355548b8a475bf3dff0552, primo controllo pubblico **01/12 22:29:25 Europe/Rome**; source commit f5f782bedbd5cdc8f4a5ab90e5d73004d99589c2. Un nuovo articolo pubblicato in questo intervento, non una seconda copia del dossier.
+
+### Gate QA corretto e ricevuta Buffer reale
+
+- Primo consumer [46748971449](https://github.com/xFederiko11/federiko-gta-playstation-bot/actions/runs/46748971449) si è fermato nei test prima del publisher: fixture dello slot vuoto contaminata dallo storico reale quando il direttore era attivo. **Nessun nuovo createPost o prenotazione Remote Play in quel run**.
+- [PR317](https://github.com/xFederiko11/federiko-gta-playstation-bot/pull/317), merge125c371f2f2e7854a77e47060fa886b3dc3fe71b: isolato lo storico della fixture, con direttore attivo; aggiunta in QA PR/main l'esecuzione dei15 test consumer con flag di produzione. Codice distributivo,120min,20h e gate invariati. [QA46750056562](https://github.com/xFederiko11/federiko-gta-playstation-bot/actions/runs/46750056562) verde;678 test complessivi, uno skip, più15 mirati in modalità produzione verdi.
+- Il normale push dopo317 ha attivato [consumer46750280013](https://github.com/xFederiko11/federiko-gta-playstation-bot/actions/runs/46750280013): await_site e consume success. Questo è il primo tentativo effettivo del nuovo articolo, non un retry di un post già tentato.
+- **QUEUED_X confermato:** Buffer ID `6b0f3d7b95da0f91f13a5263`, stato remoto Scheduled e dueAt coincidente, conferma01/12 **22:34:51 Europe/Rome**. [Log ricevuta, job143011371126](https://github.com/xFederiko11/federiko-gta-playstation-bot/actions/runs/46750280013/job/143011371126): BUFFER_SLOT_CONFIRMED2026-12-02T11:00:00+00:00.
+- **Orario realmente programmato:02/12/2026 ore12:00 Europe/Rome**, derivato dalla ricevuta Buffer, non dal cron. Motivo del rinvio: evergreen_twenty_hour_gap rispetto alla meditazione già inviata. Copertina richiesta identica a quella del sito; controllo dell'allegato nel modello della ricevuta Sent resta da osservare alla consegna.
+- Ingresso confermato in Buffer **326.518 secondi, circa5min27s**, dal primo evento pubblico esatto del sito. È tempo sito→coda, **NON sito→pubblicazione X**.
+- **Sent: non disponibile. Permalink nuovo: non disponibile. Visibilità X nuova: non verificata.** Non cercato un post pubblico prima dell'uscita programmata e non dedotta pubblicazione dal run verde.
+- Confronto esatto dei due record storici rejected prima/dopo: invariati. Nessun reset, riarmo, nuovo ID o copia alternativa per aggirarne la deduplica.
+
+### Metriche, autonomia e prossimo passo
+
+[data/publishing-performance-v1.json](https://github.com/xFederiko11/federiko-gta-playstation-bot/blob/main/data/publishing-performance-v1.json):3 eventi sito verificati oggi nel perimetro del registro,1 record Scheduled confermato nel consumer,0 ricevute Sent e0 verifiche pubbliche nel SOLO consumer articoli. Non sono i totali dell'account X: la meditazione già verificata nei checkpoint precedenti resta una prova distinta, non ricontrollata. Inventario live completo Buffer, follower/variazione, impressioni, engagement, clic, visite profilo, sessioni/traffico e latenza media/massima sito→Sent: non disponibili; nessuna stima.
+
+Il percorso READY→sito pubblico→Buffer è ora dimostrato su un nuovo handoff reale senza sessione che effettui l'invio. Pubblicazione X effettiva ancora attesa. Webhook diretta cross-repository resta non confermata, senza nuovi accessi/credenziali; il trigger del handoff ha funzionato. Community sempre bozze manuali.
+
+**Prossimo controllo preciso:** dopo02/12 ore12:00 Europe/Rome, leggere soltanto la ricevuta dello stesso ID Buffer6b0f3d7b95da0f91f13a5263 nei cicli naturali, registrare sentAt e immagine se disponibili, poi permalink e prova pubblica indipendente. Se rimane pending/incerto non ricreare il post. Osservare anche il primo schedule sito dopo219 quando effettivamente disponibile.
+
+**Prossimo prompt da inviare qui, nella sessione CODEX02 — Publishing & Automation, dopo l'orario indicato:** «BOT X CODEX02, LOW USAGE. Parti dall'ultimo checkpoint. Verifica nei cicli naturali l'esito Buffer6b0f3d7b95da0f91f13a5263 programmato il02/12 alle12:00 Europe/Rome: ricevuta, immagine, permalink e visibilità separati. Osserva il primo schedule sito dopo219 se disponibile e consuma solo nuovi READY di CODEX01. Nessun run manuale, retry o riapertura dei rejected. Aggiorna il checkpoint preservando lo storico.»
+
+Nuova ricerca, Xbox BLOCKED e quattro HOLD restano nell'altra sessione **CODEX01 — Intelligence & Editorial**.
+
+---
+
 ## CODEX01 — ripresa con contratto310 e handoff strutturato, 1 dicembre 2026
 
 - Checkpoint main letto una volta, blob6255129; fetch tecnico prima del prepend, main bot12746c0 (contratto #310 e oEmbed #311) riconciliato sul branch codex01 senza modificare sezioni altrui. PR309 ancora aperta: nessun merge riprovato dopo il precedente rifiuto automatico. Pubblicazione/deploy restano di CODEX02.
@@ -37,6 +115,63 @@
 - Patch930.087 già coperta nel sito: confronto senza delta sostanziale rilevato, nessun duplicato. Nessun nuovo P0 confermato nelle fonti consultate; non dichiarata copertura completa. Xbox Wire pubblico accessibile tramite ricerca autorizzata; nessun bypass del feed. Tre opportunità community con permalink e risposte manuali; nessun permalink X recente verificato o interazione eseguita. Nessuna nuova performance CODEX02, GSC o Trends acquisita.
 - **Permanenza editoriale in PR:** policy esistente allineata al mandato01/02 e P0–P4; `inventory.add` conserva il solo riferimento `editorial_review` quando il medesimo lead ricompare. Titolo/data aggiornati senza promozione; cambiamenti nello stesso feed attivano `needs_recheck`, metadati invariati non lo attivano. Il flag richiede una nuova lettura, non certifica nuove prove. Test significativo di due digest con persistenza intermedia;18test pertinenti passati e diff --check pulito. Nessuna modifica a workflow distributivi, Buffer, stati X, cron o gate; nessun nuovo servizio/costo. Correzione attiva nei cicli futuri solo dopo integrazione della PR; nessuna autonomia di verifica dei nuovi metodi rivendicata.
 - Pubblicazione, conversione nel formato del sito, gate finali, ricevute e deploy restano di CODEX02. Nessuna pubblicazione effettuata da CODEX01. Seguire il [prossimo prompt completo](reviews/recovery-codex01-2026-12-01/handoff.md): controllare integrazione/ricezione dei2READY e riaprire i4HOLD solo con nuove prove pertinenti, dando precedenza a eventuali P0 ufficiali.
+
+---
+
+## 2026-12-01 — CODEX02: chiusura integrazioni, deploy verde e verifiche residue
+
+Registrazione UTC: 2026-12-01T21:14:39.047Z. Esiti definitivi che completano le note CODEX02 sotto; fetch tecnico con SHA aggiornato, aggiornamenti concorrenti e storico preservati.
+
+- **Sito operativo:** [PR217](https://github.com/xFederiko11/gta-6/pull/217) ha pubblicato e verificato le due guide [lucchetto/licenze](https://xfederiko11.github.io/gta-6/articoli/gta-vi-ps5-lucchetto-ripristino-licenze/) e [aggiornamenti in riposo](https://xfederiko11.github.io/gta-6/articoli/gta-vi-ps5-aggiornamenti-modalita-riposo/), con HTTP200, canonical, sitemap e JPEG identici alle copertine approvate. [Deploy46679700411](https://github.com/xFederiko11/gta-6/actions/runs/46679700411) e primo schedule successivo [46717323659](https://github.com/xFederiko11/gta-6/actions/runs/46717323659) verdi; eventi PUBLISHED_SITE persistenti, nessun duplicato.
+- **Ultimo tetto rimosso e integrato:** [PR219](https://github.com/xFederiko11/gta-6/pull/219), merge [1b11965](https://github.com/xFederiko11/gta-6/commit/1b119657852ac5d36440b24d89e6dbb72b2c0008), [QA46744036800](https://github.com/xFederiko11/gta-6/actions/runs/46744036800) completamente verde. [Push/deploy automatico46746024069](https://github.com/xFederiko11/gta-6/actions/runs/46746024069): build e deploy verdi, record-editorial saltato perché nessun nuovo candidato dovuto. Tolto il limite preesistente di30 record nell'inbox; produzione senza massimo numerico giornaliero o obbligo di una sola uscita per ciclo. Schema, ID univoci, originalità, fonti, media/copyright, deduplica e QA invariati; timeout tecnici conservati.21 test pertinenti verdi, incluso40 record incompleti seguiti dal candidato valido.
+- **X parziale, stati distinti:**1 post meditazione con Sent e [permalink pubblico verificato](https://x.com/xFederiko11/status/2127779101603721386), già documentato con ricevuta6b0ee053f3c1cbe2b7410ad3. Le due nuove guide hanno invece2 record locali rejected, nessun ID Buffer o ricevuta di coda confermata. Non sono state ritentate, azzerate o rinominate per aggirare la deduplica. Non dedurre0 post dell'account da questi2 record.
+- **Correzioni permanenti bot integrate:** [PR313](https://github.com/xFederiko11/federiko-gta-playstation-bot/pull/313) collega la review esatta degli articoli alla barriera media finale, con provenienza originale/riuso site+x documentati e senza cambiare approvazioni CODEX01; errori sanificati persistenti e scadenza review verificata anche rispetto allo slot. [PR314](https://github.com/xFederiko11/federiko-gta-playstation-bot/pull/314) misura il ritardo dal primo evento pubblico della revisione esatta, quando disponibile. QA finale bot [46743639476](https://github.com/xFederiko11/federiko-gta-playstation-bot/actions/runs/46743639476):676 test, uno skip. Primo schedule dopo313 [46743304025](https://github.com/xFederiko11/federiko-gta-playstation-bot/actions/runs/46743304025) verde: consumer eseguito e deduplica rispettata; non è una nuova consegna X.
+- **Autonomia e blocchi reali:** pubblicazione sito dei READY dimostrata; distribuzione bot attiva e conservativa. Prima consegna naturale del percorso articoli corretto ancora da osservare con un NUOVO handoff idoneo di CODEX01. Community soltanto bozze manuali. Notifica diretta sito→bot cross-repository ancora non confermata con gli accessi disponibili (configurazioni403); attivi trigger del handoff e fallback periodico. Primo controllo del consumer sulle due guide arrivato circa75min dopo la verifica pubblica: obiettivo5–15min non dimostrato e nessuna latenza sito→Sent inventata.
+- **Metriche01/12 Europe/Rome nel perimetro osservato:**2 nuove pagine verificate online e1 post X con ricevuta+prova pubblica. Nessun totale esaustivo dell'account o inventario live Buffer disponibile. Follower/variazione, impressioni, engagement, clic, visite profilo, sessioni/traffico sito, andamento7giorni e ritardo medio/massimo sito→Sent: non disponibili. Registri e report esistenti condivisi con CODEX01, valori null non stimati.
+- **Coordinamento:** [contratto persistente](https://github.com/xFederiko11/federiko-gta-playstation-bot/blob/main/CODEX-PUBLISHING-CONTRACT.md) presente in entrambi i repository. CODEX01 possiede testi, fonti, dossier e approvazioni media/social; CODEX02 workflow, selezione, code e ricevute. Per nuovi handoff: ID/revisione stabili, copy e copertina specifici, diritti e renderer/provenienza documentati. Nessun lavoro editoriale duplicato.
+
+**Verifiche residue precise:** primo schedule sito successivo al merge219 non ancora disponibile all'ultima interrogazione; primo nuovo articolo realmente idoneo consegnato tramite il gate corretto313/314, poi ricevuta Buffer, permalink e visibilità separati. Controlli configurati: sito10/18Europe/Rome più recupero4-orario; bot ogni15min07–22Europe/Rome e ponte permalink21:50. Sono pianificazioni dei controlli, non conferme di puntualità o slot di pubblicazione.
+
+**Prossimo prompt da inviare qui, nella sessione CODEX02 — Publishing & Automation:** «BOT X CODEX02, LOW USAGE. Parti dall'ultima nota del checkpoint. Osserva il primo schedule sito ancora mancante dopo219 e consuma solo nuovi handoff READY di CODEX01. Verifica pagina/cover, ricevuta Buffer, permalink e visibilità separatamente. Non riaprire i due rejected, non avviare run manuali né post di prova. Aggiorna metriche e checkpoint preservando lo storico.»
+
+Per preparare nuovi contenuti e relative approvazioni, il lavoro va invece inviato nell'altra sessione **CODEX01 — Intelligence & Editorial**.
+
+---
+
+## 2026-12-01 — CODEX02: esiti online, primo ciclo naturale e correzione del gate finale
+
+Registrazione UTC: 2026-12-01T21:02:32.487Z. Aggiornamento incrementale della nota CODEX02 precedente: nessuna nuova lettura operativa dello storico, fetch tecnico aggiornato e SHA per preservare tutte le note concorrenti. Nessun run manuale, test di pubblicazione, retry/reset X, risposta automatica o costo nuovo.
+
+### Pubblicazione sito effettivamente verificata
+
+- Sito [PR217](https://github.com/xFederiko11/gta-6/pull/217) integrata dopo [QA46678125685](https://github.com/xFederiko11/gta-6/actions/runs/46678125685) verde. Merge [baba575](https://github.com/xFederiko11/gta-6/commit/baba5752c5f7cef9050e10967c073aa6ba8d0b92).
+- [Deploy automatico46679700411](https://github.com/xFederiko11/gta-6/actions/runs/46679700411): build, record-editorial e deploy tutti verdi. **Due articoli pubblicati**, non più semplici candidati: [lucchetto/licenze PS5](https://xfederiko11.github.io/gta-6/articoli/gta-vi-ps5-lucchetto-ripristino-licenze/) e [download/installazione in riposo](https://xfederiko11.github.io/gta-6/articoli/gta-vi-ps5-aggiornamenti-modalita-riposo/).
+- [Registro eventi pubblici](https://github.com/xFederiko11/gta-6/blob/main/data/publication-events-v1.json): entrambe le revisioni PUBLISHED_SITE, primo controllo pubblico01/12 circa16:31:55 Europe/Rome. Dopo deploy, e nuovamente al seguito della sessione: HTTP200, H1, canonical, sitemap e cover OG/Twitter con JPEG esattamente uguale agli hash approvati verificati. Nessun nuovo testo/media creato da CODEX02.
+- Primo schedule sito successivo osservato: [46717323659](https://github.com/xFederiko11/gta-6/actions/runs/46717323659),01/12 19:39 Europe/Rome, build/deploy verdi, registrazione release saltata perché già consumate: nessuna duplicazione.
+
+### X: distinguere gli esiti
+
+- Resta la prova positiva già acquisita nel ciclo [46673260501](https://github.com/xFederiko11/federiko-gta-playstation-bot/actions/runs/46673260501): meditazione, Buffer6b0ee053f3c1cbe2b7410ad3, Sent01/12 15:57:25 Europe/Rome con immagine, [permalink pubblico verificato](https://x.com/xFederiko11/status/2127779101603721386). Prova persistita nel registro esistente con [14cfa5e](https://github.com/xFederiko11/federiko-gta-playstation-bot/commit/14cfa5e02312864b32fb53e73da353bc880d5b2b). Non rieseguito né reinviato.
+- Primo consumer naturale dopo310/311: [46695338274](https://github.com/xFederiko11/federiko-gta-playstation-bot/actions/runs/46695338274),01/12 17:46 Europe/Rome. Le due guide PS5 hanno prenotazioni/tentativi locali e poi **rejected nel journal**, nessun ID Buffer, nessuna ricevuta Scheduled o Sent, nessun permalink. due_at02/12 11:58 Europe/Rome è soltanto un obiettivo locale fallito, **NON una programmazione Buffer**.
+- I registri non conservavano il messaggio di errore. Riprodotto il medesimo blocco con client reale e trasporto simulato: il gate media finale rifiuta l'articolo prima dell'HTTP Buffer, zero richieste al trasporto. Il registro dedicato agli articoli non era collegato alla barriera finale foto/infografiche. Non chiamare questi record “Buffer rejected” senza una ricevuta remota.
+- Bot [PR313](https://github.com/xFederiko11/federiko-gta-playstation-bot/pull/313), merge [0f62f43](https://github.com/xFederiko11/federiko-gta-playstation-bot/commit/0f62f437416b0567902fd7a401b5dd91a42b2bf9): ora il gate riconosce SOLO il tentativo persistente del run corrente, con review CODEX01 esatta, testo/URL/cover invariati, hash del JPEG originale e pubblico, renderer di proprietà documentato, riuso site+x esplicito, fonti/canonical/sitemap/OG/Twitter e validità anche alla data dello slot. Registri di approvazione CODEX01 invariati. Nuovi errori sanificati salvati e mostrati nelle metriche. Nessuna riapertura dei due rejected.
+- QA313: [46743017220](https://github.com/xFederiko11/federiko-gta-playstation-bot/actions/runs/46743017220) e [46743019120](https://github.com/xFederiko11/federiko-gta-playstation-bot/actions/runs/46743019120) verdi;675 test locali, uno skip;51 mirati.
+- Primo schedule già disponibile dopo313: [46743304025](https://github.com/xFederiko11/federiko-gta-playstation-bot/actions/runs/46743304025),01/12 21:56 Europe/Rome, verde: PUBLICATION_CONSUMER_CHECK_COMPLETE, nessun reinvio dei due ID storici. Altri candidati fermati da cooldown evergreen20h/media non revisionati. Questo prova l'esecuzione e la deduplica, NON una nuova consegna del percorso corretto. La prima consegna naturale richiede un nuovo handoff realmente idoneo.
+
+### Latenza, autonomia e dati per CODEX01
+
+- Il consumer ha visto le pagine circa75 minuti dopo la verifica pubblica: obiettivo5–15min **non dimostrato**. Ricevitore automatico del handoff bot + fallback esistenti attivi; notifica diretta sito→bot cross-repository ancora **non confermata**, accesso secrets/variables403. Nessuna nuova credenziale/servizio. GitHub ha ritardato i cicli: cron non equivale a puntualità.
+- Bot [PR314](https://github.com/xFederiko11/federiko-gta-playstation-bot/pull/314), merge [0824f65](https://github.com/xFederiko11/federiko-gta-playstation-bot/commit/0824f6535316f21a93dc4768523ad77961955adc): per le nuove prenotazioni memorizza la revisione; le metriche usano il primo evento pubblico del sito solo se coincidono ID/revisione/URL/cover. Altrimenti esplicitano la base limitata alla verifica del consumer. Regressione83min contro8min e rifiuto di revisioni diverse; [QA46743639476](https://github.com/xFederiko11/federiko-gta-playstation-bot/actions/runs/46743639476) verde,15 test mirati. Nessun ritardo sito→X calcolato senza Sent.
+- Dati01/12 Europe/Rome osservati in questa attività: **2 nuove pagine verificate online**, **1 Sent X con permalink pubblico verificato** (meditazione, perimetro non esaustivo dell'account). Nuovo consumer:2 record BLOCKED/rejected e0 record Scheduled confermati nel suo journal; totale attuale della coda Buffer/account non disponibile. Follower/variazione, impressioni, engagement, clic, visite profilo, sessioni e traffico, tendenza7giorni e ritardo medio/massimo sito→Sent: **non disponibili**, nessuna stima.
+- CODEX01 legge contratto, journal, data/x-permalinks-v1.json e data/publishing-performance-v1.json; non interpretare gli0 del solo consumer come0 post dell'account. Per handoff quotidiani: attendere QA verde di entrambe le PR, integrare approvazione bot e subito dopo contenuto sito; l'attesa automatica è9min, non una notifica cross-repo. Aggiornamenti sostanziali: revisione pubblica esatta e media già autorizzati, nessun duplicato cosmetico.
+
+### Ultimo limite individuato e lavoro in corso
+
+Il batch217 pubblica tutti i candidati dovuti, senza tetto giornaliero; rimaneva però una soglia preesistente di30 record nell'inbox che avrebbe bloccato l'intera selezione oltre quel numero. La [PR sito219](https://github.com/xFederiko11/gta-6/pull/219), head c6bd144, rimuove soltanto quella soglia; schema, ID univoci e tutti i gate restano.21 test pertinenti verdi:40 elementi incompleti non impediscono la selezione del41° valido, gli ID duplicati restano vietati. [QA automatica46744036800](https://github.com/xFederiko11/gta-6/actions/runs/46744036800) in corso; **non ancora integrata** a questa nota. CODEX02 attende quel solo esito, senza run manuali, prima del merge e del normale deploy.
+
+Prossimo handoff necessario: nuovi contenuti realmente READY da CODEX01 con fonti/media specifici. I due rejected restano esclusi; nessun nuovo ID/copia creato per aggirarne la deduplica. Community sempre bozze manuali.
+
+Prossimo prompt da inviare **qui, nella sessione CODEX02 — Publishing & Automation**: «BOT X CODEX02, LOW USAGE. Parti dall'ultima nota. Osserva solo gli esiti automatici ancora mancanti di sito219 e bot313/314 e i nuovi handoff READY di CODEX01. Verifica pagina/cover, ricevute Buffer, permalink e visibilità; conserva i rejected, nessun retry/reset o post di prova. Aggiorna metriche e checkpoint preservando lo storico.»
 
 ---
 

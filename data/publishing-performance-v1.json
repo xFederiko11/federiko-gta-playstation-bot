@@ -1,15 +1,15 @@
 {
   "schema": "botx-publishing-performance-v1",
   "day_rome": "2026-12-01",
-  "site_articles_verified_today": 2,
+  "site_articles_verified_today": 3,
   "x_sent_receipts_today_observed": 0,
   "x_publicly_verified_today_observed": 0,
-  "buffer_scheduled_records": 0,
+  "buffer_scheduled_records": 1,
   "account_total_posts_today": null,
   "live_buffer_total": null,
   "site_to_x_seconds_mean": null,
   "site_to_x_seconds_max": null,
-  "latency_basis": "first observed public verification -> actual Buffer sentAt, not first server availability or queue insertion",
+  "latency_basis": "exact site revision public event -> Buffer sentAt when available; otherwise consumer public verification -> sentAt. Per-entry basis exposed; never queue insertion.",
   "followers": null,
   "impressions": null,
   "engagement": null,
@@ -23,7 +23,8 @@
       "sent_at": null,
       "permalink": null,
       "delay_reason": "evergreen_twenty_hour_gap",
-      "failure": null
+      "failure": null,
+      "site_time_basis": "consumer_public_verification_only"
     },
     "gta-vi-ps5-aggiornamenti-modalita-riposo": {
       "state": "BLOCKED",
@@ -32,7 +33,18 @@
       "sent_at": null,
       "permalink": null,
       "delay_reason": "evergreen_twenty_hour_gap",
-      "failure": null
+      "failure": null,
+      "site_time_basis": "consumer_public_verification_only"
+    },
+    "gta-vi-ps5-remote-play-smartphone": {
+      "state": "QUEUED_X",
+      "due_at": "2026-12-02T11:00:00+00:00",
+      "buffer_id": "6b0f3d7b95da0f91f13a5263",
+      "sent_at": null,
+      "permalink": null,
+      "delay_reason": "evergreen_twenty_hour_gap",
+      "failure": null,
+      "site_time_basis": "exact_site_publication_event"
     }
   },
   "pending": {},

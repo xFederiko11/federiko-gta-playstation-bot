@@ -31,17 +31,20 @@ class EditorialSlots(unittest.TestCase):
    self.assertEqual(director.read_reservations(Path(d))[0]['at'],now+timedelta(hours=1))
    with patch.dict('os.environ',{'EDITORIAL_DIRECTOR_V142_ENABLED':'true'}):
     self.assertFalse(director.allowed(now,root=Path(d))[0])
+ @patch.dict(s.OWNED_RENDERERS,{'editorial/render_support_cards_v1.py':s.hashlib.sha256(b'reviewed renderer').hexdigest()})
  def test_exact_article_canonical_and_media_fail_closed(self):
   row={'id':'license-ps5','cover':{'kind':'original_illustration','sha256':s.hashlib.sha256(b'owned').hexdigest()},'title':'A reviewed title','sources':[],'published':'2026-12-01'}
   review={'id':row['id'],'article_sha256':s.digest({k:v for k,v in row.items() if k!='published'}),'cover_sha256':row['cover']['sha256'],'channels':['site','x'],'reviewed_on':'2026-12-01','valid_through':'2026-12-15','copy':'Una procedura ufficiale della console PS5.','rights':'Schema originale del proprietario, autorizzato per questo articolo e relativo post X.','media_source':'https://github.com/xFederiko11/gta-6/blob/main/editorial/media/license-ps5.jpg','renderer':'https://github.com/xFederiko11/gta-6/blob/main/editorial/render_support_cards_v1.py'}
   url=s.BASE+'articoli/license-ps5/';media=s.cover_for(url)
   html='<link rel="canonical" href="'+url+'"><meta property="og:image" content="'+media+'"><meta name="twitter:image" content="'+media+'"><article data-daily-editorial="'+s.digest(row)+'"></article>'
-  data={'https://raw.githubusercontent.com/xFederiko11/gta-6/main/editorial/media/license-ps5.jpg':b'owned',url:html.encode(),media:b'owned',s.BASE+'sitemap.xml':('<loc>'+url+'</loc>').encode()}
+  data={'https://raw.githubusercontent.com/xFederiko11/gta-6/main/editorial/render_support_cards_v1.py':b'reviewed renderer','https://raw.githubusercontent.com/xFederiko11/gta-6/main/editorial/media/license-ps5.jpg':b'owned',url:html.encode(),media:b'owned',s.BASE+'sitemap.xml':('<loc>'+url+'</loc>').encode()}
   fetch=lambda u,*a:data[u]
   now=datetime(2026,12,1,11,tzinfo=timezone.utc)
   self.assertIsNotNone(s.approved(review,row,now,fetch))
   self.assertIsNone(s.approved({**review,'rights':''},row,now,fetch))
   self.assertIsNone(s.approved({**review,'renderer':'https://example.com/unreviewed.py'},row,now,fetch))
+  renderer='https://raw.githubusercontent.com/xFederiko11/gta-6/main/editorial/render_support_cards_v1.py'
+  data[renderer]=b'changed';self.assertIsNone(s.approved(review,row,now,fetch));data[renderer]=b'reviewed renderer'
   source='https://raw.githubusercontent.com/xFederiko11/gta-6/main/editorial/media/license-ps5.jpg'
   data[source]=b'changed';self.assertIsNone(s.approved(review,row,now,fetch));data[source]=b'owned'
   data[media]=b'changed';self.assertIsNone(s.approved(review,row,now,fetch))

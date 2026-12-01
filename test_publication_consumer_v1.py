@@ -7,7 +7,7 @@ from publishing_event_wait_v1 import ready
 class Consumer(unittest.TestCase):
  def test_first_opportunity_obeys_both_neighbours_without_base_slot_wait(self):
   now=datetime(2026,12,1,13,tzinfo=timezone.utc)
-  with patch('editorial_director_v142.evergreen_allowed',return_value=(True,'ready')):
+  with patch.dict('os.environ',{'EDITORIAL_DIRECTOR_V142_ENABLED':'true'}),patch('editorial_director_v142.read_reservations',return_value=[]),patch('editorial_director_v142.evergreen_allowed',return_value=(True,'ready')):
    due,why=first_opportunity(now,[])
    self.assertLessEqual(due-now,timedelta(minutes=15))
    due,why=first_opportunity(now,[{'at':now,'status':'sent','units':1}])
@@ -22,6 +22,15 @@ class Consumer(unittest.TestCase):
   self.assertEqual(phase(entry),'SENT_X_UNVERIFIED')
   entry['receipt']={'outcome':'sent_receipt'}
   self.assertEqual(phase(entry),'PUBLISHED_X')
+ def test_latency_includes_polling_delay_only_with_exact_public_revision_proof(self):
+  now=datetime(2026,12,1,16,55,tzinfo=timezone.utc)
+  entry={'status':'sent','sent_at':now.isoformat(),'site_verified_utc':(now-timedelta(minutes=8)).isoformat(),'publication_revision':'revision','url':'https://example.com/one/','cover_sha256':'owned'}
+  event={'state':'PUBLISHED_SITE','id':'one','revision':'revision','url':entry['url'],'cover_sha256':'owned','first_verified_at':(now-timedelta(minutes=83)).isoformat()}
+  result=report({'revision':event},{'entries':{'one':entry}},now)
+  self.assertEqual(result['site_to_x_seconds_mean'],83*60)
+  self.assertEqual(result['entries']['one']['site_time_basis'],'exact_site_publication_event')
+  event['revision']='different'
+  self.assertEqual(report({'different':event},{'entries':{'one':entry}},now)['site_to_x_seconds_mean'],8*60)
  def test_no_waiter_permission_from_unverified_event(self):
   reviews=[{'id':'one','cover_sha256':'owned'}]
   self.assertFalse(ready({'rev':{'id':'one','cover_sha256':'owned','state':'READY'}},reviews))
