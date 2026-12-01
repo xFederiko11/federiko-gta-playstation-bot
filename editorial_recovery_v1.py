@@ -32,15 +32,17 @@ def inventory(digest,issues,root=Path('.state')):
   links=[u.rstrip(').,') for u in re.findall(r'https://[^\s<>\]]+',body)]
   original=next((u for u in links if public_url(u) and urlsplit(u).hostname in {'reddit.com','www.reddit.com'} and '/comments/' in u),'')
   key=hashlib.sha256((original or issue['html_url']).encode()).hexdigest()[:24]
-  add(key,title=issue['title'].removeprefix('[REDDIT-LEAD] '),url=original,state='In revisione' if issue.get('state')=='open' else 'Archiviato (da verificare)',owner='WORK 02 → WORK 04; media WORK 01',reason='Segnalazione Community: affermazioni, piattaforma, patch e media non verificati da questa acquisizione.',next='Leggere originale; cercare riscontro indipendente, confrontare pagina esistente e diritti media.',proof=issue['html_url'])
+  add(key,title=issue['title'].removeprefix('[REDDIT-LEAD] '),url=original,state='In revisione' if issue.get('state')=='open' else 'Archiviato (da verificare)',owner='WORK 02 → WORK 04; media WORK 01',reason='Segnalazione Community: affermazioni, piattaforma, patch e media non verificati da questa acquisizione.',next='Leggere originale; cercare riscontro indipendente, confrontare pagina esistente e diritti media.',proof=issue['html_url'],published_utc=issue.get('created_at',''))
  for item in digest.get('candidates',[]):
   if not public_url(item.get('url')):continue
   key=hashlib.sha256(item['url'].encode()).hexdigest()[:24]
-  add(key,title=item['title'],url=item['url'],state='In revisione',owner='WORK 02 → WORK 04; media WORK 01',reason='Metadati di fonte: non prova delle affermazioni o licenza media.',next='Estrarre fatti verificabili; struttura e valore indipendenti; aggiornare pagina se già coperta.',proof=item['url'])
+  add(key,title=item['title'],url=item['url'],state='In revisione',owner='WORK 02 → WORK 04; media WORK 01',reason='Metadati di fonte: non prova delle affermazioni o licenza media.',next='Estrarre fatti verificabili; struttura e valore indipendenti; aggiornare pagina se già coperta.',proof=item['url'],published_utc=item.get('published_utc',''))
  return {'schema':SCHEMA,'items':list(rows.values()),'no_automatic_retry':True,'coverage':'Tutte le pagine Issues fornite e tutti i registri presenti. Un digest è limitato dalla scansione originaria, non rappresenta tutto il web.'}
 def markdown(report):
  lines=['## Recupero permanente della coda — quattro WORK','',report['coverage'],'','| Elemento | Stato / causa | Responsabile | Prossima azione | Prova |','| --- | --- | --- | --- | --- |']
- for r in report['items'][:24]:
+ holds=[r for r in report['items'] if r.get('owner')=='WORK 03']
+ leads=sorted((r for r in report['items'] if r.get('owner')!='WORK 03'),key=lambda r:r.get('published_utc',''),reverse=True)
+ for r in (holds+leads)[:24]:
   link=r['proof']
   proof='[Registro/fonte]('+link+')' if public_url(link) else safe_md(link)
   lines.append('| '+safe_md(r['title'])+' | '+safe_md(r['state']+': '+r['reason'])+' | '+safe_md(r['owner'])+' | '+safe_md(r['next'])+' | '+proof+' |')
