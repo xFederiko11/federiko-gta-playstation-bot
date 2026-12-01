@@ -1,0 +1,51 @@
+{
+  "checked_utc": "2026-12-01T23:53:54.526205+00:00",
+  "evidence_type": "Original research notes, not saved source-page copies or legal clearance",
+  "sources": [
+    {
+      "url": "https://www.rockstargames.com/VI/trailer-2",
+      "method": "Public page read, then followed its iframe link.",
+      "finding": "Official title and date; source player cpys7u21. Third-party player reuse permission not demonstrated."
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=VQRLujxTm3c",
+      "method": "Indexed public YouTube source metadata.",
+      "finding": "Exact title and Rockstar Games Verified attribution. No playback or embed availability observed."
+    },
+    {
+      "url": "https://www.rockstargames.com/VI/an-extended-look",
+      "method": "Public page read, followed iframe and Watch on YouTube links.",
+      "finding": "Official title and date, player rk721912 and exact YouTube target tJbzMqJGH4k."
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=tJbzMqJGH4k",
+      "method": "Indexed public YouTube source metadata plus official Rockstar outbound link.",
+      "finding": "Rockstar Games attribution. Direct watch page parser did not expose playback or embed settings."
+    },
+    {
+      "url": "https://support.google.com/youtube/answer/171780?hl=it",
+      "method": "Official Help page read.",
+      "finding": "Original-player embedding is a documented platform feature; creator controls embedding, privacy-enhanced mode is available, age limits may redirect and a real page Referer is required. No file export grant."
+    },
+    {
+      "url": "https://www.youtube.com/t/terms?hl=it&gl=IT",
+      "method": "Direct public-page request.",
+      "finding": "Denied by robots.txt through research tool. Current Italian full terms not read. No locale switch or restriction bypass."
+    },
+    {
+      "url": "https://support.rockstargames.com/articles/7bNaeoMFTV0iUDGhStTXvz/policy-on-posting-copyrighted-rockstar-games-material",
+      "method": "Official policy page read; displayed update January 10, 2025.",
+      "finding": "General fan-content policy contains digital-publishing limitations and points licensing questions to copyright@take2games.com. It is not a specific grant to this project or for selected files."
+    },
+    {
+      "url": "https://www.rockstargames.com/VI/media/screenshots",
+      "method": "Official catalog found through public search. No asset binary fetched.",
+      "finding": "Authentic source lead; no specific site-and-X file-reuse grant documented. Availability of downloads alone is insufficient."
+    },
+    {
+      "url": "https://help.x.com/en/using-x/how-to-repost",
+      "method": "Official Help page read.",
+      "finding": "Native Quote references an original post. No specific Rockstar status was verified in this research; no download/reupload permission inferred."
+    }
+  ]
+}
