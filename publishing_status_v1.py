@@ -28,7 +28,7 @@ def report(events,state,now):
   'site_to_x_seconds_mean':sum(lags)/len(lags) if lags else None,'site_to_x_seconds_max':max(lags) if lags else None,
   'latency_basis':'first observed public verification -> actual Buffer sentAt, not first server availability or queue insertion',
   'followers':None,'impressions':None,'engagement':None,'clicks':None,'site_sessions':None,
-  'entries':{key:{'state':phase(e),'due_at':e.get('due_at'),'buffer_id':e.get('buffer_id'),'sent_at':e.get('sent_at'),'permalink':e.get('permalink'),'delay_reason':e.get('delay_reason')} for key,e in state.get('entries',{}).items()},
+  'entries':{key:{'state':phase(e),'due_at':e.get('due_at'),'buffer_id':e.get('buffer_id'),'sent_at':e.get('sent_at'),'permalink':e.get('permalink'),'delay_reason':e.get('delay_reason'),'failure':e.get('failure')} for key,e in state.get('entries',{}).items()},
   'pending':state.get('pending',{}),'coverage':'New owned-article consumer journal only. Null = unavailable. Counts are not account totals; scheduled records are not a live Buffer inventory.'}
 
 def main():

@@ -33,13 +33,17 @@ class EditorialSlots(unittest.TestCase):
     self.assertFalse(director.allowed(now,root=Path(d))[0])
  def test_exact_article_canonical_and_media_fail_closed(self):
   row={'id':'license-ps5','cover':{'kind':'original_illustration','sha256':s.hashlib.sha256(b'owned').hexdigest()},'title':'A reviewed title','sources':[],'published':'2026-12-01'}
-  review={'id':row['id'],'article_sha256':s.digest({k:v for k,v in row.items() if k!='published'}),'cover_sha256':row['cover']['sha256'],'channels':['site','x'],'reviewed_on':'2026-12-01','valid_through':'2026-12-15','copy':'Una procedura ufficiale della console PS5.'}
+  review={'id':row['id'],'article_sha256':s.digest({k:v for k,v in row.items() if k!='published'}),'cover_sha256':row['cover']['sha256'],'channels':['site','x'],'reviewed_on':'2026-12-01','valid_through':'2026-12-15','copy':'Una procedura ufficiale della console PS5.','rights':'Schema originale del proprietario, autorizzato per questo articolo e relativo post X.','media_source':'https://github.com/xFederiko11/gta-6/blob/main/editorial/media/license-ps5.jpg','renderer':'https://github.com/xFederiko11/gta-6/blob/main/editorial/render_support_cards_v1.py'}
   url=s.BASE+'articoli/license-ps5/';media=s.cover_for(url)
-  html='<link rel="canonical" href="'+url+'"><meta property="og:image" content="'+media+'"><article data-daily-editorial="'+s.digest(row)+'"></article>'
-  data={url:html.encode(),media:b'owned',s.BASE+'sitemap.xml':('<loc>'+url+'</loc>').encode()}
+  html='<link rel="canonical" href="'+url+'"><meta property="og:image" content="'+media+'"><meta name="twitter:image" content="'+media+'"><article data-daily-editorial="'+s.digest(row)+'"></article>'
+  data={'https://raw.githubusercontent.com/xFederiko11/gta-6/main/editorial/media/license-ps5.jpg':b'owned',url:html.encode(),media:b'owned',s.BASE+'sitemap.xml':('<loc>'+url+'</loc>').encode()}
   fetch=lambda u,*a:data[u]
   now=datetime(2026,12,1,11,tzinfo=timezone.utc)
   self.assertIsNotNone(s.approved(review,row,now,fetch))
+  self.assertIsNone(s.approved({**review,'rights':''},row,now,fetch))
+  self.assertIsNone(s.approved({**review,'renderer':'https://example.com/unreviewed.py'},row,now,fetch))
+  source='https://raw.githubusercontent.com/xFederiko11/gta-6/main/editorial/media/license-ps5.jpg'
+  data[source]=b'changed';self.assertIsNone(s.approved(review,row,now,fetch));data[source]=b'owned'
   data[media]=b'changed';self.assertIsNone(s.approved(review,row,now,fetch))
   data[media]=b'owned';data[url]=html.replace('canonical','other').encode();self.assertIsNone(s.approved(review,row,now,fetch))
   self.assertIsNone(s.approved(review,{**row,'title':'Unreviewed change'},now,fetch))
@@ -60,7 +64,7 @@ class EditorialSlots(unittest.TestCase):
   now=datetime.now(timezone.utc);due=now+timedelta(minutes=45)
   item={'url':s.BASE+'articoli/fixture/','title':'Fixture','text':'Review fixture','cover_sha256':'owned','media_url':'https://example.com/owned.jpg','evergreen':True}
   with TemporaryDirectory() as d,patch.object(s,'LEDGER',Path(d)/'state.json'),patch.object(s,'REVIEWS',Path(d)/'review.json'):
-   s.REVIEWS.write_text(json.dumps({'items':[{'id':'fixture'}]}))
+   s.REVIEWS.write_text(json.dumps({'items':[{'id':'fixture','valid_through':(now+timedelta(days=2)).date().isoformat()}]}))
    client=Mock();client.channel_id='channel-1';client.verify_destination.return_value={'isQueuePaused':False}
    with patch.dict('os.environ',{'GITHUB_EVENT_NAME':'schedule','GITHUB_RUN_ID':'fixture'}),patch.object(s,'upcoming',return_value=[due]),patch.object(s,'fetch',return_value=b'[{"id":"fixture"}]'),patch.object(s,'approved',return_value=item),patch.object(s,'BufferClient',return_value=client),patch.object(s,'remote_events',return_value=[]),patch('editorial_director_v142.read_reservations',return_value=[]),patch('editorial_director_v142.evergreen_allowed',return_value=(True,'ready')),patch.object(s,'schedule') as mutation:
     with patch.object(s,'persist',side_effect=RuntimeError('push rejected')):
