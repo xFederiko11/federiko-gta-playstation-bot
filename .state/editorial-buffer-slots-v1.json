@@ -31,12 +31,13 @@
       "kind": "ordinary",
       "site_verified_utc": "2026-12-01T16:47:22.913760+00:00",
       "delay_reason": "evergreen_twenty_hour_gap",
-      "status": "attempted",
+      "status": "rejected",
       "reserved_utc": "2026-12-01T16:47:12.549896+00:00",
       "attempted_utc": "2026-12-01T16:47:12.549896+00:00",
       "due_at": "2026-12-02T10:58:00+00:00",
       "run_id": "46695338274",
-      "public_x_independently_checked": false
+      "public_x_independently_checked": false,
+      "buffer_id": null
     }
   },
   "pending": {}
