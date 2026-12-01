@@ -1,0 +1,13 @@
+# Produzione originale e recupero — quattro WORK
+
+WORK 02 raccoglie metadati e permalink originali tramite ricerca esistente ogni quattro ore; viste e popolarità sono segnali di interesse, mai conferme. Il nuovo inventario legge tutte le pagine Issues (anche lead archiviati) e i registri persistenti, senza mutarli. L'artifact conserva l'inventario completo; l'Issue riassume 24 righe per il limite tecnico del suo corpo. Non è un tetto alla produzione. Il monitor ufficiale urgente resta indipendente dall'arretrato.
+
+WORK 04 confronta fonti originali e pagine esistenti: aggiornare quando opportuno. Estrarre fatti, non tradurre o riassumere meccanicamente il parlato o la narrazione. Prima della selezione il sito richiede una revisione legata al fingerprint esatto, struttura indipendente, utilità, piattaforma, versione e metodo di verifica. Lo screening di coincidenze letterali non dimostra l'assenza di plagio semantico; l'attestazione deve corrispondere a una revisione reale. Un autore o modello non deve dichiarare prove di gioco mai effettuate.
+
+Template: problema/obiettivo; requisiti e posizione; passaggi numerati e controlli; risultato/ricompensa solo se confermati; limiti; piattaforma e versione; data della verifica; Fonti e approfondimenti con autore/canale originale e collegamenti. Ufficiale, Verificato, Community, Datamining, Rumor e Superato restano distinti. Un segnale community o due titoli simili non confermano un glitch. Senza prove dello stato dopo patch il metodo resta da verificare. Le categorie di ricerca non autorizzano la pubblicazione.
+
+WORK 01 verifica provenienza, diritto di riutilizzo specifico e SHA-256 della copertina JPEG 1200×630; nessun gameplay IA o media esterno senza autorizzazione. Articolo, Open Graph, Twitter Card e X devono condividere l'immagine approvata. Il nuovo recupero non concede alcun diritto né indebolisce i gate.
+
+WORK 03 usa solo la pipeline Buffer esistente, con deduplica permanente, intervalli e limiti configurati. Un vecchio rejected/attempted/unknown non viene riprovato per svuotare la coda. Ricevuta per ID, permalink e visibilità sono prove diverse. Risposte community restano bozze manuali. Nessun browser automatico, nuovo costo o run manuale di pubblicazione.
+
+Non esiste un massimo giornaliero degli articoli. Restano gli slot e i vincoli tecnici documentati, una selezione atomica per ciclo, priorità alle notizie idonee. Il generatore da video è ancora preview: i nuovi lead non vengono trasformati automaticamente in articoli verificati. L'autonomia di ricerca/QA/pubblicazione dei candidati approvati non equivale ad autonomia della verifica fattuale di qualsiasi nuovo argomento.
