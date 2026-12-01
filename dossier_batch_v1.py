@@ -3,9 +3,18 @@ import json
 from pathlib import Path
 REVIEWS=Path('data/dossier-source-coverage-v1.json')
 ACCESS=Path('data/dossier-source-access-v1.json')
+CLAIMS=Path('data/guide-claim-dossiers-v1.json')
 def annotate(rows):
  reviews={r['lead_id']:r for r in json.loads(REVIEWS.read_text())['reviews']} if REVIEWS.exists() else {}
  probes={r['id']:r for r in json.loads(ACCESS.read_text())['records']} if ACCESS.exists() else {}
+ methods={}
+ if CLAIMS.exists():
+  from guide_claim_evidence_gate import review
+  claims=json.loads(CLAIMS.read_text())['claims']
+  for start in range(0,len(claims),30):
+   chunk=claims[start:start+30]
+   decisions=review({'schema':'gta6-claim-dossiers-v1','claims':chunk})['decisions']
+   for claim,decision in zip(chunk,decisions):methods[claim.get('lead_id',claim['id'])]=decision
  for row in rows:
   if row.get('owner')=='WORK 03':continue
   known=reviews.get(row['id']);probe=probes.get(row['id'])
@@ -20,5 +29,10 @@ def annotate(rows):
                  source_urls=[known['powerpyx'],known['pushsquare']],finding=known['fact'],limitations=known['conflict'],
                  missing=['patch_platform_test','trophy_safety_for_new_method','specific_media_reuse_for_new_publication'])
   else:result['status']='evidence_incomplete'
+  if row['id'] in methods:
+   result['method_review']=methods[row['id']]
+   if methods[row['id']]['editorially_reviewable']:
+    result['status']='method_ready_for_editorial_review'
+    result['missing']=['original_article_review','specific_media_reuse','publication_qa']
   row['dossier']=result
  return rows
