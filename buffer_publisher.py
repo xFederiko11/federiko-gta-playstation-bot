@@ -228,6 +228,10 @@ class BufferClient:
                         from infographic_policy_v1 import message_allowed as original_diagram_allowed
                         if thread is None and original_diagram_allowed(message):
                             continue
+                        if thread is None:
+                            from editorial_buffer_slots_v1 import owned_article_message_allowed
+                            if owned_article_message_allowed(message):
+                                continue
                         raise BufferAPIError("Invio bloccato: media non revisionato per questo contenuto",
                                              status=400, outcome_unknown=False)
                 elif thread is not None and parent_has_photo and index > 0:
