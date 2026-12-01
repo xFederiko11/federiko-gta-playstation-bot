@@ -1,0 +1,13 @@
+{
+  "verified_utc": "2026-12-01T09:40:27.971475+00:00",
+  "article": "https://xfederiko11.github.io/gta-6/patch/2026-11-30/",
+  "http": 200,
+  "new_name_present": true,
+  "old_name_absent": true,
+  "canonical_count": 1,
+  "sitemap_count": 1,
+  "cover_sha256": "eb4a59292cf6fb583649858408db23d5778c9ec7e9026b51ae1d3715021d69e2",
+  "qa": "https://github.com/xFederiko11/gta-6/actions/runs/46616968649",
+  "deploy": "https://github.com/xFederiko11/gta-6/actions/runs/46618395122",
+  "x_sent": false
+}
