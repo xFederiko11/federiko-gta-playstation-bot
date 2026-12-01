@@ -3055,22 +3055,6 @@
       "next": "Estrarre fatti verificabili; struttura e valore indipendenti; aggiornare pagina se già coperta.",
       "proof": "https://gtabase.com/gta-6/articles/where-to-buy-masks-in-gta-6-and-how-to-equip-them-for-robberies",
       "published_utc": "2026-11-30T22:30:31+00:00",
-      "dossier": {
-        "gameplay_publishable": false,
-        "auto_publish": false,
-        "missing": [
-          "reviewed_claims",
-          "independent_corroboration",
-          "patch_platform_test",
-          "specific_media_reuse"
-        ],
-        "source_access": {
-          "http": 200,
-          "checked_on": "2026-12-01",
-          "content_reviewed": false
-        },
-        "status": "evidence_incomplete"
-      },
       "editorial_review": {
         "path": "reviews/recovery-codex01-2026-12-01/maschere-ps5.md",
         "sha256": "f30ef9d279e6f6b41b365a81727b0edf70427a9fe58b2996d6c5f0158c356aba",
@@ -3088,6 +3072,22 @@
         ],
         "next": "Nuova prova pertinente alla build dopo30/11, riscontro indipendente della stessa affermazione o rettifica della fonte; i cambi di titolo/data sono solo segnali.",
         "operation": "new_article"
+      },
+      "dossier": {
+        "gameplay_publishable": false,
+        "auto_publish": false,
+        "missing": [
+          "reviewed_claims",
+          "independent_corroboration",
+          "patch_platform_test",
+          "specific_media_reuse"
+        ],
+        "source_access": {
+          "http": 200,
+          "checked_on": "2026-12-01",
+          "content_reviewed": false
+        },
+        "status": "evidence_incomplete"
       }
     },
     {
@@ -3157,22 +3157,6 @@
       "next": "Estrarre fatti verificabili; struttura e valore indipendenti; aggiornare pagina se già coperta.",
       "proof": "https://gtabase.com/gta-6/articles/how-to-tag-npcs-and-whistle-in-gta-6",
       "published_utc": "2026-11-30T21:42:59+00:00",
-      "dossier": {
-        "gameplay_publishable": false,
-        "auto_publish": false,
-        "missing": [
-          "reviewed_claims",
-          "independent_corroboration",
-          "patch_platform_test",
-          "specific_media_reuse"
-        ],
-        "source_access": {
-          "http": 200,
-          "checked_on": "2026-12-01",
-          "content_reviewed": false
-        },
-        "status": "evidence_incomplete"
-      },
       "editorial_review": {
         "path": "reviews/recovery-codex01-2026-12-01/fischio-ps5.md",
         "sha256": "83afb663dcdc3a58b649548ce4813c80c1b08344611003c1900be6f041164d0e",
@@ -3190,6 +3174,22 @@
         ],
         "next": "Nuova prova pertinente alla build dopo30/11, riscontro indipendente della stessa affermazione o rettifica della fonte; i cambi di titolo/data sono solo segnali.",
         "operation": "new_article"
+      },
+      "dossier": {
+        "gameplay_publishable": false,
+        "auto_publish": false,
+        "missing": [
+          "reviewed_claims",
+          "independent_corroboration",
+          "patch_platform_test",
+          "specific_media_reuse"
+        ],
+        "source_access": {
+          "http": 200,
+          "checked_on": "2026-12-01",
+          "content_reviewed": false
+        },
+        "status": "evidence_incomplete"
       }
     },
     {
@@ -3273,22 +3273,6 @@
       "next": "Estrarre fatti verificabili; struttura e valore indipendenti; aggiornare pagina se già coperta.",
       "proof": "https://gtabase.com/gta-6/articles/can-you-get-rid-of-bonus-vehicles-in-gta-6",
       "published_utc": "2026-11-30T18:14:55+00:00",
-      "dossier": {
-        "gameplay_publishable": false,
-        "auto_publish": false,
-        "missing": [
-          "reviewed_claims",
-          "independent_corroboration",
-          "patch_platform_test",
-          "specific_media_reuse"
-        ],
-        "source_access": {
-          "http": 200,
-          "checked_on": "2026-12-01",
-          "content_reviewed": false
-        },
-        "status": "evidence_incomplete"
-      },
       "editorial_review": {
         "path": "reviews/recovery-codex01-2026-12-01/veicoli-bonus-faq.md",
         "sha256": "d085853bc6cb1ef826777ef5397b070d4b58f01e0d79e531abe0c95b8988d918",
@@ -3305,6 +3289,22 @@
         ],
         "next": "Nuova prova pertinente alla build dopo30/11, riscontro indipendente della stessa affermazione o rettifica della fonte; i cambi di titolo/data sono solo segnali.",
         "operation": "update_existing"
+      },
+      "dossier": {
+        "gameplay_publishable": false,
+        "auto_publish": false,
+        "missing": [
+          "reviewed_claims",
+          "independent_corroboration",
+          "patch_platform_test",
+          "specific_media_reuse"
+        ],
+        "source_access": {
+          "http": 200,
+          "checked_on": "2026-12-01",
+          "content_reviewed": false
+        },
+        "status": "evidence_incomplete"
       }
     },
     {
@@ -3566,22 +3566,6 @@
       "next": "Estrarre fatti verificabili; struttura e valore indipendenti; aggiornare pagina se già coperta.",
       "proof": "https://gtabase.com/gta-6/articles/best-things-to-do-in-gta-6-outside-main-story",
       "published_utc": "2026-11-29T17:27:10+00:00",
-      "dossier": {
-        "gameplay_publishable": false,
-        "auto_publish": false,
-        "missing": [
-          "reviewed_claims",
-          "independent_corroboration",
-          "patch_platform_test",
-          "specific_media_reuse"
-        ],
-        "source_access": {
-          "http": 200,
-          "checked_on": "2026-12-01",
-          "content_reviewed": false
-        },
-        "status": "evidence_incomplete"
-      },
       "editorial_review": {
         "path": "reviews/recovery-codex01-2026-12-01/evidence-notes.json",
         "sha256": "34dbf184692859943cd6438ba513d5f544379392f9ffd793021b8a06938814dc",
@@ -3598,6 +3582,22 @@
         ],
         "next": "Nuova prova pertinente alla build dopo30/11, riscontro indipendente della stessa affermazione o rettifica della fonte; i cambi di titolo/data sono solo segnali.",
         "operation": "no_duplicate"
+      },
+      "dossier": {
+        "gameplay_publishable": false,
+        "auto_publish": false,
+        "missing": [
+          "reviewed_claims",
+          "independent_corroboration",
+          "patch_platform_test",
+          "specific_media_reuse"
+        ],
+        "source_access": {
+          "http": 200,
+          "checked_on": "2026-12-01",
+          "content_reviewed": false
+        },
+        "status": "evidence_incomplete"
       }
     },
     {
@@ -4072,6 +4072,17 @@
           "bot_pr": "https://github.com/xFederiko11/federiko-gta-playstation-bot/pull/309",
           "site_commit": "2d487f8f9e9da9dc5f7ba52a7562e19ec7d0ab91"
         }
+      },
+      "dossier": {
+        "gameplay_publishable": false,
+        "auto_publish": false,
+        "missing": [
+          "reviewed_claims",
+          "independent_corroboration",
+          "patch_platform_test",
+          "specific_media_reuse"
+        ],
+        "status": "evidence_incomplete"
       }
     },
     {
@@ -4108,6 +4119,17 @@
           "candidate_file_sha256": "9ed1a6b9daae8094e3a310c4d4c966e0db683ac627af6479cc8ec69dc2e7cf14",
           "candidate_fingerprint": "9a6a95c80fde48f7668b2da78393b0063673aae04b30cc23c04bd3cf01d8152a"
         }
+      },
+      "dossier": {
+        "gameplay_publishable": false,
+        "auto_publish": false,
+        "missing": [
+          "reviewed_claims",
+          "independent_corroboration",
+          "patch_platform_test",
+          "specific_media_reuse"
+        ],
+        "status": "evidence_incomplete"
       }
     },
     {
@@ -4142,6 +4164,116 @@
       "next": "Estrarre fatti verificabili; struttura e valore indipendenti; aggiornare pagina se già coperta.",
       "proof": "https://powerpyx.com/gta-6-all-magazines-books-comics-locations",
       "published_utc": "2026-12-01T13:00:08+00:00",
+      "dossier": {
+        "gameplay_publishable": false,
+        "auto_publish": false,
+        "missing": [
+          "reviewed_claims",
+          "independent_corroboration",
+          "patch_platform_test",
+          "specific_media_reuse"
+        ],
+        "status": "evidence_incomplete"
+      }
+    },
+    {
+      "id": "5aae8720d369806a244dbd0d",
+      "title": "[GTA 6 TROPHIES]",
+      "url": "",
+      "state": "In revisione",
+      "owner": "WORK 02 → WORK 04; media WORK 01",
+      "reason": "Segnalazione Community: affermazioni, piattaforma, patch e media non verificati da questa acquisizione.",
+      "next": "Leggere originale; cercare riscontro indipendente, confrontare pagina esistente e diritti media.",
+      "proof": "https://github.com/xFederiko11/federiko-gta-playstation-bot/issues/312",
+      "published_utc": "2026-12-01T18:39:26Z",
+      "dossier": {
+        "gameplay_publishable": false,
+        "auto_publish": false,
+        "missing": [
+          "reviewed_claims",
+          "independent_corroboration",
+          "patch_platform_test",
+          "specific_media_reuse"
+        ],
+        "status": "evidence_incomplete"
+      }
+    },
+    {
+      "id": "84db9841ca4876e8e3a1cfed",
+      "title": "GTA 6 Mission #42 - Kitty Litter Labs (Chapter 3) [Full Walkthrough - PS5 4K]",
+      "url": "https://youtube.com/watch?v=IX29eCLrXus",
+      "state": "In revisione",
+      "owner": "WORK 02 → WORK 04; media WORK 01",
+      "reason": "Metadati di fonte: non prova delle affermazioni o licenza media.",
+      "next": "Estrarre fatti verificabili; struttura e valore indipendenti; aggiornare pagina se già coperta.",
+      "proof": "https://youtube.com/watch?v=IX29eCLrXus",
+      "published_utc": "2026-12-01T20:15:31+00:00",
+      "dossier": {
+        "gameplay_publishable": false,
+        "auto_publish": false,
+        "missing": [
+          "reviewed_claims",
+          "independent_corroboration",
+          "patch_platform_test",
+          "specific_media_reuse"
+        ],
+        "status": "evidence_incomplete"
+      }
+    },
+    {
+      "id": "f25cd2ec938a0ca68e60e952",
+      "title": "Can You Recover From a 6-Star Wanted Level in GTA 6?",
+      "url": "https://gtabase.com/gta-6/articles/can-you-recover-from-a-6-star-wanted-level-in-gta-6",
+      "state": "In revisione",
+      "owner": "WORK 02 → WORK 04; media WORK 01",
+      "reason": "Metadati di fonte: non prova delle affermazioni o licenza media.",
+      "next": "Estrarre fatti verificabili; struttura e valore indipendenti; aggiornare pagina se già coperta.",
+      "proof": "https://gtabase.com/gta-6/articles/can-you-recover-from-a-6-star-wanted-level-in-gta-6",
+      "published_utc": "2026-12-01T10:18:28+00:00",
+      "dossier": {
+        "gameplay_publishable": false,
+        "auto_publish": false,
+        "missing": [
+          "reviewed_claims",
+          "independent_corroboration",
+          "patch_platform_test",
+          "specific_media_reuse"
+        ],
+        "status": "evidence_incomplete"
+      }
+    },
+    {
+      "id": "5042337173210f6f2331dc7f",
+      "title": "How to Quickly Reveal the Full Map in GTA 6",
+      "url": "https://gtabase.com/gta-6/articles/how-to-quickly-reveal-the-full-map-in-gta-6",
+      "state": "In revisione",
+      "owner": "WORK 02 → WORK 04; media WORK 01",
+      "reason": "Metadati di fonte: non prova delle affermazioni o licenza media.",
+      "next": "Estrarre fatti verificabili; struttura e valore indipendenti; aggiornare pagina se già coperta.",
+      "proof": "https://gtabase.com/gta-6/articles/how-to-quickly-reveal-the-full-map-in-gta-6",
+      "published_utc": "2026-11-30T23:26:39+00:00",
+      "dossier": {
+        "gameplay_publishable": false,
+        "auto_publish": false,
+        "missing": [
+          "reviewed_claims",
+          "independent_corroboration",
+          "patch_platform_test",
+          "specific_media_reuse"
+        ],
+        "status": "evidence_incomplete"
+      }
+    },
+    {
+      "id": "6ec21fa95b64b8cb9c28453a",
+      "title": "5 Essential Settings to Improve Your GTA 6 Experience",
+      "url": "https://gtabase.com/gta-6/articles/5-essential-settings-to-improve-your-gta-6-experience",
+      "state": "In revisione",
+      "owner": "WORK 02 → WORK 04; media WORK 01",
+      "reason": "Metadati di fonte: non prova delle affermazioni o licenza media.",
+      "next": "Estrarre fatti verificabili; struttura e valore indipendenti; aggiornare pagina se già coperta.",
+      "proof": "https://gtabase.com/gta-6/articles/5-essential-settings-to-improve-your-gta-6-experience",
+      "published_utc": "2026-11-30T22:29:23+00:00",
       "dossier": {
         "gameplay_publishable": false,
         "auto_publish": false,
