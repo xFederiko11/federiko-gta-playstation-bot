@@ -4,6 +4,8 @@ on:
   pull_request:
     branches: [main]
     paths:
+      - 'editorial_schedule_v1.py'
+      - 'test_editorial_schedule_v1.py'
       - 'organic_growth_v1.py'
       - 'growth_social_desk_v2.py'
       - 'growth_funnel_v1.py'
@@ -35,6 +37,8 @@ on:
   push:
     branches: [main]
     paths:
+      - 'editorial_schedule_v1.py'
+      - 'test_editorial_schedule_v1.py'
       - 'organic_growth_v1.py'
       - 'growth_social_desk_v2.py'
       - 'growth_funnel_v1.py'
@@ -50,9 +54,10 @@ on:
       - 'data/x-conversation-candidates-v1.json'
       - '.github/workflows/gta6-organic-growth-v1.yml'
   schedule:
-    # Three free read-only/social-desk refreshes: 08:32, 13:32, 18:32 Rome in winter.
+    # Manual-only preparation targets; GitHub may start late, never a reply timer.
     # No paid X API use, no reply mutations, and no additional Buffer posts.
-    - cron: '32 7,12,17 * * *'
+    - cron: '0 15,19 * * *'
+      timezone: Europe/Rome
   workflow_dispatch:
 
 permissions:
@@ -84,7 +89,7 @@ jobs:
       - name: Validate quality filter and organic growth plan (no publication)
         run: |
           python -m py_compile map_growth_sync_v1.py test_map_growth_sync_v1.py organic_growth_v1.py growth_social_desk_v2.py growth_funnel_v1.py growth_conversion_v1.py x_community_review_v1.py x_automation_safety_v1.py editorial_director_v142.py editorial_autopilot_v137.py growth_metrics_v142.py
-          python -m unittest -q test_map_growth_sync_v1 test_organic_growth_v1 test_growth_funnel_v1 test_x_community_review_v1 test_x_automation_safety_v1 test_editorial_director_v142 test_editorial_autopilot_v137 test_growth_metrics_v142 test_growth_conversion_v1
+          python -m unittest -q test_editorial_schedule_v1 test_map_growth_sync_v1 test_organic_growth_v1 test_growth_funnel_v1 test_x_community_review_v1 test_x_automation_safety_v1 test_editorial_director_v142 test_editorial_autopilot_v137 test_growth_metrics_v142 test_growth_conversion_v1
           python x_automation_safety_v1.py
       - name: Load verified X radar Issue #48 (read-only, zero X API cost)
         if: github.event_name != 'pull_request'
@@ -100,6 +105,7 @@ jobs:
         if: github.event_name != 'pull_request'
         run: |
           python organic_growth_v1.py --output previews/organic-growth-v1.md --radar-report .runtime/verified-social-radar-issue.md
+          python editorial_schedule_v1.py --append previews/organic-growth-v1.md
           test -s previews/organic-growth-v1.md
           echo "GTA VI growth ideas generated without X or Buffer API calls" >> "$GITHUB_STEP_SUMMARY"
       - name: Add verified map-launch post ideas and conversion metrics to the same Issue
