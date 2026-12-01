@@ -53,12 +53,15 @@
       "article_review_sha256": "42d7e2e7dd20e883437204cc8f9b646addc39a5a7411ac7f391626767ebf7e94",
       "site_verified_utc": "2026-12-01T21:34:46.443968+00:00",
       "delay_reason": "evergreen_twenty_hour_gap",
-      "status": "attempted",
+      "status": "scheduled",
       "reserved_utc": "2026-12-01T21:34:38.012910+00:00",
       "attempted_utc": "2026-12-01T21:34:38.012910+00:00",
       "due_at": "2026-12-02T11:00:00+00:00",
       "run_id": "46750280013",
-      "public_x_independently_checked": false
+      "public_x_independently_checked": false,
+      "buffer_id": "6b0f3d7b95da0f91f13a5263",
+      "buffer_status": "scheduled",
+      "queue_confirmed_utc": "2026-12-01T21:34:51.604598+00:00"
     }
   },
   "pending": {}
