@@ -350,7 +350,7 @@ def run(fast=False):
   if not fast and due-datetime.now(timezone.utc)<timedelta(minutes=20):print('BASE_SLOT_HOLD late preparation');return
   if due.astimezone(ROME).date()>date.fromisoformat(review['valid_through']):
    state['pending'][review['id']]={'state':'BLOCKED','reason':'review_expires_before_slot','checked_utc':now.isoformat()};continue
-  entry={**item,'media_mode':'approved_reviewed_article','article_review_sha256':digest(review),'site_verified_utc':datetime.now(timezone.utc).isoformat(),'delay_reason':delay_reason if fast else 'base_slot','status':'attempted','reserved_utc':now.isoformat(),'attempted_utc':now.isoformat(),
+  entry={**item,'publication_revision':digest(row) if row.get('kind')!='update' else None,'media_mode':'approved_reviewed_article','article_review_sha256':digest(review),'site_verified_utc':datetime.now(timezone.utc).isoformat(),'delay_reason':delay_reason if fast else 'base_slot','status':'attempted','reserved_utc':now.isoformat(),'attempted_utc':now.isoformat(),
          'due_at':slot,'run_id':os.environ['GITHUB_RUN_ID'],'public_x_independently_checked':False}
   state['entries'][review['id']]=entry
   persist(state,'Reserve exact editorial Buffer slot BEFORE mutation')
