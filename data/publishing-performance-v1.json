@@ -1,7 +1,7 @@
 {
   "schema": "botx-publishing-performance-v1",
   "day_rome": "2026-12-02",
-  "site_articles_verified_today": 0,
+  "site_articles_verified_today": 3,
   "x_sent_receipts_today_observed": 0,
   "x_publicly_verified_today_observed": 0,
   "buffer_scheduled_records": 1,
@@ -47,6 +47,22 @@
       "site_time_basis": "exact_site_publication_event"
     }
   },
-  "pending": {},
+  "pending": {
+    "vestiti-guardaroba-bagagliaio": {
+      "state": "BLOCKED",
+      "reason": "evergreen_unresolved_delivery",
+      "checked_utc": "2026-12-02T09:11:33.897749+00:00"
+    },
+    "stock-305-negozio-ultimate": {
+      "state": "BLOCKED",
+      "reason": "evergreen_unresolved_delivery",
+      "checked_utc": "2026-12-02T09:11:33.897749+00:00"
+    },
+    "ultimate-varianti-armi-armadietto": {
+      "state": "BLOCKED",
+      "reason": "evergreen_unresolved_delivery",
+      "checked_utc": "2026-12-02T09:11:33.897749+00:00"
+    }
+  },
   "coverage": "New owned-article consumer journal only. Null = unavailable. Counts are not account totals; scheduled records are not a live Buffer inventory."
 }
