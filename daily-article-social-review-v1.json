@@ -100,6 +100,126 @@
       "rights": "Schema originale GTA VI Italia per questo articolo e il relativo post X: testi e geometrie propri, font DejaVu Sans. Riutilizzo editoriale su sito e X.",
       "media_source": "https://github.com/xFederiko11/gta-6/blob/main/editorial/media/ultimate-varianti-armi-armadietto.jpg",
       "renderer": "https://github.com/xFederiko11/gta-6/blob/main/editorial/render_support_cards_v1.py"
+    },
+    {
+      "id": "wyman-transgressor",
+      "article_sha256": "c4efe79d67ab8344f62c0bf394faddf58c542ab21edb53a16da8e8738f088276",
+      "cover_sha256": "924eb5f38abb5edc9d18b60a674434e1c2cae96aa1d9c2fa6a5878bb51ab7794",
+      "channels": [
+        "site",
+        "x"
+      ],
+      "reviewed_on": "2026-12-02",
+      "valid_through": "2026-12-16",
+      "copy": "Tre Transgressor da scansionare per Wyman: i riferimenti per distinguere le due aree di roulotte e trovare il garage giusto a Port Gellhorn.",
+      "rights": "Infografica originale GTA VI Italia. Composizione con geometrie, testo redazionale e caratteri DejaVu Sans. Uso approvato su sito e X per questo articolo.",
+      "media_source": "https://github.com/xFederiko11/gta-6/blob/main/editorial/media/wyman-transgressor.jpg",
+      "renderer": "https://github.com/xFederiko11/gta-6/blob/main/editorial/render_support_cards_v1.py"
+    },
+    {
+      "id": "wyman-riata",
+      "article_sha256": "03bc1cdbc83767609387bc05100da4e7f5931f52dae8088ad910072b4d7b65c3",
+      "cover_sha256": "c176b0407a56a7b59dce7c8e6c64e49ea7620cf8dba3a1a338897a932295153c",
+      "channels": [
+        "site",
+        "x"
+      ],
+      "reviewed_on": "2026-12-02",
+      "valid_through": "2026-12-16",
+      "copy": "Due palafitte, tre isole e un Riata da restaurare. I riferimenti per completare la seconda richiesta di Wyman senza tornare allo stesso relitto.",
+      "rights": "Infografica originale GTA VI Italia. Composizione con geometrie, testo redazionale e caratteri DejaVu Sans. Uso approvato su sito e X per questo articolo.",
+      "media_source": "https://github.com/xFederiko11/gta-6/blob/main/editorial/media/wyman-riata.jpg",
+      "renderer": "https://github.com/xFederiko11/gta-6/blob/main/editorial/render_support_cards_v1.py"
+    },
+    {
+      "id": "wyman-mamba-gt",
+      "article_sha256": "2af0802218f74d35e6fedd7b3a71313741d4a54c461078398e55d60375655bed",
+      "cover_sha256": "81ee313f7eb94aba76bd5b667bf1e6a113e99b3c3ab31ffd3fd8641635bbc2cb",
+      "channels": [
+        "site",
+        "x"
+      ],
+      "reviewed_on": "2026-12-02",
+      "valid_through": "2026-12-16",
+      "copy": "La Mamba GT di Wyman richiede quattro scansioni. Due relitti sono in acqua: ecco come distinguere il punto del Mud Club dal ponte di Bonanza.",
+      "rights": "Infografica originale GTA VI Italia. Composizione con geometrie, testo redazionale e caratteri DejaVu Sans. Uso approvato su sito e X per questo articolo.",
+      "media_source": "https://github.com/xFederiko11/gta-6/blob/main/editorial/media/wyman-mamba-gt.jpg",
+      "renderer": "https://github.com/xFederiko11/gta-6/blob/main/editorial/render_support_cards_v1.py"
+    },
+    {
+      "id": "wyman-kit-car",
+      "article_sha256": "a4a6e0759ebab70019d812f0ede78f912cd9c2731a222f103fb14ff1732f3ba9",
+      "cover_sha256": "59dd45d9471f0a3a6852021f45e44a55d09ec2e4cb21392d8da37eba3eba7351",
+      "channels": [
+        "site",
+        "x"
+      ],
+      "reviewed_on": "2026-12-02",
+      "valid_through": "2026-12-16",
+      "copy": "Cinque scansioni per la Reynolds Kit Car, poi una chiamata per la Deviant. Dove serve l’utensile di Meet the Heders e quando pagare Wyman.",
+      "rights": "Infografica originale GTA VI Italia. Composizione con geometrie, testo redazionale e caratteri DejaVu Sans. Uso approvato su sito e X per questo articolo.",
+      "media_source": "https://github.com/xFederiko11/gta-6/blob/main/editorial/media/wyman-kit-car.jpg",
+      "renderer": "https://github.com/xFederiko11/gta-6/blob/main/editorial/render_support_cards_v1.py"
+    },
+    {
+      "id": "squalo-ultimate-washington-beach",
+      "article_sha256": "f1f48a14f1610155efdde4286f4970fdd8faad61d45fe9e9da5ebc0bc10f6398",
+      "cover_sha256": "b7b3a395473508e71882727c0dbbcda3cd1eeb4502b8623d964d47fd975d6ffd",
+      "channels": [
+        "site",
+        "x"
+      ],
+      "reviewed_on": "2026-12-02",
+      "valid_through": "2026-12-16",
+      "copy": "Nel capitolo 4 della Ultimate Edition puoi ritirare lo Squalo. Il riferimento da cercare sulla mappa è il pontile del canale di Washington Beach.",
+      "rights": "Infografica originale GTA VI Italia. Composizione con geometrie, testo redazionale e caratteri DejaVu Sans. Uso approvato su sito e X per questo articolo.",
+      "media_source": "https://github.com/xFederiko11/gta-6/blob/main/editorial/media/squalo-ultimate-washington-beach.jpg",
+      "renderer": "https://github.com/xFederiko11/gta-6/blob/main/editorial/render_support_cards_v1.py"
+    },
+    {
+      "id": "ultimate-officine-rideout-one-eyed-willie",
+      "article_sha256": "0693b8a4483e7c17af946ca351851fce8da031850eff40b468766502d31e35bb",
+      "cover_sha256": "13038c93b9e031d3ea9e131e1945d24ecff02bb296da1d0c6e2ca016f5fd4974",
+      "channels": [
+        "site",
+        "x"
+      ],
+      "reviewed_on": "2026-12-02",
+      "valid_through": "2026-12-16",
+      "copy": "Cerchi da donk o preparazione off-road? Come individuare Rideout Customs e One-Eyed Willie’s e scegliere la destinazione adatta alla tua auto.",
+      "rights": "Infografica originale GTA VI Italia. Composizione con geometrie, testo redazionale e caratteri DejaVu Sans. Uso approvato su sito e X per questo articolo.",
+      "media_source": "https://github.com/xFederiko11/gta-6/blob/main/editorial/media/ultimate-officine-rideout-one-eyed-willie.jpg",
+      "renderer": "https://github.com/xFederiko11/gta-6/blob/main/editorial/render_support_cards_v1.py"
+    },
+    {
+      "id": "ultimate-guardaroba-vice-city-style",
+      "article_sha256": "5c9f04bf750d8df0e23d9716038e54dde22f65cd65adbc5ffcaf2a509de3d723",
+      "cover_sha256": "37abadbbf1f3599c1a686881efb05ba8ab5701c6bd32ce8834b2e257e9061182",
+      "channels": [
+        "site",
+        "x"
+      ],
+      "reviewed_on": "2026-12-02",
+      "valid_through": "2026-12-16",
+      "copy": "Il completo di lino di Jason e il miniabito di Lucia arrivano dopo Good Time Gear. Dove controllare i due set della Ultimate Edition e in quale capitolo.",
+      "rights": "Infografica originale GTA VI Italia. Composizione con geometrie, testo redazionale e caratteri DejaVu Sans. Uso approvato su sito e X per questo articolo.",
+      "media_source": "https://github.com/xFederiko11/gta-6/blob/main/editorial/media/ultimate-guardaroba-vice-city-style.jpg",
+      "renderer": "https://github.com/xFederiko11/gta-6/blob/main/editorial/render_support_cards_v1.py"
+    },
+    {
+      "id": "ultimate-sara-electric-fang",
+      "article_sha256": "5d12ac69466539545f2b1ade234534a85d2bdeb184ad0de804cf08977f3d4ce4",
+      "cover_sha256": "e180710c6344b08349539e0482dc8e0965ff79d25451a6b546394c73080cfcdd",
+      "channels": [
+        "site",
+        "x"
+      ],
+      "reviewed_on": "2026-12-02",
+      "valid_through": "2026-12-16",
+      "copy": "Salone di Sara o Electric Fang? Due filtri nella mappa della Ultimate Edition portano dal parrucchiere di Hamlet ai tatuaggi di FAILE a Stockyard.",
+      "rights": "Infografica originale GTA VI Italia. Composizione con geometrie, testo redazionale e caratteri DejaVu Sans. Uso approvato su sito e X per questo articolo.",
+      "media_source": "https://github.com/xFederiko11/gta-6/blob/main/editorial/media/ultimate-sara-electric-fang.jpg",
+      "renderer": "https://github.com/xFederiko11/gta-6/blob/main/editorial/render_support_cards_v1.py"
     }
   ]
 }

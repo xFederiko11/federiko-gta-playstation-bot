@@ -3354,7 +3354,13 @@
           "content_reviewed": false
         },
         "status": "evidence_incomplete"
-      }
+      },
+      "related_ready_ids": [
+        "wyman-transgressor",
+        "wyman-riata",
+        "wyman-mamba-gt",
+        "wyman-kit-car"
+      ]
     },
     {
       "id": "5ba214567c0b14b7cfddc85e",
@@ -4506,6 +4512,276 @@
           "method": "Lettura della fonte originale"
         }
       ]
+    },
+    {
+      "id": "wyman-transgressor",
+      "title": "GTA VI: i tre relitti del Transgressor a Port Gellhorn",
+      "url": "https://xfederiko11.github.io/gta-6/articoli/wyman-transgressor/",
+      "state": "READY",
+      "owner": "CODEX01",
+      "reason": "Articolo e visual originali revisionati",
+      "next": "Integrazione CODEX02 e ciclo naturale",
+      "proof": "https://www.powerpyx.com/gta-6-find-cars-for-wyman-walkthrough-all-wyman-car-locations/",
+      "sources": [
+        {
+          "url": "https://www.powerpyx.com/gta-6-find-cars-for-wyman-walkthrough-all-wyman-car-locations/",
+          "name": "PowerPyx · Gage",
+          "date": "2026-11-30",
+          "evidence": "All three of the scans are located within the town of Port Gellhorn."
+        },
+        {
+          "url": "https://www.pcgamer.com/games/grand-theft-auto/gta-6-transgressor-locations/",
+          "name": "PC Gamer · Sean Martin",
+          "date": "2026-11-21",
+          "evidence": "There are three of these junks located around Port Gellhorn"
+        }
+      ],
+      "revision": "c4efe79d67ab8344f62c0bf394faddf58c542ab21edb53a16da8e8738f088276",
+      "cover_sha256": "924eb5f38abb5edc9d18b60a674434e1c2cae96aa1d9c2fa6a5878bb51ab7794",
+      "priority": "P2",
+      "checked": "2026-12-02",
+      "platform": "PS5 / Xbox Series; build non dichiarata",
+      "classification": "Verificato",
+      "related": [
+        "guide-e-tutorial/scansionare-veicoli/",
+        "salvare-auto/"
+      ]
+    },
+    {
+      "id": "wyman-riata",
+      "title": "GTA VI: dove trovare i tre Riata tra Key Lento e Shoeless Keys",
+      "url": "https://xfederiko11.github.io/gta-6/articoli/wyman-riata/",
+      "state": "READY",
+      "owner": "CODEX01",
+      "reason": "Articolo e visual originali revisionati",
+      "next": "Integrazione CODEX02 e ciclo naturale",
+      "proof": "https://www.powerpyx.com/gta-6-find-cars-for-wyman-walkthrough-all-wyman-car-locations/",
+      "sources": [
+        {
+          "url": "https://www.powerpyx.com/gta-6-find-cars-for-wyman-walkthrough-all-wyman-car-locations/",
+          "name": "PowerPyx · Gage",
+          "date": "2026-11-30",
+          "evidence": "North of Leonida Key Lento Mini Mart, under a house."
+        },
+        {
+          "url": "https://www.pcgamer.com/games/grand-theft-auto/gta-6-riata-locations/",
+          "name": "PC Gamer · Sean Martin",
+          "date": "2026-11-22",
+          "evidence": "The junked car is under another brown stilt house"
+        }
+      ],
+      "revision": "03bc1cdbc83767609387bc05100da4e7f5931f52dae8088ad910072b4d7b65c3",
+      "cover_sha256": "c176b0407a56a7b59dce7c8e6c64e49ea7620cf8dba3a1a338897a932295153c",
+      "priority": "P2",
+      "checked": "2026-12-02",
+      "platform": "PS5 / Xbox Series; build non dichiarata",
+      "classification": "Verificato",
+      "related": [
+        "guide-e-tutorial/scansionare-veicoli/",
+        "salvare-auto/"
+      ]
+    },
+    {
+      "id": "wyman-mamba-gt",
+      "title": "GTA VI: le quattro scansioni per la Mamba GT di Wyman",
+      "url": "https://xfederiko11.github.io/gta-6/articoli/wyman-mamba-gt/",
+      "state": "READY",
+      "owner": "CODEX01",
+      "reason": "Articolo e visual originali revisionati",
+      "next": "Integrazione CODEX02 e ciclo naturale",
+      "proof": "https://www.powerpyx.com/gta-6-find-cars-for-wyman-walkthrough-all-wyman-car-locations/",
+      "sources": [
+        {
+          "url": "https://www.powerpyx.com/gta-6-find-cars-for-wyman-walkthrough-all-wyman-car-locations/",
+          "name": "PowerPyx · Gage",
+          "date": "2026-11-30",
+          "evidence": "This time there are 4 total scans."
+        },
+        {
+          "url": "https://www.pcgamer.com/games/grand-theft-auto/gta-6-mamba-gt-locations/",
+          "name": "PC Gamer · Sean Martin",
+          "date": "2026-11-22",
+          "evidence": "There are four Mambas to scan with the WAiNK It app"
+        }
+      ],
+      "revision": "2af0802218f74d35e6fedd7b3a71313741d4a54c461078398e55d60375655bed",
+      "cover_sha256": "81ee313f7eb94aba76bd5b667bf1e6a113e99b3c3ab31ffd3fd8641635bbc2cb",
+      "priority": "P2",
+      "checked": "2026-12-02",
+      "platform": "PS5 / Xbox Series; build non dichiarata",
+      "classification": "Verificato",
+      "related": [
+        "guide-e-tutorial/scansionare-veicoli/",
+        "salvare-auto/"
+      ]
+    },
+    {
+      "id": "wyman-kit-car",
+      "title": "GTA VI: i cinque relitti della Reynolds Kit Car e il ritiro della Deviant",
+      "url": "https://xfederiko11.github.io/gta-6/articoli/wyman-kit-car/",
+      "state": "READY",
+      "owner": "CODEX01",
+      "reason": "Articolo e visual originali revisionati",
+      "next": "Integrazione CODEX02 e ciclo naturale",
+      "proof": "https://www.powerpyx.com/gta-6-find-cars-for-wyman-walkthrough-all-wyman-car-locations/",
+      "sources": [
+        {
+          "url": "https://www.powerpyx.com/gta-6-find-cars-for-wyman-walkthrough-all-wyman-car-locations/",
+          "name": "PowerPyx · Gage",
+          "date": "2026-11-30",
+          "evidence": "Now there are 5 total scans, located in every region of the map."
+        },
+        {
+          "url": "https://www.pcgamer.com/games/grand-theft-auto/gta-6-kit-car-locations/",
+          "name": "PC Gamer · Sean Martin",
+          "date": "2026-11-23",
+          "evidence": "five whole cars to scan with the WAiNK It app"
+        }
+      ],
+      "revision": "a4a6e0759ebab70019d812f0ede78f912cd9c2731a222f103fb14ff1732f3ba9",
+      "cover_sha256": "59dd45d9471f0a3a6852021f45e44a55d09ec2e4cb21392d8da37eba3eba7351",
+      "priority": "P2",
+      "checked": "2026-12-02",
+      "platform": "PS5 / Xbox Series; build non dichiarata",
+      "classification": "Verificato",
+      "related": [
+        "guide-e-tutorial/scansionare-veicoli/",
+        "salvare-auto/"
+      ]
+    },
+    {
+      "id": "squalo-ultimate-washington-beach",
+      "title": "GTA VI: dove ritirare lo Squalo a Washington Beach nel capitolo 4",
+      "url": "https://xfederiko11.github.io/gta-6/articoli/squalo-ultimate-washington-beach/",
+      "state": "READY",
+      "owner": "CODEX01",
+      "reason": "Articolo e visual originali revisionati",
+      "next": "Integrazione CODEX02 e ciclo naturale",
+      "proof": "https://www.powerpyx.com/gta-6-how-to-get-ultimate-edition-rewards/",
+      "sources": [
+        {
+          "url": "https://www.powerpyx.com/gta-6-how-to-get-ultimate-edition-rewards/",
+          "name": "PowerPyx · redazione",
+          "date": "2026-11-18",
+          "evidence": "Only available during Chapter 4."
+        },
+        {
+          "url": "https://www.pcgamer.com/games/grand-theft-auto/gta-6-ultimate-edition-bonuses/",
+          "name": "PC Gamer · guida Ultimate Edition",
+          "date": "2026-11-18",
+          "evidence": "Available in Chapter 4 from a Washington Beach Canal dock."
+        }
+      ],
+      "revision": "f1f48a14f1610155efdde4286f4970fdd8faad61d45fe9e9da5ebc0bc10f6398",
+      "cover_sha256": "b7b3a395473508e71882727c0dbbcda3cd1eeb4502b8623d964d47fd975d6ffd",
+      "priority": "P2",
+      "checked": "2026-12-02",
+      "platform": "PS5 / Xbox Series; build non dichiarata",
+      "classification": "Verificato",
+      "related": [
+        "articoli/gta-vi-ultimate-edition-auto-garage/"
+      ]
+    },
+    {
+      "id": "ultimate-officine-rideout-one-eyed-willie",
+      "title": "GTA VI: quale officina scegliere tra Rideout Customs e One-Eyed Willie’s",
+      "url": "https://xfederiko11.github.io/gta-6/articoli/ultimate-officine-rideout-one-eyed-willie/",
+      "state": "READY",
+      "owner": "CODEX01",
+      "reason": "Articolo e visual originali revisionati",
+      "next": "Integrazione CODEX02 e ciclo naturale",
+      "proof": "https://www.powerpyx.com/gta-6-how-to-get-ultimate-edition-rewards/",
+      "sources": [
+        {
+          "url": "https://www.powerpyx.com/gta-6-how-to-get-ultimate-edition-rewards/",
+          "name": "PowerPyx · redazione",
+          "date": "2026-11-18",
+          "evidence": "Mod Shop: One-Eyed Willie’s Auto Shop (Off-Road)"
+        },
+        {
+          "url": "https://www.pcgamer.com/games/grand-theft-auto/gta-6-ultimate-edition-bonuses/",
+          "name": "PC Gamer · guida Ultimate Edition",
+          "date": "2026-11-18",
+          "evidence": "Find this shop in the Vehicles/Mod Shops section of the map index."
+        }
+      ],
+      "revision": "0693b8a4483e7c17af946ca351851fce8da031850eff40b468766502d31e35bb",
+      "cover_sha256": "13038c93b9e031d3ea9e131e1945d24ecff02bb296da1d0c6e2ca016f5fd4974",
+      "priority": "P2",
+      "checked": "2026-12-02",
+      "platform": "PS5 / Xbox Series; build non dichiarata",
+      "classification": "Verificato",
+      "related": [
+        "articoli/gta-vi-ultimate-edition-auto-garage/",
+        "salvare-auto/"
+      ]
+    },
+    {
+      "id": "ultimate-guardaroba-vice-city-style",
+      "title": "GTA VI: quando compaiono Good Time Gear e Vice City Style nel guardaroba",
+      "url": "https://xfederiko11.github.io/gta-6/articoli/ultimate-guardaroba-vice-city-style/",
+      "state": "READY",
+      "owner": "CODEX01",
+      "reason": "Articolo e visual originali revisionati",
+      "next": "Integrazione CODEX02 e ciclo naturale",
+      "proof": "https://www.powerpyx.com/gta-6-how-to-get-ultimate-edition-rewards/",
+      "sources": [
+        {
+          "url": "https://www.powerpyx.com/gta-6-how-to-get-ultimate-edition-rewards/",
+          "name": "PowerPyx · redazione",
+          "date": "2026-11-18",
+          "evidence": "Available at your wardrobe from Chapter 4 onward."
+        },
+        {
+          "url": "https://www.pcgamer.com/games/grand-theft-auto/gta-6-ultimate-edition-bonuses/",
+          "name": "PC Gamer · guida Ultimate Edition",
+          "date": "2026-11-18",
+          "evidence": "These outfits become available in your wardrobe"
+        }
+      ],
+      "revision": "5c9f04bf750d8df0e23d9716038e54dde22f65cd65adbc5ffcaf2a509de3d723",
+      "cover_sha256": "37abadbbf1f3599c1a686881efb05ba8ab5701c6bd32ce8834b2e257e9061182",
+      "priority": "P2",
+      "checked": "2026-12-02",
+      "platform": "PS5 / Xbox Series; build non dichiarata",
+      "classification": "Verificato",
+      "related": [
+        "articoli/vestiti-guardaroba-bagagliaio/",
+        "articoli/stock-305-negozio-ultimate/"
+      ]
+    },
+    {
+      "id": "ultimate-sara-electric-fang",
+      "title": "GTA VI: dove trovare il salone di Sara e i tatuaggi Electric Fang",
+      "url": "https://xfederiko11.github.io/gta-6/articoli/ultimate-sara-electric-fang/",
+      "state": "READY",
+      "owner": "CODEX01",
+      "reason": "Articolo e visual originali revisionati",
+      "next": "Integrazione CODEX02 e ciclo naturale",
+      "proof": "https://www.powerpyx.com/gta-6-how-to-get-ultimate-edition-rewards/",
+      "sources": [
+        {
+          "url": "https://www.powerpyx.com/gta-6-how-to-get-ultimate-edition-rewards/",
+          "name": "PowerPyx · redazione",
+          "date": "2026-11-18",
+          "evidence": "including facial hair for Jason and makeup and nails for Lucia."
+        },
+        {
+          "url": "https://www.pcgamer.com/games/grand-theft-auto/gta-6-ultimate-edition-bonuses/",
+          "name": "PC Gamer · guida Ultimate Edition",
+          "date": "2026-11-18",
+          "evidence": "Signature Looks are available in Chapter 2."
+        }
+      ],
+      "revision": "5d12ac69466539545f2b1ade234534a85d2bdeb184ad0de804cf08977f3d4ce4",
+      "cover_sha256": "e180710c6344b08349539e0482dc8e0965ff79d25451a6b546394c73080cfcdd",
+      "priority": "P2",
+      "checked": "2026-12-02",
+      "platform": "PS5 / Xbox Series; build non dichiarata",
+      "classification": "Verificato",
+      "related": [
+        "articoli/stock-305-negozio-ultimate/"
+      ]
     }
   ],
   "no_automatic_retry": true,
@@ -4513,7 +4789,7 @@
   "coverage_2026_12_02": {
     "inventory": "reviews/coverage-2026-12-02/inventory.json",
     "date": "2026-12-02",
-    "method": "Priorità qualitativa per urgenza, utilità, riscontri e novità. Domanda non misurata. Sui lead, visual e diritti da verificare. Indice missioni letto come indice; i passaggi delle singole voci richiedono riscontri. Gli ID sono riferimenti ai dossier preesistenti.",
+    "method": "Priorità qualitativa per urgenza, utilità, riscontri e novità. Domanda non misurata. Sui lead, visual e diritti da verificare. Indice missioni letto come indice; i passaggi delle singole voci richiedono riscontri. Gli ID sono riferimenti ai dossier preesistenti. Confronto incrementale del 2 dicembre: i next_source sono destinazioni da controllare, non conferme. Stato e classification distinguono la pista dalla natura del fatto riportato. Nessuna nuova scansione massiva.",
     "index_source": "https://www.powerpyx.com/gta-6-full-walkthrough-all-missions/",
     "queue": [
       {
@@ -4523,7 +4799,12 @@
         "source": "https://insider-gaming.com/is-gta-6-money-glitch-fixed-gta-update/",
         "missing": "Insider Gaming riferisce una prova dopo l’aggiornamento del30/11. Piattaforma e build della prova non documentate: non è una conferma Rockstar né un nostro test. Non dimostra che aumenti la quantità di droga.",
         "rank": 1,
-        "classification": "Community"
+        "classification": "Community",
+        "verification_date": "2026-12-02",
+        "state": "In revisione",
+        "platform_version": "Non documentate per il metodo",
+        "next_source": "https://support.rockstargames.com/articles/2Xfk96a8GyQSMKFrogTzNL/gtavi-title-update-930-087-001-notes-ps5-xbox-series-x-or-s",
+        "relation": "Confrontare con il percorso esistente e aggiornare se risponde allo stesso intento."
       },
       {
         "intent": "Duplicazione auto per vendita",
@@ -4532,7 +4813,12 @@
         "source": "https://www.reddit.com/r/gtaglitches/comments/1y8rhg2/gta_6_unlimited_car_duplication_glitch/",
         "missing": "Thread pubblico con procedura, ma nessuna prova di build930.087.001 acquisita. Non promuoviamo il metodo come funzionante dopo la patch.",
         "rank": 1,
-        "classification": "Community"
+        "classification": "Community",
+        "verification_date": "2026-12-02",
+        "state": "In revisione",
+        "platform_version": "Non documentate per il metodo",
+        "next_source": "https://support.rockstargames.com/articles/2Xfk96a8GyQSMKFrogTzNL/gtavi-title-update-930-087-001-notes-ps5-xbox-series-x-or-s",
+        "relation": "Confrontare con il percorso esistente e aggiornare se risponde allo stesso intento."
       },
       {
         "intent": "Visuale prima persona bloccata dopo il telefono",
@@ -4541,7 +4827,12 @@
         "source": "https://support.rockstargames.com/articles/2Xfk96a8GyQSMKFrogTzNL/gtavi-title-update-930-087-001-notes-ps5-xbox-series-x-or-s",
         "missing": "Rockstar dichiara corretto questo blocco. Non prova che tutte le varianti community della prima persona siano impossibili. La vecchia procedura del sito non è riconfermata sulla nuova patch.",
         "rank": 1,
-        "classification": "Community"
+        "classification": "Ufficiale",
+        "verification_date": "2026-12-02",
+        "state": "In revisione",
+        "platform_version": "PS5 / Xbox Series, 930.087.001; effetto limitato alla voce nelle note",
+        "next_source": "https://support.rockstargames.com/articles/2Xfk96a8GyQSMKFrogTzNL/gtavi-title-update-930-087-001-notes-ps5-xbox-series-x-or-s",
+        "relation": "Confrontare con il percorso esistente e aggiornare se risponde allo stesso intento."
       },
       {
         "intent": "Framerate anomalo Xbox dopo ripresa",
@@ -4550,7 +4841,12 @@
         "source": "https://support.rockstargames.com/articles/2Xfk96a8GyQSMKFrogTzNL/gtavi-title-update-930-087-001-notes-ps5-xbox-series-x-or-s",
         "missing": "Le note correggono il framerate errato dopo la ripresa su Series X/S. Non annunciano una modalità60fps né verificano tutte le tecniche community.",
         "rank": 1,
-        "classification": "Community"
+        "classification": "Ufficiale",
+        "verification_date": "2026-12-02",
+        "state": "In revisione",
+        "platform_version": "PS5 / Xbox Series, 930.087.001; effetto limitato alla voce nelle note",
+        "next_source": "https://support.rockstargames.com/articles/2Xfk96a8GyQSMKFrogTzNL/gtavi-title-update-930-087-001-notes-ps5-xbox-series-x-or-s",
+        "relation": "Confrontare con il percorso esistente e aggiornare se risponde allo stesso intento."
       },
       {
         "intent": "Delta correzioni rispetto al 30 novembre",
@@ -4559,25 +4855,59 @@
         "source": "https://support.rockstargames.com/articles/2Xfk96a8GyQSMKFrogTzNL/gtavi-title-update-930-087-001-notes-ps5-xbox-series-x-or-s",
         "missing": "Nuovo changelog ufficiale datato e confronto riga per riga",
         "rank": 1,
-        "classification": "Ufficiale"
+        "classification": "Ufficiale",
+        "verification_date": "2026-12-02",
+        "state": "In revisione",
+        "platform_version": "PS5 / Xbox Series, 930.087.001; effetto limitato alla voce nelle note",
+        "next_source": "https://support.rockstargames.com/articles/2Xfk96a8GyQSMKFrogTzNL/gtavi-title-update-930-087-001-notes-ps5-xbox-series-x-or-s",
+        "relation": "Confrontare con il percorso esistente e aggiornare se risponde allo stesso intento."
+      },
+      {
+        "intent": "Ritiro dei revolver Morgan al banco o dall’armadietto",
+        "area": "armi",
+        "existing": "articoli/ultimate-varianti-armi-armadietto/",
+        "source": "https://www.pcgamer.com/games/grand-theft-auto/gta-6-ultimate-edition-bonuses/",
+        "next_source": "https://www.powerpyx.com/gta-6-how-to-get-ultimate-edition-rewards/",
+        "missing": "PC Gamer indica il locker; PowerPyx indica il commesso per Morgan e il locker per ES9/K17. Prima della correzione serve una prova che mostri il menu, il modello, il capitolo e la build.",
+        "classification": "Community",
+        "platform_version": "Non documentate per il metodo",
+        "state": "Bloccato",
+        "rank": 1,
+        "verification_date": "2026-12-02"
       },
       {
         "intent": "Acconciature di Sara per capitolo",
         "area": "outfit",
         "existing": null,
         "source": "https://www.pcgamer.com/games/grand-theft-auto/gta-6-ultimate-edition-bonuses/",
-        "missing": "Catalogo verificabile delle singole acconciature e soglia di sblocco",
+        "missing": "Per associare il singolo stile al capitolo servono schermate del menu con progressione leggibile.",
         "rank": 2,
-        "classification": "Community"
+        "classification": "Community",
+        "verification_date": "2026-12-02",
+        "state": "In revisione",
+        "platform_version": "Non documentate per il metodo",
+        "next_source": "https://www.powerpyx.com/gta-6-how-to-get-ultimate-edition-rewards/",
+        "related_handoff": "ultimate-sara-electric-fang"
       },
       {
         "intent": "Attività dopo il recupero del Dominator",
         "area": "attività",
         "existing": "articoli/gta-vi-ultimate-edition-auto-garage/",
         "source": "https://www.pcgamer.com/games/grand-theft-auto/gta-6-ultimate-edition-bonuses/",
-        "missing": "Separare passaggi della serie, ricompense e requisiti dalla guida al veicolo",
+        "missing": null,
         "rank": 2,
-        "classification": "Community"
+        "classification": "Community",
+        "verification_date": "2026-12-02",
+        "state": "Coperto dal batch",
+        "platform_version": "Non documentate per il metodo",
+        "next_source": "https://www.powerpyx.com/gta-6-find-cars-for-wyman-walkthrough-all-wyman-car-locations/",
+        "handoff_ids": [
+          "wyman-transgressor",
+          "wyman-riata",
+          "wyman-mamba-gt",
+          "wyman-kit-car"
+        ],
+        "relation": "Confrontare con il percorso esistente e aggiornare se risponde allo stesso intento."
       },
       {
         "intent": "GTA 6 - How to Unlock the Tallaloko Secret Room ($67,200 + Unique Knife)",
@@ -4587,7 +4917,12 @@
         "missing": "Sequenza porta e ricompensa con timestamp e seconda prova",
         "rank": 2,
         "classification": "Community",
-        "dossier_id": "3bdf71055ce345da50ae68f3"
+        "dossier_id": "3bdf71055ce345da50ae68f3",
+        "verification_date": "2026-12-02",
+        "state": "In revisione",
+        "platform_version": "Non documentate per il metodo",
+        "next_source": "https://youtube.com/watch?v=g84NAydN9Qs",
+        "relation": "Confrontare con il percorso esistente e aggiornare se risponde allo stesso intento."
       },
       {
         "intent": "Everything to Do Before the Final Mission of Chapter 2 in GTA 6",
@@ -4597,7 +4932,12 @@
         "missing": "Verificare quali obiettivi diventano effettivamente irrecuperabili",
         "rank": 2,
         "classification": "Community",
-        "dossier_id": "b382766631cea5dcd4ec91ba"
+        "dossier_id": "b382766631cea5dcd4ec91ba",
+        "verification_date": "2026-12-02",
+        "state": "In revisione",
+        "platform_version": "Non documentate per il metodo",
+        "next_source": "https://www.powerpyx.com/gta-6-grand-theft-auto-vi-trophy-guide-roadmap/",
+        "relation": "Confrontare con il percorso esistente e aggiornare se risponde allo stesso intento."
       },
       {
         "intent": "Is There a Casino and Gambling in GTA 6?",
@@ -4607,7 +4947,11 @@
         "missing": "Verificare accesso e interazione giocabile",
         "rank": 2,
         "classification": "Community",
-        "dossier_id": "dd1769a5746ac011056a753c"
+        "dossier_id": "dd1769a5746ac011056a753c",
+        "verification_date": "2026-12-02",
+        "state": "In revisione",
+        "platform_version": "Non documentate per il metodo",
+        "next_source": "https://gtabase.com/gta-6/articles/is-there-a-casino-and-gambling-in-gta-6"
       },
       {
         "intent": "How to Push a Car and Flip It Over in GTA 6",
@@ -4617,7 +4961,12 @@
         "missing": "Riscontrare comandi per piattaforma e condizioni del veicolo",
         "rank": 2,
         "classification": "Community",
-        "dossier_id": "077eb211023751ebb15553f8"
+        "dossier_id": "077eb211023751ebb15553f8",
+        "verification_date": "2026-12-02",
+        "state": "In revisione",
+        "platform_version": "Non documentate per il metodo",
+        "next_source": "https://gtabase.com/gta-6/articles/how-to-push-a-car-and-flip-it-over-in-gta-6",
+        "relation": "Confrontare con il percorso esistente e aggiornare se risponde allo stesso intento."
       },
       {
         "intent": "GTA 6 All Collectible Card Sets Locations",
@@ -4627,7 +4976,12 @@
         "missing": "Verificare set ulteriori rispetto alle 36 carte già coperte e le loro posizioni",
         "rank": 2,
         "classification": "Community",
-        "dossier_id": "editorial-autopilot-v137.json:12595b52c7043d9563bedca3"
+        "dossier_id": "editorial-autopilot-v137.json:12595b52c7043d9563bedca3",
+        "verification_date": "2026-12-02",
+        "state": "In revisione",
+        "platform_version": "Non documentate per il metodo",
+        "next_source": "https://www.powerpyx.com/gta-6-grand-theft-auto-vi-trophy-guide-roadmap/",
+        "relation": "Confrontare con il percorso esistente e aggiornare se risponde allo stesso intento."
       },
       {
         "intent": "Prologue",
@@ -4639,7 +4993,15 @@
           "2e67f4ec5ccbf2e533b8382d"
         ],
         "action": "Verificare obiettivi e passaggi su fonte indipendente prima di decidere una pagina autonoma",
-        "rank": 2
+        "rank": 2,
+        "verification_date": "2026-12-02",
+        "state": "In revisione",
+        "platform_version": "Non documentate per il metodo",
+        "next_source": "https://www.gtabase.com/gta-6/strangers/",
+        "area": "attività secondarie",
+        "index_section": "Strangers & Freaks",
+        "missing": "Confrontare obiettivo, prerequisito e completamento su una prova indipendente della stessa missione.",
+        "relation": "Nessuna pagina dedicata individuata nella cronologia."
       },
       {
         "intent": "Moses (Take A Vehicle to Moses)",
@@ -4651,19 +5013,37 @@
           "165d4ec69b70bb08ea761a03"
         ],
         "action": "Verificare obiettivi e passaggi su fonte indipendente prima di decidere una pagina autonoma",
-        "rank": 2
+        "rank": 2,
+        "verification_date": "2026-12-02",
+        "state": "In revisione",
+        "platform_version": "Non documentate per il metodo",
+        "next_source": "https://www.gtabase.com/gta-6/missions/",
+        "area": "missioni",
+        "index_section": "Chapter 2",
+        "missing": "Confrontare obiettivo, prerequisito e completamento su una prova indipendente della stessa missione.",
+        "relation": "Nessuna pagina dedicata individuata nella cronologia."
       },
       {
         "intent": "How Do I Look?",
         "source": "https://www.powerpyx.com/gta-6-how-do-i-look-walkthrough/",
         "classification": "Community",
         "platform_build": null,
-        "existing": [],
+        "existing": [
+          "articoli/vestiti-guardaroba-bagagliaio/"
+        ],
         "dossier_ids": [],
         "action": "Verificare obiettivi e passaggi su fonte indipendente prima di decidere una pagina autonoma",
         "rank": 2,
         "second_source": "https://www.gtabase.com/gta-6/missions/how-do-i-look",
-        "block": "Seconda pagina HTTP 403 nella verifica diretta; ordinale e prezzi esclusi."
+        "block": "Seconda pagina HTTP 403 nella verifica diretta; ordinale e prezzi esclusi.",
+        "verification_date": "2026-12-02",
+        "state": "In revisione",
+        "platform_version": "Non documentate per il metodo",
+        "next_source": "https://allthings.how/gta-6-how-do-i-look-walkthrough/",
+        "area": "missioni",
+        "index_section": "Chapter 2",
+        "missing": "Riscontro illustrato individuato; dominio non ammesso come seconda fonte dal gate. Serve un secondo originale accettato e direttamente accessibile.",
+        "relation": "Pagina affine sul guardaroba. La missione di Lucia richiede un obiettivo distinto."
       },
       {
         "intent": "Daily Driver (Steal the Crawler for Moses)",
@@ -4675,7 +5055,15 @@
         ],
         "dossier_ids": [],
         "action": "Valutare ampliamento della scheda esistente",
-        "rank": 2
+        "rank": 2,
+        "verification_date": "2026-12-02",
+        "state": "In revisione",
+        "platform_version": "Non documentate per il metodo",
+        "next_source": "https://www.gtabase.com/gta-6/missions/",
+        "area": "missioni",
+        "index_section": "Chapter 2",
+        "missing": "Confrontare obiettivo, prerequisito e completamento su una prova indipendente della stessa missione.",
+        "relation": "Confrontare con il percorso esistente e aggiornare se risponde allo stesso intento."
       },
       {
         "intent": "Checking Out (Move to Vice City)",
@@ -4687,7 +5075,15 @@
           "880f564519849f9cb4e46a60"
         ],
         "action": "Verificare obiettivi e passaggi su fonte indipendente prima di decidere una pagina autonoma",
-        "rank": 2
+        "rank": 2,
+        "verification_date": "2026-12-02",
+        "state": "In revisione",
+        "platform_version": "Non documentate per il metodo",
+        "next_source": "https://youtube.com/watch?v=ALuzezVU_JQ",
+        "area": "missioni",
+        "index_section": "Chapter 2",
+        "missing": "Confrontare obiettivo, prerequisito e completamento su una prova indipendente della stessa missione.",
+        "relation": "Nessuna pagina dedicata individuata nella cronologia."
       },
       {
         "intent": "Welcome to Vice City",
@@ -4699,7 +5095,15 @@
           "41241aa6d7d9db16486ad670"
         ],
         "action": "Verificare obiettivi e passaggi su fonte indipendente prima di decidere una pagina autonoma",
-        "rank": 2
+        "rank": 2,
+        "verification_date": "2026-12-02",
+        "state": "In revisione",
+        "platform_version": "Non documentate per il metodo",
+        "next_source": "https://youtube.com/watch?v=O0TGMmuaaUE",
+        "area": "missioni",
+        "index_section": "Chapter 3",
+        "missing": "Confrontare obiettivo, prerequisito e completamento su una prova indipendente della stessa missione.",
+        "relation": "Nessuna pagina dedicata individuata nella cronologia."
       },
       {
         "intent": "Dealer’s Choice (Go See Dre’Quan)",
@@ -4711,7 +5115,15 @@
           "352f53fba39838cfc7058ca0"
         ],
         "action": "Verificare obiettivi e passaggi su fonte indipendente prima di decidere una pagina autonoma",
-        "rank": 2
+        "rank": 2,
+        "verification_date": "2026-12-02",
+        "state": "In revisione",
+        "platform_version": "Non documentate per il metodo",
+        "next_source": "https://youtube.com/watch?v=NQqzjetNjoA",
+        "area": "missioni",
+        "index_section": "Chapter 3",
+        "missing": "Confrontare obiettivo, prerequisito e completamento su una prova indipendente della stessa missione.",
+        "relation": "Nessuna pagina dedicata individuata nella cronologia."
       },
       {
         "intent": "Dubious Provenance (Visit the Antique Store)",
@@ -4723,7 +5135,15 @@
           "a909502f46a50edc2ff54b89"
         ],
         "action": "Verificare obiettivi e passaggi su fonte indipendente prima di decidere una pagina autonoma",
-        "rank": 2
+        "rank": 2,
+        "verification_date": "2026-12-02",
+        "state": "In revisione",
+        "platform_version": "Non documentate per il metodo",
+        "next_source": "https://youtube.com/watch?v=PfBzX_pe6Pk",
+        "area": "missioni",
+        "index_section": "Chapter 3",
+        "missing": "Confrontare obiettivo, prerequisito e completamento su una prova indipendente della stessa missione.",
+        "relation": "Nessuna pagina dedicata individuata nella cronologia."
       },
       {
         "intent": "Mami Knows Best (Catch Up With Mia)",
@@ -4735,7 +5155,15 @@
           "92612cef97bdf5a360ac72cf"
         ],
         "action": "Verificare obiettivi e passaggi su fonte indipendente prima di decidere una pagina autonoma",
-        "rank": 2
+        "rank": 2,
+        "verification_date": "2026-12-02",
+        "state": "In revisione",
+        "platform_version": "Non documentate per il metodo",
+        "next_source": "https://youtube.com/watch?v=z4b1dhnsHus",
+        "area": "missioni",
+        "index_section": "Chapter 3",
+        "missing": "Confrontare obiettivo, prerequisito e completamento su una prova indipendente della stessa missione.",
+        "relation": "Nessuna pagina dedicata individuata nella cronologia."
       },
       {
         "intent": "Here, Kitty Kitty (Speak with Tyrone)",
@@ -4747,7 +5175,15 @@
           "4678bdad03a83ae11e229fed"
         ],
         "action": "Verificare obiettivi e passaggi su fonte indipendente prima di decidere una pagina autonoma",
-        "rank": 2
+        "rank": 2,
+        "verification_date": "2026-12-02",
+        "state": "In revisione",
+        "platform_version": "Non documentate per il metodo",
+        "next_source": "https://youtube.com/watch?v=G-37mFukFII",
+        "area": "missioni",
+        "index_section": "Chapter 3",
+        "missing": "Confrontare obiettivo, prerequisito e completamento su una prova indipendente della stessa missione.",
+        "relation": "Nessuna pagina dedicata individuata nella cronologia."
       },
       {
         "intent": "Meet the Heders (Meet Brian & Lori)",
@@ -4759,7 +5195,15 @@
           "f820ade2335a132a6387ff43"
         ],
         "action": "Verificare obiettivi e passaggi su fonte indipendente prima di decidere una pagina autonoma",
-        "rank": 2
+        "rank": 2,
+        "verification_date": "2026-12-02",
+        "state": "In revisione",
+        "platform_version": "Non documentate per il metodo",
+        "next_source": "https://youtube.com/watch?v=0V9G0TffnJ4",
+        "area": "missioni",
+        "index_section": "Chapter 3",
+        "missing": "Confrontare obiettivo, prerequisito e completamento su una prova indipendente della stessa missione.",
+        "relation": "Nessuna pagina dedicata individuata nella cronologia."
       },
       {
         "intent": "Steal Vehicles for Moses",
@@ -4776,7 +5220,15 @@
         ],
         "dossier_ids": [],
         "action": "Valutare ampliamento della scheda esistente",
-        "rank": 2
+        "rank": 2,
+        "verification_date": "2026-12-02",
+        "state": "In revisione",
+        "platform_version": "Non documentate per il metodo",
+        "next_source": "https://www.gtabase.com/gta-6/strangers/",
+        "area": "attività secondarie",
+        "index_section": "Strangers & Freaks",
+        "missing": "Confrontare obiettivo, prerequisito e completamento su una prova indipendente della stessa missione.",
+        "relation": "Confrontare con il percorso esistente e aggiornare se risponde allo stesso intento."
       },
       {
         "intent": "Collect Moses’ Gift",
@@ -4788,7 +5240,15 @@
         ],
         "dossier_ids": [],
         "action": "Valutare ampliamento della scheda esistente",
-        "rank": 2
+        "rank": 2,
+        "verification_date": "2026-12-02",
+        "state": "In revisione",
+        "platform_version": "Non documentate per il metodo",
+        "next_source": "https://www.gtabase.com/gta-6/strangers/",
+        "area": "attività secondarie",
+        "index_section": "Strangers & Freaks",
+        "missing": "Confrontare obiettivo, prerequisito e completamento su una prova indipendente della stessa missione.",
+        "relation": "Confrontare con il percorso esistente e aggiornare se risponde allo stesso intento."
       },
       {
         "intent": "Randy’s Wish List",
@@ -4814,7 +5274,93 @@
         ],
         "dossier_ids": [],
         "action": "Valutare ampliamento della scheda esistente",
-        "rank": 2
+        "rank": 2,
+        "verification_date": "2026-12-02",
+        "state": "In revisione",
+        "platform_version": "Non documentate per il metodo",
+        "next_source": "https://www.gtabase.com/gta-6/strangers/",
+        "area": "attività secondarie",
+        "index_section": "Strangers & Freaks",
+        "missing": "Confrontare obiettivo, prerequisito e completamento su una prova indipendente della stessa missione.",
+        "relation": "Confrontare con il percorso esistente e aggiornare se risponde allo stesso intento."
+      },
+      {
+        "intent": "Blocchi di pagamento a Wyman dopo il cambio di capitolo",
+        "area": "glitch",
+        "existing": "articoli/wyman-transgressor/",
+        "source": "https://www.powerpyx.com/gta-6-find-cars-for-wyman-walkthrough-all-wyman-car-locations/",
+        "next_source": "https://support.rockstargames.com/articles/2Xfk96a8GyQSMKFrogTzNL/gtavi-title-update-930-087-001-notes-ps5-xbox-series-x-or-s",
+        "missing": "PowerPyx segnala il problema; mancano build, condizioni riproducibili e riscontro indipendente sulla versione corrente.",
+        "classification": "Community",
+        "platform_version": "Non documentate per il metodo",
+        "state": "In revisione",
+        "rank": 2,
+        "verification_date": "2026-12-02"
+      },
+      {
+        "intent": "Scoprire tutta la mappa: durata e salvataggio del risultato",
+        "area": "luoghi",
+        "existing": "articoli/gta-vi-leonida-sei-luoghi/",
+        "source": "https://gtabase.com/gta-6/articles/how-to-quickly-reveal-the-full-map-in-gta-6",
+        "next_source": "https://support.rockstargames.com/articles/2Xfk96a8GyQSMKFrogTzNL/gtavi-title-update-930-087-001-notes-ps5-xbox-series-x-or-s",
+        "missing": "Serve una prova prima/dopo che distingua lo svelamento della mappa dal semplice spostamento.",
+        "classification": "Community",
+        "platform_version": "Non documentate per il metodo",
+        "state": "In revisione",
+        "rank": 2,
+        "verification_date": "2026-12-02"
+      },
+      {
+        "intent": "Garage acquistati assenti dall’elenco",
+        "area": "garage",
+        "existing": "garage-gratuiti/",
+        "source": "https://github.com/xFederiko11/federiko-gta-playstation-bot/issues/236",
+        "next_source": "https://support.rockstargames.com/articles/2Xfk96a8GyQSMKFrogTzNL/gtavi-title-update-930-087-001-notes-ps5-xbox-series-x-or-s",
+        "missing": "Acquisire il permalink primario dal dossier e una prova dello stato di proprietà nel gioco; distinguere acquisto e sblocco storia.",
+        "classification": "Community",
+        "platform_version": "Non documentate per il metodo",
+        "state": "In revisione",
+        "rank": 2,
+        "verification_date": "2026-12-02"
+      },
+      {
+        "intent": "Effetto dei codici su trofei e salvataggio per sessione",
+        "area": "trucchi",
+        "existing": "trucchi/armatura/",
+        "source": "https://www.powerpyx.com/gta-6-all-cheats/",
+        "next_source": "https://gtadb.net/gta-6/cheats/",
+        "missing": "Ricontrollare solo in presenza di prova aggiornata per versione; ampliare l’avvertenza nelle schede codici.",
+        "classification": "Community",
+        "platform_version": "Non documentate per il metodo",
+        "state": "In revisione",
+        "rank": 2,
+        "verification_date": "2026-12-02"
+      },
+      {
+        "intent": "Requisiti mancabili del trofeo Una lunga strada",
+        "area": "trofei",
+        "existing": "trofei/trofeo-14-una-lunga-strada/",
+        "source": "https://www.powerpyx.com/gta-6-grand-theft-auto-vi-trophy-guide-roadmap/",
+        "next_source": "https://github.com/xFederiko11/federiko-gta-playstation-bot/issues/265",
+        "missing": "Confrontare il requisito esatto con il caso community. Nessun reinvio del vecchio rejected.",
+        "classification": "Community",
+        "platform_version": "Non documentate per il metodo",
+        "state": "In revisione",
+        "rank": 2,
+        "verification_date": "2026-12-02"
+      },
+      {
+        "intent": "Quali sfide sostituire per raggiungere la quota di 70",
+        "area": "sfide",
+        "existing": "guide-e-tutorial/70-sfide-100-percento/",
+        "source": "https://www.powerpyx.com/gta-6-all-challenges-guide/",
+        "next_source": "https://www.powerpyx.com/gta-6-grand-theft-auto-vi-trophy-guide-roadmap/",
+        "missing": "Serve una combinazione alternativa dimostrata con il contatore, senza duplicare la guida.",
+        "classification": "Community",
+        "platform_version": "Non documentate per il metodo",
+        "state": "In revisione",
+        "rank": 2,
+        "verification_date": "2026-12-02"
       },
       {
         "intent": "Gone Fishing",
@@ -4824,7 +5370,15 @@
         "existing": [],
         "dossier_ids": [],
         "action": "Verificare obiettivi e passaggi su fonte indipendente prima di decidere una pagina autonoma",
-        "rank": 3
+        "rank": 3,
+        "verification_date": "2026-12-02",
+        "state": "In revisione",
+        "platform_version": "Non documentate per il metodo",
+        "next_source": "https://www.gtabase.com/gta-6/missions/",
+        "area": "missioni",
+        "index_section": "Chapter 1",
+        "missing": "Confrontare obiettivo, prerequisito e completamento su una prova indipendente della stessa missione.",
+        "relation": "Nessuna pagina dedicata individuata nella cronologia."
       },
       {
         "intent": "Gear Up (Pick Up Another Gun)",
@@ -4834,7 +5388,15 @@
         "existing": [],
         "dossier_ids": [],
         "action": "Verificare obiettivi e passaggi su fonte indipendente prima di decidere una pagina autonoma",
-        "rank": 3
+        "rank": 3,
+        "verification_date": "2026-12-02",
+        "state": "In revisione",
+        "platform_version": "Non documentate per il metodo",
+        "next_source": "https://www.gtabase.com/gta-6/missions/",
+        "area": "missioni",
+        "index_section": "Chapter 1",
+        "missing": "Confrontare obiettivo, prerequisito e completamento su una prova indipendente della stessa missione.",
+        "relation": "Nessuna pagina dedicata individuata nella cronologia."
       },
       {
         "intent": "Lab Fees (Collect Brian’s Rent)",
@@ -4844,7 +5406,15 @@
         "existing": [],
         "dossier_ids": [],
         "action": "Verificare obiettivi e passaggi su fonte indipendente prima di decidere una pagina autonoma",
-        "rank": 3
+        "rank": 3,
+        "verification_date": "2026-12-02",
+        "state": "In revisione",
+        "platform_version": "Non documentate per il metodo",
+        "next_source": "https://www.gtabase.com/gta-6/missions/",
+        "area": "missioni",
+        "index_section": "Chapter 1",
+        "missing": "Confrontare obiettivo, prerequisito e completamento su una prova indipendente della stessa missione.",
+        "relation": "Nessuna pagina dedicata individuata nella cronologia."
       },
       {
         "intent": "Just a Scratch (Fix Your Car)",
@@ -4854,7 +5424,15 @@
         "existing": [],
         "dossier_ids": [],
         "action": "Verificare obiettivi e passaggi su fonte indipendente prima di decidere una pagina autonoma",
-        "rank": 3
+        "rank": 3,
+        "verification_date": "2026-12-02",
+        "state": "In revisione",
+        "platform_version": "Non documentate per il metodo",
+        "next_source": "https://www.gtabase.com/gta-6/missions/",
+        "area": "missioni",
+        "index_section": "Chapter 1",
+        "missing": "Confrontare obiettivo, prerequisito e completamento su una prova indipendente della stessa missione.",
+        "relation": "Nessuna pagina dedicata individuata nella cronologia."
       },
       {
         "intent": "Unwanted Attention (Go See Cal)",
@@ -4864,7 +5442,15 @@
         "existing": [],
         "dossier_ids": [],
         "action": "Verificare obiettivi e passaggi su fonte indipendente prima di decidere una pagina autonoma",
-        "rank": 3
+        "rank": 3,
+        "verification_date": "2026-12-02",
+        "state": "In revisione",
+        "platform_version": "Non documentate per il metodo",
+        "next_source": "https://www.gtabase.com/gta-6/missions/",
+        "area": "missioni",
+        "index_section": "Chapter 1",
+        "missing": "Confrontare obiettivo, prerequisito e completamento su una prova indipendente della stessa missione.",
+        "relation": "Nessuna pagina dedicata individuata nella cronologia."
       },
       {
         "intent": "Pipework (Collect Mandy’s Rent)",
@@ -4874,7 +5460,15 @@
         "existing": [],
         "dossier_ids": [],
         "action": "Verificare obiettivi e passaggi su fonte indipendente prima di decidere una pagina autonoma",
-        "rank": 3
+        "rank": 3,
+        "verification_date": "2026-12-02",
+        "state": "In revisione",
+        "platform_version": "Non documentate per il metodo",
+        "next_source": "https://www.gtabase.com/gta-6/missions/",
+        "area": "missioni",
+        "index_section": "Chapter 1",
+        "missing": "Confrontare obiettivo, prerequisito e completamento su una prova indipendente della stessa missione.",
+        "relation": "Nessuna pagina dedicata individuata nella cronologia."
       },
       {
         "intent": "Optional – Get Shirley’s Rum",
@@ -4884,7 +5478,15 @@
         "existing": [],
         "dossier_ids": [],
         "action": "Verificare obiettivi e passaggi su fonte indipendente prima di decidere una pagina autonoma",
-        "rank": 3
+        "rank": 3,
+        "verification_date": "2026-12-02",
+        "state": "In revisione",
+        "platform_version": "Non documentate per il metodo",
+        "next_source": "https://www.gtabase.com/gta-6/strangers/",
+        "area": "attività secondarie",
+        "index_section": "Strangers & Freaks",
+        "missing": "Confrontare obiettivo, prerequisito e completamento su una prova indipendente della stessa missione.",
+        "relation": "Nessuna pagina dedicata individuata nella cronologia."
       },
       {
         "intent": "Optional – Steal the Scooter",
@@ -4894,7 +5496,15 @@
         "existing": [],
         "dossier_ids": [],
         "action": "Verificare obiettivi e passaggi su fonte indipendente prima di decidere una pagina autonoma",
-        "rank": 3
+        "rank": 3,
+        "verification_date": "2026-12-02",
+        "state": "In revisione",
+        "platform_version": "Non documentate per il metodo",
+        "next_source": "https://www.gtabase.com/gta-6/strangers/",
+        "area": "attività secondarie",
+        "index_section": "Strangers & Freaks",
+        "missing": "Confrontare obiettivo, prerequisito e completamento su una prova indipendente della stessa missione.",
+        "relation": "Nessuna pagina dedicata individuata nella cronologia."
       },
       {
         "intent": "Hey Arnold! (Meet Brian)",
@@ -4904,7 +5514,15 @@
         "existing": [],
         "dossier_ids": [],
         "action": "Verificare obiettivi e passaggi su fonte indipendente prima di decidere una pagina autonoma",
-        "rank": 3
+        "rank": 3,
+        "verification_date": "2026-12-02",
+        "state": "In revisione",
+        "platform_version": "Non documentate per il metodo",
+        "next_source": "https://www.gtabase.com/gta-6/missions/",
+        "area": "missioni",
+        "index_section": "Chapter 1",
+        "missing": "Confrontare obiettivo, prerequisito e completamento su una prova indipendente della stessa missione.",
+        "relation": "Nessuna pagina dedicata individuata nella cronologia."
       },
       {
         "intent": "Island Dreams (Work for Kenton)",
@@ -4914,7 +5532,15 @@
         "existing": [],
         "dossier_ids": [],
         "action": "Verificare obiettivi e passaggi su fonte indipendente prima di decidere una pagina autonoma",
-        "rank": 3
+        "rank": 3,
+        "verification_date": "2026-12-02",
+        "state": "In revisione",
+        "platform_version": "Non documentate per il metodo",
+        "next_source": "https://www.gtabase.com/gta-6/missions/",
+        "area": "missioni",
+        "index_section": "Chapter 1",
+        "missing": "Confrontare obiettivo, prerequisito e completamento su una prova indipendente della stessa missione.",
+        "relation": "Nessuna pagina dedicata individuata nella cronologia."
       },
       {
         "intent": "Feng Shui (Meet Cal)",
@@ -4924,7 +5550,15 @@
         "existing": [],
         "dossier_ids": [],
         "action": "Verificare obiettivi e passaggi su fonte indipendente prima di decidere una pagina autonoma",
-        "rank": 3
+        "rank": 3,
+        "verification_date": "2026-12-02",
+        "state": "In revisione",
+        "platform_version": "Non documentate per il metodo",
+        "next_source": "https://www.gtabase.com/gta-6/missions/",
+        "area": "missioni",
+        "index_section": "Chapter 1",
+        "missing": "Confrontare obiettivo, prerequisito e completamento su una prova indipendente della stessa missione.",
+        "relation": "Nessuna pagina dedicata individuata nella cronologia."
       },
       {
         "intent": "Optional – Pick up Groceries & Drop Off Groceries",
@@ -4934,7 +5568,15 @@
         "existing": [],
         "dossier_ids": [],
         "action": "Verificare obiettivi e passaggi su fonte indipendente prima di decidere una pagina autonoma",
-        "rank": 3
+        "rank": 3,
+        "verification_date": "2026-12-02",
+        "state": "In revisione",
+        "platform_version": "Non documentate per il metodo",
+        "next_source": "https://www.gtabase.com/gta-6/strangers/",
+        "area": "attività secondarie",
+        "index_section": "Chapter 1",
+        "missing": "Confrontare obiettivo, prerequisito e completamento su una prova indipendente della stessa missione.",
+        "relation": "Nessuna pagina dedicata individuata nella cronologia."
       },
       {
         "intent": "Optional – Buy Flowers",
@@ -4944,7 +5586,15 @@
         "existing": [],
         "dossier_ids": [],
         "action": "Verificare obiettivi e passaggi su fonte indipendente prima di decidere una pagina autonoma",
-        "rank": 3
+        "rank": 3,
+        "verification_date": "2026-12-02",
+        "state": "In revisione",
+        "platform_version": "Non documentate per il metodo",
+        "next_source": "https://www.gtabase.com/gta-6/strangers/",
+        "area": "attività secondarie",
+        "index_section": "Chapter 1",
+        "missing": "Confrontare obiettivo, prerequisito e completamento su una prova indipendente della stessa missione.",
+        "relation": "Nessuna pagina dedicata individuata nella cronologia."
       },
       {
         "intent": "Optional – Buy Lucia a Necklace",
@@ -4954,7 +5604,15 @@
         "existing": [],
         "dossier_ids": [],
         "action": "Verificare obiettivi e passaggi su fonte indipendente prima di decidere una pagina autonoma",
-        "rank": 3
+        "rank": 3,
+        "verification_date": "2026-12-02",
+        "state": "In revisione",
+        "platform_version": "Non documentate per il metodo",
+        "next_source": "https://www.gtabase.com/gta-6/strangers/",
+        "area": "attività secondarie",
+        "index_section": "Chapter 1",
+        "missing": "Confrontare obiettivo, prerequisito e completamento su una prova indipendente della stessa missione.",
+        "relation": "Nessuna pagina dedicata individuata nella cronologia."
       },
       {
         "intent": "Optional – Get The Chop",
@@ -4964,7 +5622,15 @@
         "existing": [],
         "dossier_ids": [],
         "action": "Verificare obiettivi e passaggi su fonte indipendente prima di decidere una pagina autonoma",
-        "rank": 3
+        "rank": 3,
+        "verification_date": "2026-12-02",
+        "state": "In revisione",
+        "platform_version": "Non documentate per il metodo",
+        "next_source": "https://www.gtabase.com/gta-6/strangers/",
+        "area": "attività secondarie",
+        "index_section": "Chapter 1",
+        "missing": "Confrontare obiettivo, prerequisito e completamento su una prova indipendente della stessa missione.",
+        "relation": "Nessuna pagina dedicata individuata nella cronologia."
       },
       {
         "intent": "Optional – Get Lucia’s Clothes",
@@ -4974,7 +5640,15 @@
         "existing": [],
         "dossier_ids": [],
         "action": "Verificare obiettivi e passaggi su fonte indipendente prima di decidere una pagina autonoma",
-        "rank": 3
+        "rank": 3,
+        "verification_date": "2026-12-02",
+        "state": "In revisione",
+        "platform_version": "Non documentate per il metodo",
+        "next_source": "https://www.gtabase.com/gta-6/strangers/",
+        "area": "attività secondarie",
+        "index_section": "Chapter 1",
+        "missing": "Confrontare obiettivo, prerequisito e completamento su una prova indipendente della stessa missione.",
+        "relation": "Nessuna pagina dedicata individuata nella cronologia."
       },
       {
         "intent": "Coming Home (Lucia’s Release)",
@@ -4984,7 +5658,15 @@
         "existing": [],
         "dossier_ids": [],
         "action": "Verificare obiettivi e passaggi su fonte indipendente prima di decidere una pagina autonoma",
-        "rank": 3
+        "rank": 3,
+        "verification_date": "2026-12-02",
+        "state": "In revisione",
+        "platform_version": "Non documentate per il metodo",
+        "next_source": "https://www.gtabase.com/gta-6/missions/",
+        "area": "missioni",
+        "index_section": "Chapter 1",
+        "missing": "Confrontare obiettivo, prerequisito e completamento su una prova indipendente della stessa missione.",
+        "relation": "Nessuna pagina dedicata individuata nella cronologia."
       },
       {
         "intent": "Clean Up After Donnie (Donnie’s Drop)",
@@ -4994,7 +5676,15 @@
         "existing": [],
         "dossier_ids": [],
         "action": "Verificare obiettivi e passaggi su fonte indipendente prima di decidere una pagina autonoma",
-        "rank": 3
+        "rank": 3,
+        "verification_date": "2026-12-02",
+        "state": "In revisione",
+        "platform_version": "Non documentate per il metodo",
+        "next_source": "https://www.gtabase.com/gta-6/missions/",
+        "area": "missioni",
+        "index_section": "Chapter 1",
+        "missing": "Confrontare obiettivo, prerequisito e completamento su una prova indipendente della stessa missione.",
+        "relation": "Nessuna pagina dedicata individuata nella cronologia."
       },
       {
         "intent": "Buck Me (Set Up Bank Account)",
@@ -5004,7 +5694,15 @@
         "existing": [],
         "dossier_ids": [],
         "action": "Verificare obiettivi e passaggi su fonte indipendente prima di decidere una pagina autonoma",
-        "rank": 3
+        "rank": 3,
+        "verification_date": "2026-12-02",
+        "state": "In revisione",
+        "platform_version": "Non documentate per il metodo",
+        "next_source": "https://www.gtabase.com/gta-6/missions/",
+        "area": "missioni",
+        "index_section": "Chapter 1",
+        "missing": "Confrontare obiettivo, prerequisito e completamento su una prova indipendente della stessa missione.",
+        "relation": "Nessuna pagina dedicata individuata nella cronologia."
       },
       {
         "intent": "Down to Earth (Meet Brian)",
@@ -5014,7 +5712,15 @@
         "existing": [],
         "dossier_ids": [],
         "action": "Verificare obiettivi e passaggi su fonte indipendente prima di decidere una pagina autonoma",
-        "rank": 3
+        "rank": 3,
+        "verification_date": "2026-12-02",
+        "state": "In revisione",
+        "platform_version": "Non documentate per il metodo",
+        "next_source": "https://www.gtabase.com/gta-6/missions/",
+        "area": "missioni",
+        "index_section": "Chapter 1",
+        "missing": "Confrontare obiettivo, prerequisito e completamento su una prova indipendente della stessa missione.",
+        "relation": "Nessuna pagina dedicata individuata nella cronologia."
       },
       {
         "intent": "Deposit Cash Into BuckMe",
@@ -5024,7 +5730,15 @@
         "existing": [],
         "dossier_ids": [],
         "action": "Verificare obiettivi e passaggi su fonte indipendente prima di decidere una pagina autonoma",
-        "rank": 3
+        "rank": 3,
+        "verification_date": "2026-12-02",
+        "state": "In revisione",
+        "platform_version": "Non documentate per il metodo",
+        "next_source": "https://www.gtabase.com/gta-6/missions/",
+        "area": "missioni",
+        "index_section": "Chapter 1",
+        "missing": "Confrontare obiettivo, prerequisito e completamento su una prova indipendente della stessa missione.",
+        "relation": "Nessuna pagina dedicata individuata nella cronologia."
       },
       {
         "intent": "Save for the Future",
@@ -5034,7 +5748,15 @@
         "existing": [],
         "dossier_ids": [],
         "action": "Verificare obiettivi e passaggi su fonte indipendente prima di decidere una pagina autonoma",
-        "rank": 3
+        "rank": 3,
+        "verification_date": "2026-12-02",
+        "state": "In revisione",
+        "platform_version": "Non documentate per il metodo",
+        "next_source": "https://www.gtabase.com/gta-6/missions/",
+        "area": "missioni",
+        "index_section": "Chapter 1",
+        "missing": "Confrontare obiettivo, prerequisito e completamento su una prova indipendente della stessa missione.",
+        "relation": "Nessuna pagina dedicata individuata nella cronologia."
       },
       {
         "intent": "Optional – Find the Lost Drugs",
@@ -5044,7 +5766,15 @@
         "existing": [],
         "dossier_ids": [],
         "action": "Verificare obiettivi e passaggi su fonte indipendente prima di decidere una pagina autonoma",
-        "rank": 3
+        "rank": 3,
+        "verification_date": "2026-12-02",
+        "state": "In revisione",
+        "platform_version": "Non documentate per il metodo",
+        "next_source": "https://www.gtabase.com/gta-6/strangers/",
+        "area": "attività secondarie",
+        "index_section": "Chapter 1",
+        "missing": "Confrontare obiettivo, prerequisito e completamento su una prova indipendente della stessa missione.",
+        "relation": "Nessuna pagina dedicata individuata nella cronologia."
       },
       {
         "intent": "Day Release (Meet Mattia & Kat)",
@@ -5054,7 +5784,15 @@
         "existing": [],
         "dossier_ids": [],
         "action": "Verificare obiettivi e passaggi su fonte indipendente prima di decidere una pagina autonoma",
-        "rank": 3
+        "rank": 3,
+        "verification_date": "2026-12-02",
+        "state": "In revisione",
+        "platform_version": "Non documentate per il metodo",
+        "next_source": "https://www.gtabase.com/gta-6/missions/",
+        "area": "missioni",
+        "index_section": "Chapter 1",
+        "missing": "Confrontare obiettivo, prerequisito e completamento su una prova indipendente della stessa missione.",
+        "relation": "Nessuna pagina dedicata individuata nella cronologia."
       },
       {
         "intent": "Optional – Clock Out",
@@ -5064,7 +5802,15 @@
         "existing": [],
         "dossier_ids": [],
         "action": "Verificare obiettivi e passaggi su fonte indipendente prima di decidere una pagina autonoma",
-        "rank": 3
+        "rank": 3,
+        "verification_date": "2026-12-02",
+        "state": "In revisione",
+        "platform_version": "Non documentate per il metodo",
+        "next_source": "https://www.gtabase.com/gta-6/strangers/",
+        "area": "attività secondarie",
+        "index_section": "Chapter 1",
+        "missing": "Confrontare obiettivo, prerequisito e completamento su una prova indipendente della stessa missione.",
+        "relation": "Nessuna pagina dedicata individuata nella cronologia."
       },
       {
         "intent": "Clear Skies (Join Donnie On A Job)",
@@ -5074,7 +5820,15 @@
         "existing": [],
         "dossier_ids": [],
         "action": "Verificare obiettivi e passaggi su fonte indipendente prima di decidere una pagina autonoma",
-        "rank": 3
+        "rank": 3,
+        "verification_date": "2026-12-02",
+        "state": "In revisione",
+        "platform_version": "Non documentate per il metodo",
+        "next_source": "https://www.gtabase.com/gta-6/missions/",
+        "area": "missioni",
+        "index_section": "Chapter 1",
+        "missing": "Confrontare obiettivo, prerequisito e completamento su una prova indipendente della stessa missione.",
+        "relation": "Nessuna pagina dedicata individuata nella cronologia."
       },
       {
         "intent": "Building a Life",
@@ -5084,7 +5838,15 @@
         "existing": [],
         "dossier_ids": [],
         "action": "Verificare obiettivi e passaggi su fonte indipendente prima di decidere una pagina autonoma",
-        "rank": 3
+        "rank": 3,
+        "verification_date": "2026-12-02",
+        "state": "In revisione",
+        "platform_version": "Non documentate per il metodo",
+        "next_source": "https://www.gtabase.com/gta-6/missions/",
+        "area": "missioni",
+        "index_section": "Chapter 1",
+        "missing": "Confrontare obiettivo, prerequisito e completamento su una prova indipendente della stessa missione.",
+        "relation": "Nessuna pagina dedicata individuata nella cronologia."
       },
       {
         "intent": "Swamped (Meet Brian)",
@@ -5094,7 +5856,15 @@
         "existing": [],
         "dossier_ids": [],
         "action": "Verificare obiettivi e passaggi su fonte indipendente prima di decidere una pagina autonoma",
-        "rank": 3
+        "rank": 3,
+        "verification_date": "2026-12-02",
+        "state": "In revisione",
+        "platform_version": "Non documentate per il metodo",
+        "next_source": "https://www.gtabase.com/gta-6/missions/",
+        "area": "missioni",
+        "index_section": "Chapter 1",
+        "missing": "Confrontare obiettivo, prerequisito e completamento su una prova indipendente della stessa missione.",
+        "relation": "Nessuna pagina dedicata individuata nella cronologia."
       },
       {
         "intent": "Don Gone (Head to Donnie’s Trailer)",
@@ -5104,7 +5874,15 @@
         "existing": [],
         "dossier_ids": [],
         "action": "Verificare obiettivi e passaggi su fonte indipendente prima di decidere una pagina autonoma",
-        "rank": 3
+        "rank": 3,
+        "verification_date": "2026-12-02",
+        "state": "In revisione",
+        "platform_version": "Non documentate per il metodo",
+        "next_source": "https://www.gtabase.com/gta-6/missions/",
+        "area": "missioni",
+        "index_section": "Chapter 1",
+        "missing": "Confrontare obiettivo, prerequisito e completamento su una prova indipendente della stessa missione.",
+        "relation": "Nessuna pagina dedicata individuata nella cronologia."
       },
       {
         "intent": "Donnie’s Lost Drugs",
@@ -5114,7 +5892,15 @@
         "existing": [],
         "dossier_ids": [],
         "action": "Verificare obiettivi e passaggi su fonte indipendente prima di decidere una pagina autonoma",
-        "rank": 3
+        "rank": 3,
+        "verification_date": "2026-12-02",
+        "state": "In revisione",
+        "platform_version": "Non documentate per il metodo",
+        "next_source": "https://www.gtabase.com/gta-6/missions/",
+        "area": "missioni",
+        "index_section": "Chapter 1",
+        "missing": "Confrontare obiettivo, prerequisito e completamento su una prova indipendente della stessa missione.",
+        "relation": "Nessuna pagina dedicata individuata nella cronologia."
       },
       {
         "intent": "Recalibration (Talk to Lucia)",
@@ -5124,7 +5910,15 @@
         "existing": [],
         "dossier_ids": [],
         "action": "Verificare obiettivi e passaggi su fonte indipendente prima di decidere una pagina autonoma",
-        "rank": 3
+        "rank": 3,
+        "verification_date": "2026-12-02",
+        "state": "In revisione",
+        "platform_version": "Non documentate per il metodo",
+        "next_source": "https://www.gtabase.com/gta-6/missions/",
+        "area": "missioni",
+        "index_section": "Chapter 1",
+        "missing": "Confrontare obiettivo, prerequisito e completamento su una prova indipendente della stessa missione.",
+        "relation": "Nessuna pagina dedicata individuata nella cronologia."
       },
       {
         "intent": "Tourist Trap (Take Up Mattia’s Offer)",
@@ -5134,7 +5928,15 @@
         "existing": [],
         "dossier_ids": [],
         "action": "Verificare obiettivi e passaggi su fonte indipendente prima di decidere una pagina autonoma",
-        "rank": 3
+        "rank": 3,
+        "verification_date": "2026-12-02",
+        "state": "In revisione",
+        "platform_version": "Non documentate per il metodo",
+        "next_source": "https://www.gtabase.com/gta-6/missions/",
+        "area": "missioni",
+        "index_section": "Chapter 1",
+        "missing": "Confrontare obiettivo, prerequisito e completamento su una prova indipendente della stessa missione.",
+        "relation": "Nessuna pagina dedicata individuata nella cronologia."
       },
       {
         "intent": "Home Sweet Home",
@@ -5144,7 +5946,15 @@
         "existing": [],
         "dossier_ids": [],
         "action": "Verificare obiettivi e passaggi su fonte indipendente prima di decidere una pagina autonoma",
-        "rank": 3
+        "rank": 3,
+        "verification_date": "2026-12-02",
+        "state": "In revisione",
+        "platform_version": "Non documentate per il metodo",
+        "next_source": "https://www.gtabase.com/gta-6/missions/",
+        "area": "missioni",
+        "index_section": "Chapter 1",
+        "missing": "Confrontare obiettivo, prerequisito e completamento su una prova indipendente della stessa missione.",
+        "relation": "Nessuna pagina dedicata individuata nella cronologia."
       },
       {
         "intent": "Discharge Time",
@@ -5154,7 +5964,15 @@
         "existing": [],
         "dossier_ids": [],
         "action": "Verificare obiettivi e passaggi su fonte indipendente prima di decidere una pagina autonoma",
-        "rank": 3
+        "rank": 3,
+        "verification_date": "2026-12-02",
+        "state": "In revisione",
+        "platform_version": "Non documentate per il metodo",
+        "next_source": "https://www.gtabase.com/gta-6/missions/",
+        "area": "missioni",
+        "index_section": "Chapter 1",
+        "missing": "Confrontare obiettivo, prerequisito e completamento su una prova indipendente della stessa missione.",
+        "relation": "Nessuna pagina dedicata individuata nella cronologia."
       },
       {
         "intent": "What’s in the Bag?",
@@ -5164,7 +5982,15 @@
         "existing": [],
         "dossier_ids": [],
         "action": "Verificare obiettivi e passaggi su fonte indipendente prima di decidere una pagina autonoma",
-        "rank": 3
+        "rank": 3,
+        "verification_date": "2026-12-02",
+        "state": "In revisione",
+        "platform_version": "Non documentate per il metodo",
+        "next_source": "https://www.gtabase.com/gta-6/missions/",
+        "area": "missioni",
+        "index_section": "Chapter 2",
+        "missing": "Confrontare obiettivo, prerequisito e completamento su una prova indipendente della stessa missione.",
+        "relation": "Nessuna pagina dedicata individuata nella cronologia."
       },
       {
         "intent": "Take Care of Jason (Play Nurse)",
@@ -5174,7 +6000,15 @@
         "existing": [],
         "dossier_ids": [],
         "action": "Verificare obiettivi e passaggi su fonte indipendente prima di decidere una pagina autonoma",
-        "rank": 3
+        "rank": 3,
+        "verification_date": "2026-12-02",
+        "state": "In revisione",
+        "platform_version": "Non documentate per il metodo",
+        "next_source": "https://www.gtabase.com/gta-6/missions/",
+        "area": "missioni",
+        "index_section": "Chapter 2",
+        "missing": "Confrontare obiettivo, prerequisito e completamento su una prova indipendente della stessa missione.",
+        "relation": "Nessuna pagina dedicata individuata nella cronologia."
       },
       {
         "intent": "Overnight Charges (See Linda, The Manager)",
@@ -5184,7 +6018,15 @@
         "existing": [],
         "dossier_ids": [],
         "action": "Verificare obiettivi e passaggi su fonte indipendente prima di decidere una pagina autonoma",
-        "rank": 3
+        "rank": 3,
+        "verification_date": "2026-12-02",
+        "state": "In revisione",
+        "platform_version": "Non documentate per il metodo",
+        "next_source": "https://www.gtabase.com/gta-6/missions/",
+        "area": "missioni",
+        "index_section": "Chapter 2",
+        "missing": "Confrontare obiettivo, prerequisito e completamento su una prova indipendente della stessa missione.",
+        "relation": "Nessuna pagina dedicata individuata nella cronologia."
       },
       {
         "intent": "Just Moved In",
@@ -5194,7 +6036,15 @@
         "existing": [],
         "dossier_ids": [],
         "action": "Verificare obiettivi e passaggi su fonte indipendente prima di decidere una pagina autonoma",
-        "rank": 3
+        "rank": 3,
+        "verification_date": "2026-12-02",
+        "state": "In revisione",
+        "platform_version": "Non documentate per il metodo",
+        "next_source": "https://www.gtabase.com/gta-6/missions/",
+        "area": "missioni",
+        "index_section": "Chapter 2",
+        "missing": "Confrontare obiettivo, prerequisito e completamento su una prova indipendente della stessa missione.",
+        "relation": "Nessuna pagina dedicata individuata nella cronologia."
       },
       {
         "intent": "Girl’s Trip (Find Painkillers)",
@@ -5204,7 +6054,15 @@
         "existing": [],
         "dossier_ids": [],
         "action": "Verificare obiettivi e passaggi su fonte indipendente prima di decidere una pagina autonoma",
-        "rank": 3
+        "rank": 3,
+        "verification_date": "2026-12-02",
+        "state": "In revisione",
+        "platform_version": "Non documentate per il metodo",
+        "next_source": "https://www.gtabase.com/gta-6/missions/",
+        "area": "missioni",
+        "index_section": "Chapter 2",
+        "missing": "Confrontare obiettivo, prerequisito e completamento su una prova indipendente della stessa missione.",
+        "relation": "Nessuna pagina dedicata individuata nella cronologia."
       },
       {
         "intent": "Optional – Pick Up A Gun",
@@ -5214,7 +6072,15 @@
         "existing": [],
         "dossier_ids": [],
         "action": "Verificare obiettivi e passaggi su fonte indipendente prima di decidere una pagina autonoma",
-        "rank": 3
+        "rank": 3,
+        "verification_date": "2026-12-02",
+        "state": "In revisione",
+        "platform_version": "Non documentate per il metodo",
+        "next_source": "https://www.gtabase.com/gta-6/strangers/",
+        "area": "attività secondarie",
+        "index_section": "Chapter 2",
+        "missing": "Confrontare obiettivo, prerequisito e completamento su una prova indipendente della stessa missione.",
+        "relation": "Nessuna pagina dedicata individuata nella cronologia."
       },
       {
         "intent": "New Look",
@@ -5224,7 +6090,15 @@
         "existing": [],
         "dossier_ids": [],
         "action": "Verificare obiettivi e passaggi su fonte indipendente prima di decidere una pagina autonoma",
-        "rank": 3
+        "rank": 3,
+        "verification_date": "2026-12-02",
+        "state": "In revisione",
+        "platform_version": "Non documentate per il metodo",
+        "next_source": "https://www.gtabase.com/gta-6/missions/",
+        "area": "missioni",
+        "index_section": "Chapter 2",
+        "missing": "Confrontare obiettivo, prerequisito e completamento su una prova indipendente della stessa missione.",
+        "relation": "Nessuna pagina dedicata individuata nella cronologia."
       },
       {
         "intent": "Painkiller Supplier",
@@ -5234,7 +6108,15 @@
         "existing": [],
         "dossier_ids": [],
         "action": "Verificare obiettivi e passaggi su fonte indipendente prima di decidere una pagina autonoma",
-        "rank": 3
+        "rank": 3,
+        "verification_date": "2026-12-02",
+        "state": "In revisione",
+        "platform_version": "Non documentate per il metodo",
+        "next_source": "https://www.gtabase.com/gta-6/missions/",
+        "area": "missioni",
+        "index_section": "Chapter 2",
+        "missing": "Confrontare obiettivo, prerequisito e completamento su una prova indipendente della stessa missione.",
+        "relation": "Nessuna pagina dedicata individuata nella cronologia."
       },
       {
         "intent": "Ambulance Chaser (Move the Ambulance)",
@@ -5244,7 +6126,15 @@
         "existing": [],
         "dossier_ids": [],
         "action": "Verificare obiettivi e passaggi su fonte indipendente prima di decidere una pagina autonoma",
-        "rank": 3
+        "rank": 3,
+        "verification_date": "2026-12-02",
+        "state": "In revisione",
+        "platform_version": "Non documentate per il metodo",
+        "next_source": "https://www.gtabase.com/gta-6/missions/",
+        "area": "missioni",
+        "index_section": "Chapter 2",
+        "missing": "Confrontare obiettivo, prerequisito e completamento su una prova indipendente della stessa missione.",
+        "relation": "Nessuna pagina dedicata individuata nella cronologia."
       },
       {
         "intent": "Optional – Check Out McKittrick Farm",
@@ -5254,7 +6144,15 @@
         "existing": [],
         "dossier_ids": [],
         "action": "Verificare obiettivi e passaggi su fonte indipendente prima di decidere una pagina autonoma",
-        "rank": 3
+        "rank": 3,
+        "verification_date": "2026-12-02",
+        "state": "In revisione",
+        "platform_version": "Non documentate per il metodo",
+        "next_source": "https://www.gtabase.com/gta-6/strangers/",
+        "area": "attività secondarie",
+        "index_section": "Strangers & Freaks",
+        "missing": "Confrontare obiettivo, prerequisito e completamento su una prova indipendente della stessa missione.",
+        "relation": "Nessuna pagina dedicata individuata nella cronologia."
       },
       {
         "intent": "Behind on Payments",
@@ -5264,7 +6162,15 @@
         "existing": [],
         "dossier_ids": [],
         "action": "Verificare obiettivi e passaggi su fonte indipendente prima di decidere una pagina autonoma",
-        "rank": 3
+        "rank": 3,
+        "verification_date": "2026-12-02",
+        "state": "In revisione",
+        "platform_version": "Non documentate per il metodo",
+        "next_source": "https://www.gtabase.com/gta-6/missions/",
+        "area": "missioni",
+        "index_section": "Chapter 2",
+        "missing": "Confrontare obiettivo, prerequisito e completamento su una prova indipendente della stessa missione.",
+        "relation": "Nessuna pagina dedicata individuata nella cronologia."
       },
       {
         "intent": "Slam Dunk (Find Painkillers)",
@@ -5274,7 +6180,15 @@
         "existing": [],
         "dossier_ids": [],
         "action": "Verificare obiettivi e passaggi su fonte indipendente prima di decidere una pagina autonoma",
-        "rank": 3
+        "rank": 3,
+        "verification_date": "2026-12-02",
+        "state": "In revisione",
+        "platform_version": "Non documentate per il metodo",
+        "next_source": "https://www.gtabase.com/gta-6/missions/",
+        "area": "missioni",
+        "index_section": "Chapter 2",
+        "missing": "Confrontare obiettivo, prerequisito e completamento su una prova indipendente della stessa missione.",
+        "relation": "Nessuna pagina dedicata individuata nella cronologia."
       },
       {
         "intent": "Optional – Collect Chemicals for Kyle",
@@ -5284,7 +6198,15 @@
         "existing": [],
         "dossier_ids": [],
         "action": "Verificare obiettivi e passaggi su fonte indipendente prima di decidere una pagina autonoma",
-        "rank": 3
+        "rank": 3,
+        "verification_date": "2026-12-02",
+        "state": "In revisione",
+        "platform_version": "Non documentate per il metodo",
+        "next_source": "https://www.gtabase.com/gta-6/strangers/",
+        "area": "attività secondarie",
+        "index_section": "Strangers & Freaks",
+        "missing": "Confrontare obiettivo, prerequisito e completamento su una prova indipendente della stessa missione.",
+        "relation": "Nessuna pagina dedicata individuata nella cronologia."
       },
       {
         "intent": "Breakfast Run (Check on Jason)",
@@ -5294,7 +6216,15 @@
         "existing": [],
         "dossier_ids": [],
         "action": "Verificare obiettivi e passaggi su fonte indipendente prima di decidere una pagina autonoma",
-        "rank": 3
+        "rank": 3,
+        "verification_date": "2026-12-02",
+        "state": "In revisione",
+        "platform_version": "Non documentate per il metodo",
+        "next_source": "https://www.gtabase.com/gta-6/missions/",
+        "area": "missioni",
+        "index_section": "Chapter 2",
+        "missing": "Confrontare obiettivo, prerequisito e completamento su una prova indipendente della stessa missione.",
+        "relation": "Nessuna pagina dedicata individuata nella cronologia."
       },
       {
         "intent": "Coffee Break",
@@ -5304,7 +6234,15 @@
         "existing": [],
         "dossier_ids": [],
         "action": "Verificare obiettivi e passaggi su fonte indipendente prima di decidere una pagina autonoma",
-        "rank": 3
+        "rank": 3,
+        "verification_date": "2026-12-02",
+        "state": "In revisione",
+        "platform_version": "Non documentate per il metodo",
+        "next_source": "https://www.gtabase.com/gta-6/missions/",
+        "area": "missioni",
+        "index_section": "Chapter 2",
+        "missing": "Confrontare obiettivo, prerequisito e completamento su una prova indipendente della stessa missione.",
+        "relation": "Nessuna pagina dedicata individuata nella cronologia."
       },
       {
         "intent": "Optional – Thrillbillies (Check Out the Mud Club)",
@@ -5314,7 +6252,15 @@
         "existing": [],
         "dossier_ids": [],
         "action": "Verificare obiettivi e passaggi su fonte indipendente prima di decidere una pagina autonoma",
-        "rank": 3
+        "rank": 3,
+        "verification_date": "2026-12-02",
+        "state": "In revisione",
+        "platform_version": "Non documentate per il metodo",
+        "next_source": "https://www.gtabase.com/gta-6/strangers/",
+        "area": "attività secondarie",
+        "index_section": "Strangers & Freaks",
+        "missing": "Confrontare obiettivo, prerequisito e completamento su una prova indipendente della stessa missione.",
+        "relation": "Nessuna pagina dedicata individuata nella cronologia."
       },
       {
         "intent": "Optional – Twist Wrist, Smash, Grab (Join Billy on a Job)",
@@ -5324,7 +6270,15 @@
         "existing": [],
         "dossier_ids": [],
         "action": "Verificare obiettivi e passaggi su fonte indipendente prima di decidere una pagina autonoma",
-        "rank": 3
+        "rank": 3,
+        "verification_date": "2026-12-02",
+        "state": "In revisione",
+        "platform_version": "Non documentate per il metodo",
+        "next_source": "https://www.gtabase.com/gta-6/strangers/",
+        "area": "attività secondarie",
+        "index_section": "Strangers & Freaks",
+        "missing": "Confrontare obiettivo, prerequisito e completamento su una prova indipendente della stessa missione.",
+        "relation": "Nessuna pagina dedicata individuata nella cronologia."
       },
       {
         "intent": "Optional – Hit Avery Pawn",
@@ -5334,7 +6288,15 @@
         "existing": [],
         "dossier_ids": [],
         "action": "Verificare obiettivi e passaggi su fonte indipendente prima di decidere una pagina autonoma",
-        "rank": 3
+        "rank": 3,
+        "verification_date": "2026-12-02",
+        "state": "In revisione",
+        "platform_version": "Non documentate per il metodo",
+        "next_source": "https://www.gtabase.com/gta-6/strangers/",
+        "area": "attività secondarie",
+        "index_section": "Chapter 2",
+        "missing": "Confrontare obiettivo, prerequisito e completamento su una prova indipendente della stessa missione.",
+        "relation": "Nessuna pagina dedicata individuata nella cronologia."
       },
       {
         "intent": "Optional – Hit Kingpin Bowling",
@@ -5344,7 +6306,15 @@
         "existing": [],
         "dossier_ids": [],
         "action": "Verificare obiettivi e passaggi su fonte indipendente prima di decidere una pagina autonoma",
-        "rank": 3
+        "rank": 3,
+        "verification_date": "2026-12-02",
+        "state": "In revisione",
+        "platform_version": "Non documentate per il metodo",
+        "next_source": "https://www.gtabase.com/gta-6/strangers/",
+        "area": "attività secondarie",
+        "index_section": "Chapter 2",
+        "missing": "Confrontare obiettivo, prerequisito e completamento su una prova indipendente della stessa missione.",
+        "relation": "Nessuna pagina dedicata individuata nella cronologia."
       },
       {
         "intent": "Optional – Impounded Vehicle",
@@ -5354,7 +6324,15 @@
         "existing": [],
         "dossier_ids": [],
         "action": "Verificare obiettivi e passaggi su fonte indipendente prima di decidere una pagina autonoma",
-        "rank": 3
+        "rank": 3,
+        "verification_date": "2026-12-02",
+        "state": "In revisione",
+        "platform_version": "Non documentate per il metodo",
+        "next_source": "https://www.gtabase.com/gta-6/strangers/",
+        "area": "attività secondarie",
+        "index_section": "Chapter 2",
+        "missing": "Confrontare obiettivo, prerequisito e completamento su una prova indipendente della stessa missione.",
+        "relation": "Nessuna pagina dedicata individuata nella cronologia."
       },
       {
         "intent": "Prepare for Vice City",
@@ -5364,7 +6342,15 @@
         "existing": [],
         "dossier_ids": [],
         "action": "Verificare obiettivi e passaggi su fonte indipendente prima di decidere una pagina autonoma",
-        "rank": 3
+        "rank": 3,
+        "verification_date": "2026-12-02",
+        "state": "In revisione",
+        "platform_version": "Non documentate per il metodo",
+        "next_source": "https://www.gtabase.com/gta-6/missions/",
+        "area": "missioni",
+        "index_section": "Chapter 2",
+        "missing": "Confrontare obiettivo, prerequisito e completamento su una prova indipendente della stessa missione.",
+        "relation": "Nessuna pagina dedicata individuata nella cronologia."
       },
       {
         "intent": "Optional – Veteran Hunted (Meet Bret)",
@@ -5374,7 +6360,15 @@
         "existing": [],
         "dossier_ids": [],
         "action": "Verificare obiettivi e passaggi su fonte indipendente prima di decidere una pagina autonoma",
-        "rank": 3
+        "rank": 3,
+        "verification_date": "2026-12-02",
+        "state": "In revisione",
+        "platform_version": "Non documentate per il metodo",
+        "next_source": "https://www.gtabase.com/gta-6/strangers/",
+        "area": "attività secondarie",
+        "index_section": "Strangers & Freaks",
+        "missing": "Confrontare obiettivo, prerequisito e completamento su una prova indipendente della stessa missione.",
+        "relation": "Nessuna pagina dedicata individuata nella cronologia."
       },
       {
         "intent": "Afternoon Delight (Rob Vicki’s Boss)",
@@ -5384,7 +6378,15 @@
         "existing": [],
         "dossier_ids": [],
         "action": "Verificare obiettivi e passaggi su fonte indipendente prima di decidere una pagina autonoma",
-        "rank": 3
+        "rank": 3,
+        "verification_date": "2026-12-02",
+        "state": "In revisione",
+        "platform_version": "Non documentate per il metodo",
+        "next_source": "https://www.gtabase.com/gta-6/missions/",
+        "area": "missioni",
+        "index_section": "Chapter 2",
+        "missing": "Confrontare obiettivo, prerequisito e completamento su una prova indipendente della stessa missione.",
+        "relation": "Nessuna pagina dedicata individuata nella cronologia."
       },
       {
         "intent": "Optional – Get Your Wheels",
@@ -5394,7 +6396,15 @@
         "existing": [],
         "dossier_ids": [],
         "action": "Verificare obiettivi e passaggi su fonte indipendente prima di decidere una pagina autonoma",
-        "rank": 3
+        "rank": 3,
+        "verification_date": "2026-12-02",
+        "state": "In revisione",
+        "platform_version": "Non documentate per il metodo",
+        "next_source": "https://www.gtabase.com/gta-6/strangers/",
+        "area": "attività secondarie",
+        "index_section": "Chapter 3",
+        "missing": "Confrontare obiettivo, prerequisito e completamento su una prova indipendente della stessa missione.",
+        "relation": "Nessuna pagina dedicata individuata nella cronologia."
       },
       {
         "intent": "Optional – Join a Street Race",
@@ -5404,7 +6414,15 @@
         "existing": [],
         "dossier_ids": [],
         "action": "Verificare obiettivi e passaggi su fonte indipendente prima di decidere una pagina autonoma",
-        "rank": 3
+        "rank": 3,
+        "verification_date": "2026-12-02",
+        "state": "In revisione",
+        "platform_version": "Non documentate per il metodo",
+        "next_source": "https://www.gtabase.com/gta-6/strangers/",
+        "area": "attività secondarie",
+        "index_section": "Strangers & Freaks",
+        "missing": "Confrontare obiettivo, prerequisito e completamento su una prova indipendente della stessa missione.",
+        "relation": "Nessuna pagina dedicata individuata nella cronologia."
       },
       {
         "intent": "Send Money to Lorena",
@@ -5414,7 +6432,15 @@
         "existing": [],
         "dossier_ids": [],
         "action": "Verificare obiettivi e passaggi su fonte indipendente prima di decidere una pagina autonoma",
-        "rank": 3
+        "rank": 3,
+        "verification_date": "2026-12-02",
+        "state": "In revisione",
+        "platform_version": "Non documentate per il metodo",
+        "next_source": "https://www.gtabase.com/gta-6/missions/",
+        "area": "missioni",
+        "index_section": "Chapter 3",
+        "missing": "Confrontare obiettivo, prerequisito e completamento su una prova indipendente della stessa missione.",
+        "relation": "Nessuna pagina dedicata individuata nella cronologia."
       },
       {
         "intent": "Encrypted Hard Drive",
@@ -5424,7 +6450,15 @@
         "existing": [],
         "dossier_ids": [],
         "action": "Verificare obiettivi e passaggi su fonte indipendente prima di decidere una pagina autonoma",
-        "rank": 3
+        "rank": 3,
+        "verification_date": "2026-12-02",
+        "state": "In revisione",
+        "platform_version": "Non documentate per il metodo",
+        "next_source": "https://www.gtabase.com/gta-6/missions/",
+        "area": "missioni",
+        "index_section": "Chapter 3",
+        "missing": "Confrontare obiettivo, prerequisito e completamento su una prova indipendente della stessa missione.",
+        "relation": "Nessuna pagina dedicata individuata nella cronologia."
       },
       {
         "intent": "Boobie Time (Talk to Boobie)",
@@ -5434,7 +6468,15 @@
         "existing": [],
         "dossier_ids": [],
         "action": "Verificare obiettivi e passaggi su fonte indipendente prima di decidere una pagina autonoma",
-        "rank": 3
+        "rank": 3,
+        "verification_date": "2026-12-02",
+        "state": "In revisione",
+        "platform_version": "Non documentate per il metodo",
+        "next_source": "https://www.gtabase.com/gta-6/missions/",
+        "area": "missioni",
+        "index_section": "Chapter 3",
+        "missing": "Confrontare obiettivo, prerequisito e completamento su una prova indipendente della stessa missione.",
+        "relation": "Nessuna pagina dedicata individuata nella cronologia."
       },
       {
         "intent": "Optional – Buddy? (Check on Kyle)",
@@ -5444,7 +6486,15 @@
         "existing": [],
         "dossier_ids": [],
         "action": "Verificare obiettivi e passaggi su fonte indipendente prima di decidere una pagina autonoma",
-        "rank": 3
+        "rank": 3,
+        "verification_date": "2026-12-02",
+        "state": "In revisione",
+        "platform_version": "Non documentate per il metodo",
+        "next_source": "https://www.gtabase.com/gta-6/strangers/",
+        "area": "attività secondarie",
+        "index_section": "Strangers & Freaks",
+        "missing": "Confrontare obiettivo, prerequisito e completamento su una prova indipendente della stessa missione.",
+        "relation": "Nessuna pagina dedicata individuata nella cronologia."
       },
       {
         "intent": "Yasmani’s Jewelry Jobs (Hit Richardson Jewelry, Hit Donovan Banks & Co, Hit Casa de Empeno, Sell Jewelry to Yasmani)",
@@ -5454,7 +6504,15 @@
         "existing": [],
         "dossier_ids": [],
         "action": "Verificare obiettivi e passaggi su fonte indipendente prima di decidere una pagina autonoma",
-        "rank": 3
+        "rank": 3,
+        "verification_date": "2026-12-02",
+        "state": "In revisione",
+        "platform_version": "Non documentate per il metodo",
+        "next_source": "https://www.gtabase.com/gta-6/strangers/",
+        "area": "attività secondarie",
+        "index_section": "Strangers & Freaks",
+        "missing": "Confrontare obiettivo, prerequisito e completamento su una prova indipendente della stessa missione.",
+        "relation": "Nessuna pagina dedicata individuata nella cronologia."
       },
       {
         "intent": "Optional – Bumper to Bumper (Mentor Yago)",
@@ -5464,7 +6522,15 @@
         "existing": [],
         "dossier_ids": [],
         "action": "Verificare obiettivi e passaggi su fonte indipendente prima di decidere una pagina autonoma",
-        "rank": 3
+        "rank": 3,
+        "verification_date": "2026-12-02",
+        "state": "In revisione",
+        "platform_version": "Non documentate per il metodo",
+        "next_source": "https://www.gtabase.com/gta-6/strangers/",
+        "area": "attività secondarie",
+        "index_section": "Strangers & Freaks",
+        "missing": "Confrontare obiettivo, prerequisito e completamento su una prova indipendente della stessa missione.",
+        "relation": "Nessuna pagina dedicata individuata nella cronologia."
       },
       {
         "intent": "Car Service (Steal The Car for Raul)",
@@ -5474,7 +6540,15 @@
         "existing": [],
         "dossier_ids": [],
         "action": "Verificare obiettivi e passaggi su fonte indipendente prima di decidere una pagina autonoma",
-        "rank": 3
+        "rank": 3,
+        "verification_date": "2026-12-02",
+        "state": "In revisione",
+        "platform_version": "Non documentate per il metodo",
+        "next_source": "https://www.gtabase.com/gta-6/missions/",
+        "area": "missioni",
+        "index_section": "Chapter 3",
+        "missing": "Confrontare obiettivo, prerequisito e completamento su una prova indipendente della stessa missione.",
+        "relation": "Nessuna pagina dedicata individuata nella cronologia."
       },
       {
         "intent": "Send More Money to Lorena",
@@ -5484,7 +6558,15 @@
         "existing": [],
         "dossier_ids": [],
         "action": "Verificare obiettivi e passaggi su fonte indipendente prima di decidere una pagina autonoma",
-        "rank": 3
+        "rank": 3,
+        "verification_date": "2026-12-02",
+        "state": "In revisione",
+        "platform_version": "Non documentate per il metodo",
+        "next_source": "https://www.gtabase.com/gta-6/missions/",
+        "area": "missioni",
+        "index_section": "Chapter 3",
+        "missing": "Confrontare obiettivo, prerequisito e completamento su una prova indipendente della stessa missione.",
+        "relation": "Nessuna pagina dedicata individuata nella cronologia."
       },
       {
         "intent": "Top Billing (Watch the Real Dimez)",
@@ -5494,7 +6576,15 @@
         "existing": [],
         "dossier_ids": [],
         "action": "Verificare obiettivi e passaggi su fonte indipendente prima di decidere una pagina autonoma",
-        "rank": 3
+        "rank": 3,
+        "verification_date": "2026-12-02",
+        "state": "In revisione",
+        "platform_version": "Non documentate per il metodo",
+        "next_source": "https://www.gtabase.com/gta-6/missions/",
+        "area": "missioni",
+        "index_section": "Chapter 3",
+        "missing": "Confrontare obiettivo, prerequisito e completamento su una prova indipendente della stessa missione.",
+        "relation": "Nessuna pagina dedicata individuata nella cronologia."
       },
       {
         "intent": "First Impressions (Meeting with Raul)",
@@ -5504,7 +6594,15 @@
         "existing": [],
         "dossier_ids": [],
         "action": "Verificare obiettivi e passaggi su fonte indipendente prima di decidere una pagina autonoma",
-        "rank": 3
+        "rank": 3,
+        "verification_date": "2026-12-02",
+        "state": "In revisione",
+        "platform_version": "Non documentate per il metodo",
+        "next_source": "https://www.gtabase.com/gta-6/missions/",
+        "area": "missioni",
+        "index_section": "Chapter 3",
+        "missing": "Confrontare obiettivo, prerequisito e completamento su una prova indipendente della stessa missione.",
+        "relation": "Nessuna pagina dedicata individuata nella cronologia."
       },
       {
         "intent": "Crosstown Traffic (Meet Raul)",
@@ -5514,7 +6612,15 @@
         "existing": [],
         "dossier_ids": [],
         "action": "Verificare obiettivi e passaggi su fonte indipendente prima di decidere una pagina autonoma",
-        "rank": 3
+        "rank": 3,
+        "verification_date": "2026-12-02",
+        "state": "In revisione",
+        "platform_version": "Non documentate per il metodo",
+        "next_source": "https://www.gtabase.com/gta-6/missions/",
+        "area": "missioni",
+        "index_section": "Chapter 3",
+        "missing": "Confrontare obiettivo, prerequisito e completamento su una prova indipendente della stessa missione.",
+        "relation": "Nessuna pagina dedicata individuata nella cronologia."
       },
       {
         "intent": "Credit Check (Meet Raul’s Crew)",
@@ -5524,7 +6630,15 @@
         "existing": [],
         "dossier_ids": [],
         "action": "Verificare obiettivi e passaggi su fonte indipendente prima di decidere una pagina autonoma",
-        "rank": 3
+        "rank": 3,
+        "verification_date": "2026-12-02",
+        "state": "In revisione",
+        "platform_version": "Non documentate per il metodo",
+        "next_source": "https://www.gtabase.com/gta-6/missions/",
+        "area": "missioni",
+        "index_section": "Chapter 3",
+        "missing": "Confrontare obiettivo, prerequisito e completamento su una prova indipendente della stessa missione.",
+        "relation": "Nessuna pagina dedicata individuata nella cronologia."
       },
       {
         "intent": "Clonin’ Keys, Makin’ GS (Steal the Zorrusso for Randy)",
@@ -5534,7 +6648,15 @@
         "existing": [],
         "dossier_ids": [],
         "action": "Verificare obiettivi e passaggi su fonte indipendente prima di decidere una pagina autonoma",
-        "rank": 3
+        "rank": 3,
+        "verification_date": "2026-12-02",
+        "state": "In revisione",
+        "platform_version": "Non documentate per il metodo",
+        "next_source": "https://www.gtabase.com/gta-6/missions/",
+        "area": "missioni",
+        "index_section": "Chapter 3",
+        "missing": "Confrontare obiettivo, prerequisito e completamento su una prova indipendente della stessa missione.",
+        "relation": "Nessuna pagina dedicata individuata nella cronologia."
       },
       {
         "intent": "Ride Or Die (Meet Dre’Quan)",
@@ -5544,7 +6666,15 @@
         "existing": [],
         "dossier_ids": [],
         "action": "Verificare obiettivi e passaggi su fonte indipendente prima di decidere una pagina autonoma",
-        "rank": 3
+        "rank": 3,
+        "verification_date": "2026-12-02",
+        "state": "In revisione",
+        "platform_version": "Non documentate per il metodo",
+        "next_source": "https://www.gtabase.com/gta-6/missions/",
+        "area": "missioni",
+        "index_section": "Chapter 3",
+        "missing": "Confrontare obiettivo, prerequisito e completamento su una prova indipendente della stessa missione.",
+        "relation": "Nessuna pagina dedicata individuata nella cronologia."
       },
       {
         "intent": "Raul’s Next Job",
@@ -5554,7 +6684,15 @@
         "existing": [],
         "dossier_ids": [],
         "action": "Verificare obiettivi e passaggi su fonte indipendente prima di decidere una pagina autonoma",
-        "rank": 3
+        "rank": 3,
+        "verification_date": "2026-12-02",
+        "state": "In revisione",
+        "platform_version": "Non documentate per il metodo",
+        "next_source": "https://www.gtabase.com/gta-6/missions/",
+        "area": "missioni",
+        "index_section": "Chapter 3",
+        "missing": "Confrontare obiettivo, prerequisito e completamento su una prova indipendente della stessa missione.",
+        "relation": "Nessuna pagina dedicata individuata nella cronologia."
       },
       {
         "intent": "Optional – Race Against Yago",
@@ -5564,7 +6702,15 @@
         "existing": [],
         "dossier_ids": [],
         "action": "Verificare obiettivi e passaggi su fonte indipendente prima di decidere una pagina autonoma",
-        "rank": 3
+        "rank": 3,
+        "verification_date": "2026-12-02",
+        "state": "In revisione",
+        "platform_version": "Non documentate per il metodo",
+        "next_source": "https://www.gtabase.com/gta-6/strangers/",
+        "area": "attività secondarie",
+        "index_section": "Strangers & Freaks",
+        "missing": "Confrontare obiettivo, prerequisito e completamento su una prova indipendente della stessa missione.",
+        "relation": "Nessuna pagina dedicata individuata nella cronologia."
       },
       {
         "intent": "[The Cartel Heist] Sinfrontera National Bank (Scope Out the Bank)",
@@ -5574,7 +6720,15 @@
         "existing": [],
         "dossier_ids": [],
         "action": "Verificare obiettivi e passaggi su fonte indipendente prima di decidere una pagina autonoma",
-        "rank": 3
+        "rank": 3,
+        "verification_date": "2026-12-02",
+        "state": "In revisione",
+        "platform_version": "Non documentate per il metodo",
+        "next_source": "https://www.gtabase.com/gta-6/missions/",
+        "area": "missioni",
+        "index_section": "Chapter 3",
+        "missing": "Confrontare obiettivo, prerequisito e completamento su una prova indipendente della stessa missione.",
+        "relation": "Nessuna pagina dedicata individuata nella cronologia."
       },
       {
         "intent": "[The Cartel Heist] Security Expert",
@@ -5584,7 +6738,15 @@
         "existing": [],
         "dossier_ids": [],
         "action": "Verificare obiettivi e passaggi su fonte indipendente prima di decidere una pagina autonoma",
-        "rank": 3
+        "rank": 3,
+        "verification_date": "2026-12-02",
+        "state": "In revisione",
+        "platform_version": "Non documentate per il metodo",
+        "next_source": "https://www.gtabase.com/gta-6/missions/",
+        "area": "missioni",
+        "index_section": "Chapter 3",
+        "missing": "Confrontare obiettivo, prerequisito e completamento su una prova indipendente della stessa missione.",
+        "relation": "Nessuna pagina dedicata individuata nella cronologia."
       },
       {
         "intent": "Caught Slipping",
@@ -5594,7 +6756,15 @@
         "existing": [],
         "dossier_ids": [],
         "action": "Verificare obiettivi e passaggi su fonte indipendente prima di decidere una pagina autonoma",
-        "rank": 3
+        "rank": 3,
+        "verification_date": "2026-12-02",
+        "state": "In revisione",
+        "platform_version": "Non documentate per il metodo",
+        "next_source": "https://www.gtabase.com/gta-6/missions/",
+        "area": "missioni",
+        "index_section": "Chapter 3",
+        "missing": "Confrontare obiettivo, prerequisito e completamento su una prova indipendente della stessa missione.",
+        "relation": "Nessuna pagina dedicata individuata nella cronologia."
       },
       {
         "intent": "[The Cartel Heist] Heist Planning",
@@ -5604,7 +6774,15 @@
         "existing": [],
         "dossier_ids": [],
         "action": "Verificare obiettivi e passaggi su fonte indipendente prima di decidere una pagina autonoma",
-        "rank": 3
+        "rank": 3,
+        "verification_date": "2026-12-02",
+        "state": "In revisione",
+        "platform_version": "Non documentate per il metodo",
+        "next_source": "https://www.gtabase.com/gta-6/missions/",
+        "area": "missioni",
+        "index_section": "Chapter 3",
+        "missing": "Confrontare obiettivo, prerequisito e completamento su una prova indipendente della stessa missione.",
+        "relation": "Nessuna pagina dedicata individuata nella cronologia."
       },
       {
         "intent": "[The Cartel Heist] Company Property (Meet Brian)",
@@ -5614,7 +6792,15 @@
         "existing": [],
         "dossier_ids": [],
         "action": "Verificare obiettivi e passaggi su fonte indipendente prima di decidere una pagina autonoma",
-        "rank": 3
+        "rank": 3,
+        "verification_date": "2026-12-02",
+        "state": "In revisione",
+        "platform_version": "Non documentate per il metodo",
+        "next_source": "https://www.gtabase.com/gta-6/missions/",
+        "area": "missioni",
+        "index_section": "Chapter 3",
+        "missing": "Confrontare obiettivo, prerequisito e completamento su una prova indipendente della stessa missione.",
+        "relation": "Nessuna pagina dedicata individuata nella cronologia."
       },
       {
         "intent": "[The Cartel Heist] Safe Word (Steal the Practice Safe)",
@@ -5624,7 +6810,15 @@
         "existing": [],
         "dossier_ids": [],
         "action": "Verificare obiettivi e passaggi su fonte indipendente prima di decidere una pagina autonoma",
-        "rank": 3
+        "rank": 3,
+        "verification_date": "2026-12-02",
+        "state": "In revisione",
+        "platform_version": "Non documentate per il metodo",
+        "next_source": "https://www.gtabase.com/gta-6/missions/",
+        "area": "missioni",
+        "index_section": "Chapter 3",
+        "missing": "Confrontare obiettivo, prerequisito e completamento su una prova indipendente della stessa missione.",
+        "relation": "Nessuna pagina dedicata individuata nella cronologia."
       },
       {
         "intent": "[The Cartel Heist] The Missing Link (Meet Andrea)",
@@ -5634,7 +6828,15 @@
         "existing": [],
         "dossier_ids": [],
         "action": "Verificare obiettivi e passaggi su fonte indipendente prima di decidere una pagina autonoma",
-        "rank": 3
+        "rank": 3,
+        "verification_date": "2026-12-02",
+        "state": "In revisione",
+        "platform_version": "Non documentate per il metodo",
+        "next_source": "https://www.gtabase.com/gta-6/missions/",
+        "area": "missioni",
+        "index_section": "Chapter 3",
+        "missing": "Confrontare obiettivo, prerequisito e completamento su una prova indipendente della stessa missione.",
+        "relation": "Nessuna pagina dedicata individuata nella cronologia."
       },
       {
         "intent": "Optional – Mall Rats (Join Billy on a Job)",
@@ -5644,7 +6846,15 @@
         "existing": [],
         "dossier_ids": [],
         "action": "Verificare obiettivi e passaggi su fonte indipendente prima di decidere una pagina autonoma",
-        "rank": 3
+        "rank": 3,
+        "verification_date": "2026-12-02",
+        "state": "In revisione",
+        "platform_version": "Non documentate per il metodo",
+        "next_source": "https://www.gtabase.com/gta-6/strangers/",
+        "area": "attività secondarie",
+        "index_section": "Strangers & Freaks",
+        "missing": "Confrontare obiettivo, prerequisito e completamento su una prova indipendente della stessa missione.",
+        "relation": "Nessuna pagina dedicata individuata nella cronologia."
       },
       {
         "intent": "Optional – Brother To Brother (Back up Yago)",
@@ -5654,7 +6864,15 @@
         "existing": [],
         "dossier_ids": [],
         "action": "Verificare obiettivi e passaggi su fonte indipendente prima di decidere una pagina autonoma",
-        "rank": 3
+        "rank": 3,
+        "verification_date": "2026-12-02",
+        "state": "In revisione",
+        "platform_version": "Non documentate per il metodo",
+        "next_source": "https://www.gtabase.com/gta-6/strangers/",
+        "area": "attività secondarie",
+        "index_section": "Strangers & Freaks",
+        "missing": "Confrontare obiettivo, prerequisito e completamento su una prova indipendente della stessa missione.",
+        "relation": "Nessuna pagina dedicata individuata nella cronologia."
       },
       {
         "intent": "Cooties (Shoot the Music Video)",
@@ -5664,7 +6882,15 @@
         "existing": [],
         "dossier_ids": [],
         "action": "Verificare obiettivi e passaggi su fonte indipendente prima di decidere una pagina autonoma",
-        "rank": 3
+        "rank": 3,
+        "verification_date": "2026-12-02",
+        "state": "In revisione",
+        "platform_version": "Non documentate per il metodo",
+        "next_source": "https://www.gtabase.com/gta-6/missions/",
+        "area": "missioni",
+        "index_section": "Chapter 3",
+        "missing": "Confrontare obiettivo, prerequisito e completamento su una prova indipendente della stessa missione.",
+        "relation": "Nessuna pagina dedicata individuata nella cronologia."
       },
       {
         "intent": "[The Cartel Heist] Hidden Charges (Meet at the Planning Room / Prepping the Explosives)",
@@ -5674,7 +6900,15 @@
         "existing": [],
         "dossier_ids": [],
         "action": "Verificare obiettivi e passaggi su fonte indipendente prima di decidere una pagina autonoma",
-        "rank": 3
+        "rank": 3,
+        "verification_date": "2026-12-02",
+        "state": "In revisione",
+        "platform_version": "Non documentate per il metodo",
+        "next_source": "https://www.gtabase.com/gta-6/missions/",
+        "area": "missioni",
+        "index_section": "Chapter 3",
+        "missing": "Confrontare obiettivo, prerequisito e completamento su una prova indipendente della stessa missione.",
+        "relation": "Nessuna pagina dedicata individuata nella cronologia."
       },
       {
         "intent": "Bricked Up (Return to the Apartment)",
@@ -5684,7 +6918,15 @@
         "existing": [],
         "dossier_ids": [],
         "action": "Verificare obiettivi e passaggi su fonte indipendente prima di decidere una pagina autonoma",
-        "rank": 3
+        "rank": 3,
+        "verification_date": "2026-12-02",
+        "state": "In revisione",
+        "platform_version": "Non documentate per il metodo",
+        "next_source": "https://www.gtabase.com/gta-6/missions/",
+        "area": "missioni",
+        "index_section": "Chapter 3",
+        "missing": "Confrontare obiettivo, prerequisito e completamento su una prova indipendente della stessa missione.",
+        "relation": "Nessuna pagina dedicata individuata nella cronologia."
       },
       {
         "intent": "South Leonida Real Estate (Meet Mia)",
@@ -5694,7 +6936,15 @@
         "existing": [],
         "dossier_ids": [],
         "action": "Verificare obiettivi e passaggi su fonte indipendente prima di decidere una pagina autonoma",
-        "rank": 3
+        "rank": 3,
+        "verification_date": "2026-12-02",
+        "state": "In revisione",
+        "platform_version": "Non documentate per il metodo",
+        "next_source": "https://www.gtabase.com/gta-6/missions/",
+        "area": "missioni",
+        "index_section": "Chapter 3",
+        "missing": "Confrontare obiettivo, prerequisito e completamento su una prova indipendente della stessa missione.",
+        "relation": "Nessuna pagina dedicata individuata nella cronologia."
       },
       {
         "intent": "[The Cartel Heist] The Cartel Heist (Start the Heist / Wait for Raul to get in Touch)",
@@ -5704,7 +6954,15 @@
         "existing": [],
         "dossier_ids": [],
         "action": "Verificare obiettivi e passaggi su fonte indipendente prima di decidere una pagina autonoma",
-        "rank": 3
+        "rank": 3,
+        "verification_date": "2026-12-02",
+        "state": "In revisione",
+        "platform_version": "Non documentate per il metodo",
+        "next_source": "https://www.gtabase.com/gta-6/missions/",
+        "area": "missioni",
+        "index_section": "Chapter 3",
+        "missing": "Confrontare obiettivo, prerequisito e completamento su una prova indipendente della stessa missione.",
+        "relation": "Nessuna pagina dedicata individuata nella cronologia."
       },
       {
         "intent": "Ocean Beach",
@@ -5714,7 +6972,15 @@
         "existing": [],
         "dossier_ids": [],
         "action": "Verificare obiettivi e passaggi su fonte indipendente prima di decidere una pagina autonoma",
-        "rank": 3
+        "rank": 3,
+        "verification_date": "2026-12-02",
+        "state": "In revisione",
+        "platform_version": "Non documentate per il metodo",
+        "next_source": "https://www.gtabase.com/gta-6/missions/",
+        "area": "missioni",
+        "index_section": "Chapter 4",
+        "missing": "Confrontare obiettivo, prerequisito e completamento su una prova indipendente della stessa missione.",
+        "relation": "Nessuna pagina dedicata individuata nella cronologia."
       },
       {
         "intent": "Another Life",
@@ -5724,7 +6990,15 @@
         "existing": [],
         "dossier_ids": [],
         "action": "Verificare obiettivi e passaggi su fonte indipendente prima di decidere una pagina autonoma",
-        "rank": 3
+        "rank": 3,
+        "verification_date": "2026-12-02",
+        "state": "In revisione",
+        "platform_version": "Non documentate per il metodo",
+        "next_source": "https://www.gtabase.com/gta-6/missions/",
+        "area": "missioni",
+        "index_section": "Chapter 4",
+        "missing": "Confrontare obiettivo, prerequisito e completamento su una prova indipendente della stessa missione.",
+        "relation": "Nessuna pagina dedicata individuata nella cronologia."
       },
       {
         "intent": "Pool Day",
@@ -5734,7 +7008,15 @@
         "existing": [],
         "dossier_ids": [],
         "action": "Verificare obiettivi e passaggi su fonte indipendente prima di decidere una pagina autonoma",
-        "rank": 3
+        "rank": 3,
+        "verification_date": "2026-12-02",
+        "state": "In revisione",
+        "platform_version": "Non documentate per il metodo",
+        "next_source": "https://www.gtabase.com/gta-6/missions/",
+        "area": "missioni",
+        "index_section": "Chapter 4",
+        "missing": "Confrontare obiettivo, prerequisito e completamento su una prova indipendente della stessa missione.",
+        "relation": "Nessuna pagina dedicata individuata nella cronologia."
       },
       {
         "intent": "Company Cars (Speak to the Concierge)",
@@ -5744,7 +7026,15 @@
         "existing": [],
         "dossier_ids": [],
         "action": "Verificare obiettivi e passaggi su fonte indipendente prima di decidere una pagina autonoma",
-        "rank": 3
+        "rank": 3,
+        "verification_date": "2026-12-02",
+        "state": "In revisione",
+        "platform_version": "Non documentate per il metodo",
+        "next_source": "https://www.gtabase.com/gta-6/missions/",
+        "area": "missioni",
+        "index_section": "Chapter 4",
+        "missing": "Confrontare obiettivo, prerequisito e completamento su una prova indipendente della stessa missione.",
+        "relation": "Nessuna pagina dedicata individuata nella cronologia."
       },
       {
         "intent": "Lawyer Up (Meet Abe Gonzalez)",
@@ -5754,7 +7044,15 @@
         "existing": [],
         "dossier_ids": [],
         "action": "Verificare obiettivi e passaggi su fonte indipendente prima di decidere una pagina autonoma",
-        "rank": 3
+        "rank": 3,
+        "verification_date": "2026-12-02",
+        "state": "In revisione",
+        "platform_version": "Non documentate per il metodo",
+        "next_source": "https://www.gtabase.com/gta-6/missions/",
+        "area": "missioni",
+        "index_section": "Chapter 4",
+        "missing": "Confrontare obiettivo, prerequisito e completamento su una prova indipendente della stessa missione.",
+        "relation": "Nessuna pagina dedicata individuata nella cronologia."
       },
       {
         "intent": "Heavy Lifting (Bring Raul the Hard Drive)",
@@ -5764,7 +7062,15 @@
         "existing": [],
         "dossier_ids": [],
         "action": "Verificare obiettivi e passaggi su fonte indipendente prima di decidere una pagina autonoma",
-        "rank": 3
+        "rank": 3,
+        "verification_date": "2026-12-02",
+        "state": "In revisione",
+        "platform_version": "Non documentate per il metodo",
+        "next_source": "https://www.gtabase.com/gta-6/missions/",
+        "area": "missioni",
+        "index_section": "Chapter 4",
+        "missing": "Confrontare obiettivo, prerequisito e completamento su una prova indipendente della stessa missione.",
+        "relation": "Nessuna pagina dedicata individuata nella cronologia."
       },
       {
         "intent": "Optional – It’s A Date!",
@@ -5774,7 +7080,15 @@
         "existing": [],
         "dossier_ids": [],
         "action": "Verificare obiettivi e passaggi su fonte indipendente prima di decidere una pagina autonoma",
-        "rank": 3
+        "rank": 3,
+        "verification_date": "2026-12-02",
+        "state": "In revisione",
+        "platform_version": "Non documentate per il metodo",
+        "next_source": "https://www.gtabase.com/gta-6/strangers/",
+        "area": "attività secondarie",
+        "index_section": "Chapter 4",
+        "missing": "Confrontare obiettivo, prerequisito e completamento su una prova indipendente della stessa missione.",
+        "relation": "Nessuna pagina dedicata individuata nella cronologia."
       },
       {
         "intent": "Party Hard (Work Personal Security)",
@@ -5784,7 +7098,15 @@
         "existing": [],
         "dossier_ids": [],
         "action": "Verificare obiettivi e passaggi su fonte indipendente prima di decidere una pagina autonoma",
-        "rank": 3
+        "rank": 3,
+        "verification_date": "2026-12-02",
+        "state": "In revisione",
+        "platform_version": "Non documentate per il metodo",
+        "next_source": "https://www.gtabase.com/gta-6/missions/",
+        "area": "missioni",
+        "index_section": "Chapter 4",
+        "missing": "Confrontare obiettivo, prerequisito e completamento su una prova indipendente della stessa missione.",
+        "relation": "Nessuna pagina dedicata individuata nella cronologia."
       },
       {
         "intent": "Pay Abe’s Fee",
@@ -5794,7 +7116,15 @@
         "existing": [],
         "dossier_ids": [],
         "action": "Verificare obiettivi e passaggi su fonte indipendente prima di decidere una pagina autonoma",
-        "rank": 3
+        "rank": 3,
+        "verification_date": "2026-12-02",
+        "state": "In revisione",
+        "platform_version": "Non documentate per il metodo",
+        "next_source": "https://www.gtabase.com/gta-6/missions/",
+        "area": "missioni",
+        "index_section": "Chapter 4",
+        "missing": "Confrontare obiettivo, prerequisito e completamento su una prova indipendente della stessa missione.",
+        "relation": "Nessuna pagina dedicata individuata nella cronologia."
       },
       {
         "intent": "Photo/Shoot (Shoot a Promo)",
@@ -5804,7 +7134,15 @@
         "existing": [],
         "dossier_ids": [],
         "action": "Verificare obiettivi e passaggi su fonte indipendente prima di decidere una pagina autonoma",
-        "rank": 3
+        "rank": 3,
+        "verification_date": "2026-12-02",
+        "state": "In revisione",
+        "platform_version": "Non documentate per il metodo",
+        "next_source": "https://www.gtabase.com/gta-6/missions/",
+        "area": "missioni",
+        "index_section": "Chapter 4",
+        "missing": "Confrontare obiettivo, prerequisito e completamento su una prova indipendente della stessa missione.",
+        "relation": "Nessuna pagina dedicata individuata nella cronologia."
       },
       {
         "intent": "Optional – Bad Driver! (Find Felipe)",
@@ -5814,7 +7152,15 @@
         "existing": [],
         "dossier_ids": [],
         "action": "Verificare obiettivi e passaggi su fonte indipendente prima di decidere una pagina autonoma",
-        "rank": 3
+        "rank": 3,
+        "verification_date": "2026-12-02",
+        "state": "In revisione",
+        "platform_version": "Non documentate per il metodo",
+        "next_source": "https://www.gtabase.com/gta-6/strangers/",
+        "area": "attività secondarie",
+        "index_section": "Chapter 4",
+        "missing": "Confrontare obiettivo, prerequisito e completamento su una prova indipendente della stessa missione.",
+        "relation": "Nessuna pagina dedicata individuata nella cronologia."
       },
       {
         "intent": "Optional – Attend Eddie Acosta’s Party",
@@ -5824,7 +7170,15 @@
         "existing": [],
         "dossier_ids": [],
         "action": "Verificare obiettivi e passaggi su fonte indipendente prima di decidere una pagina autonoma",
-        "rank": 3
+        "rank": 3,
+        "verification_date": "2026-12-02",
+        "state": "In revisione",
+        "platform_version": "Non documentate per il metodo",
+        "next_source": "https://www.gtabase.com/gta-6/strangers/",
+        "area": "attività secondarie",
+        "index_section": "Strangers & Freaks",
+        "missing": "Confrontare obiettivo, prerequisito e completamento su una prova indipendente della stessa missione.",
+        "relation": "Nessuna pagina dedicata individuata nella cronologia."
       },
       {
         "intent": "Optional – Dre’Quan’s Gift",
@@ -5834,7 +7188,15 @@
         "existing": [],
         "dossier_ids": [],
         "action": "Verificare obiettivi e passaggi su fonte indipendente prima di decidere una pagina autonoma",
-        "rank": 3
+        "rank": 3,
+        "verification_date": "2026-12-02",
+        "state": "In revisione",
+        "platform_version": "Non documentate per il metodo",
+        "next_source": "https://www.gtabase.com/gta-6/strangers/",
+        "area": "attività secondarie",
+        "index_section": "Chapter 4",
+        "missing": "Confrontare obiettivo, prerequisito e completamento su una prova indipendente della stessa missione.",
+        "relation": "Nessuna pagina dedicata individuata nella cronologia."
       },
       {
         "intent": "[VCIA Takedown] Making Gainz (Meet Raul / Raul’s Plan)",
@@ -5844,7 +7206,15 @@
         "existing": [],
         "dossier_ids": [],
         "action": "Verificare obiettivi e passaggi su fonte indipendente prima di decidere una pagina autonoma",
-        "rank": 3
+        "rank": 3,
+        "verification_date": "2026-12-02",
+        "state": "In revisione",
+        "platform_version": "Non documentate per il metodo",
+        "next_source": "https://www.gtabase.com/gta-6/missions/",
+        "area": "missioni",
+        "index_section": "Chapter 4",
+        "missing": "Confrontare obiettivo, prerequisito e completamento su una prova indipendente della stessa missione.",
+        "relation": "Nessuna pagina dedicata individuata nella cronologia."
       },
       {
         "intent": "[VCIA Takedown] Blood Sweat and Gear (Work Out)",
@@ -5854,7 +7224,15 @@
         "existing": [],
         "dossier_ids": [],
         "action": "Verificare obiettivi e passaggi su fonte indipendente prima di decidere una pagina autonoma",
-        "rank": 3
+        "rank": 3,
+        "verification_date": "2026-12-02",
+        "state": "In revisione",
+        "platform_version": "Non documentate per il metodo",
+        "next_source": "https://www.gtabase.com/gta-6/missions/",
+        "area": "missioni",
+        "index_section": "Chapter 4",
+        "missing": "Confrontare obiettivo, prerequisito e completamento su una prova indipendente della stessa missione.",
+        "relation": "Nessuna pagina dedicata individuata nella cronologia."
       },
       {
         "intent": "[VCIA Takedown] Too Much Baggage (Scope Out the Airport)",
@@ -5864,7 +7242,15 @@
         "existing": [],
         "dossier_ids": [],
         "action": "Verificare obiettivi e passaggi su fonte indipendente prima di decidere una pagina autonoma",
-        "rank": 3
+        "rank": 3,
+        "verification_date": "2026-12-02",
+        "state": "In revisione",
+        "platform_version": "Non documentate per il metodo",
+        "next_source": "https://www.gtabase.com/gta-6/missions/",
+        "area": "missioni",
+        "index_section": "Chapter 4",
+        "missing": "Confrontare obiettivo, prerequisito e completamento su una prova indipendente della stessa missione.",
+        "relation": "Nessuna pagina dedicata individuata nella cronologia."
       },
       {
         "intent": "Watch It (Meet Dre’Quan)",
@@ -5874,7 +7260,15 @@
         "existing": [],
         "dossier_ids": [],
         "action": "Verificare obiettivi e passaggi su fonte indipendente prima di decidere una pagina autonoma",
-        "rank": 3
+        "rank": 3,
+        "verification_date": "2026-12-02",
+        "state": "In revisione",
+        "platform_version": "Non documentate per il metodo",
+        "next_source": "https://www.gtabase.com/gta-6/missions/",
+        "area": "missioni",
+        "index_section": "Chapter 4",
+        "missing": "Confrontare obiettivo, prerequisito e completamento su una prova indipendente della stessa missione.",
+        "relation": "Nessuna pagina dedicata individuata nella cronologia."
       },
       {
         "intent": "[VCIA Takedown] Amateur Hour (Workout)",
@@ -5884,7 +7278,15 @@
         "existing": [],
         "dossier_ids": [],
         "action": "Verificare obiettivi e passaggi su fonte indipendente prima di decidere una pagina autonoma",
-        "rank": 3
+        "rank": 3,
+        "verification_date": "2026-12-02",
+        "state": "In revisione",
+        "platform_version": "Non documentate per il metodo",
+        "next_source": "https://www.gtabase.com/gta-6/missions/",
+        "area": "missioni",
+        "index_section": "Chapter 4",
+        "missing": "Confrontare obiettivo, prerequisito e completamento su una prova indipendente della stessa missione.",
+        "relation": "Nessuna pagina dedicata individuata nella cronologia."
       },
       {
         "intent": "[VCIA Takedown] Call Nate",
@@ -5894,7 +7296,15 @@
         "existing": [],
         "dossier_ids": [],
         "action": "Verificare obiettivi e passaggi su fonte indipendente prima di decidere una pagina autonoma",
-        "rank": 3
+        "rank": 3,
+        "verification_date": "2026-12-02",
+        "state": "In revisione",
+        "platform_version": "Non documentate per il metodo",
+        "next_source": "https://www.gtabase.com/gta-6/missions/",
+        "area": "missioni",
+        "index_section": "Chapter 4",
+        "missing": "Confrontare obiettivo, prerequisito e completamento su una prova indipendente della stessa missione.",
+        "relation": "Nessuna pagina dedicata individuata nella cronologia."
       },
       {
         "intent": "[VCIA Takedown] Cash Injections (Hang Out With Nate)",
@@ -5904,7 +7314,15 @@
         "existing": [],
         "dossier_ids": [],
         "action": "Verificare obiettivi e passaggi su fonte indipendente prima di decidere una pagina autonoma",
-        "rank": 3
+        "rank": 3,
+        "verification_date": "2026-12-02",
+        "state": "In revisione",
+        "platform_version": "Non documentate per il metodo",
+        "next_source": "https://www.gtabase.com/gta-6/missions/",
+        "area": "missioni",
+        "index_section": "Chapter 4",
+        "missing": "Confrontare obiettivo, prerequisito e completamento su una prova indipendente della stessa missione.",
+        "relation": "Nessuna pagina dedicata individuata nella cronologia."
       },
       {
         "intent": "[VCIA Takedown] Dirty Work (Deal with Raina)",
@@ -5914,7 +7332,15 @@
         "existing": [],
         "dossier_ids": [],
         "action": "Verificare obiettivi e passaggi su fonte indipendente prima di decidere una pagina autonoma",
-        "rank": 3
+        "rank": 3,
+        "verification_date": "2026-12-02",
+        "state": "In revisione",
+        "platform_version": "Non documentate per il metodo",
+        "next_source": "https://www.gtabase.com/gta-6/missions/",
+        "area": "missioni",
+        "index_section": "Chapter 4",
+        "missing": "Confrontare obiettivo, prerequisito e completamento su una prova indipendente della stessa missione.",
+        "relation": "Nessuna pagina dedicata individuata nella cronologia."
       },
       {
         "intent": "[VCIA Takedown] Nate Will Be in Touch (Help Kordell’s Crew)",
@@ -5924,7 +7350,15 @@
         "existing": [],
         "dossier_ids": [],
         "action": "Verificare obiettivi e passaggi su fonte indipendente prima di decidere una pagina autonoma",
-        "rank": 3
+        "rank": 3,
+        "verification_date": "2026-12-02",
+        "state": "In revisione",
+        "platform_version": "Non documentate per il metodo",
+        "next_source": "https://www.gtabase.com/gta-6/missions/",
+        "area": "missioni",
+        "index_section": "Chapter 4",
+        "missing": "Confrontare obiettivo, prerequisito e completamento su una prova indipendente della stessa missione.",
+        "relation": "Nessuna pagina dedicata individuata nella cronologia."
       },
       {
         "intent": "Adventures in Babysitting (Work Security for Andrés)",
@@ -5934,7 +7368,15 @@
         "existing": [],
         "dossier_ids": [],
         "action": "Verificare obiettivi e passaggi su fonte indipendente prima di decidere una pagina autonoma",
-        "rank": 3
+        "rank": 3,
+        "verification_date": "2026-12-02",
+        "state": "In revisione",
+        "platform_version": "Non documentate per il metodo",
+        "next_source": "https://www.gtabase.com/gta-6/missions/",
+        "area": "missioni",
+        "index_section": "Chapter 4",
+        "missing": "Confrontare obiettivo, prerequisito e completamento su una prova indipendente della stessa missione.",
+        "relation": "Nessuna pagina dedicata individuata nella cronologia."
       },
       {
         "intent": "Rafa’s Kidnapping",
@@ -5944,7 +7386,15 @@
         "existing": [],
         "dossier_ids": [],
         "action": "Verificare obiettivi e passaggi su fonte indipendente prima di decidere una pagina autonoma",
-        "rank": 3
+        "rank": 3,
+        "verification_date": "2026-12-02",
+        "state": "In revisione",
+        "platform_version": "Non documentate per il metodo",
+        "next_source": "https://www.gtabase.com/gta-6/missions/",
+        "area": "missioni",
+        "index_section": "Chapter 4",
+        "missing": "Confrontare obiettivo, prerequisito e completamento su una prova indipendente della stessa missione.",
+        "relation": "Nessuna pagina dedicata individuata nella cronologia."
       },
       {
         "intent": "Fresh Evidence (Meet Dre’Quan)",
@@ -5954,7 +7404,15 @@
         "existing": [],
         "dossier_ids": [],
         "action": "Verificare obiettivi e passaggi su fonte indipendente prima di decidere una pagina autonoma",
-        "rank": 3
+        "rank": 3,
+        "verification_date": "2026-12-02",
+        "state": "In revisione",
+        "platform_version": "Non documentate per il metodo",
+        "next_source": "https://www.gtabase.com/gta-6/missions/",
+        "area": "missioni",
+        "index_section": "Chapter 4",
+        "missing": "Confrontare obiettivo, prerequisito e completamento su una prova indipendente della stessa missione.",
+        "relation": "Nessuna pagina dedicata individuata nella cronologia."
       },
       {
         "intent": "Child’s Play (Rescue Rafa from Kidnappers)",
@@ -5964,7 +7422,15 @@
         "existing": [],
         "dossier_ids": [],
         "action": "Verificare obiettivi e passaggi su fonte indipendente prima di decidere una pagina autonoma",
-        "rank": 3
+        "rank": 3,
+        "verification_date": "2026-12-02",
+        "state": "In revisione",
+        "platform_version": "Non documentate per il metodo",
+        "next_source": "https://www.gtabase.com/gta-6/missions/",
+        "area": "missioni",
+        "index_section": "Chapter 4",
+        "missing": "Confrontare obiettivo, prerequisito e completamento su una prova indipendente della stessa missione.",
+        "relation": "Nessuna pagina dedicata individuata nella cronologia."
       },
       {
         "intent": "Optional – This is a Free Call From… (Pick up Shayna)",
@@ -5974,7 +7440,15 @@
         "existing": [],
         "dossier_ids": [],
         "action": "Verificare obiettivi e passaggi su fonte indipendente prima di decidere una pagina autonoma",
-        "rank": 3
+        "rank": 3,
+        "verification_date": "2026-12-02",
+        "state": "In revisione",
+        "platform_version": "Non documentate per il metodo",
+        "next_source": "https://www.gtabase.com/gta-6/strangers/",
+        "area": "attività secondarie",
+        "index_section": "Strangers & Freaks",
+        "missing": "Confrontare obiettivo, prerequisito e completamento su una prova indipendente della stessa missione.",
+        "relation": "Nessuna pagina dedicata individuata nella cronologia."
       },
       {
         "intent": "[VCIA Takedown] Power Play (Help Kordell’s Crew)",
@@ -5984,7 +7458,15 @@
         "existing": [],
         "dossier_ids": [],
         "action": "Verificare obiettivi e passaggi su fonte indipendente prima di decidere una pagina autonoma",
-        "rank": 3
+        "rank": 3,
+        "verification_date": "2026-12-02",
+        "state": "In revisione",
+        "platform_version": "Non documentate per il metodo",
+        "next_source": "https://www.gtabase.com/gta-6/missions/",
+        "area": "missioni",
+        "index_section": "Chapter 4",
+        "missing": "Confrontare obiettivo, prerequisito e completamento su una prova indipendente della stessa missione.",
+        "relation": "Nessuna pagina dedicata individuata nella cronologia."
       },
       {
         "intent": "[VCIA Takedown] Close Surveillance (Spy on the Bodybuilders)",
@@ -5994,7 +7476,15 @@
         "existing": [],
         "dossier_ids": [],
         "action": "Verificare obiettivi e passaggi su fonte indipendente prima di decidere una pagina autonoma",
-        "rank": 3
+        "rank": 3,
+        "verification_date": "2026-12-02",
+        "state": "In revisione",
+        "platform_version": "Non documentate per il metodo",
+        "next_source": "https://www.gtabase.com/gta-6/missions/",
+        "area": "missioni",
+        "index_section": "Chapter 4",
+        "missing": "Confrontare obiettivo, prerequisito e completamento su una prova indipendente della stessa missione.",
+        "relation": "Nessuna pagina dedicata individuata nella cronologia."
       },
       {
         "intent": "[VCIA Takedown] Delivery Method (Help Andrea)",
@@ -6004,7 +7494,15 @@
         "existing": [],
         "dossier_ids": [],
         "action": "Verificare obiettivi e passaggi su fonte indipendente prima di decidere una pagina autonoma",
-        "rank": 3
+        "rank": 3,
+        "verification_date": "2026-12-02",
+        "state": "In revisione",
+        "platform_version": "Non documentate per il metodo",
+        "next_source": "https://www.gtabase.com/gta-6/missions/",
+        "area": "missioni",
+        "index_section": "Chapter 4",
+        "missing": "Confrontare obiettivo, prerequisito e completamento su una prova indipendente della stessa missione.",
+        "relation": "Nessuna pagina dedicata individuata nella cronologia."
       },
       {
         "intent": "[VCIA Takedown] Team Building (Meet Kordell)",
@@ -6014,7 +7512,15 @@
         "existing": [],
         "dossier_ids": [],
         "action": "Verificare obiettivi e passaggi su fonte indipendente prima di decidere una pagina autonoma",
-        "rank": 3
+        "rank": 3,
+        "verification_date": "2026-12-02",
+        "state": "In revisione",
+        "platform_version": "Non documentate per il metodo",
+        "next_source": "https://www.gtabase.com/gta-6/missions/",
+        "area": "missioni",
+        "index_section": "Chapter 4",
+        "missing": "Confrontare obiettivo, prerequisito e completamento su una prova indipendente della stessa missione.",
+        "relation": "Nessuna pagina dedicata individuata nella cronologia."
       },
       {
         "intent": "[VCIA Takedown] Fully Catered (Steal a Catering Truck)",
@@ -6024,7 +7530,15 @@
         "existing": [],
         "dossier_ids": [],
         "action": "Verificare obiettivi e passaggi su fonte indipendente prima di decidere una pagina autonoma",
-        "rank": 3
+        "rank": 3,
+        "verification_date": "2026-12-02",
+        "state": "In revisione",
+        "platform_version": "Non documentate per il metodo",
+        "next_source": "https://www.gtabase.com/gta-6/missions/",
+        "area": "missioni",
+        "index_section": "Chapter 4",
+        "missing": "Confrontare obiettivo, prerequisito e completamento su una prova indipendente della stessa missione.",
+        "relation": "Nessuna pagina dedicata individuata nella cronologia."
       },
       {
         "intent": "[VCIA Takedown] Heist Plans in Place",
@@ -6034,7 +7548,15 @@
         "existing": [],
         "dossier_ids": [],
         "action": "Verificare obiettivi e passaggi su fonte indipendente prima di decidere una pagina autonoma",
-        "rank": 3
+        "rank": 3,
+        "verification_date": "2026-12-02",
+        "state": "In revisione",
+        "platform_version": "Non documentate per il metodo",
+        "next_source": "https://www.gtabase.com/gta-6/missions/",
+        "area": "missioni",
+        "index_section": "Chapter 4",
+        "missing": "Confrontare obiettivo, prerequisito e completamento su una prova indipendente della stessa missione.",
+        "relation": "Nessuna pagina dedicata individuata nella cronologia."
       },
       {
         "intent": "Headliners (Help With The Launch Party)",
@@ -6044,7 +7566,15 @@
         "existing": [],
         "dossier_ids": [],
         "action": "Verificare obiettivi e passaggi su fonte indipendente prima di decidere una pagina autonoma",
-        "rank": 3
+        "rank": 3,
+        "verification_date": "2026-12-02",
+        "state": "In revisione",
+        "platform_version": "Non documentate per il metodo",
+        "next_source": "https://www.gtabase.com/gta-6/missions/",
+        "area": "missioni",
+        "index_section": "Chapter 4",
+        "missing": "Confrontare obiettivo, prerequisito e completamento su una prova indipendente della stessa missione.",
+        "relation": "Nessuna pagina dedicata individuata nella cronologia."
       },
       {
         "intent": "[VCIA Takedown] VCIA Takedown (Start the Airport Heist)",
@@ -6054,7 +7584,15 @@
         "existing": [],
         "dossier_ids": [],
         "action": "Verificare obiettivi e passaggi su fonte indipendente prima di decidere una pagina autonoma",
-        "rank": 3
+        "rank": 3,
+        "verification_date": "2026-12-02",
+        "state": "In revisione",
+        "platform_version": "Non documentate per il metodo",
+        "next_source": "https://www.gtabase.com/gta-6/missions/",
+        "area": "missioni",
+        "index_section": "Chapter 4",
+        "missing": "Confrontare obiettivo, prerequisito e completamento su una prova indipendente della stessa missione.",
+        "relation": "Nessuna pagina dedicata individuata nella cronologia."
       },
       {
         "intent": "Tie Up Loose Ends",
@@ -6064,7 +7602,15 @@
         "existing": [],
         "dossier_ids": [],
         "action": "Verificare obiettivi e passaggi su fonte indipendente prima di decidere una pagina autonoma",
-        "rank": 3
+        "rank": 3,
+        "verification_date": "2026-12-02",
+        "state": "In revisione",
+        "platform_version": "Non documentate per il metodo",
+        "next_source": "https://www.gtabase.com/gta-6/missions/",
+        "area": "missioni",
+        "index_section": "Chapter 4",
+        "missing": "Confrontare obiettivo, prerequisito e completamento su una prova indipendente della stessa missione.",
+        "relation": "Nessuna pagina dedicata individuata nella cronologia."
       },
       {
         "intent": "Optional – That’s Where The Money Is… (Wait at the Cafe)",
@@ -6074,7 +7620,15 @@
         "existing": [],
         "dossier_ids": [],
         "action": "Verificare obiettivi e passaggi su fonte indipendente prima di decidere una pagina autonoma",
-        "rank": 3
+        "rank": 3,
+        "verification_date": "2026-12-02",
+        "state": "In revisione",
+        "platform_version": "Non documentate per il metodo",
+        "next_source": "https://www.gtabase.com/gta-6/strangers/",
+        "area": "attività secondarie",
+        "index_section": "Strangers & Freaks",
+        "missing": "Confrontare obiettivo, prerequisito e completamento su una prova indipendente della stessa missione.",
+        "relation": "Nessuna pagina dedicata individuata nella cronologia."
       },
       {
         "intent": "Call Valentina Back",
@@ -6084,7 +7638,15 @@
         "existing": [],
         "dossier_ids": [],
         "action": "Verificare obiettivi e passaggi su fonte indipendente prima di decidere una pagina autonoma",
-        "rank": 3
+        "rank": 3,
+        "verification_date": "2026-12-02",
+        "state": "In revisione",
+        "platform_version": "Non documentate per il metodo",
+        "next_source": "https://www.gtabase.com/gta-6/missions/",
+        "area": "missioni",
+        "index_section": "Chapter 4",
+        "missing": "Confrontare obiettivo, prerequisito e completamento su una prova indipendente della stessa missione.",
+        "relation": "Nessuna pagina dedicata individuata nella cronologia."
       },
       {
         "intent": "Sunset (Stop by the Front Desk)",
@@ -6094,7 +7656,15 @@
         "existing": [],
         "dossier_ids": [],
         "action": "Verificare obiettivi e passaggi su fonte indipendente prima di decidere una pagina autonoma",
-        "rank": 3
+        "rank": 3,
+        "verification_date": "2026-12-02",
+        "state": "In revisione",
+        "platform_version": "Non documentate per il metodo",
+        "next_source": "https://www.gtabase.com/gta-6/missions/",
+        "area": "missioni",
+        "index_section": "Chapter 4",
+        "missing": "Confrontare obiettivo, prerequisito e completamento su una prova indipendente della stessa missione.",
+        "relation": "Nessuna pagina dedicata individuata nella cronologia."
       },
       {
         "intent": "Starting From Zero",
@@ -6104,7 +7674,15 @@
         "existing": [],
         "dossier_ids": [],
         "action": "Verificare obiettivi e passaggi su fonte indipendente prima di decidere una pagina autonoma",
-        "rank": 3
+        "rank": 3,
+        "verification_date": "2026-12-02",
+        "state": "In revisione",
+        "platform_version": "Non documentate per il metodo",
+        "next_source": "https://www.gtabase.com/gta-6/missions/",
+        "area": "missioni",
+        "index_section": "Chapter 4",
+        "missing": "Confrontare obiettivo, prerequisito e completamento su una prova indipendente della stessa missione.",
+        "relation": "Nessuna pagina dedicata individuata nella cronologia."
       },
       {
         "intent": "Bird in the Hand",
@@ -6114,7 +7692,15 @@
         "existing": [],
         "dossier_ids": [],
         "action": "Verificare obiettivi e passaggi su fonte indipendente prima di decidere una pagina autonoma",
-        "rank": 3
+        "rank": 3,
+        "verification_date": "2026-12-02",
+        "state": "In revisione",
+        "platform_version": "Non documentate per il metodo",
+        "next_source": "https://www.gtabase.com/gta-6/missions/",
+        "area": "missioni",
+        "index_section": "Chapter 5",
+        "missing": "Confrontare obiettivo, prerequisito e completamento su una prova indipendente della stessa missione.",
+        "relation": "Nessuna pagina dedicata individuata nella cronologia."
       },
       {
         "intent": "Taking Liberties",
@@ -6124,7 +7710,15 @@
         "existing": [],
         "dossier_ids": [],
         "action": "Verificare obiettivi e passaggi su fonte indipendente prima di decidere una pagina autonoma",
-        "rank": 3
+        "rank": 3,
+        "verification_date": "2026-12-02",
+        "state": "In revisione",
+        "platform_version": "Non documentate per il metodo",
+        "next_source": "https://www.gtabase.com/gta-6/missions/",
+        "area": "missioni",
+        "index_section": "Chapter 5",
+        "missing": "Confrontare obiettivo, prerequisito e completamento su una prova indipendente della stessa missione.",
+        "relation": "Nessuna pagina dedicata individuata nella cronologia."
       },
       {
         "intent": "Doggie Bag (Meet Vinny)",
@@ -6134,7 +7728,15 @@
         "existing": [],
         "dossier_ids": [],
         "action": "Verificare obiettivi e passaggi su fonte indipendente prima di decidere una pagina autonoma",
-        "rank": 3
+        "rank": 3,
+        "verification_date": "2026-12-02",
+        "state": "In revisione",
+        "platform_version": "Non documentate per il metodo",
+        "next_source": "https://www.gtabase.com/gta-6/missions/",
+        "area": "missioni",
+        "index_section": "Chapter 5",
+        "missing": "Confrontare obiettivo, prerequisito e completamento su una prova indipendente della stessa missione.",
+        "relation": "Nessuna pagina dedicata individuata nella cronologia."
       },
       {
         "intent": "VC Baby (Talk to Mattia)",
@@ -6144,7 +7746,15 @@
         "existing": [],
         "dossier_ids": [],
         "action": "Verificare obiettivi e passaggi su fonte indipendente prima di decidere una pagina autonoma",
-        "rank": 3
+        "rank": 3,
+        "verification_date": "2026-12-02",
+        "state": "In revisione",
+        "platform_version": "Non documentate per il metodo",
+        "next_source": "https://www.gtabase.com/gta-6/missions/",
+        "area": "missioni",
+        "index_section": "Chapter 5",
+        "missing": "Confrontare obiettivo, prerequisito e completamento su una prova indipendente della stessa missione.",
+        "relation": "Nessuna pagina dedicata individuata nella cronologia."
       },
       {
         "intent": "Operation Savage Glory",
@@ -6154,7 +7764,15 @@
         "existing": [],
         "dossier_ids": [],
         "action": "Verificare obiettivi e passaggi su fonte indipendente prima di decidere una pagina autonoma",
-        "rank": 3
+        "rank": 3,
+        "verification_date": "2026-12-02",
+        "state": "In revisione",
+        "platform_version": "Non documentate per il metodo",
+        "next_source": "https://www.gtabase.com/gta-6/missions/",
+        "area": "missioni",
+        "index_section": "Chapter 5",
+        "missing": "Confrontare obiettivo, prerequisito e completamento su una prova indipendente della stessa missione.",
+        "relation": "Nessuna pagina dedicata individuata nella cronologia."
       },
       {
         "intent": "Honest Abe (Negotiate a Deal with Abe)",
@@ -6164,7 +7782,15 @@
         "existing": [],
         "dossier_ids": [],
         "action": "Verificare obiettivi e passaggi su fonte indipendente prima di decidere una pagina autonoma",
-        "rank": 3
+        "rank": 3,
+        "verification_date": "2026-12-02",
+        "state": "In revisione",
+        "platform_version": "Non documentate per il metodo",
+        "next_source": "https://www.gtabase.com/gta-6/missions/",
+        "area": "missioni",
+        "index_section": "Chapter 5",
+        "missing": "Confrontare obiettivo, prerequisito e completamento su una prova indipendente della stessa missione.",
+        "relation": "Nessuna pagina dedicata individuata nella cronologia."
       },
       {
         "intent": "Unfinished Business",
@@ -6174,7 +7800,15 @@
         "existing": [],
         "dossier_ids": [],
         "action": "Verificare obiettivi e passaggi su fonte indipendente prima di decidere una pagina autonoma",
-        "rank": 3
+        "rank": 3,
+        "verification_date": "2026-12-02",
+        "state": "In revisione",
+        "platform_version": "Non documentate per il metodo",
+        "next_source": "https://www.gtabase.com/gta-6/missions/",
+        "area": "missioni",
+        "index_section": "Chapter 5",
+        "missing": "Confrontare obiettivo, prerequisito e completamento su una prova indipendente della stessa missione.",
+        "relation": "Nessuna pagina dedicata individuata nella cronologia."
       },
       {
         "intent": "Protective Custody (Meet with Abe)",
@@ -6184,7 +7818,15 @@
         "existing": [],
         "dossier_ids": [],
         "action": "Verificare obiettivi e passaggi su fonte indipendente prima di decidere una pagina autonoma",
-        "rank": 3
+        "rank": 3,
+        "verification_date": "2026-12-02",
+        "state": "In revisione",
+        "platform_version": "Non documentate per il metodo",
+        "next_source": "https://www.gtabase.com/gta-6/missions/",
+        "area": "missioni",
+        "index_section": "Chapter 5",
+        "missing": "Confrontare obiettivo, prerequisito e completamento su una prova indipendente della stessa missione.",
+        "relation": "Nessuna pagina dedicata individuata nella cronologia."
       },
       {
         "intent": "The End of the Road",
@@ -6194,7 +7836,15 @@
         "existing": [],
         "dossier_ids": [],
         "action": "Verificare obiettivi e passaggi su fonte indipendente prima di decidere una pagina autonoma",
-        "rank": 3
+        "rank": 3,
+        "verification_date": "2026-12-02",
+        "state": "In revisione",
+        "platform_version": "Non documentate per il metodo",
+        "next_source": "https://www.gtabase.com/gta-6/missions/",
+        "area": "missioni",
+        "index_section": "Chapter 5",
+        "missing": "Confrontare obiettivo, prerequisito e completamento su una prova indipendente della stessa missione.",
+        "relation": "Nessuna pagina dedicata individuata nella cronologia."
       },
       {
         "intent": "Check in with Kenton",
@@ -6204,7 +7854,15 @@
         "existing": [],
         "dossier_ids": [],
         "action": "Verificare obiettivi e passaggi su fonte indipendente prima di decidere una pagina autonoma",
-        "rank": 3
+        "rank": 3,
+        "verification_date": "2026-12-02",
+        "state": "In revisione",
+        "platform_version": "Non documentate per il metodo",
+        "next_source": "https://www.gtabase.com/gta-6/strangers/",
+        "area": "attività secondarie",
+        "index_section": "Strangers & Freaks",
+        "missing": "Confrontare obiettivo, prerequisito e completamento su una prova indipendente della stessa missione.",
+        "relation": "Nessuna pagina dedicata individuata nella cronologia."
       },
       {
         "intent": "Maritime Dispute (Stop by Kenton’s Shop)",
@@ -6214,7 +7872,15 @@
         "existing": [],
         "dossier_ids": [],
         "action": "Verificare obiettivi e passaggi su fonte indipendente prima di decidere una pagina autonoma",
-        "rank": 3
+        "rank": 3,
+        "verification_date": "2026-12-02",
+        "state": "In revisione",
+        "platform_version": "Non documentate per il metodo",
+        "next_source": "https://www.gtabase.com/gta-6/strangers/",
+        "area": "attività secondarie",
+        "index_section": "Strangers & Freaks",
+        "missing": "Confrontare obiettivo, prerequisito e completamento su una prova indipendente della stessa missione.",
+        "relation": "Nessuna pagina dedicata individuata nella cronologia."
       },
       {
         "intent": "Catch a Bigger Fish",
@@ -6224,7 +7890,15 @@
         "existing": [],
         "dossier_ids": [],
         "action": "Verificare obiettivi e passaggi su fonte indipendente prima di decidere una pagina autonoma",
-        "rank": 3
+        "rank": 3,
+        "verification_date": "2026-12-02",
+        "state": "In revisione",
+        "platform_version": "Non documentate per il metodo",
+        "next_source": "https://www.gtabase.com/gta-6/strangers/",
+        "area": "attività secondarie",
+        "index_section": "Strangers & Freaks",
+        "missing": "Confrontare obiettivo, prerequisito e completamento su una prova indipendente della stessa missione.",
+        "relation": "Nessuna pagina dedicata individuata nella cronologia."
       },
       {
         "intent": "Search for the Skunk Ape (Skunk Apeology 101)",
@@ -6234,7 +7908,15 @@
         "existing": [],
         "dossier_ids": [],
         "action": "Verificare obiettivi e passaggi su fonte indipendente prima di decidere una pagina autonoma",
-        "rank": 3
+        "rank": 3,
+        "verification_date": "2026-12-02",
+        "state": "In revisione",
+        "platform_version": "Non documentate per il metodo",
+        "next_source": "https://www.gtabase.com/gta-6/strangers/",
+        "area": "attività secondarie",
+        "index_section": "Strangers & Freaks",
+        "missing": "Confrontare obiettivo, prerequisito e completamento su una prova indipendente della stessa missione.",
+        "relation": "Nessuna pagina dedicata individuata nella cronologia."
       },
       {
         "intent": "Search for Tree Effigies",
@@ -6244,7 +7926,15 @@
         "existing": [],
         "dossier_ids": [],
         "action": "Verificare obiettivi e passaggi su fonte indipendente prima di decidere una pagina autonoma",
-        "rank": 3
+        "rank": 3,
+        "verification_date": "2026-12-02",
+        "state": "In revisione",
+        "platform_version": "Non documentate per il metodo",
+        "next_source": "https://www.gtabase.com/gta-6/strangers/",
+        "area": "attività secondarie",
+        "index_section": "Strangers & Freaks",
+        "missing": "Confrontare obiettivo, prerequisito e completamento su una prova indipendente della stessa missione.",
+        "relation": "Nessuna pagina dedicata individuata nella cronologia."
       },
       {
         "intent": "Help Kirk Find Mr. Mangrove (Advanced Skunk Apeonomics)",
@@ -6254,7 +7944,15 @@
         "existing": [],
         "dossier_ids": [],
         "action": "Verificare obiettivi e passaggi su fonte indipendente prima di decidere una pagina autonoma",
-        "rank": 3
+        "rank": 3,
+        "verification_date": "2026-12-02",
+        "state": "In revisione",
+        "platform_version": "Non documentate per il metodo",
+        "next_source": "https://www.gtabase.com/gta-6/strangers/",
+        "area": "attività secondarie",
+        "index_section": "Strangers & Freaks",
+        "missing": "Confrontare obiettivo, prerequisito e completamento su una prova indipendente della stessa missione.",
+        "relation": "Nessuna pagina dedicata individuata nella cronologia."
       },
       {
         "intent": "Gellhorn’s Missing Tourists",
@@ -6264,7 +7962,15 @@
         "existing": [],
         "dossier_ids": [],
         "action": "Verificare obiettivi e passaggi su fonte indipendente prima di decidere una pagina autonoma",
-        "rank": 3
+        "rank": 3,
+        "verification_date": "2026-12-02",
+        "state": "In revisione",
+        "platform_version": "Non documentate per il metodo",
+        "next_source": "https://www.gtabase.com/gta-6/strangers/",
+        "area": "attività secondarie",
+        "index_section": "Strangers & Freaks",
+        "missing": "Confrontare obiettivo, prerequisito e completamento su una prova indipendente della stessa missione.",
+        "relation": "Nessuna pagina dedicata individuata nella cronologia."
       },
       {
         "intent": "Missing Person (Return to the Trophy Room)",
@@ -6274,7 +7980,15 @@
         "existing": [],
         "dossier_ids": [],
         "action": "Verificare obiettivi e passaggi su fonte indipendente prima di decidere una pagina autonoma",
-        "rank": 3
+        "rank": 3,
+        "verification_date": "2026-12-02",
+        "state": "In revisione",
+        "platform_version": "Non documentate per il metodo",
+        "next_source": "https://www.gtabase.com/gta-6/strangers/",
+        "area": "attività secondarie",
+        "index_section": "Strangers & Freaks",
+        "missing": "Confrontare obiettivo, prerequisito e completamento su una prova indipendente della stessa missione.",
+        "relation": "Nessuna pagina dedicata individuata nella cronologia."
       },
       {
         "intent": "The Impaler (Steal the Impaler)",
@@ -6284,7 +7998,15 @@
         "existing": [],
         "dossier_ids": [],
         "action": "Verificare obiettivi e passaggi su fonte indipendente prima di decidere una pagina autonoma",
-        "rank": 3
+        "rank": 3,
+        "verification_date": "2026-12-02",
+        "state": "In revisione",
+        "platform_version": "Non documentate per il metodo",
+        "next_source": "https://www.gtabase.com/gta-6/strangers/",
+        "area": "attività secondarie",
+        "index_section": "Strangers & Freaks",
+        "missing": "Confrontare obiettivo, prerequisito e completamento su una prova indipendente della stessa missione.",
+        "relation": "Nessuna pagina dedicata individuata nella cronologia."
       },
       {
         "intent": "Hometown Heroes (Join Billy on a Job)",
@@ -6294,7 +8016,15 @@
         "existing": [],
         "dossier_ids": [],
         "action": "Verificare obiettivi e passaggi su fonte indipendente prima di decidere una pagina autonoma",
-        "rank": 3
+        "rank": 3,
+        "verification_date": "2026-12-02",
+        "state": "In revisione",
+        "platform_version": "Non documentate per il metodo",
+        "next_source": "https://www.gtabase.com/gta-6/strangers/",
+        "area": "attività secondarie",
+        "index_section": "Strangers & Freaks",
+        "missing": "Confrontare obiettivo, prerequisito e completamento su una prova indipendente della stessa missione.",
+        "relation": "Nessuna pagina dedicata individuata nella cronologia."
       },
       {
         "intent": "Climbing the Cellerichain (Part 1-3)",
@@ -6304,7 +8034,15 @@
         "existing": [],
         "dossier_ids": [],
         "action": "Verificare obiettivi e passaggi su fonte indipendente prima di decidere una pagina autonoma",
-        "rank": 3
+        "rank": 3,
+        "verification_date": "2026-12-02",
+        "state": "In revisione",
+        "platform_version": "Non documentate per il metodo",
+        "next_source": "https://www.gtabase.com/gta-6/strangers/",
+        "area": "attività secondarie",
+        "index_section": "Strangers & Freaks",
+        "missing": "Confrontare obiettivo, prerequisito e completamento su una prova indipendente della stessa missione.",
+        "relation": "Nessuna pagina dedicata individuata nella cronologia."
       },
       {
         "intent": "Pay the Cellerica Fee",
@@ -6314,7 +8052,15 @@
         "existing": [],
         "dossier_ids": [],
         "action": "Verificare obiettivi e passaggi su fonte indipendente prima di decidere una pagina autonoma",
-        "rank": 3
+        "rank": 3,
+        "verification_date": "2026-12-02",
+        "state": "In revisione",
+        "platform_version": "Non documentate per il metodo",
+        "next_source": "https://www.gtabase.com/gta-6/strangers/",
+        "area": "attività secondarie",
+        "index_section": "Strangers & Freaks",
+        "missing": "Confrontare obiettivo, prerequisito e completamento su una prova indipendente della stessa missione.",
+        "relation": "Nessuna pagina dedicata individuata nella cronologia."
       },
       {
         "intent": "Peach! (Join the Cellerica Initiation)",
@@ -6324,7 +8070,15 @@
         "existing": [],
         "dossier_ids": [],
         "action": "Verificare obiettivi e passaggi su fonte indipendente prima di decidere una pagina autonoma",
-        "rank": 3
+        "rank": 3,
+        "verification_date": "2026-12-02",
+        "state": "In revisione",
+        "platform_version": "Non documentate per il metodo",
+        "next_source": "https://www.gtabase.com/gta-6/strangers/",
+        "area": "attività secondarie",
+        "index_section": "Strangers & Freaks",
+        "missing": "Confrontare obiettivo, prerequisito e completamento su una prova indipendente della stessa missione.",
+        "relation": "Nessuna pagina dedicata individuata nella cronologia."
       },
       {
         "intent": "Read the Label (Retrieve the Cellerica Van)",
@@ -6334,7 +8088,15 @@
         "existing": [],
         "dossier_ids": [],
         "action": "Verificare obiettivi e passaggi su fonte indipendente prima di decidere una pagina autonoma",
-        "rank": 3
+        "rank": 3,
+        "verification_date": "2026-12-02",
+        "state": "In revisione",
+        "platform_version": "Non documentate per il metodo",
+        "next_source": "https://www.gtabase.com/gta-6/strangers/",
+        "area": "attività secondarie",
+        "index_section": "Strangers & Freaks",
+        "missing": "Confrontare obiettivo, prerequisito e completamento su una prova indipendente della stessa missione.",
+        "relation": "Nessuna pagina dedicata individuata nella cronologia."
       },
       {
         "intent": "Puff Puff Pass (Meet at the Warehouse)",
@@ -6344,7 +8106,15 @@
         "existing": [],
         "dossier_ids": [],
         "action": "Verificare obiettivi e passaggi su fonte indipendente prima di decidere una pagina autonoma",
-        "rank": 3
+        "rank": 3,
+        "verification_date": "2026-12-02",
+        "state": "In revisione",
+        "platform_version": "Non documentate per il metodo",
+        "next_source": "https://www.gtabase.com/gta-6/strangers/",
+        "area": "attività secondarie",
+        "index_section": "Strangers & Freaks",
+        "missing": "Confrontare obiettivo, prerequisito e completamento su una prova indipendente della stessa missione.",
+        "relation": "Nessuna pagina dedicata individuata nella cronologia."
       },
       {
         "intent": "Yasmani’s ATM Jobs",
@@ -6354,7 +8124,15 @@
         "existing": [],
         "dossier_ids": [],
         "action": "Verificare obiettivi e passaggi su fonte indipendente prima di decidere una pagina autonoma",
-        "rank": 3
+        "rank": 3,
+        "verification_date": "2026-12-02",
+        "state": "In revisione",
+        "platform_version": "Non documentate per il metodo",
+        "next_source": "https://www.gtabase.com/gta-6/strangers/",
+        "area": "attività secondarie",
+        "index_section": "Strangers & Freaks",
+        "missing": "Confrontare obiettivo, prerequisito e completamento su una prova indipendente della stessa missione.",
+        "relation": "Nessuna pagina dedicata individuata nella cronologia."
       },
       {
         "intent": "Yasmani’s Payday Loan Jobs",
@@ -6364,7 +8142,15 @@
         "existing": [],
         "dossier_ids": [],
         "action": "Verificare obiettivi e passaggi su fonte indipendente prima di decidere una pagina autonoma",
-        "rank": 3
+        "rank": 3,
+        "verification_date": "2026-12-02",
+        "state": "In revisione",
+        "platform_version": "Non documentate per il metodo",
+        "next_source": "https://www.gtabase.com/gta-6/strangers/",
+        "area": "attività secondarie",
+        "index_section": "Strangers & Freaks",
+        "missing": "Confrontare obiettivo, prerequisito e completamento su una prova indipendente della stessa missione.",
+        "relation": "Nessuna pagina dedicata individuata nella cronologia."
       },
       {
         "intent": "Steal the Gold Blammer",
@@ -6374,7 +8160,15 @@
         "existing": [],
         "dossier_ids": [],
         "action": "Verificare obiettivi e passaggi su fonte indipendente prima di decidere una pagina autonoma",
-        "rank": 3
+        "rank": 3,
+        "verification_date": "2026-12-02",
+        "state": "In revisione",
+        "platform_version": "Non documentate per il metodo",
+        "next_source": "https://www.gtabase.com/gta-6/strangers/",
+        "area": "attività secondarie",
+        "index_section": "Strangers & Freaks",
+        "missing": "Confrontare obiettivo, prerequisito e completamento su una prova indipendente della stessa missione.",
+        "relation": "Nessuna pagina dedicata individuata nella cronologia."
       },
       {
         "intent": "Yasmani’s Bank Jobs",
@@ -6384,7 +8178,15 @@
         "existing": [],
         "dossier_ids": [],
         "action": "Verificare obiettivi e passaggi su fonte indipendente prima di decidere una pagina autonoma",
-        "rank": 3
+        "rank": 3,
+        "verification_date": "2026-12-02",
+        "state": "In revisione",
+        "platform_version": "Non documentate per il metodo",
+        "next_source": "https://www.gtabase.com/gta-6/strangers/",
+        "area": "attività secondarie",
+        "index_section": "Strangers & Freaks",
+        "missing": "Confrontare obiettivo, prerequisito e completamento su una prova indipendente della stessa missione.",
+        "relation": "Nessuna pagina dedicata individuata nella cronologia."
       },
       {
         "intent": "Tail the Security Van",
@@ -6394,7 +8196,15 @@
         "existing": [],
         "dossier_ids": [],
         "action": "Verificare obiettivi e passaggi su fonte indipendente prima di decidere una pagina autonoma",
-        "rank": 3
+        "rank": 3,
+        "verification_date": "2026-12-02",
+        "state": "In revisione",
+        "platform_version": "Non documentate per il metodo",
+        "next_source": "https://www.gtabase.com/gta-6/strangers/",
+        "area": "attività secondarie",
+        "index_section": "Strangers & Freaks",
+        "missing": "Confrontare obiettivo, prerequisito e completamento su una prova indipendente della stessa missione.",
+        "relation": "Nessuna pagina dedicata individuata nella cronologia."
       },
       {
         "intent": "Dale Mamba (Steal the Declasse Mamba GT)",
@@ -6404,7 +8214,15 @@
         "existing": [],
         "dossier_ids": [],
         "action": "Verificare obiettivi e passaggi su fonte indipendente prima di decidere una pagina autonoma",
-        "rank": 3
+        "rank": 3,
+        "verification_date": "2026-12-02",
+        "state": "In revisione",
+        "platform_version": "Non documentate per il metodo",
+        "next_source": "https://www.gtabase.com/gta-6/strangers/",
+        "area": "attività secondarie",
+        "index_section": "Strangers & Freaks",
+        "missing": "Confrontare obiettivo, prerequisito e completamento su una prova indipendente della stessa missione.",
+        "relation": "Nessuna pagina dedicata individuata nella cronologia."
       },
       {
         "intent": "Mansion Thrax (Steal the Truffade Thrax)",
@@ -6414,7 +8232,15 @@
         "existing": [],
         "dossier_ids": [],
         "action": "Verificare obiettivi e passaggi su fonte indipendente prima di decidere una pagina autonoma",
-        "rank": 3
+        "rank": 3,
+        "verification_date": "2026-12-02",
+        "state": "In revisione",
+        "platform_version": "Non documentate per il metodo",
+        "next_source": "https://www.gtabase.com/gta-6/strangers/",
+        "area": "attività secondarie",
+        "index_section": "Strangers & Freaks",
+        "missing": "Confrontare obiettivo, prerequisito e completamento su una prova indipendente della stessa missione.",
+        "relation": "Nessuna pagina dedicata individuata nella cronologia."
       },
       {
         "intent": "Delivery Day (Meet Randy)",
@@ -6424,7 +8250,15 @@
         "existing": [],
         "dossier_ids": [],
         "action": "Verificare obiettivi e passaggi su fonte indipendente prima di decidere una pagina autonoma",
-        "rank": 3
+        "rank": 3,
+        "verification_date": "2026-12-02",
+        "state": "In revisione",
+        "platform_version": "Non documentate per il metodo",
+        "next_source": "https://www.gtabase.com/gta-6/strangers/",
+        "area": "attività secondarie",
+        "index_section": "Strangers & Freaks",
+        "missing": "Confrontare obiettivo, prerequisito e completamento su una prova indipendente della stessa missione.",
+        "relation": "Nessuna pagina dedicata individuata nella cronologia."
       },
       {
         "intent": "Collect the Tempesta",
@@ -6434,7 +8268,15 @@
         "existing": [],
         "dossier_ids": [],
         "action": "Verificare obiettivi e passaggi su fonte indipendente prima di decidere una pagina autonoma",
-        "rank": 3
+        "rank": 3,
+        "verification_date": "2026-12-02",
+        "state": "In revisione",
+        "platform_version": "Non documentate per il metodo",
+        "next_source": "https://www.gtabase.com/gta-6/strangers/",
+        "area": "attività secondarie",
+        "index_section": "Strangers & Freaks",
+        "missing": "Confrontare obiettivo, prerequisito e completamento su una prova indipendente della stessa missione.",
+        "relation": "Nessuna pagina dedicata individuata nella cronologia."
       },
       {
         "intent": "Spin On This (Shut Down the Labs)",
@@ -6444,7 +8286,15 @@
         "existing": [],
         "dossier_ids": [],
         "action": "Verificare obiettivi e passaggi su fonte indipendente prima di decidere una pagina autonoma",
-        "rank": 3
+        "rank": 3,
+        "verification_date": "2026-12-02",
+        "state": "In revisione",
+        "platform_version": "Non documentate per il metodo",
+        "next_source": "https://www.gtabase.com/gta-6/strangers/",
+        "area": "attività secondarie",
+        "index_section": "Strangers & Freaks",
+        "missing": "Confrontare obiettivo, prerequisito e completamento su una prova indipendente della stessa missione.",
+        "relation": "Nessuna pagina dedicata individuata nella cronologia."
       },
       {
         "intent": "The Unknown Stuntman",
@@ -6454,7 +8304,15 @@
         "existing": [],
         "dossier_ids": [],
         "action": "Verificare obiettivi e passaggi su fonte indipendente prima di decidere una pagina autonoma",
-        "rank": 3
+        "rank": 3,
+        "verification_date": "2026-12-02",
+        "state": "In revisione",
+        "platform_version": "Non documentate per il metodo",
+        "next_source": "https://www.gtabase.com/gta-6/strangers/",
+        "area": "attività secondarie",
+        "index_section": "Strangers & Freaks",
+        "missing": "Confrontare obiettivo, prerequisito e completamento su una prova indipendente della stessa missione.",
+        "relation": "Nessuna pagina dedicata individuata nella cronologia."
       },
       {
         "intent": "Trial by Tire (Meet the AudaCity Engineer)",
@@ -6464,7 +8322,15 @@
         "existing": [],
         "dossier_ids": [],
         "action": "Verificare obiettivi e passaggi su fonte indipendente prima di decidere una pagina autonoma",
-        "rank": 3
+        "rank": 3,
+        "verification_date": "2026-12-02",
+        "state": "In revisione",
+        "platform_version": "Non documentate per il metodo",
+        "next_source": "https://www.gtabase.com/gta-6/strangers/",
+        "area": "attività secondarie",
+        "index_section": "Strangers & Freaks",
+        "missing": "Confrontare obiettivo, prerequisito e completamento su una prova indipendente della stessa missione.",
+        "relation": "Nessuna pagina dedicata individuata nella cronologia."
       },
       {
         "intent": "Quit Your Job, Sell Your House (Help Papa Audacity)",
@@ -6474,7 +8340,15 @@
         "existing": [],
         "dossier_ids": [],
         "action": "Verificare obiettivi e passaggi su fonte indipendente prima di decidere una pagina autonoma",
-        "rank": 3
+        "rank": 3,
+        "verification_date": "2026-12-02",
+        "state": "In revisione",
+        "platform_version": "Non documentate per il metodo",
+        "next_source": "https://www.gtabase.com/gta-6/strangers/",
+        "area": "attività secondarie",
+        "index_section": "Strangers & Freaks",
+        "missing": "Confrontare obiettivo, prerequisito e completamento su una prova indipendente della stessa missione.",
+        "relation": "Nessuna pagina dedicata individuata nella cronologia."
       },
       {
         "intent": "AudaCity Stunts",
@@ -6484,7 +8358,15 @@
         "existing": [],
         "dossier_ids": [],
         "action": "Verificare obiettivi e passaggi su fonte indipendente prima di decidere una pagina autonoma",
-        "rank": 3
+        "rank": 3,
+        "verification_date": "2026-12-02",
+        "state": "In revisione",
+        "platform_version": "Non documentate per il metodo",
+        "next_source": "https://www.gtabase.com/gta-6/strangers/",
+        "area": "attività secondarie",
+        "index_section": "Strangers & Freaks",
+        "missing": "Confrontare obiettivo, prerequisito e completamento su una prova indipendente della stessa missione.",
+        "relation": "Nessuna pagina dedicata individuata nella cronologia."
       },
       {
         "intent": "Catching a Whale (Help Papa Audacity)",
@@ -6494,7 +8376,15 @@
         "existing": [],
         "dossier_ids": [],
         "action": "Verificare obiettivi e passaggi su fonte indipendente prima di decidere una pagina autonoma",
-        "rank": 3
+        "rank": 3,
+        "verification_date": "2026-12-02",
+        "state": "In revisione",
+        "platform_version": "Non documentate per il metodo",
+        "next_source": "https://www.gtabase.com/gta-6/strangers/",
+        "area": "attività secondarie",
+        "index_section": "Strangers & Freaks",
+        "missing": "Confrontare obiettivo, prerequisito e completamento su una prova indipendente della stessa missione.",
+        "relation": "Nessuna pagina dedicata individuata nella cronologia."
       },
       {
         "intent": "The Audacity (Attend the Launch Party)",
@@ -6504,7 +8394,15 @@
         "existing": [],
         "dossier_ids": [],
         "action": "Verificare obiettivi e passaggi su fonte indipendente prima di decidere una pagina autonoma",
-        "rank": 3
+        "rank": 3,
+        "verification_date": "2026-12-02",
+        "state": "In revisione",
+        "platform_version": "Non documentate per il metodo",
+        "next_source": "https://www.gtabase.com/gta-6/strangers/",
+        "area": "attività secondarie",
+        "index_section": "Strangers & Freaks",
+        "missing": "Confrontare obiettivo, prerequisito e completamento su una prova indipendente della stessa missione.",
+        "relation": "Nessuna pagina dedicata individuata nella cronologia."
       },
       {
         "intent": "The Last Mile: Passing the Torch (Recover Pete’s Plane)",
@@ -6514,7 +8412,15 @@
         "existing": [],
         "dossier_ids": [],
         "action": "Verificare obiettivi e passaggi su fonte indipendente prima di decidere una pagina autonoma",
-        "rank": 3
+        "rank": 3,
+        "verification_date": "2026-12-02",
+        "state": "In revisione",
+        "platform_version": "Non documentate per il metodo",
+        "next_source": "https://www.gtabase.com/gta-6/strangers/",
+        "area": "attività secondarie",
+        "index_section": "Strangers & Freaks",
+        "missing": "Confrontare obiettivo, prerequisito e completamento su una prova indipendente della stessa missione.",
+        "relation": "Nessuna pagina dedicata individuata nella cronologia."
       },
       {
         "intent": "The Last Mile: Backseat Pilot (Deliver Packages)",
@@ -6524,7 +8430,15 @@
         "existing": [],
         "dossier_ids": [],
         "action": "Verificare obiettivi e passaggi su fonte indipendente prima di decidere una pagina autonoma",
-        "rank": 3
+        "rank": 3,
+        "verification_date": "2026-12-02",
+        "state": "In revisione",
+        "platform_version": "Non documentate per il metodo",
+        "next_source": "https://www.gtabase.com/gta-6/strangers/",
+        "area": "attività secondarie",
+        "index_section": "Strangers & Freaks",
+        "missing": "Confrontare obiettivo, prerequisito e completamento su una prova indipendente della stessa missione.",
+        "relation": "Nessuna pagina dedicata individuata nella cronologia."
       },
       {
         "intent": "Pete’s Deliveries: Southpoint Airfield",
@@ -6534,7 +8448,15 @@
         "existing": [],
         "dossier_ids": [],
         "action": "Verificare obiettivi e passaggi su fonte indipendente prima di decidere una pagina autonoma",
-        "rank": 3
+        "rank": 3,
+        "verification_date": "2026-12-02",
+        "state": "In revisione",
+        "platform_version": "Non documentate per il metodo",
+        "next_source": "https://www.gtabase.com/gta-6/strangers/",
+        "area": "attività secondarie",
+        "index_section": "Strangers & Freaks",
+        "missing": "Confrontare obiettivo, prerequisito e completamento su una prova indipendente della stessa missione.",
+        "relation": "Nessuna pagina dedicata individuata nella cronologia."
       },
       {
         "intent": "The Final Flush (Meet at Frank’s Waffles)",
@@ -6544,7 +8466,15 @@
         "existing": [],
         "dossier_ids": [],
         "action": "Verificare obiettivi e passaggi su fonte indipendente prima di decidere una pagina autonoma",
-        "rank": 3
+        "rank": 3,
+        "verification_date": "2026-12-02",
+        "state": "In revisione",
+        "platform_version": "Non documentate per il metodo",
+        "next_source": "https://www.gtabase.com/gta-6/strangers/",
+        "area": "attività secondarie",
+        "index_section": "Strangers & Freaks",
+        "missing": "Confrontare obiettivo, prerequisito e completamento su una prova indipendente della stessa missione.",
+        "relation": "Nessuna pagina dedicata individuata nella cronologia."
       },
       {
         "intent": "Retest Freddie’s Defenses",
@@ -6554,7 +8484,15 @@
         "existing": [],
         "dossier_ids": [],
         "action": "Verificare obiettivi e passaggi su fonte indipendente prima di decidere una pagina autonoma",
-        "rank": 3
+        "rank": 3,
+        "verification_date": "2026-12-02",
+        "state": "In revisione",
+        "platform_version": "Non documentate per il metodo",
+        "next_source": "https://www.gtabase.com/gta-6/strangers/",
+        "area": "attività secondarie",
+        "index_section": "Strangers & Freaks",
+        "missing": "Confrontare obiettivo, prerequisito e completamento su una prova indipendente della stessa missione.",
+        "relation": "Nessuna pagina dedicata individuata nella cronologia."
       },
       {
         "intent": "Bring Out the Chimp (Help Save the Chimps)",
@@ -6564,7 +8502,15 @@
         "existing": [],
         "dossier_ids": [],
         "action": "Verificare obiettivi e passaggi su fonte indipendente prima di decidere una pagina autonoma",
-        "rank": 3
+        "rank": 3,
+        "verification_date": "2026-12-02",
+        "state": "In revisione",
+        "platform_version": "Non documentate per il metodo",
+        "next_source": "https://www.gtabase.com/gta-6/strangers/",
+        "area": "attività secondarie",
+        "index_section": "Strangers & Freaks",
+        "missing": "Confrontare obiettivo, prerequisito e completamento su una prova indipendente della stessa missione.",
+        "relation": "Nessuna pagina dedicata individuata nella cronologia."
       },
       {
         "intent": "Sisters of the Sea (Help Free the Orca)",
@@ -6574,7 +8520,15 @@
         "existing": [],
         "dossier_ids": [],
         "action": "Verificare obiettivi e passaggi su fonte indipendente prima di decidere una pagina autonoma",
-        "rank": 3
+        "rank": 3,
+        "verification_date": "2026-12-02",
+        "state": "In revisione",
+        "platform_version": "Non documentate per il metodo",
+        "next_source": "https://www.gtabase.com/gta-6/strangers/",
+        "area": "attività secondarie",
+        "index_section": "Strangers & Freaks",
+        "missing": "Confrontare obiettivo, prerequisito e completamento su una prova indipendente della stessa missione.",
+        "relation": "Nessuna pagina dedicata individuata nella cronologia."
       },
       {
         "intent": "Twin Flames (Shut Down the Fracking Site)",
@@ -6584,7 +8538,15 @@
         "existing": [],
         "dossier_ids": [],
         "action": "Verificare obiettivi e passaggi su fonte indipendente prima di decidere una pagina autonoma",
-        "rank": 3
+        "rank": 3,
+        "verification_date": "2026-12-02",
+        "state": "In revisione",
+        "platform_version": "Non documentate per il metodo",
+        "next_source": "https://www.gtabase.com/gta-6/strangers/",
+        "area": "attività secondarie",
+        "index_section": "Strangers & Freaks",
+        "missing": "Confrontare obiettivo, prerequisito e completamento su una prova indipendente della stessa missione.",
+        "relation": "Nessuna pagina dedicata individuata nella cronologia."
       },
       {
         "intent": "Dodo Rise (Meet with the Dodos Contact)",
@@ -6594,7 +8556,15 @@
         "existing": [],
         "dossier_ids": [],
         "action": "Verificare obiettivi e passaggi su fonte indipendente prima di decidere una pagina autonoma",
-        "rank": 3
+        "rank": 3,
+        "verification_date": "2026-12-02",
+        "state": "In revisione",
+        "platform_version": "Non documentate per il metodo",
+        "next_source": "https://www.gtabase.com/gta-6/strangers/",
+        "area": "attività secondarie",
+        "index_section": "Strangers & Freaks",
+        "missing": "Confrontare obiettivo, prerequisito e completamento su una prova indipendente della stessa missione.",
+        "relation": "Nessuna pagina dedicata individuata nella cronologia."
       },
       {
         "intent": "Scarlet Sun (Return to Scarlet)",
@@ -6604,8 +8574,17 @@
         "existing": [],
         "dossier_ids": [],
         "action": "Verificare obiettivi e passaggi su fonte indipendente prima di decidere una pagina autonoma",
-        "rank": 3
+        "rank": 3,
+        "verification_date": "2026-12-02",
+        "state": "In revisione",
+        "platform_version": "Non documentate per il metodo",
+        "next_source": "https://www.gtabase.com/gta-6/strangers/",
+        "area": "attività secondarie",
+        "index_section": "Strangers & Freaks",
+        "missing": "Confrontare obiettivo, prerequisito e completamento su una prova indipendente della stessa missione.",
+        "relation": "Nessuna pagina dedicata individuata nella cronologia."
       }
-    ]
+    ],
+    "current_inventory_site_commit": "7aa395c"
   }
 }
