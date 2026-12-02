@@ -1,3 +1,22 @@
+## CODEX02 · 2 dicembre 2026 · Chiusura della ripresa #221/#327
+
+PR integrate dopo QA verde sugli head f13e924 e 71558bf. La correzione verifica i 25 link della prima pagina in ordine e i link storici nella pagina d’archivio prevista. Otto coppie di hash articolo/JPEG già verificate. [QA sito](https://github.com/xFederiko11/gta-6/actions/runs/46853949938) · [QA bot](https://github.com/xFederiko11/federiko-gta-playstation-bot/actions/runs/46854833194).
+
+Il run sito è concluso con failure. Il batch ha selezionato gli otto ID e la verifica pubblica ha emesso DAILY_EDITORIAL_PUBLIC_OK per ogni pagina. Il controllo globale dei marker della home è poi fallito in verify_editorial_release_v1.py:42, prima della registrazione degli eventi. Il consumer attivato dal merge è concluso con success. L’ultima osservazione nel registro X per tutti gli otto ID, 2 dicembre alle 13:46:36 Europe/Rome, è BLOCKED con motivo evergreen_unresolved_delivery. [Job sito](https://github.com/xFederiko11/gta-6/actions/runs/46855384398/job/143371693553) · [Consumer](https://github.com/xFederiko11/federiko-gta-playstation-bot/actions/runs/46855556981).
+
+| ID | Pagina pubblica | Evento sito | Buffer Scheduled | Buffer Sent | Permalink pubblico | Visibilità X |
+|---|---|---|---|---|---|---|
+| wyman-transgressor | verificata dal run sito | non ancora verificabile | non ancora verificabile | non ancora verificabile | non ancora verificabile | non ancora verificabile |
+| wyman-riata | verificata dal run sito | non ancora verificabile | non ancora verificabile | non ancora verificabile | non ancora verificabile | non ancora verificabile |
+| wyman-mamba-gt | verificata dal run sito | non ancora verificabile | non ancora verificabile | non ancora verificabile | non ancora verificabile | non ancora verificabile |
+| wyman-kit-car | verificata dal run sito | non ancora verificabile | non ancora verificabile | non ancora verificabile | non ancora verificabile | non ancora verificabile |
+| squalo-ultimate-washington-beach | verificata dal run sito | non ancora verificabile | non ancora verificabile | non ancora verificabile | non ancora verificabile | non ancora verificabile |
+| ultimate-officine-rideout-one-eyed-willie | verificata dal run sito | non ancora verificabile | non ancora verificabile | non ancora verificabile | non ancora verificabile | non ancora verificabile |
+| ultimate-guardaroba-vice-city-style | verificata dal run sito | non ancora verificabile | non ancora verificabile | non ancora verificabile | non ancora verificabile | non ancora verificabile |
+| ultimate-sara-electric-fang | verificata dal run sito | non ancora verificabile | non ancora verificabile | non ancora verificabile | non ancora verificabile | non ancora verificabile |
+
+Prossimo intervento: identificare il marker home mancante nel job 143371693553 e correggere la verifica in base alla paginazione effettiva, conservando la copertura. Nessun rilancio o reinvio.
+
 ## CODEX02 · 2 dicembre 2026 · Handoff di otto revisioni bloccato dalla build sito
 
 [Consegna](https://github.com/xFederiko11/federiko-gta-playstation-bot/issues/29#issuecomment-7340952567). La [build sito #221](https://github.com/xFederiko11/gta-6/actions/runs/46851268755/job/143356302520) è fallita sull’head 9d8294617b590e10f0f567442961e559cabd42bd. Il controllo della home generata richiede il percorso articoli/gta-vi-ultimate-edition-auto-garage/ e non lo trova. Deploy e registrazione saltati. La [QA bot #327](https://github.com/xFederiko11/federiko-gta-playstation-bot/actions/runs/46851253569/job/143356248126) è verde sull’head 8d24da497ca90ce3c6523cca8cf528fbe134d4de. Entrambe le PR restano aperte. Verifica sui registri main alle 10:32 Europe/Rome.
