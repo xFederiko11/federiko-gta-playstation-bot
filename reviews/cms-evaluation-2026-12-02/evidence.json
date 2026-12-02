@@ -1,0 +1,161 @@
+{
+  "prepared_utc": "2026-12-02T00:05:36.283162+00:00",
+  "bot_base_commit": "117d7637c163768be9d0d2ccdc3f245fffdeaa2f",
+  "site_commit": "a51b10a31dcb7a205378bfe77817fa21e49cb7ad",
+  "method": "Official public documentation research; repository source inspection; six read-only live pages in headless system Chromium at 390x844. No CMS account or checkout accessed.",
+  "price_caveat": "Public advertised prices, not an account invoice or binding quote. VAT22% is an explicitly assumed Italian consumer example; taxes, eligibility, limits, options and renewal must be confirmed before a later purchase.",
+  "pricing_sources": [
+    {
+      "option": "git_editor",
+      "provider": "Pages CMS hosted",
+      "url": "https://pagescms.org/pricing/",
+      "currency": "USD",
+      "free_list_price": 0,
+      "pro_annual": 288,
+      "pro_monthly_contract": 29,
+      "purchased": false
+    },
+    {
+      "option": "managed_wordpress",
+      "provider": "Aruba Gestito Smart",
+      "url": "https://hosting.aruba.it/wordpress/hosting-wordpress-gestito",
+      "currency": "EUR",
+      "intro_annual_ex_vat_from": 14.9,
+      "renewal_annual_ex_vat_from": 79,
+      "renewal_annual_assumed_22pct_vat_from": 96.38,
+      "purchased": false
+    },
+    {
+      "option": "self_managed_wordpress",
+      "provider": "Aruba Hosting per WordPress",
+      "url": "https://hosting.aruba.it/cms-hosting/wordpress/",
+      "currency": "EUR",
+      "intro_annual_ex_vat_from": 11.9,
+      "renewal_annual_ex_vat_from": 49.99,
+      "renewal_annual_assumed_22pct_vat_from": 60.99,
+      "purchased": false
+    },
+    {
+      "option": "managed_wordpress_alternative",
+      "provider": "WordPress.com Business",
+      "url": "https://wordpress.com/pricing/",
+      "currency": "USD",
+      "annual_billed_monthly_equivalent_ex_tax": 25,
+      "annual_due_ex_tax_at_displayed_rate": 300,
+      "renewal_exact_verified": false,
+      "limitation": "Public page rendered a renewal-price placeholder; no checkout opened.",
+      "purchased": false
+    }
+  ],
+  "technical_sources": [
+    {
+      "url": "https://pagescms.org/docs/configuration/content/",
+      "supports": "Configured files including top-level list:true; no automatic conversion of Python text."
+    },
+    {
+      "url": "https://pagescms.org/docs/configuration/settings/",
+      "supports": "content.merge preserves unmodeled keys; roundtrip still requires testing."
+    },
+    {
+      "url": "https://pagescms.org/docs/configuration/fields/rich-text/",
+      "supports": "Visual rich text with Markdown/HTML representations, not an identical public-page editor."
+    },
+    {
+      "url": "https://pagescms.org/docs/api/",
+      "supports": "Hosted-only integration, scoped tokens, revision values, shared quota. Not tested with credentials."
+    },
+    {
+      "url": "https://pagescms.org/docs/guides/roles/",
+      "supports": "Granular hosted collaborator restrictions require Pro; default all exposed resources and branches."
+    },
+    {
+      "url": "https://developer.wordpress.org/rest-api/reference/posts/",
+      "supports": "Posts endpoint includes draft status; core endpoint alone does not provide project idempotency."
+    },
+    {
+      "url": "https://developer.wordpress.org/rest-api/using-the-rest-api/authentication/",
+      "supports": "Application Password authentication over HTTPS, using user capabilities."
+    },
+    {
+      "url": "https://wordpress.com/support/edit-your-site-on-mobile/",
+      "supports": "Documented mobile editor path; not a successful owner usability test."
+    },
+    {
+      "url": "https://apps.wordpress.com/support/mobile/posts-and-pages/supported-blocks-in-jetpack-and-wordpress-mobile-apps/",
+      "supports": "Native app block subset differs from web editor."
+    },
+    {
+      "url": "https://wordpress.com/support/back-up-your-site/",
+      "supports": "Backup restore availability tied to supported plans; not a provider restore test."
+    },
+    {
+      "url": "https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits",
+      "supports": "Free public-repository eligibility and Pages quotas; no unlimited service promise."
+    },
+    {
+      "url": "https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site",
+      "supports": "No server-side PHP runtime on Pages."
+    },
+    {
+      "url": "https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/about-custom-domains-and-github-pages",
+      "supports": "Custom domain is a separate configuration; no existing owned domain or redirect demonstrated."
+    },
+    {
+      "url": "https://wordpress.com/support/domains/site-redirect/",
+      "supports": "Redirect service applies to departures from wordpress.com addresses, not GitHub-hosted URLs."
+    },
+    {
+      "url": "https://developer.wordpress.org/block-editor/reference-guides/packages/packages-env/",
+      "supports": "Local WordPress tooling option; daemon/bindings/versions must be checked before use."
+    }
+  ],
+  "not_executed": [
+    "CMS staging build",
+    "authenticated CMS API write",
+    "iPhone physical usability test",
+    "provider restore",
+    "purchase or subscription",
+    "DNS or canonical changes",
+    "public migration or publication",
+    "secret or account creation",
+    "community interaction"
+  ],
+  "repository_sources": [
+    {
+      "path": "daily_editorial.py",
+      "sha256": "149b3edb3517bf34e96d37e546168b927efed94208ce15a7409430c5bdb1a6b4"
+    },
+    {
+      "path": "editorial_originality_v1.py",
+      "sha256": "733325e595c7247d3ab97c1a0faf94cbf55ffa599488e4fc46f67524184740be"
+    },
+    {
+      "path": "data/daily_editorial_queue.json",
+      "sha256": "bb9df955b6ca4f04980670b55cda9c8b7c17d60608eb485ebe87dbd0dab59cf2"
+    },
+    {
+      "path": "article_chronology_v1.py",
+      "sha256": "976e9f7f3458d823a36c60abedfd4391c32b26055a762c732a5613f6e566043a"
+    },
+    {
+      "path": "article_tags_v1.py",
+      "sha256": "c4a2f4b5fe57dcbaa388b1df32c4a97ef28972c76fa8f3005ba05a7559484997"
+    },
+    {
+      "path": "photo_intake_v4.py",
+      "sha256": "13c3b4f7d079473085c091ae75aafb473134f4195ba9e626783566d121f7f25d"
+    },
+    {
+      "path": "data/approved_screenshots_v4.json",
+      "sha256": "e3ba5ed86cfaeaea089fac685aabb074f5a9fd25cbff0578cca3711ddacc86af"
+    },
+    {
+      "path": "data/editorial_media_registry_v1.json",
+      "sha256": "c3715362efbd3011949341b2db85e5ff2e5ade5be1af950221a77c350738359a"
+    },
+    {
+      "path": ".github/workflows/deploy-site.yml",
+      "sha256": "9f5855bba6081277b95b505ac858e3b5b57d269512972a42f6f604ebec200acb"
+    }
+  ]
+}
