@@ -1,3 +1,11 @@
+## CODEX01 — 2 dicembre 2026 · Copertura editoriale e consegna di tre guide P2
+
+Base concorrente 48a5f991. Confrontate 163 pagine della cronologia del sito a51b10a. [Inventario per intento e canonical](reviews/coverage-2026-12-02/inventory.json). Nel [registro esistente](data/editorial-recovery-state-v1.json), 193 dossier precedenti conservati. La sezione coverage_2026_12_02 ordina 193 percorsi distinti dell’indice PowerPyx e 12 verifiche tematiche. Sono piste, con rinvii ai dossier e alle pagine già individuate. L’indice attesta l’esistenza delle guide; per promuovere i passaggi servono verifica puntuale, riscontro e visual. Domanda qualitativa, build di gameplay delle fonti non dichiarata.
+
+Handoff P2 nuovo sul branch sito codex01/coverage-dec02: vestiti-guardaroba-bagagliaio (38d780cb5bbf), stock-305-negozio-ultimate (d2a289876e41), ultimate-varianti-armi-armadietto (c78038932c74). SHA256 integrali nei due registri di revisione. Fonti dirette [PowerPyx](https://www.powerpyx.com/gta-6-all-clothing-stores-locations/), [PC Gamer sul bagagliaio](https://www.pcgamer.com/games/grand-theft-auto/your-gta-6-car-is-your-red-dead-2-horse-and-its-perfect/), [Rockstar](https://www.rockstargames.com/VI/editions/ultimate-edition) e [PC Gamer sui bonus](https://www.pcgamer.com/games/grand-theft-auto/gta-6-ultimate-edition-bonuses/). Contenuti e copie X abbinati alle tre infografiche editoriali originali. Review, corroborate e originalità superati per tutti e tre; hash dei JPEG, renderer e fingerprint verificati sui file della coppia di branch; 7 test sito e 9 bot superati. Nessun test personale di gameplay.
+
+Quattro HOLD e Xbox BLOCKED conservati. Primo schedule #320 già chiuso nel checkpoint precedente. Prossimo passo CODEX02: verificare QA delle due PR, integrare la coppia e osservare il consumo naturale delle sole revisioni approvate; salvare ricevute e blocchi effettivi.
+
 ## CODEX02 — 2026-12-02, 09:20 Europe/Rome — primo schedule #320 verificato e chiuso
 
 - Checkpoint operativo letto una volta; nessuna ripetizione della QA/push/workflow_run già attestati, nessuna ripetizione o integrazione produttiva della prova CMS PR324. Fetch tecnico immediatamente prima del prepend con SHA concorrente per preservare integralmente lo storico.
