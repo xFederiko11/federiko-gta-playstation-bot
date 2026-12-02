@@ -310,6 +310,12 @@ def run(fast=False):
    entry['permalink']=observed['external_url'] if entry['public_x_independently_checked'] else None
   elif result.status!='scheduled':entry['status']='uncertain'
   persist(state,'Record scheduled Buffer receipt without retry')
+ # Reconcile due receipts first, even when every handoff is already claimed.
+ # Any durable entry (also rejected/uncertain) permanently consumes its review.
+ reviews=[r for r in json.loads(REVIEWS.read_text())['items'] if r['id'] not in state['entries']]
+ if not reviews:
+  print('PUBLICATION_CONSUMER_IDLE no unclaimed handoffs; due receipts checked')
+  return
  if not fast:
   slots=upcoming(now)
   if not slots:print('BASE_SLOT_HOLD outside 20–90 minute preparation window');return
@@ -319,7 +325,7 @@ def run(fast=False):
  events=read_reservations()
  if not fast and (not cadence(due,events,evergreen=True)[0] or not evergreen_allowed(now)[0]):
   print('BASE_SLOT_HOLD global cadence or unresolved evergreen');return
- reviews=json.loads(REVIEWS.read_text())['items'];rows=json.loads(fetch(SOURCES,300000))
+ rows=json.loads(fetch(SOURCES,300000))
  if not isinstance(rows,list):raise ValueError('Invalid site release registry')
  # Permanent content dedupe across ALL states, including rejected and uncertain.
  recorded=[]
