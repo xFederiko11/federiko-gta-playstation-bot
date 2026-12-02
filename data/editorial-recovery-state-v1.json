@@ -4782,6 +4782,18 @@
       "related": [
         "articoli/stock-305-negozio-ultimate/"
       ]
+    },
+    {
+      "id": "b7894d1dfe90a9e984a44fe7",
+      "title": "GTA 6 hides all 18 Delights Dancers cards across Leonida turning a simple collectible hunt into a full map exploration challenge",
+      "url": "https://www.reddit.com/r/GTAVI/comments/1yat0ly/",
+      "proof": "https://github.com/xFederiko11/federiko-gta-playstation-bot/issues/325",
+      "state": "In revisione",
+      "owner": "CODEX01",
+      "reason": "Community, solo metadati ricevuti; nessuna affermazione verificata.",
+      "next": "Verificare originale, piattaforma, patch, riscontri e media; aggiornare pagina se esistente.",
+      "published_utc": "2026-12-02T08:29:10+00:00",
+      "date_basis": "GitHub intake, not Reddit publication date"
     }
   ],
   "no_automatic_retry": true,
