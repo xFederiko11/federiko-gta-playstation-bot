@@ -64,5 +64,21 @@
       "queue_confirmed_utc": "2026-12-01T21:34:51.604598+00:00"
     }
   },
-  "pending": {}
+  "pending": {
+    "vestiti-guardaroba-bagagliaio": {
+      "state": "BLOCKED",
+      "reason": "evergreen_unresolved_delivery",
+      "checked_utc": "2026-12-02T09:11:33.897749+00:00"
+    },
+    "stock-305-negozio-ultimate": {
+      "state": "BLOCKED",
+      "reason": "evergreen_unresolved_delivery",
+      "checked_utc": "2026-12-02T09:11:33.897749+00:00"
+    },
+    "ultimate-varianti-armi-armadietto": {
+      "state": "BLOCKED",
+      "reason": "evergreen_unresolved_delivery",
+      "checked_utc": "2026-12-02T09:11:33.897749+00:00"
+    }
+  }
 }
