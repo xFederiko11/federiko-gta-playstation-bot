@@ -7,6 +7,29 @@ import editorial_buffer_slots_v1 as s
 from buffer_publisher import BufferClient,BufferAPIError
 
 class EditorialSlots(unittest.TestCase):
+ def test_claimed_handoffs_skip_external_scan_without_reopening_any_status(self):
+  entries={status:{'status':status,'due_at':'2099-12-01T11:00:00+00:00'} for status in ('scheduled','sent','attempted','uncertain','rejected')}
+  state={'schema':'editorial-buffer-slots-v1','entries':entries}
+  with TemporaryDirectory() as d,patch.object(s,'LEDGER',Path(d)/'state.json'),patch.object(s,'REVIEWS',Path(d)/'review.json'):
+   s.LEDGER.write_text(json.dumps(state));s.REVIEWS.write_text(json.dumps({'items':[{'id':key} for key in entries]}))
+   with patch.dict('os.environ',{'GITHUB_EVENT_NAME':'schedule','GITHUB_RUN_ID':'fixture'}),patch.object(s,'fetch') as fetch,patch.object(s,'BufferClient') as client,patch('editorial_director_v142.read_reservations') as reservations,patch.object(s,'persist') as persist:
+    s.run(fast=True)
+    fetch.assert_not_called();client.assert_not_called();reservations.assert_not_called();persist.assert_not_called()
+   self.assertEqual(json.loads(s.LEDGER.read_text()),state)
+ def test_idle_consumer_still_checks_due_receipt_and_visibility_separately(self):
+  entry={'status':'scheduled','due_at':'2020-01-01T11:00:00+00:00','buffer_id':'buffer-123','url':s.BASE+'articoli/fixture/'}
+  state={'schema':'editorial-buffer-slots-v1','entries':{'fixture':entry}}
+  observed={'outcome':'sent_receipt','sent_at':'2026-12-02T11:00:00+00:00','external_url':'https://x.com/xFederiko11/status/123','image_present':True}
+  with TemporaryDirectory() as d,patch.object(s,'LEDGER',Path(d)/'state.json'),patch.object(s,'REVIEWS',Path(d)/'review.json'):
+   s.LEDGER.write_text(json.dumps(state));s.REVIEWS.write_text(json.dumps({'items':[{'id':'fixture'}]}))
+   client=Mock(channel_id='channel-1');client._graphql.return_value={'post':{}};client._delivery.return_value=Mock(status='sent')
+   def save(value,*a):s.LEDGER.write_text(json.dumps(value))
+   with patch.dict('os.environ',{'GITHUB_EVENT_NAME':'schedule','GITHUB_RUN_ID':'fixture'}),patch.object(s,'BufferClient',return_value=client),patch.object(s,'verify'),patch('buffer_delivery_receipts_v1.receipt',return_value=observed),patch.object(s,'public_visible',return_value=False) as visible,patch.object(s,'persist',side_effect=save),patch.object(s,'fetch') as fetch,patch.object(s,'schedule') as mutation:
+    s.run(fast=True)
+    visible.assert_called_once_with(observed['external_url'],entry['url']);fetch.assert_not_called();mutation.assert_not_called()
+   saved=json.loads(s.LEDGER.read_text())['entries']['fixture']
+   self.assertEqual(saved['status'],'sent');self.assertEqual(saved['receipt'],observed)
+   self.assertFalse(saved['public_x_independently_checked']);self.assertIsNone(saved['permalink'])
  def test_rome_slots_dst_and_no_late_share_now(self):
   for month,utc in [(1,10),(7,9)]:
    now=datetime(2026,month,5,utc,tzinfo=timezone.utc)+timedelta(minutes=30)
