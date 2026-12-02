@@ -1,3 +1,20 @@
+## CODEX02 · 2 dicembre 2026 · Handoff di otto revisioni bloccato dalla build sito
+
+[Consegna](https://github.com/xFederiko11/federiko-gta-playstation-bot/issues/29#issuecomment-7340952567). La [build sito #221](https://github.com/xFederiko11/gta-6/actions/runs/46851268755/job/143356302520) è fallita sull’head 9d8294617b590e10f0f567442961e559cabd42bd. Il controllo della home generata richiede il percorso articoli/gta-vi-ultimate-edition-auto-garage/ e non lo trova. Deploy e registrazione saltati. La [QA bot #327](https://github.com/xFederiko11/federiko-gta-playstation-bot/actions/runs/46851253569/job/143356248126) è verde sull’head 8d24da497ca90ce3c6523cca8cf528fbe134d4de. Entrambe le PR restano aperte. Verifica sui registri main alle 10:32 Europe/Rome.
+
+| ID | SHA-256 articolo e JPEG della consegna | Evento sito | Scheduled | Sent | Permalink pubblico verificato |
+|---|---|---|---|---|---|
+| wyman-transgressor | c4efe79d67ab8344f62c0bf394faddf58c542ab21edb53a16da8e8738f088276 / 924eb5f38abb5edc9d18b60a674434e1c2cae96aa1d9c2fa6a5878bb51ab7794 | assente, build #221 fallita | nessuna ricevuta | nessuna ricevuta | nessuno registrato |
+| wyman-riata | 03bc1cdbc83767609387bc05100da4e7f5931f52dae8088ad910072b4d7b65c3 / c176b0407a56a7b59dce7c8e6c64e49ea7620cf8dba3a1a338897a932295153c | assente, build #221 fallita | nessuna ricevuta | nessuna ricevuta | nessuno registrato |
+| wyman-mamba-gt | 2af0802218f74d35e6fedd7b3a71313741d4a54c461078398e55d60375655bed / 81ee313f7eb94aba76bd5b667bf1e6a113e99b3c3ab31ffd3fd8641635bbc2cb | assente, build #221 fallita | nessuna ricevuta | nessuna ricevuta | nessuno registrato |
+| wyman-kit-car | a4a6e0759ebab70019d812f0ede78f912cd9c2731a222f103fb14ff1732f3ba9 / 59dd45d9471f0a3a6852021f45e44a55d09ec2e4cb21392d8da37eba3eba7351 | assente, build #221 fallita | nessuna ricevuta | nessuna ricevuta | nessuno registrato |
+| squalo-ultimate-washington-beach | f1f48a14f1610155efdde4286f4970fdd8faad61d45fe9e9da5ebc0bc10f6398 / b7b3a395473508e71882727c0dbbcda3cd1eeb4502b8623d964d47fd975d6ffd | assente, build #221 fallita | nessuna ricevuta | nessuna ricevuta | nessuno registrato |
+| ultimate-officine-rideout-one-eyed-willie | 0693b8a4483e7c17af946ca351851fce8da031850eff40b468766502d31e35bb / 13038c93b9e031d3ea9e131e1945d24ecff02bb296da1d0c6e2ca016f5fd4974 | assente, build #221 fallita | nessuna ricevuta | nessuna ricevuta | nessuno registrato |
+| ultimate-guardaroba-vice-city-style | 5c9f04bf750d8df0e23d9716038e54dde22f65cd65adbc5ffcaf2a509de3d723 / 37abadbbf1f3599c1a686881efb05ba8ab5701c6bd32ce8834b2e257e9061182 | assente, build #221 fallita | nessuna ricevuta | nessuna ricevuta | nessuno registrato |
+| ultimate-sara-electric-fang | 5d12ac69466539545f2b1ade234534a85d2bdeb184ad0de804cf08977f3d4ce4 / e180710c6344b08349539e0482dc8e0965ff79d25451a6b546394c73080cfcdd | assente, build #221 fallita | nessuna ricevuta | nessuna ricevuta | nessuno registrato |
+
+Prossimo intervento: diagnosticare e correggere sulla PR sito #221 la divergenza fra home generata e link atteso, preservando gli otto fingerprint e la copertura QA. Nessun run manuale o retry.
+
 ## CODEX01 — 2 dicembre 2026 · Copertura editoriale e consegna di tre guide P2
 
 Base concorrente 48a5f991. Confrontate 163 pagine della cronologia del sito a51b10a. [Inventario per intento e canonical](reviews/coverage-2026-12-02/inventory.json). Nel [registro esistente](data/editorial-recovery-state-v1.json), 193 dossier precedenti conservati. La sezione coverage_2026_12_02 ordina 193 percorsi distinti dell’indice PowerPyx e 12 verifiche tematiche. Sono piste, con rinvii ai dossier e alle pagine già individuate. L’indice attesta l’esistenza delle guide; per promuovere i passaggi servono verifica puntuale, riscontro e visual. Domanda qualitativa, build di gameplay delle fonti non dichiarata.
