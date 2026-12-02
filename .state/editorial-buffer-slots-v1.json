@@ -108,52 +108,52 @@
     "stock-305-negozio-ultimate": {
       "state": "BLOCKED",
       "reason": "evergreen_unresolved_delivery",
-      "checked_utc": "2026-12-02T12:46:36.852066+00:00"
+      "checked_utc": "2026-12-02T15:08:31.367948+00:00"
     },
     "ultimate-varianti-armi-armadietto": {
       "state": "BLOCKED",
       "reason": "evergreen_unresolved_delivery",
-      "checked_utc": "2026-12-02T12:46:36.852066+00:00"
+      "checked_utc": "2026-12-02T15:08:31.367948+00:00"
     },
     "wyman-transgressor": {
       "state": "BLOCKED",
       "reason": "evergreen_unresolved_delivery",
-      "checked_utc": "2026-12-02T12:46:36.852066+00:00"
+      "checked_utc": "2026-12-02T15:08:31.367948+00:00"
     },
     "wyman-riata": {
       "state": "BLOCKED",
       "reason": "evergreen_unresolved_delivery",
-      "checked_utc": "2026-12-02T12:46:36.852066+00:00"
+      "checked_utc": "2026-12-02T15:08:31.367948+00:00"
     },
     "wyman-mamba-gt": {
       "state": "BLOCKED",
       "reason": "evergreen_unresolved_delivery",
-      "checked_utc": "2026-12-02T12:46:36.852066+00:00"
+      "checked_utc": "2026-12-02T15:08:31.367948+00:00"
     },
     "wyman-kit-car": {
       "state": "BLOCKED",
       "reason": "evergreen_unresolved_delivery",
-      "checked_utc": "2026-12-02T12:46:36.852066+00:00"
+      "checked_utc": "2026-12-02T15:08:31.367948+00:00"
     },
     "squalo-ultimate-washington-beach": {
       "state": "BLOCKED",
       "reason": "evergreen_unresolved_delivery",
-      "checked_utc": "2026-12-02T12:46:36.852066+00:00"
+      "checked_utc": "2026-12-02T15:08:31.367948+00:00"
     },
     "ultimate-officine-rideout-one-eyed-willie": {
       "state": "BLOCKED",
       "reason": "evergreen_unresolved_delivery",
-      "checked_utc": "2026-12-02T12:46:36.852066+00:00"
+      "checked_utc": "2026-12-02T15:08:31.367948+00:00"
     },
     "ultimate-guardaroba-vice-city-style": {
       "state": "BLOCKED",
       "reason": "evergreen_unresolved_delivery",
-      "checked_utc": "2026-12-02T12:46:36.852066+00:00"
+      "checked_utc": "2026-12-02T15:08:31.367948+00:00"
     },
     "ultimate-sara-electric-fang": {
       "state": "BLOCKED",
       "reason": "evergreen_unresolved_delivery",
-      "checked_utc": "2026-12-02T12:46:36.852066+00:00"
+      "checked_utc": "2026-12-02T15:08:31.367948+00:00"
     }
   }
 }
