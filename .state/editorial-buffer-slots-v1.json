@@ -68,57 +68,57 @@
     "vestiti-guardaroba-bagagliaio": {
       "state": "BLOCKED",
       "reason": "evergreen_unresolved_delivery",
-      "checked_utc": "2026-12-02T09:53:56.235065+00:00"
+      "checked_utc": "2026-12-02T10:39:18.072499+00:00"
     },
     "stock-305-negozio-ultimate": {
       "state": "BLOCKED",
       "reason": "evergreen_unresolved_delivery",
-      "checked_utc": "2026-12-02T09:53:56.235065+00:00"
+      "checked_utc": "2026-12-02T10:39:18.072499+00:00"
     },
     "ultimate-varianti-armi-armadietto": {
       "state": "BLOCKED",
       "reason": "evergreen_unresolved_delivery",
-      "checked_utc": "2026-12-02T09:53:56.235065+00:00"
+      "checked_utc": "2026-12-02T10:39:18.072499+00:00"
     },
     "wyman-transgressor": {
-      "state": "READY",
-      "reason": "awaiting_site_publication",
-      "checked_utc": "2026-12-02T09:53:56.235065+00:00"
+      "state": "BLOCKED",
+      "reason": "evergreen_unresolved_delivery",
+      "checked_utc": "2026-12-02T10:39:18.072499+00:00"
     },
     "wyman-riata": {
-      "state": "READY",
-      "reason": "awaiting_site_publication",
-      "checked_utc": "2026-12-02T09:53:56.235065+00:00"
+      "state": "BLOCKED",
+      "reason": "evergreen_unresolved_delivery",
+      "checked_utc": "2026-12-02T10:39:18.072499+00:00"
     },
     "wyman-mamba-gt": {
-      "state": "READY",
-      "reason": "awaiting_site_publication",
-      "checked_utc": "2026-12-02T09:53:56.235065+00:00"
+      "state": "BLOCKED",
+      "reason": "evergreen_unresolved_delivery",
+      "checked_utc": "2026-12-02T10:39:18.072499+00:00"
     },
     "wyman-kit-car": {
-      "state": "READY",
-      "reason": "awaiting_site_publication",
-      "checked_utc": "2026-12-02T09:53:56.235065+00:00"
+      "state": "BLOCKED",
+      "reason": "evergreen_unresolved_delivery",
+      "checked_utc": "2026-12-02T10:39:18.072499+00:00"
     },
     "squalo-ultimate-washington-beach": {
-      "state": "READY",
-      "reason": "awaiting_site_publication",
-      "checked_utc": "2026-12-02T09:53:56.235065+00:00"
+      "state": "BLOCKED",
+      "reason": "evergreen_unresolved_delivery",
+      "checked_utc": "2026-12-02T10:39:18.072499+00:00"
     },
     "ultimate-officine-rideout-one-eyed-willie": {
-      "state": "READY",
-      "reason": "awaiting_site_publication",
-      "checked_utc": "2026-12-02T09:53:56.235065+00:00"
+      "state": "BLOCKED",
+      "reason": "evergreen_unresolved_delivery",
+      "checked_utc": "2026-12-02T10:39:18.072499+00:00"
     },
     "ultimate-guardaroba-vice-city-style": {
-      "state": "READY",
-      "reason": "awaiting_site_publication",
-      "checked_utc": "2026-12-02T09:53:56.235065+00:00"
+      "state": "BLOCKED",
+      "reason": "evergreen_unresolved_delivery",
+      "checked_utc": "2026-12-02T10:39:18.072499+00:00"
     },
     "ultimate-sara-electric-fang": {
-      "state": "READY",
-      "reason": "awaiting_site_publication",
-      "checked_utc": "2026-12-02T09:53:56.235065+00:00"
+      "state": "BLOCKED",
+      "reason": "evergreen_unresolved_delivery",
+      "checked_utc": "2026-12-02T10:39:18.072499+00:00"
     }
   }
 }
