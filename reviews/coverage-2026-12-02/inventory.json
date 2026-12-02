@@ -2066,5 +2066,44 @@
       "https://x.com/xFederiko11/status/2127003240189280546"
     ],
     "decision": "Conservare il canonical; ampliare solo con nuovi riscontri pertinenti."
+  },
+  {
+    "path": "articoli/stock-305-negozio-ultimate/",
+    "intent": "Stock 305 in GTA VI: dove cercare il negozio della Ultimate Edition",
+    "category": "Guide legittime",
+    "published": "2026-12-02",
+    "canonical": "https://xfederiko11.github.io/gta-6/articoli/stock-305-negozio-ultimate/",
+    "source_record": "data/daily_editorial_releases.json",
+    "original_links": [
+      "https://www.rockstargames.com/VI/editions/ultimate-edition",
+      "https://www.pcgamer.com/games/grand-theft-auto/gta-6-ultimate-edition-bonuses/"
+    ],
+    "decision": "Aggiornare questo canonical solo con un delta verificato."
+  },
+  {
+    "path": "articoli/ultimate-varianti-armi-armadietto/",
+    "intent": "GTA VI Ultimate: dove trovare revolver Morgan e varianti delle pistole",
+    "category": "Guide legittime",
+    "published": "2026-12-02",
+    "canonical": "https://xfederiko11.github.io/gta-6/articoli/ultimate-varianti-armi-armadietto/",
+    "source_record": "data/daily_editorial_releases.json",
+    "original_links": [
+      "https://www.rockstargames.com/VI/editions/ultimate-edition",
+      "https://www.pcgamer.com/games/grand-theft-auto/gta-6-ultimate-edition-bonuses/"
+    ],
+    "decision": "Aggiornare questo canonical solo con un delta verificato."
+  },
+  {
+    "path": "articoli/vestiti-guardaroba-bagagliaio/",
+    "intent": "Come cambiare vestiti in GTA VI e portare un cambio in auto",
+    "category": "Guide legittime",
+    "published": "2026-12-02",
+    "canonical": "https://xfederiko11.github.io/gta-6/articoli/vestiti-guardaroba-bagagliaio/",
+    "source_record": "data/daily_editorial_releases.json",
+    "original_links": [
+      "https://www.powerpyx.com/gta-6-all-clothing-stores-locations/",
+      "https://www.pcgamer.com/games/grand-theft-auto/your-gta-6-car-is-your-red-dead-2-horse-and-its-perfect/"
+    ],
+    "decision": "Aggiornare questo canonical solo con un delta verificato."
   }
 ]
