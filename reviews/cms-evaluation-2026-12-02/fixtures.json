@@ -1,0 +1,155 @@
+{
+  "purpose": "Reproducible sample references for a future local-only POC; no article migration, queue or approval.",
+  "prepared_utc": "2026-12-02T00:05:36.283162+00:00",
+  "site_source_commit": "a51b10a31dcb7a205378bfe77817fa21e49cb7ad",
+  "samples": [
+    {
+      "content_id": "registrare-auto-personale",
+      "sample_type": "guide",
+      "current_url": "https://xfederiko11.github.io/gta-6/salvare-auto/",
+      "legacy_path": "/gta-6/salvare-auto/",
+      "source_record": {
+        "file": "data/visual_guides.json",
+        "selector": {
+          "id": "registrare-auto-personale"
+        },
+        "record_sha256": "082d0467f3690c3f189d5700f22b2e48da75cb624fff6bceabea26d74f3e2b2d",
+        "record_hash_method": "UTF-8 JSON, sort_keys=true, ensure_ascii=false, compact separators; not the existing editorial-review fingerprint"
+      },
+      "dependent_sources": [
+        {
+          "path": "visual_guide_content.py",
+          "sha256": "f8b936862778c49372e7e84a0970e2e6336e453c218c688610ac52d9f9f067b1"
+        },
+        {
+          "path": "first_car_steps_v1.py",
+          "sha256": "d3ca277bbc04def40493c7b43d67ef2f2b46619e5bc92166190982c0807611e0"
+        },
+        {
+          "path": "reader_experience.py",
+          "sha256": "50115648b9977e167a244f3ec5cd2b6cce10286e0733e77bcad603a321cb8f82"
+        }
+      ],
+      "poc_cms_status": "draft",
+      "content_imported": false,
+      "public_url_change_authorized": false,
+      "editorial_ready_granted": false,
+      "source_steps_count": 7
+    },
+    {
+      "content_id": "patch-gta-vi-2026-11-30",
+      "sample_type": "news_patch",
+      "current_url": "https://xfederiko11.github.io/gta-6/patch/2026-11-30/",
+      "legacy_path": "/gta-6/patch/2026-11-30/",
+      "source_record": {
+        "file": "data/patches_v1.json",
+        "selector": {
+          "date": "2026-11-30"
+        },
+        "record_sha256": "4dd658b058bba6acab5e303497afd1ce9b27b0998275d0d4244507b79e433681",
+        "record_hash_method": "UTF-8 JSON, sort_keys=true, ensure_ascii=false, compact separators; not the existing editorial-review fingerprint"
+      },
+      "dependent_sources": [
+        {
+          "path": "patch_archive_v1.py",
+          "sha256": "456646a381f5f4804ca52328a508e95bdfcd191801e1a6b967af18dd3c0c1dfb"
+        },
+        {
+          "path": "data/patch-glitches-v1.json",
+          "sha256": "444723231e20cf5449aef7dd7e5891c7aef6255c27e20088a5983a0dc8063f59"
+        },
+        {
+          "path": "patch_observations_v1.py",
+          "sha256": "91292e4950b351a30d4f4b317ac485ad9da890573b439673c3aae1edec4f75c1"
+        }
+      ],
+      "poc_cms_status": "draft",
+      "content_imported": false,
+      "public_url_change_authorized": false,
+      "editorial_ready_granted": false,
+      "official_version": "930.087.001",
+      "preserve_official_and_community_separation": true
+    },
+    {
+      "content_id": "prima-persona-glitch-ps5",
+      "sample_type": "glitch",
+      "current_url": "https://xfederiko11.github.io/gta-6/guide-e-tutorial/glitch-prima-persona-ps5/",
+      "legacy_path": "/gta-6/guide-e-tutorial/glitch-prima-persona-ps5/",
+      "source_record": {
+        "file": "data/visual_guides.json",
+        "selector": {
+          "id": "prima-persona-glitch-ps5"
+        },
+        "record_sha256": "70862d2afc6ee6e0a09a5cdefd5077bbf384877330069a32d331fe9b3e727939",
+        "record_hash_method": "UTF-8 JSON, sort_keys=true, ensure_ascii=false, compact separators; not the existing editorial-review fingerprint"
+      },
+      "dependent_sources": [
+        {
+          "path": "visual_guide_content.py",
+          "sha256": "f8b936862778c49372e7e84a0970e2e6336e453c218c688610ac52d9f9f067b1"
+        },
+        {
+          "path": "data/patch-glitches-v1.json",
+          "sha256": "444723231e20cf5449aef7dd7e5891c7aef6255c27e20088a5983a0dc8063f59"
+        },
+        {
+          "path": "reader_experience.py",
+          "sha256": "50115648b9977e167a244f3ec5cd2b6cce10286e0733e77bcad603a321cb8f82"
+        }
+      ],
+      "poc_cms_status": "draft",
+      "content_imported": false,
+      "public_url_change_authorized": false,
+      "editorial_ready_granted": false,
+      "source_steps_count": 6,
+      "must_preserve_notice": "Historical procedure not reconfirmed after 2026-11-30; official fix refers to a specific camera issue; no gameplay or trophy compatibility test claimed."
+    },
+    {
+      "content_id": "southside-storage",
+      "sample_type": "guide_with_video",
+      "current_url": "https://xfederiko11.github.io/gta-6/garage-gratuiti/southside-storage/",
+      "legacy_path": "/gta-6/garage-gratuiti/southside-storage/",
+      "source_record": {
+        "file": "garage_guides_v1.py",
+        "selector": "SOUTH, SOUTH_STEPS, SOUTH_MEDIA; renderer southside",
+        "file_sha256": "183941fa8955eb3ad8b6005b978f85a47a9f285fb6eae032c1e6e5a817b44cdf"
+      },
+      "dependent_sources": [
+        {
+          "path": "data/editorial_media_registry_v1.json",
+          "sha256": "c3715362efbd3011949341b2db85e5ff2e5ade5be1af950221a77c350738359a"
+        },
+        {
+          "path": "creator_video_hub_v1.py",
+          "sha256": "f4d8cead31fe91e20dce7365185ed959d7552b3d2e4f7c6ecfaa473748d2b223"
+        }
+      ],
+      "source_steps_count": 8,
+      "video_reference": {
+        "id": "mu_VCQKeXvM",
+        "url": "https://www.youtube.com/watch?v=mu_VCQKeXvM",
+        "author": "PowerPyx",
+        "rights_status": "youtube_platform_embed_only",
+        "allowed_channels": [
+          "site_opt_in_embed",
+          "site_external_link",
+          "x_link"
+        ],
+        "timestamps_seconds": {
+          "2": 6,
+          "3": 70,
+          "4": 172,
+          "5": 294,
+          "6": 255,
+          "7": 323
+        },
+        "playback_verified_in_this_session": false,
+        "download_authorized": false
+      },
+      "poc_cms_status": "draft",
+      "content_imported": false,
+      "public_url_change_authorized": false,
+      "editorial_ready_granted": false
+    }
+  ]
+}
