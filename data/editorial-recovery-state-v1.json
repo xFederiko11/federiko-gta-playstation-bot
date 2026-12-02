@@ -5043,6 +5043,28 @@
         ],
         "status": "evidence_incomplete"
       }
+    },
+    {
+      "id": "ca14824c3f08aa24f649bd06",
+      "title": "Some Information Regarding GTA 6 Online Has Recently Leaked",
+      "url": "https://gtabase.com/gta-6/articles/some-information-regarding-gta-6-online-has-recently-leaked",
+      "state": "In revisione",
+      "owner": "WORK 02 → WORK 04; media WORK 01",
+      "reason": "Metadati di fonte: non prova delle affermazioni o licenza media.",
+      "next": "Estrarre fatti verificabili; struttura e valore indipendenti; aggiornare pagina se già coperta.",
+      "proof": "https://gtabase.com/gta-6/articles/some-information-regarding-gta-6-online-has-recently-leaked",
+      "published_utc": "2026-12-02T19:32:29+00:00",
+      "dossier": {
+        "gameplay_publishable": false,
+        "auto_publish": false,
+        "missing": [
+          "reviewed_claims",
+          "independent_corroboration",
+          "patch_platform_test",
+          "specific_media_reuse"
+        ],
+        "status": "evidence_incomplete"
+      }
     }
   ],
   "no_automatic_retry": true,
