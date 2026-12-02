@@ -5021,6 +5021,28 @@
         ],
         "status": "evidence_incomplete"
       }
+    },
+    {
+      "id": "a3ecbbbc77352f4265e63182",
+      "title": "GTA 6 Mission #43 - Boobie Time (Chapter 3) [Full Walkthrough - PS5 4K]",
+      "url": "https://youtube.com/watch?v=Jt_SeKD9A8c",
+      "state": "In revisione",
+      "owner": "WORK 02 → WORK 04; media WORK 01",
+      "reason": "Metadati di fonte: non prova delle affermazioni o licenza media.",
+      "next": "Estrarre fatti verificabili; struttura e valore indipendenti; aggiornare pagina se già coperta.",
+      "proof": "https://youtube.com/watch?v=Jt_SeKD9A8c",
+      "published_utc": "2026-12-02T15:00:22+00:00",
+      "dossier": {
+        "gameplay_publishable": false,
+        "auto_publish": false,
+        "missing": [
+          "reviewed_claims",
+          "independent_corroboration",
+          "patch_platform_test",
+          "specific_media_reuse"
+        ],
+        "status": "evidence_incomplete"
+      }
     }
   ],
   "no_automatic_retry": true,
