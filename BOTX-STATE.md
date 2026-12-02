@@ -1,3 +1,59 @@
+## 2026-12-02 — CODEX02: riferimenti visual integrati solo sul branch di lavoro
+
+Registrazione UTC: 2026-12-02T00:04:00.636913+00:00. Checkpoint main e contratto letti una volta. Intervento confinato ai branch codex02/visual-reference-links-only dei due repository: nessuna integrazione in main, pubblicazione, deploy, run/rerun manuale, retry, invio, modifica Buffer, contatto email o interazione social. Questo checkpoint di lavoro NON dichiara pubblicato il codice.
+
+### Prove del pacchetto PR318
+
+[PR318 bot](https://github.com/xFederiko11/federiko-gta-playstation-bot/pull/318), head esatto 2c6eba68d73c8baf01505b5e2a0a0c8358febaaa, base117d763: esaminati README, candidati, frammento di link, prove salvate e permission-request.md. La PR riguarda il bot; non è una PR318 del sito.
+
+Verificati **7/7 SHA256SUMS** sui byte Git del commit, senza nuove richieste oEmbed o download di media. SHA256 del manifest: 6480d0d3cd774cfa3be546949f319d73a7673f9c8e80ab5e35a703544e8e3a07. I digest sono dei documenti, NON di foto/video. Conteggi del dossier confermati:2 READY_REFERENCE_LINK_ONLY,0 nuovi embed verificati,0 file site_and_social autorizzati,0 articoli promossi READY; tutti i queue_ready=false.
+
+Le due prove oEmbed salvate restano URLError/Tunnel403 non confermato, senza ripetizioni, endpoint alternativi o conclusioni sul fatto che Rockstar abbia disabilitato i video.
+
+### Modifica selettiva e deduplica dei riferimenti
+
+[Commit sito 8ce9c07](https://github.com/xFederiko11/gta-6/commit/8ce9c07bacfb8f6a5c7590c1557aff73dbe12e27), branch codex02/visual-reference-links-only, base a51b10a. Modificati soltanto data/articles.json e rockstar_gallery_v1.py,19 righe aggiunte:
+
+- Trailer2: pagina ufficiale https://www.rockstargames.com/VI/trailer-2 e video originale https://www.youtube.com/watch?v=VQRLujxTm3c nella sezione fonti dell'articolo esistente articoli/gta-vi-leonida-sei-luoghi/.
+- Nella pagina immagini-ufficiali/ i riferimenti Trailer2 e An Extended Look, con rispettive pagine ufficiali e video originali, sono mancanti e pertinenti alla panoramica promozionale. Extended Look: https://www.rockstargames.com/VI/an-extended-look e https://www.youtube.com/watch?v=tJbzMqJGH4k.
+- Due riferimenti ufficiali, sei anchor complessivi sulle due pagine; niente duplicati all'interno delle sezioni. Attribuzione Rockstar e avviso che i filmati promozionali non verificano patch/passaggi. Gli altri usi del video già presenti altrove non sono stati toccati o rivalidati.
+
+Nessun iframe, player, img/thumbnail, script, Quote X, nuovo articolo, allegato, asset scaricato o permesso creato. Nessuna modifica a gate, allowlist, workflow, journal, review diritti, quattro HOLD o Xbox BLOCKED. Le immagini esistenti della galleria mantengono gli stessi attributi; l'archivio legacy non acquista una nuova licenza da questi link.
+
+### Controlli locali e stato reale
+
+6 test pertinenti test_editorial_articles/test_rockstar_gallery_v1:passati,2skip perché il sito completo generato non è presente. Rendering locale mirato dell'articolo e della galleria: ogni nuovo link compare una sola volta nella sezione prevista; nessun media/player/script aggiunto, tutti gli altri dati editoriali e gli attributi delle immagini invariati. git diff --check pulito. Non eseguiti build/deploy di produzione, QA browser completa o verifiche online di una modifica che resta sul branch. Nessuna nuova richiesta alle fonti oEmbed fallite.
+
+### Blocco visual: nuova prova specifica, non una modifica al gate
+
+Seguire [permission-request.md al commit consegnato](https://github.com/xFederiko11/federiko-gta-playstation-bot/blob/2c6eba68d73c8baf01505b5e2a0a0c8358febaaa/reviews/visual-handoff-2026-12-01/permission-request.md), richiesta preparata ma NON inviata. Servono materiali esatti identificati e una concessione verificabile del titolare per sito e X, con operazioni ammesse (hosting/crop/ridimensionamento/JPEG/anteprima), attribuzione, durata e limiti/diritti di terzi. Una risposta privata non è automaticamente evidence_url conforme; nessun contatto o invio autorizzato in questo intervento.
+
+Per catture originali usare l'intake esistente screenshot-ps5/invia/ e approved_screenshots_v4.json: file fornito volontariamente, autore, piattaforma/build/data, consenso specifico, diritti sottostanti e passaggio reale verificato. Il primo lotto descritto nel dossier resta salvare-auto/, passi1–3. Non sono arrivati nuovi file o consensi; nessun hash di media inventato. Per un player serve inoltre prova nuova e specifica della funzione di embed del video; la documentazione generale non prova il playback del singolo ID.
+
+### Prossimo passo unico
+
+Non ripetere i controlli dei link, gli hash già chiusi o gli oEmbed falliti. Il prossimo controllo utile è soltanto valutare un NUOVO pacchetto di prova specifica ricevuto secondo permission-request.md. Prima di tale arrivo non c'è una verifica tecnica che possa creare il diritto mancante. Nessuna pubblicazione è autorizzata dalla preparazione di questo branch.
+
+**Prompt esatto da incollare qui in CODEX02 soltanto dopo l'arrivo della nuova prova:** «BOT X CODEX02, LOW USAGE. Parti dal checkpoint nel branch codex02/visual-reference-links-only. Valuta soltanto il nuovo pacchetto di prove relativo al visual identificato secondo permission-request.md della PR318, commit2c6eba68d73c8baf01505b5e2a0a0c8358febaaa. Non ripetere hash/link/oEmbed già chiusi e non promuovere documenti ad asset READY. Mantieni gate, allowlist, quattro HOLD e Xbox BLOCKED. Nessun run manuale, retry, invio, pubblicazione, deploy, modifica Buffer o interazione social. Aggiorna lo storico dello stesso branch preservando le note concorrenti.»
+
+---
+
+## 2026-12-01 — CODEX01: handoff visual, diritti e limiti distinti per canale
+
+Ripresa dal checkpoint/contratto condiviso una sola volta; base bot `117d7637c163768be9d0d2ccdc3f245fffdeaa2f`, sito origin/main `a51b10a31dcb7a205378bfe77817fa21e49cb7ad`. Fetch tecnico di main prima del salvataggio, nessuna variazione concorrente rilevata. Questa nota si aggiunge allo storico senza sostituire le prove CODEX02 sottostanti. Nessuna nuova verifica di PR315, run Reddit, dashboard68, regole/trigger, HOLD o Xbox: valgono le ultime prove già salvate.
+
+- Dossier di consegna sul branch `codex01/visual-handoff-2026-12-01`: [README](reviews/visual-handoff-2026-12-01/README.md), [candidati e ambiti](reviews/visual-handoff-2026-12-01/candidates.json), [fonti/metodo](reviews/visual-handoff-2026-12-01/source-evidence.json), [richieste non inviate](reviews/visual-handoff-2026-12-01/permission-request.md), [hash dei documenti](reviews/visual-handoff-2026-12-01/SHA256SUMS).
+- **2 soli riferimenti link approvati, 0 nuovi embed verificati, 0 file approvati per sito+X, 0 articoli promossi READY.** `READY_REFERENCE_LINK_ONLY` nel dossier non è lo stato READY della coda né una concessione sui file. Frammento HTML pronto, SHA-256 `a20e0ddad74ea62cc57c991d930dae201dd636335d710f30fe5890f662ad068b`. Nessun file del gioco scaricato; gli hash sono dei documenti, non dei visual.
+- Fonti originali: [Trailer 2](https://www.rockstargames.com/VI/trailer-2), YouTube `VQRLujxTm3c`; [An Extended Look](https://www.rockstargames.com/VI/an-extended-look), YouTube `tJbzMqJGH4k`. Pagine ufficiali lette, attribuzione Rockstar da metadati pubblici; il secondo collega direttamente quel video. Player Rockstar osservati rispettivamente `cpys7u21`/`rk721912`, senza prova di autorizzazione all'embed da terzi. Non incorniciare intere pagine.
+- Due sole richieste oEmbed, una per ID alle23:48:53UTC, fallite con `Tunnel connection failed: 403 Forbidden`; [prova](reviews/visual-handoff-2026-12-01/oembed-evidence.json), SHA-256 `85353ac580d40ed6ab3a6baa64ddcfe893e68204b59142e39a7c07419e575aec`. Nessun retry, variante di endpoint o verifica playback simulata. Non dedurre da questo errore che il titolare abbia disabilitato i video.
+- Percorso ricorrente sito: player YouTube originale opt-in già presente nel progetto, solo dopo conferma specifica della funzione sul video; niente estrazione frame/miniature o download. [Guida ufficiale](https://support.google.com/youtube/answer/171780?hl=it). Termini italiani non leggibili via strumento per robots.txt, nessun aggiramento. Percorso X: link originale senza garanzia di card; nessun post Rockstar specifico verificato per Quote. Il publisher con allegato non viene sbloccato da link o iframe.
+- `photo-rights-review-v1.json` rimane vuoto: `no_valid_reviewed_photo_records` non risolto. Catalogo/download ufficiali, crediti e policy generale Rockstar non sono concessioni specifiche site_and_social; i lead fotografici Toronto/New York restano esclusi per i diritti sull'artwork. Richiesta concreta non inviata al contatto indicato da Rockstar e pacchetto catture/consenso preparati nel dossier. Usare l'intake screenshot esistente, prima tre file originali per `/salvare-auto/` passi1/2/3, con revisione indipendente di provenienza, consenso, diritti sottostanti e passaggio effettivo. Nessuna cattura o autorizzazione ricevuta qui.
+- Verifica locale: **5 test esistenti photo_rights_v1 passati**, con dipendenze già presenti in `/workspace/editorial-python-deps`; controllo JSON/ambiti/link/hash superato. Nessuna modifica a gate, allowlist, workflow, registri operativi di diritti, sito, Buffer o stati distributivi. Nessun run/rerun manuale, retry, pubblicazione, deploy, invio, email o interazione social. Conservati quattro HOLD e Xbox BLOCKED.
+
+**Prossimo prompt preciso per CODEX02 (attività futura):**
+
+> BOT X CODEX02 — Riprendi xFederiko11/federiko-gta-playstation-bot e xFederiko11/gta-6 dal checkpoint e dalla PR del branch codex01/visual-handoff-2026-12-01. Leggi reviews/visual-handoff-2026-12-01/README.md e verifica SHA256SUMS. Integra sul branch di lavoro soltanto i due riferimenti READY_REFERENCE_LINK_ONLY, se mancanti e pertinenti; non sono articoli, embed o allegati READY. Non ripetere oEmbed già fallito, non scaricare media e non cambiare gate/allowlist. Per sbloccare visual occorre una nuova prova specifica di incorporamento oppure una concessione site_and_social e un file originale autorizzato, secondo permission-request.md. Preserva quattro HOLD, Xbox BLOCKED e note concorrenti; aggiorna lo storico solo con prove nuove. Nessun run manuale, retry, invio, pubblicazione, deploy, modifica Buffer o interazione social. Restituisci esito, blocchi e prossimo prompt preciso.
+
 ## 2026-12-02 — CODEX02: PR315 integrata, dashboard e artifact da push verificati
 
 Registrazione UTC: 2026-12-01T23:32:40.048Z (02/12 Europe/Rome). Ripresa dall'ultimo checkpoint letto una volta; fetch tecnico con SHA corrente per preservare tutto lo storico e le note concorrenti. Nessun run/rerun manuale, retry, commento/voto/follow/messaggio Reddit, conferma manuale simulata, nuovo servizio/credenziale o costo.
