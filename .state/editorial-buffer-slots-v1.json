@@ -78,6 +78,27 @@
       "completed_utc": "2026-12-02T12:46:36.852066+00:00",
       "buffer_external_url": "https://x.com/xFederiko11/status/2128082111852646714",
       "permalink": "https://x.com/xFederiko11/status/2128082111852646714"
+    },
+    "vestiti-guardaroba-bagagliaio": {
+      "url": "https://xfederiko11.github.io/gta-6/articoli/vestiti-guardaroba-bagagliaio/",
+      "title": "Come cambiare vestiti in GTA VI e portare un cambio in auto",
+      "text": "📖 Dove comprare i vestiti e come ritrovare un cambio nel bagagliaio: il percorso dalla mappa al guardaroba in GTA VI.\n\nhttps://xfederiko11.github.io/gta-6/articoli/vestiti-guardaroba-bagagliaio/\n#GTAVI",
+      "media_url": "https://xfederiko11.github.io/gta-6/assets/social-cards/d30df7be73cd8bc4.jpg",
+      "cover_sha256": "e9eef732b1379c598ebb0b6d028b0be13c69b80a9c79b68990b2511a16d7e176",
+      "evergreen": true,
+      "units": 1,
+      "kind": "ordinary",
+      "publication_revision": "b67ec3f31269b6984d6d84a7db5e37589ab4e61e2f1311a74c6b4246ed2d7c08",
+      "media_mode": "approved_reviewed_article",
+      "article_review_sha256": "b794ec6b3d21a9b3cf85985f9588ea07bec5b554f02cfc9f2d346e8481b4d377",
+      "site_verified_utc": "2026-12-02T12:46:41.323777+00:00",
+      "delay_reason": "evergreen_twenty_hour_gap",
+      "status": "attempted",
+      "reserved_utc": "2026-12-02T12:46:36.852066+00:00",
+      "attempted_utc": "2026-12-02T12:46:36.852066+00:00",
+      "due_at": "2026-12-03T08:47:00+00:00",
+      "run_id": "46884464587",
+      "public_x_independently_checked": false
     }
   },
   "pending": {
