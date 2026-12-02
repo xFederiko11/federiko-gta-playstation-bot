@@ -93,20 +93,18 @@
       "article_review_sha256": "b794ec6b3d21a9b3cf85985f9588ea07bec5b554f02cfc9f2d346e8481b4d377",
       "site_verified_utc": "2026-12-02T12:46:41.323777+00:00",
       "delay_reason": "evergreen_twenty_hour_gap",
-      "status": "attempted",
+      "status": "scheduled",
       "reserved_utc": "2026-12-02T12:46:36.852066+00:00",
       "attempted_utc": "2026-12-02T12:46:36.852066+00:00",
       "due_at": "2026-12-03T08:47:00+00:00",
       "run_id": "46884464587",
-      "public_x_independently_checked": false
+      "public_x_independently_checked": false,
+      "buffer_id": "6b101333e7740a867be82dfe",
+      "buffer_status": "scheduled",
+      "queue_confirmed_utc": "2026-12-02T12:46:44.000026+00:00"
     }
   },
   "pending": {
-    "vestiti-guardaroba-bagagliaio": {
-      "state": "BLOCKED",
-      "reason": "evergreen_unresolved_delivery",
-      "checked_utc": "2026-12-02T10:39:18.072499+00:00"
-    },
     "stock-305-negozio-ultimate": {
       "state": "BLOCKED",
       "reason": "evergreen_unresolved_delivery",
