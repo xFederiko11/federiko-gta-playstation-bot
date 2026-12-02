@@ -1,0 +1,2070 @@
+[
+  {
+    "path": "articoli/gta-vi-ps5-aggiornamenti-modalita-riposo/",
+    "intent": "GTA VI su PS5: download e installazione in modalità di riposo",
+    "category": "Guide legittime",
+    "published": "2026-12-01",
+    "canonical": "https://xfederiko11.github.io/gta-6/articoli/gta-vi-ps5-aggiornamenti-modalita-riposo/",
+    "source_record": "data/daily_editorial_releases.json",
+    "original_links": [
+      "https://www.playstation.com/it-it/support/hardware/automatic-updates-playstation/"
+    ],
+    "decision": "Conservare il canonical; ampliare solo con nuovi riscontri pertinenti."
+  },
+  {
+    "path": "articoli/gta-vi-ps5-lucchetto-ripristino-licenze/",
+    "intent": "GTA VI digitale su PS5: cosa controllare se compare un lucchetto",
+    "category": "Guide legittime",
+    "published": "2026-12-01",
+    "canonical": "https://xfederiko11.github.io/gta-6/articoli/gta-vi-ps5-lucchetto-ripristino-licenze/",
+    "source_record": "data/daily_editorial_releases.json",
+    "original_links": [
+      "https://www.playstation.com/it-it/support/games/restore-licences-playstation/"
+    ],
+    "decision": "Conservare il canonical; ampliare solo con nuovi riscontri pertinenti."
+  },
+  {
+    "path": "articoli/gta-vi-ps5-remote-play-smartphone/",
+    "intent": "GTA VI su PS5: come preparare Remote Play su smartphone e tablet",
+    "category": "Guide legittime",
+    "published": "2026-12-01",
+    "canonical": "https://xfederiko11.github.io/gta-6/articoli/gta-vi-ps5-remote-play-smartphone/",
+    "source_record": "data/daily_editorial_releases.json",
+    "original_links": [
+      "https://www.playstation.com/it-it/games/grand-theft-auto-vi/",
+      "https://www.playstation.com/it-it/support/games/playstation-remote-play-on-mobile-devices/",
+      "https://www.playstation.com/it-it/remote-play/"
+    ],
+    "decision": "Conservare il canonical; ampliare solo con nuovi riscontri pertinenti."
+  },
+  {
+    "path": "articoli/spazio-gta-vi-ps5-usb-dati-salvati/",
+    "intent": "GTA VI su PS5: spazio, USB e dati salvati",
+    "category": "Guide legittime",
+    "published": "2026-12-01",
+    "canonical": "https://xfederiko11.github.io/gta-6/articoli/spazio-gta-vi-ps5-usb-dati-salvati/",
+    "source_record": "data/daily_editorial_releases.json",
+    "original_links": [
+      "https://www.playstation.com/it-it/support/hardware/ps5-manage-storage-space/",
+      "https://www.playstation.com/it-it/support/hardware/ps5-extended-storage/"
+    ],
+    "decision": "Conservare il canonical; ampliare solo con nuovi riscontri pertinenti."
+  },
+  {
+    "path": "articoli/salvataggi-gta-vi-ps5-cloud-usb/",
+    "intent": "GTA VI su PS5: come controllare il salvataggio nel cloud",
+    "category": "Guide legittime",
+    "published": "2026-11-30",
+    "canonical": "https://xfederiko11.github.io/gta-6/articoli/salvataggi-gta-vi-ps5-cloud-usb/",
+    "source_record": "data/daily_editorial_releases.json",
+    "original_links": [
+      "https://www.playstation.com/it-it/support/subscriptions/ps5-ps-plus-cloud-storage/",
+      "https://www.playstation.com/it-it/support/hardware/back-up-ps5-data-USB/"
+    ],
+    "decision": "Conservare il canonical; ampliare solo con nuovi riscontri pertinenti."
+  },
+  {
+    "path": "patch/2026-11-30/",
+    "intent": "GTA VI: patch del 2026-11-30",
+    "category": "News e patch",
+    "published": "2026-11-30",
+    "canonical": "https://xfederiko11.github.io/gta-6/patch/2026-11-30/",
+    "source_record": "data/patches_v1.json",
+    "original_links": [
+      "https://support.rockstargames.com/articles/2Xfk96a8GyQSMKFrogTzNL/gtavi-title-update-930-087-001-notes-ps5-xbox-series-x-or-s"
+    ],
+    "decision": "Conservare il canonical; ampliare solo con nuovi riscontri pertinenti."
+  },
+  {
+    "path": "guide-e-tutorial/jack-of-hearts-36-cards/",
+    "intent": "GTA 6: guida alle 36 carte Jack of Hearts",
+    "category": "Collezionabili",
+    "published": "2026-11-28",
+    "canonical": "https://xfederiko11.github.io/gta-6/guide-e-tutorial/jack-of-hearts-36-cards/",
+    "source_record": "data/guide.json",
+    "original_links": [
+      "https://www.powerpyx.com/gta-6-jack-of-hearts-dancers-collectible-card-set-locations/",
+      "https://www.youtube.com/watch?v=LTbw8B0DQHA"
+    ],
+    "decision": "Conservare il canonical; ampliare solo con nuovi riscontri pertinenti."
+  },
+  {
+    "path": "garage-gratuiti/",
+    "intent": "Garage gratuiti GTA 6: tutti gli sblocchi",
+    "category": "Garage",
+    "published": "2026-11-27",
+    "canonical": "https://xfederiko11.github.io/gta-6/garage-gratuiti/",
+    "source_record": "article_chronology_v1.py",
+    "original_links": [],
+    "decision": "Conservare il canonical; ampliare solo con nuovi riscontri pertinenti."
+  },
+  {
+    "path": "garage-gratuiti/domestic-timbers/",
+    "intent": "Domestic Timbers: garage e Raul’s Tempesta",
+    "category": "Garage",
+    "published": "2026-11-27",
+    "canonical": "https://xfederiko11.github.io/gta-6/garage-gratuiti/domestic-timbers/",
+    "source_record": "article_chronology_v1.py",
+    "original_links": [],
+    "decision": "Conservare il canonical; ampliare solo con nuovi riscontri pertinenti."
+  },
+  {
+    "path": "garage-gratuiti/garage-storia/",
+    "intent": "Garage gratuiti della storia",
+    "category": "Garage",
+    "published": "2026-11-27",
+    "canonical": "https://xfederiko11.github.io/gta-6/garage-gratuiti/garage-storia/",
+    "source_record": "article_chronology_v1.py",
+    "original_links": [],
+    "decision": "Conservare il canonical; ampliare solo con nuovi riscontri pertinenti."
+  },
+  {
+    "path": "garage-gratuiti/garage-storia/ne-15th-street/",
+    "intent": "NE 15th Street Garage: come sbloccarlo",
+    "category": "Garage",
+    "published": "2026-11-27",
+    "canonical": "https://xfederiko11.github.io/gta-6/garage-gratuiti/garage-storia/ne-15th-street/",
+    "source_record": "article_chronology_v1.py",
+    "original_links": [],
+    "decision": "Conservare il canonical; ampliare solo con nuovi riscontri pertinenti."
+  },
+  {
+    "path": "garage-gratuiti/garage-storia/pegassi-residences/",
+    "intent": "Pegassi Residences Garage: come sbloccarlo",
+    "category": "Garage",
+    "published": "2026-11-27",
+    "canonical": "https://xfederiko11.github.io/gta-6/garage-gratuiti/garage-storia/pegassi-residences/",
+    "source_record": "article_chronology_v1.py",
+    "original_links": [],
+    "decision": "Conservare il canonical; ampliare solo con nuovi riscontri pertinenti."
+  },
+  {
+    "path": "garage-gratuiti/garage-storia/port-gellhorn/",
+    "intent": "Port Gellhorn Station Garage: come sbloccarlo",
+    "category": "Garage",
+    "published": "2026-11-27",
+    "canonical": "https://xfederiko11.github.io/gta-6/garage-gratuiti/garage-storia/port-gellhorn/",
+    "source_record": "article_chronology_v1.py",
+    "original_links": [],
+    "decision": "Conservare il canonical; ampliare solo con nuovi riscontri pertinenti."
+  },
+  {
+    "path": "garage-gratuiti/garage-storia/thompson-court/",
+    "intent": "Thompson Court Garage: come sbloccarlo",
+    "category": "Garage",
+    "published": "2026-11-27",
+    "canonical": "https://xfederiko11.github.io/gta-6/garage-gratuiti/garage-storia/thompson-court/",
+    "source_record": "article_chronology_v1.py",
+    "original_links": [],
+    "decision": "Conservare il canonical; ampliare solo con nuovi riscontri pertinenti."
+  },
+  {
+    "path": "garage-gratuiti/southside-storage/",
+    "intent": "Southside Storage: 5 murales e codice 1010",
+    "category": "Garage",
+    "published": "2026-11-27",
+    "canonical": "https://xfederiko11.github.io/gta-6/garage-gratuiti/southside-storage/",
+    "source_record": "article_chronology_v1.py",
+    "original_links": [],
+    "decision": "Conservare il canonical; ampliare solo con nuovi riscontri pertinenti."
+  },
+  {
+    "path": "guide-e-tutorial/key-cloner/",
+    "intent": "Key Cloner GTA 6: come sbloccarlo e rubare auto senza chiave",
+    "category": "Guide legittime",
+    "published": "2026-11-27",
+    "canonical": "https://xfederiko11.github.io/gta-6/guide-e-tutorial/key-cloner/",
+    "source_record": "article_chronology_v1.py",
+    "original_links": [],
+    "decision": "Conservare il canonical; ampliare solo con nuovi riscontri pertinenti."
+  },
+  {
+    "path": "guide-e-tutorial/strip-club-gta-6/",
+    "intent": "GTA 6: dove sono i tre strip club e come raggiungerli",
+    "category": "Missioni",
+    "published": "2026-11-27",
+    "canonical": "https://xfederiko11.github.io/gta-6/guide-e-tutorial/strip-club-gta-6/",
+    "source_record": "article_chronology_v1.py",
+    "original_links": [],
+    "decision": "Conservare il canonical; ampliare solo con nuovi riscontri pertinenti."
+  },
+  {
+    "path": "guide-e-tutorial/vendere-veicoli/",
+    "intent": "Come vendere auto e veicoli in GTA 6: Moses, Randy e Pay ’n’ Spray",
+    "category": "Guide legittime",
+    "published": "2026-11-27",
+    "canonical": "https://xfederiko11.github.io/gta-6/guide-e-tutorial/vendere-veicoli/",
+    "source_record": "article_chronology_v1.py",
+    "original_links": [],
+    "decision": "Conservare il canonical; ampliare solo con nuovi riscontri pertinenti."
+  },
+  {
+    "path": "articoli/gta-vi-ultimate-edition-auto-garage/",
+    "intent": "GTA VI Ultimate Edition: auto e garage in quattro immagini",
+    "category": "Approfondimenti",
+    "published": "2026-11-26",
+    "canonical": "https://xfederiko11.github.io/gta-6/articoli/gta-vi-ultimate-edition-auto-garage/",
+    "source_record": "data/articles.json",
+    "original_links": [
+      "https://www.rockstargames.com/VI/media",
+      "https://www.rockstargames.com/VI"
+    ],
+    "decision": "Conservare il canonical; ampliare solo con nuovi riscontri pertinenti."
+  },
+  {
+    "path": "veicoli/annis-drifter-elegy/",
+    "intent": "Annis Drifter Elegy: dove trovarla",
+    "category": "Veicoli",
+    "published": "2026-11-26",
+    "canonical": "https://xfederiko11.github.io/gta-6/veicoli/annis-drifter-elegy/",
+    "source_record": "data/vehicle_catalog_v1.json",
+    "original_links": [
+      "https://www.gtabase.com/gta-6/vehicles/drifter-elegy",
+      "https://gta6-japan.com/en/guides/annis-drifter-elegy-gellhorn-raceway/"
+    ],
+    "decision": "Conservare il canonical; ampliare solo con nuovi riscontri pertinenti."
+  },
+  {
+    "path": "veicoli/declasse-akane-anime/",
+    "intent": "Declasse Akane — livrea anime: dove trovarla",
+    "category": "Veicoli",
+    "published": "2026-11-26",
+    "canonical": "https://xfederiko11.github.io/gta-6/veicoli/declasse-akane-anime/",
+    "source_record": "data/vehicle_catalog_v1.json",
+    "original_links": [
+      "https://www.gtaboom.com/how-to-get-the-free-anime-car-in-gta-6-6d7f",
+      "https://solucemode.com/en/guides/gta-6-declasse-akane-anime-car-location/"
+    ],
+    "decision": "Conservare il canonical; ampliare solo con nuovi riscontri pertinenti."
+  },
+  {
+    "path": "veicoli/declasse-applesauce-bobcat/",
+    "intent": "Declasse Applesauce Bobcat: dove trovarla",
+    "category": "Veicoli",
+    "published": "2026-11-26",
+    "canonical": "https://xfederiko11.github.io/gta-6/veicoli/declasse-applesauce-bobcat/",
+    "source_record": "data/vehicle_catalog_v1.json",
+    "original_links": [
+      "https://www.gtabase.com/gta-6/vehicles/applesauce-bobcat",
+      "https://getvicekeys.com/guides/gta-6-manifest-canyon"
+    ],
+    "decision": "Conservare il canonical; ampliare solo con nuovi riscontri pertinenti."
+  },
+  {
+    "path": "veicoli/invetero-spiderweb-coquette/",
+    "intent": "Invetero Spiderweb Coquette: dove trovarla",
+    "category": "Veicoli",
+    "published": "2026-11-26",
+    "canonical": "https://xfederiko11.github.io/gta-6/veicoli/invetero-spiderweb-coquette/",
+    "source_record": "data/vehicle_catalog_v1.json",
+    "original_links": [
+      "https://www.gtabase.com/gta-6/vehicles/spiderweb-coquette",
+      "https://gta6.house/guides/gta-6-spiderweb-coquette-garage-code"
+    ],
+    "decision": "Conservare il canonical; ampliare solo con nuovi riscontri pertinenti."
+  },
+  {
+    "path": "veicoli/maibatsu-penumbra-ff-verde/",
+    "intent": "Maibatsu Penumbra FF — livrea verde: dove trovarla",
+    "category": "Veicoli",
+    "published": "2026-11-26",
+    "canonical": "https://xfederiko11.github.io/gta-6/veicoli/maibatsu-penumbra-ff-verde/",
+    "source_record": "data/vehicle_catalog_v1.json",
+    "original_links": [
+      "https://getvicekeys.com/guides/gta-6-paul-walker-car-location",
+      "https://www.gtabites.com/guides/gta-6-paul-walker-fast-furious-car"
+    ],
+    "decision": "Conservare il canonical; ampliare solo con nuovi riscontri pertinenti."
+  },
+  {
+    "path": "veicoli/pfister-vanessas-growler/",
+    "intent": "Pfister Vanessa’s Growler: dove trovarla",
+    "category": "Garage",
+    "published": "2026-11-26",
+    "canonical": "https://xfederiko11.github.io/gta-6/veicoli/pfister-vanessas-growler/",
+    "source_record": "data/vehicle_catalog_v1.json",
+    "original_links": [
+      "https://www.gtaboom.com/gta-6-vanessas-garage-and-pink-growler-7339/",
+      "https://gtami.com/en/guides/la-perle-garage/"
+    ],
+    "decision": "Conservare il canonical; ampliare solo con nuovi riscontri pertinenti."
+  },
+  {
+    "path": "veicoli/vapid-rocket-slamvan/",
+    "intent": "Vapid Rocket Slamvan: dove trovarla",
+    "category": "Veicoli",
+    "published": "2026-11-26",
+    "canonical": "https://xfederiko11.github.io/gta-6/veicoli/vapid-rocket-slamvan/",
+    "source_record": "data/vehicle_catalog_v1.json",
+    "original_links": [
+      "https://getvicekeys.com/guides/gta-6-rocket-slamvan-watson-bay-marina",
+      "https://www.gtabase.com/gta-6/map/?feature=standout-vehicle"
+    ],
+    "decision": "Conservare il canonical; ampliare solo con nuovi riscontri pertinenti."
+  },
+  {
+    "path": "patch/2026-11-23/",
+    "intent": "GTA VI: patch del 2026-11-23",
+    "category": "News e patch",
+    "published": "2026-11-25",
+    "canonical": "https://xfederiko11.github.io/gta-6/patch/2026-11-23/",
+    "source_record": "data/patches_v1.json",
+    "original_links": [
+      "https://support.rockstargames.com/articles/sN5pEdFYZdlvijKXd6xpJ/grand-theft-auto-vi-launch-updates-ps5-xbox-series-x-or-s",
+      "https://rockstarintel.com/new-gta-vi-update-01-002-002-patch-notes-released/",
+      "https://www.vice.com/en/article/gta-6-update-01-002-002-patch-notes/"
+    ],
+    "decision": "Conservare il canonical; ampliare solo con nuovi riscontri pertinenti."
+  },
+  {
+    "path": "articoli/gta-vi-leonida-sei-luoghi/",
+    "intent": "GTA VI oltre Vice City: Leonida in sei immagini ufficiali",
+    "category": "Approfondimenti",
+    "published": "2026-11-24",
+    "canonical": "https://xfederiko11.github.io/gta-6/articoli/gta-vi-leonida-sei-luoghi/",
+    "source_record": "data/articles.json",
+    "original_links": [
+      "https://www.rockstargames.com/VI/media/screenshots",
+      "https://www.rockstargames.com/VI/media"
+    ],
+    "decision": "Conservare il canonical; ampliare solo con nuovi riscontri pertinenti."
+  },
+  {
+    "path": "veicoli/annis-hellion/",
+    "intent": "Annis Hellion: dove trovarla",
+    "category": "Veicoli",
+    "published": "2026-11-24",
+    "canonical": "https://xfederiko11.github.io/gta-6/veicoli/annis-hellion/",
+    "source_record": "data/vehicle_catalog_v1.json",
+    "original_links": [
+      "https://www.powerpyx.com/gta-6-steal-vehicles-for-moses-walkthrough/",
+      "https://www.gtabase.com/gta-6/map/?feature=vehicle-request"
+    ],
+    "decision": "Conservare il canonical; ampliare solo con nuovi riscontri pertinenti."
+  },
+  {
+    "path": "veicoli/ascot-paragon/",
+    "intent": "Ascot Paragon: dove trovarla",
+    "category": "Veicoli",
+    "published": "2026-11-24",
+    "canonical": "https://xfederiko11.github.io/gta-6/veicoli/ascot-paragon/",
+    "source_record": "data/vehicle_catalog_v1.json",
+    "original_links": [
+      "https://www.powerpyx.com/gta-6-randys-wish-list-car-locations-walkthrough/",
+      "https://www.powerpyx.com/gta-6-randy-kozlov-character/"
+    ],
+    "decision": "Conservare il canonical; ampliare solo con nuovi riscontri pertinenti."
+  },
+  {
+    "path": "veicoli/benefactor-dubsta/",
+    "intent": "Benefactor Dubsta: dove trovarla",
+    "category": "Veicoli",
+    "published": "2026-11-24",
+    "canonical": "https://xfederiko11.github.io/gta-6/veicoli/benefactor-dubsta/",
+    "source_record": "data/vehicle_catalog_v1.json",
+    "original_links": [
+      "https://www.powerpyx.com/gta-6-randys-wish-list-car-locations-walkthrough/",
+      "https://www.powerpyx.com/gta-6-randy-kozlov-character/"
+    ],
+    "decision": "Conservare il canonical; ampliare solo con nuovi riscontri pertinenti."
+  },
+  {
+    "path": "veicoli/bf-bandito/",
+    "intent": "BF Bandito: dove trovarla",
+    "category": "Veicoli",
+    "published": "2026-11-24",
+    "canonical": "https://xfederiko11.github.io/gta-6/veicoli/bf-bandito/",
+    "source_record": "data/vehicle_catalog_v1.json",
+    "original_links": [
+      "https://www.powerpyx.com/gta-6-steal-vehicles-for-moses-walkthrough/",
+      "https://www.gtabase.com/gta-6/map/?feature=vehicle-request"
+    ],
+    "decision": "Conservare il canonical; ampliare solo con nuovi riscontri pertinenti."
+  },
+  {
+    "path": "veicoli/bravado-banshee/",
+    "intent": "Bravado Banshee: dove trovarla",
+    "category": "Veicoli",
+    "published": "2026-11-24",
+    "canonical": "https://xfederiko11.github.io/gta-6/veicoli/bravado-banshee/",
+    "source_record": "data/vehicle_catalog_v1.json",
+    "original_links": [
+      "https://www.powerpyx.com/gta-6-randys-wish-list-car-locations-walkthrough/",
+      "https://www.powerpyx.com/gta-6-randy-kozlov-character/"
+    ],
+    "decision": "Conservare il canonical; ampliare solo con nuovi riscontri pertinenti."
+  },
+  {
+    "path": "veicoli/bravado-gauntlet-hellfire/",
+    "intent": "Bravado Gauntlet Hellfire: dove trovarla",
+    "category": "Veicoli",
+    "published": "2026-11-24",
+    "canonical": "https://xfederiko11.github.io/gta-6/veicoli/bravado-gauntlet-hellfire/",
+    "source_record": "data/vehicle_catalog_v1.json",
+    "original_links": [
+      "https://www.powerpyx.com/gta-6-randys-wish-list-car-locations-walkthrough/",
+      "https://www.powerpyx.com/gta-6-randy-kozlov-character/"
+    ],
+    "decision": "Conservare il canonical; ampliare solo con nuovi riscontri pertinenti."
+  },
+  {
+    "path": "veicoli/buckingham-jubilee/",
+    "intent": "Buckingham Jubilee: dove trovarla",
+    "category": "Veicoli",
+    "published": "2026-11-24",
+    "canonical": "https://xfederiko11.github.io/gta-6/veicoli/buckingham-jubilee/",
+    "source_record": "data/vehicle_catalog_v1.json",
+    "original_links": [
+      "https://www.powerpyx.com/gta-6-randys-wish-list-car-locations-walkthrough/",
+      "https://www.powerpyx.com/gta-6-randy-kozlov-character/"
+    ],
+    "decision": "Conservare il canonical; ampliare solo con nuovi riscontri pertinenti."
+  },
+  {
+    "path": "veicoli/buckingham-windsor-drop/",
+    "intent": "Buckingham Windsor Drop: dove trovarla",
+    "category": "Veicoli",
+    "published": "2026-11-24",
+    "canonical": "https://xfederiko11.github.io/gta-6/veicoli/buckingham-windsor-drop/",
+    "source_record": "data/vehicle_catalog_v1.json",
+    "original_links": [
+      "https://www.powerpyx.com/gta-6-randys-wish-list-car-locations-walkthrough/",
+      "https://www.powerpyx.com/gta-6-grand-theft-auto-vi-trophy-guide-roadmap/"
+    ],
+    "decision": "Conservare il canonical; ampliare solo con nuovi riscontri pertinenti."
+  },
+  {
+    "path": "veicoli/canis-crawler/",
+    "intent": "Canis Crawler: dove trovarla",
+    "category": "Veicoli",
+    "published": "2026-11-24",
+    "canonical": "https://xfederiko11.github.io/gta-6/veicoli/canis-crawler/",
+    "source_record": "data/vehicle_catalog_v1.json",
+    "original_links": [
+      "https://www.powerpyx.com/gta-6-daily-driver-steal-the-crawler-for-moses-walkthrough/",
+      "https://www.gtabase.com/gta-6/map/?feature=vehicle-request"
+    ],
+    "decision": "Conservare il canonical; ampliare solo con nuovi riscontri pertinenti."
+  },
+  {
+    "path": "veicoli/declasse-vamos/",
+    "intent": "Declasse Vamos: dove trovarla",
+    "category": "Veicoli",
+    "published": "2026-11-24",
+    "canonical": "https://xfederiko11.github.io/gta-6/veicoli/declasse-vamos/",
+    "source_record": "data/vehicle_catalog_v1.json",
+    "original_links": [
+      "https://www.powerpyx.com/gta-6-steal-vehicles-for-moses-walkthrough/",
+      "https://www.gtabase.com/gta-6/map/?feature=vehicle-request"
+    ],
+    "decision": "Conservare il canonical; ampliare solo con nuovi riscontri pertinenti."
+  },
+  {
+    "path": "veicoli/declasse-yosemite-1500/",
+    "intent": "Declasse Yosemite 1500: dove trovarla",
+    "category": "Veicoli",
+    "published": "2026-11-24",
+    "canonical": "https://xfederiko11.github.io/gta-6/veicoli/declasse-yosemite-1500/",
+    "source_record": "data/vehicle_catalog_v1.json",
+    "original_links": [
+      "https://www.powerpyx.com/gta-6-steal-vehicles-for-moses-walkthrough/",
+      "https://www.gtabase.com/gta-6/map/?feature=vehicle-request"
+    ],
+    "decision": "Conservare il canonical; ampliare solo con nuovi riscontri pertinenti."
+  },
+  {
+    "path": "veicoli/gallivanter-baller-st-d/",
+    "intent": "Gallivanter Baller ST-D: dove trovarla",
+    "category": "Veicoli",
+    "published": "2026-11-24",
+    "canonical": "https://xfederiko11.github.io/gta-6/veicoli/gallivanter-baller-st-d/",
+    "source_record": "data/vehicle_catalog_v1.json",
+    "original_links": [
+      "https://www.powerpyx.com/gta-6-randys-wish-list-car-locations-walkthrough/",
+      "https://www.powerpyx.com/gta-6-randy-kozlov-character/"
+    ],
+    "decision": "Conservare il canonical; ampliare solo con nuovi riscontri pertinenti."
+  },
+  {
+    "path": "veicoli/granforma-zorrusso/",
+    "intent": "Granforma Zorrusso: dove trovarla",
+    "category": "Veicoli",
+    "published": "2026-11-24",
+    "canonical": "https://xfederiko11.github.io/gta-6/veicoli/granforma-zorrusso/",
+    "source_record": "data/vehicle_catalog_v1.json",
+    "original_links": [
+      "https://www.gtabase.com/gta-6/missions/steal-the-zorrusso-for-randy",
+      "https://www.gtabase.com/gta-6/map/?feature=vehicle-request"
+    ],
+    "decision": "Conservare il canonical; ampliare solo con nuovi riscontri pertinenti."
+  },
+  {
+    "path": "veicoli/grotti-itali-rsx/",
+    "intent": "Grotti Itali RSX: dove trovarla",
+    "category": "Veicoli",
+    "published": "2026-11-24",
+    "canonical": "https://xfederiko11.github.io/gta-6/veicoli/grotti-itali-rsx/",
+    "source_record": "data/vehicle_catalog_v1.json",
+    "original_links": [
+      "https://www.powerpyx.com/gta-6-randys-wish-list-car-locations-walkthrough/",
+      "https://www.powerpyx.com/gta-6-randy-kozlov-character/"
+    ],
+    "decision": "Conservare il canonical; ampliare solo con nuovi riscontri pertinenti."
+  },
+  {
+    "path": "veicoli/karin-futo/",
+    "intent": "Karin Futo: dove trovarla",
+    "category": "Veicoli",
+    "published": "2026-11-24",
+    "canonical": "https://xfederiko11.github.io/gta-6/veicoli/karin-futo/",
+    "source_record": "data/vehicle_catalog_v1.json",
+    "original_links": [
+      "https://www.powerpyx.com/gta-6-steal-vehicles-for-moses-walkthrough/",
+      "https://www.gtabase.com/gta-6/map/?feature=vehicle-request"
+    ],
+    "decision": "Conservare il canonical; ampliare solo con nuovi riscontri pertinenti."
+  },
+  {
+    "path": "veicoli/moses-sultan/",
+    "intent": "Moses’ Sultan: dove trovarla",
+    "category": "Veicoli",
+    "published": "2026-11-24",
+    "canonical": "https://xfederiko11.github.io/gta-6/veicoli/moses-sultan/",
+    "source_record": "data/vehicle_catalog_v1.json",
+    "original_links": [
+      "https://www.powerpyx.com/gta-6-collect-moses-gift-walkthrough/",
+      "https://www.powerpyx.com/gta-6-steal-vehicles-for-moses-walkthrough/"
+    ],
+    "decision": "Conservare il canonical; ampliare solo con nuovi riscontri pertinenti."
+  },
+  {
+    "path": "veicoli/ocelot-jagular/",
+    "intent": "Ocelot Jagular: dove trovarla",
+    "category": "Veicoli",
+    "published": "2026-11-24",
+    "canonical": "https://xfederiko11.github.io/gta-6/veicoli/ocelot-jagular/",
+    "source_record": "data/vehicle_catalog_v1.json",
+    "original_links": [
+      "https://www.powerpyx.com/gta-6-randys-wish-list-car-locations-walkthrough/",
+      "https://www.pushsquare.com/guides/gta-6-randys-wish-list-vehicle-locations"
+    ],
+    "decision": "Conservare il canonical; ampliare solo con nuovi riscontri pertinenti."
+  },
+  {
+    "path": "veicoli/pegassi-infernus/",
+    "intent": "Pegassi Infernus: dove trovarla",
+    "category": "Veicoli",
+    "published": "2026-11-24",
+    "canonical": "https://xfederiko11.github.io/gta-6/veicoli/pegassi-infernus/",
+    "source_record": "data/vehicle_catalog_v1.json",
+    "original_links": [
+      "https://www.powerpyx.com/gta-6-randys-wish-list-car-locations-walkthrough/",
+      "https://www.gtabase.com/gta-6/map/?feature=vehicle-request"
+    ],
+    "decision": "Conservare il canonical; ampliare solo con nuovi riscontri pertinenti."
+  },
+  {
+    "path": "veicoli/pegassi-tempesta/",
+    "intent": "Pegassi Tempesta: dove trovarla",
+    "category": "Veicoli",
+    "published": "2026-11-24",
+    "canonical": "https://xfederiko11.github.io/gta-6/veicoli/pegassi-tempesta/",
+    "source_record": "data/vehicle_catalog_v1.json",
+    "original_links": [
+      "https://www.powerpyx.com/gta-6-randys-wish-list-car-locations-walkthrough/",
+      "https://www.gtabase.com/gta-6/map/?feature=vehicle-request"
+    ],
+    "decision": "Conservare il canonical; ampliare solo con nuovi riscontri pertinenti."
+  },
+  {
+    "path": "veicoli/pegassi-toros/",
+    "intent": "Pegassi Toros: dove trovarla",
+    "category": "Veicoli",
+    "published": "2026-11-24",
+    "canonical": "https://xfederiko11.github.io/gta-6/veicoli/pegassi-toros/",
+    "source_record": "data/vehicle_catalog_v1.json",
+    "original_links": [
+      "https://www.powerpyx.com/gta-6-randys-wish-list-car-locations-walkthrough/",
+      "https://www.powerpyx.com/gta-6-grand-theft-auto-vi-trophy-guide-roadmap/"
+    ],
+    "decision": "Conservare il canonical; ampliare solo con nuovi riscontri pertinenti."
+  },
+  {
+    "path": "veicoli/pegassi-vitello/",
+    "intent": "Pegassi Vitello: dove trovarla",
+    "category": "Veicoli",
+    "published": "2026-11-24",
+    "canonical": "https://xfederiko11.github.io/gta-6/veicoli/pegassi-vitello/",
+    "source_record": "data/vehicle_catalog_v1.json",
+    "original_links": [
+      "https://www.powerpyx.com/gta-6-randys-wish-list-car-locations-walkthrough/",
+      "https://www.gtabase.com/gta-6/map/?feature=vehicle-request"
+    ],
+    "decision": "Conservare il canonical; ampliare solo con nuovi riscontri pertinenti."
+  },
+  {
+    "path": "veicoli/pfister-growler/",
+    "intent": "Pfister Growler: dove trovarla",
+    "category": "Veicoli",
+    "published": "2026-11-24",
+    "canonical": "https://xfederiko11.github.io/gta-6/veicoli/pfister-growler/",
+    "source_record": "data/vehicle_catalog_v1.json",
+    "original_links": [
+      "https://www.powerpyx.com/gta-6-randys-wish-list-car-locations-walkthrough/",
+      "https://www.powerpyx.com/gta-6-randy-kozlov-character/"
+    ],
+    "decision": "Conservare il canonical; ampliare solo con nuovi riscontri pertinenti."
+  },
+  {
+    "path": "veicoli/piccia-furia/",
+    "intent": "Piccia Furia: dove trovarla",
+    "category": "Veicoli",
+    "published": "2026-11-24",
+    "canonical": "https://xfederiko11.github.io/gta-6/veicoli/piccia-furia/",
+    "source_record": "data/vehicle_catalog_v1.json",
+    "original_links": [
+      "https://www.powerpyx.com/gta-6-randys-wish-list-car-locations-walkthrough/",
+      "https://www.powerpyx.com/gta-6-randy-kozlov-character/"
+    ],
+    "decision": "Conservare il canonical; ampliare solo con nuovi riscontri pertinenti."
+  },
+  {
+    "path": "veicoli/western-nightblade/",
+    "intent": "Western Nightblade: dove trovarla",
+    "category": "Veicoli",
+    "published": "2026-11-24",
+    "canonical": "https://xfederiko11.github.io/gta-6/veicoli/western-nightblade/",
+    "source_record": "data/vehicle_catalog_v1.json",
+    "original_links": [
+      "https://www.powerpyx.com/gta-6-steal-vehicles-for-moses-walkthrough/",
+      "https://www.gtabase.com/gta-6/map/?feature=vehicle-request"
+    ],
+    "decision": "Conservare il canonical; ampliare solo con nuovi riscontri pertinenti."
+  },
+  {
+    "path": "guide-e-tutorial/veicoli-per-moses/",
+    "intent": "Le sei auto per Moses: posizioni e ricompense",
+    "category": "Missioni",
+    "published": "2026-11-22",
+    "canonical": "https://xfederiko11.github.io/gta-6/guide-e-tutorial/veicoli-per-moses/",
+    "source_record": "article_chronology_v1.py",
+    "original_links": [],
+    "decision": "Conservare il canonical; ampliare solo con nuovi riscontri pertinenti."
+  },
+  {
+    "path": "collezionabili/percorsi/",
+    "intent": "Percorsi collezionabili per regione",
+    "category": "Collezionabili",
+    "published": "2026-11-21",
+    "canonical": "https://xfederiko11.github.io/gta-6/collezionabili/percorsi/",
+    "source_record": "article_chronology_v1.py",
+    "original_links": [],
+    "decision": "Conservare il canonical; ampliare solo con nuovi riscontri pertinenti."
+  },
+  {
+    "path": "trofei/100-percento/",
+    "intent": "Checklist completamento al 100%",
+    "category": "Collezionabili",
+    "published": "2026-11-21",
+    "canonical": "https://xfederiko11.github.io/gta-6/trofei/100-percento/",
+    "source_record": "article_chronology_v1.py",
+    "original_links": [],
+    "decision": "Conservare il canonical; ampliare solo con nuovi riscontri pertinenti."
+  },
+  {
+    "path": "trofei/roadmap-platino/",
+    "intent": "Roadmap Platino GTA 6",
+    "category": "Trofei",
+    "published": "2026-11-21",
+    "canonical": "https://xfederiko11.github.io/gta-6/trofei/roadmap-platino/",
+    "source_record": "article_chronology_v1.py",
+    "original_links": [],
+    "decision": "Conservare il canonical; ampliare solo con nuovi riscontri pertinenti."
+  },
+  {
+    "path": "trofei/trofei-difficili/",
+    "intent": "Trofei difficili: requisiti e strategie",
+    "category": "Trofei",
+    "published": "2026-11-21",
+    "canonical": "https://xfederiko11.github.io/gta-6/trofei/trofei-difficili/",
+    "source_record": "article_chronology_v1.py",
+    "original_links": [],
+    "decision": "Conservare il canonical; ampliare solo con nuovi riscontri pertinenti."
+  },
+  {
+    "path": "guide-e-tutorial/glitch-prima-persona-ps5/",
+    "intent": "GTA 6 PS5: glitch prima persona, procedura DualSense e ripristino",
+    "category": "Glitch",
+    "published": "2026-11-20",
+    "canonical": "https://xfederiko11.github.io/gta-6/guide-e-tutorial/glitch-prima-persona-ps5/",
+    "source_record": "data/visual_guides.json",
+    "original_links": [
+      "https://www.videogameschronicle.com/guide/gta-6-first-person-mode-glitch-grand-theft-auto/",
+      "https://www.pcgamer.com/games/grand-theft-auto/gta-6-is-playable-in-first-person-heres-how-to-activate-it/",
+      "https://www.dexerto.com/gta/gta-6-glitch-lets-players-access-first-person-mode-3430025/",
+      "https://www.reddit.com/r/gtaglitches/comments/1y0ude9/gta_6_enter_first_person_view/",
+      "https://www.reddit.com/r/GTA6/comments/1y15kfv/",
+      "https://www.gamesradar.com/games/grand-theft-auto/gta-6-update-gives-players-losing-progress-to-crashes-a-lifeline-and-it-looks-like-the-first-person-and-60fps-glitches-are-safe-for-now/",
+      "https://www.gamepro.de/artikel/gta-6-update-01002002%2C3463626.html",
+      "https://www.reddit.com/r/GTA6/comments/1y3kl8l/can_anyone_confirm_if_the_first_person_camera/"
+    ],
+    "decision": "Conservare il canonical; ampliare solo con nuovi riscontri pertinenti."
+  },
+  {
+    "path": "guide-e-tutorial/soldi-2500-three-sheets-liquor/",
+    "intent": "GTA 6: fino a circa 2.500 GTA$ al Three Sheets Liquor",
+    "category": "Guide legittime",
+    "published": "2026-11-20",
+    "canonical": "https://xfederiko11.github.io/gta-6/guide-e-tutorial/soldi-2500-three-sheets-liquor/",
+    "source_record": "data/guide.json",
+    "original_links": [
+      "https://insider-gaming.com/how-to-complete-strange-noises-in-gta-6-shirley-house-liquor-store-location-guide/"
+    ],
+    "decision": "Conservare il canonical; ampliare solo con nuovi riscontri pertinenti."
+  },
+  {
+    "path": "guide-e-tutorial/soldi-facili-capitolo-1/",
+    "intent": "GTA VI: 4 luoghi per trovare soldi nel Capitolo 1 (e come non perderli)",
+    "category": "Guide legittime",
+    "published": "2026-11-20",
+    "canonical": "https://xfederiko11.github.io/gta-6/guide-e-tutorial/soldi-facili-capitolo-1/",
+    "source_record": "data/guide.json",
+    "original_links": [
+      "https://insider-gaming.com/gta-6-early-game-locations-make-money/"
+    ],
+    "decision": "Conservare il canonical; ampliare solo con nuovi riscontri pertinenti."
+  },
+  {
+    "path": "guide-e-tutorial/sportive-randy-posizioni/",
+    "intent": "GTA 6: dove cercare le sportive richieste da Randy",
+    "category": "Missioni",
+    "published": "2026-11-20",
+    "canonical": "https://xfederiko11.github.io/gta-6/guide-e-tutorial/sportive-randy-posizioni/",
+    "source_record": "data/visual_guides.json",
+    "original_links": [
+      "https://www.powerpyx.com/gta-6-randys-wish-list-car-locations-walkthrough/",
+      "https://www.powerpyx.com/gta-6-grand-theft-auto-vi-trophy-guide-roadmap/",
+      "https://www.powerpyx.com/gta-6-how-to-register-advanced-tracker-cars/",
+      "https://www.powerpyx.com/gta-6-dale-mamba-steal-the-declasse-mamba-gt-walkthrough/",
+      "https://www.powerpyx.com/gta-6-mansion-thrax-steal-the-truffade-thrax-walkthrough/",
+      "https://www.powerpyx.com/gta-6-delivery-day-meet-randy-walkthrough/",
+      "https://www.powerpyx.com/gta-6-collect-the-tempesta-walkthrough/",
+      "https://www.powerpyx.com/gta-6-all-garage-locations/"
+    ],
+    "decision": "Conservare il canonical; ampliare solo con nuovi riscontri pertinenti."
+  },
+  {
+    "path": "salvare-auto/",
+    "intent": "Come salvare un'auto in GTA 6: registrazione e garage",
+    "category": "Garage",
+    "published": "2026-11-20",
+    "canonical": "https://xfederiko11.github.io/gta-6/salvare-auto/",
+    "source_record": "data/visual_guides.json",
+    "original_links": [
+      "https://www.powerpyx.com/gta-6-moses-take-a-vehicle-to-moses-walkthrough/",
+      "https://www.powerpyx.com/gta-6-how-to-summon-vehicles/",
+      "https://www.gtabase.com/gta-6/articles/how-to-unlock-garages-in-gta-6",
+      "https://www.pushsquare.com/guides/gta-6-tips-and-tricks-you-need-to-know",
+      "https://www.gamesradar.com/games/grand-theft-auto/gta-6-personal-vehicles-how-to-register-switch-recover-car/",
+      "https://www.powerpyx.com/gta-6-how-to-register-advanced-tracker-cars/",
+      "https://www.powerpyx.com/gta-6-dale-mamba-steal-the-declasse-mamba-gt-walkthrough/",
+      "https://www.powerpyx.com/gta-6-all-garage-locations/"
+    ],
+    "decision": "Conservare il canonical; ampliare solo con nuovi riscontri pertinenti."
+  },
+  {
+    "path": "hdr-oled/lg-oled-b4/",
+    "intent": "HDR PS5: LG OLED B4",
+    "category": "HDR OLED",
+    "published": "2026-11-19",
+    "canonical": "https://xfederiko11.github.io/gta-6/hdr-oled/lg-oled-b4/",
+    "source_record": "data/hdr_oled.json",
+    "original_links": [
+      "https://www.lg.com/it/tv-soundbar/oled/oled48b46la/",
+      "https://www.lg.com/it/tv-soundbar/oled/oled55b46la/",
+      "https://www.lg.com/it/tv-soundbar/oled/oled65b46la/",
+      "https://www.lg.com/it/tv-soundbar/oled/oled77b46la/",
+      "https://www.lg.com/us/support/help-library/lg-tv-how-to-enable-the-hgig-setting--20153301892284"
+    ],
+    "decision": "Conservare il canonical; ampliare solo con nuovi riscontri pertinenti."
+  },
+  {
+    "path": "hdr-oled/lg-oled-c2/",
+    "intent": "HDR PS5: LG OLED evo C2",
+    "category": "HDR OLED",
+    "published": "2026-11-19",
+    "canonical": "https://xfederiko11.github.io/gta-6/hdr-oled/lg-oled-c2/",
+    "source_record": "data/hdr_oled.json",
+    "original_links": [
+      "https://www.lg.com/it/tv-soundbar/oled-evo/oled55c21la/",
+      "https://www.lg.com/us/support/help-library/lg-tv-how-to-enable-the-hgig-setting--20153301892284"
+    ],
+    "decision": "Conservare il canonical; ampliare solo con nuovi riscontri pertinenti."
+  },
+  {
+    "path": "hdr-oled/lg-oled-c3/",
+    "intent": "HDR PS5: LG OLED evo C3",
+    "category": "HDR OLED",
+    "published": "2026-11-19",
+    "canonical": "https://xfederiko11.github.io/gta-6/hdr-oled/lg-oled-c3/",
+    "source_record": "data/hdr_oled.json",
+    "original_links": [
+      "https://www.lg.com/it/tv-soundbar/oled-evo/oled42c34la/",
+      "https://www.lg.com/it/tv-soundbar/oled-evo/oled55c34la/",
+      "https://www.lg.com/it/tv-soundbar/oled-evo/oled65c34la/",
+      "https://www.lg.com/it/tv-soundbar/oled-evo/oled77c34la/",
+      "https://www.lg.com/it/tv-soundbar/oled-evo/oled83c34la/",
+      "https://www.lg.com/us/support/help-library/lg-tv-how-to-enable-the-hgig-setting--20153301892284"
+    ],
+    "decision": "Conservare il canonical; ampliare solo con nuovi riscontri pertinenti."
+  },
+  {
+    "path": "hdr-oled/lg-oled-c4/",
+    "intent": "HDR PS5: LG OLED evo C4",
+    "category": "HDR OLED",
+    "published": "2026-11-19",
+    "canonical": "https://xfederiko11.github.io/gta-6/hdr-oled/lg-oled-c4/",
+    "source_record": "data/hdr_oled.json",
+    "original_links": [
+      "https://www.lg.com/it/tv-soundbar/oled-evo/oled42c44la/",
+      "https://www.lg.com/it/tv-soundbar/oled-evo/oled55c44la/",
+      "https://www.lg.com/it/tv-soundbar/oled-evo/oled83c44la/",
+      "https://www.lg.com/it/tv-soundbar/oled-evo/oled55c43la/",
+      "https://www.lg.com/de/promotions/UnsereBesten/",
+      "https://www.lg.com/us/simroom/tvs/user-guide/2024/game-optimizer",
+      "https://www.lg.com/us/support/help-library/lg-tv-how-to-enable-the-hgig-setting--20153301892284"
+    ],
+    "decision": "Conservare il canonical; ampliare solo con nuovi riscontri pertinenti."
+  },
+  {
+    "path": "hdr-oled/lg-oled-c5/",
+    "intent": "HDR PS5: LG OLED evo C5",
+    "category": "HDR OLED",
+    "published": "2026-11-19",
+    "canonical": "https://xfederiko11.github.io/gta-6/hdr-oled/lg-oled-c5/",
+    "source_record": "data/hdr_oled.json",
+    "original_links": [
+      "https://www.lg.com/it/tv-soundbar/oled-evo/oled55c54la/",
+      "https://www.lg.com/content/dam/channel/wcms/pl/regulamin/Regulamin_promocji_LG_Wielozakup_Cross_20250701_15.pdf",
+      "https://www.lg.com/us/tvs/tv-buying-guide/tv-for-gaming",
+      "https://www.lg.com/uk/support/product-support/troubleshoot/help-library/cs-CT00008333-20155132471717/"
+    ],
+    "decision": "Conservare il canonical; ampliare solo con nuovi riscontri pertinenti."
+  },
+  {
+    "path": "hdr-oled/lg-oled-c6/",
+    "intent": "HDR PS5: LG OLED evo C6",
+    "category": "HDR OLED",
+    "published": "2026-11-19",
+    "canonical": "https://xfederiko11.github.io/gta-6/hdr-oled/lg-oled-c6/",
+    "source_record": "data/hdr_oled.json",
+    "original_links": [
+      "https://www.lg.com/it/tv-soundbar/oled-evo/oled55c65la/",
+      "https://www.lg.com/it/tv-soundbar/oled-evo/oled65c65la/",
+      "https://www.lg.com/it/tv-soundbar/oled-evo/oled77c65la/",
+      "https://www.lg.com/uk/support/product-support/troubleshoot/help-library/cs-CT00008333-20155132471717/"
+    ],
+    "decision": "Conservare il canonical; ampliare solo con nuovi riscontri pertinenti."
+  },
+  {
+    "path": "hdr-oled/lg-oled-g4/",
+    "intent": "HDR PS5: LG OLED evo G4",
+    "category": "HDR OLED",
+    "published": "2026-11-19",
+    "canonical": "https://xfederiko11.github.io/gta-6/hdr-oled/lg-oled-g4/",
+    "source_record": "data/hdr_oled.json",
+    "original_links": [
+      "https://www.lg.com/it/tv-soundbar/oled-evo/oled55g45lw/",
+      "https://www.lg.com/it/tv-soundbar/oled-evo/oled65g45lw/",
+      "https://www.lg.com/it/tv-soundbar/oled-evo/oled77g45lw/",
+      "https://www.lg.com/it/tv-soundbar/oled-evo/oled83g45lw/",
+      "https://www.lg.com/us/support/help-library/lg-tv-how-to-enable-the-hgig-setting--20153301892284"
+    ],
+    "decision": "Conservare il canonical; ampliare solo con nuovi riscontri pertinenti."
+  },
+  {
+    "path": "hdr-oled/lg-oled-g5/",
+    "intent": "HDR PS5: LG OLED evo G5",
+    "category": "HDR OLED",
+    "published": "2026-11-19",
+    "canonical": "https://xfederiko11.github.io/gta-6/hdr-oled/lg-oled-g5/",
+    "source_record": "data/hdr_oled.json",
+    "original_links": [
+      "https://www.lg.com/it/tv-soundbar/oled-evo/oled55g54lw/",
+      "https://www.lg.com/it/tv-soundbar/oled-evo/oled97g54lw/",
+      "https://www.lg.com/content/dam/channel/wcms/pl/regulamin/Regulamin_promocji_LG_Wielozakup_Cross_20250701_15.pdf",
+      "https://www.lg.com/uk/support/product-support/troubleshoot/help-library/cs-CT00008333-20155132471717/"
+    ],
+    "decision": "Conservare il canonical; ampliare solo con nuovi riscontri pertinenti."
+  },
+  {
+    "path": "hdr-oled/lg-oled-g6/",
+    "intent": "HDR PS5: LG OLED evo G6",
+    "category": "HDR OLED",
+    "published": "2026-11-19",
+    "canonical": "https://xfederiko11.github.io/gta-6/hdr-oled/lg-oled-g6/",
+    "source_record": "data/hdr_oled.json",
+    "original_links": [
+      "https://www.lg.com/it/tv-soundbar/oled-evo/oled55g64lw/",
+      "https://www.lg.com/it/tv-soundbar/oled-evo/oled65g64lw/",
+      "https://www.lg.com/it/tv-soundbar/oled-evo/oled83g64lw/",
+      "https://www.lg.com/it/tv-soundbar/oled-evo/oled97g64lw/",
+      "https://www.lg.com/uk/support/product-support/troubleshoot/help-library/cs-CT00008333-20155132471717/"
+    ],
+    "decision": "Conservare il canonical; ampliare solo con nuovi riscontri pertinenti."
+  },
+  {
+    "path": "hdr-oled/panasonic-z95a/",
+    "intent": "HDR PS5: Panasonic VIERA Z95A",
+    "category": "HDR OLED",
+    "published": "2026-11-19",
+    "canonical": "https://xfederiko11.github.io/gta-6/hdr-oled/panasonic-z95a/",
+    "source_record": "data/hdr_oled.json",
+    "original_links": [
+      "https://www.panasonic.com/it/consumer/televisori/tv-oled-4k-ultra-hd/tv-55z95aeg.html",
+      "https://www.panasonic.com/it/consumer/televisori/tv-oled-4k-ultra-hd/tv-65z95aeg.html",
+      "https://av.jpn.support.panasonic.com/support/global/cs/tv/download/fw/eu_2024/europe.html"
+    ],
+    "decision": "Conservare il canonical; ampliare solo con nuovi riscontri pertinenti."
+  },
+  {
+    "path": "hdr-oled/philips-oled811/",
+    "intent": "HDR PS5: Philips Ambilight OLED811",
+    "category": "HDR OLED",
+    "published": "2026-11-19",
+    "canonical": "https://xfederiko11.github.io/gta-6/hdr-oled/philips-oled811/",
+    "source_record": "data/hdr_oled.json",
+    "original_links": [
+      "https://www.philips.it/c-m-so/tv/oled-tvs",
+      "https://www.philips.it/c-m-so/tv/oled/latest"
+    ],
+    "decision": "Conservare il canonical; ampliare solo con nuovi riscontri pertinenti."
+  },
+  {
+    "path": "hdr-oled/philips-oled850/",
+    "intent": "HDR PS5: Philips Ambilight OLED850",
+    "category": "HDR OLED",
+    "published": "2026-11-19",
+    "canonical": "https://xfederiko11.github.io/gta-6/hdr-oled/philips-oled850/",
+    "source_record": "data/hdr_oled.json",
+    "original_links": [
+      "https://www.philips.it/c-m-so/tv/oled-tvs",
+      "https://www.playstation.com/it-it/support/hardware/ps5-enable-adjust-hdr/"
+    ],
+    "decision": "Conservare il canonical; ampliare solo con nuovi riscontri pertinenti."
+  },
+  {
+    "path": "hdr-oled/samsung-s90d/",
+    "intent": "HDR PS5: Samsung OLED S90D",
+    "category": "HDR OLED",
+    "published": "2026-11-19",
+    "canonical": "https://xfederiko11.github.io/gta-6/hdr-oled/samsung-s90d/",
+    "source_record": "data/hdr_oled.json",
+    "original_links": [
+      "https://www.samsung.com/it/business/tvs/oled-tv/s90d-55-inch-oled-4k-tizen-os-smart-tv-qe55s90daexzt/",
+      "https://www.samsung.com/it/business/tvs/oled-tv/s90d-65-inch-oled-4k-tizen-os-smart-tv-qe65s90datxzt/",
+      "https://www.samsung.com/it/business/tvs/oled-tv/s90d-77-inch-oled-4k-tizen-os-smart-tv-qe77s90daexzt/"
+    ],
+    "decision": "Conservare il canonical; ampliare solo con nuovi riscontri pertinenti."
+  },
+  {
+    "path": "hdr-oled/samsung-s90f/",
+    "intent": "HDR PS5: Samsung OLED S90F",
+    "category": "HDR OLED",
+    "published": "2026-11-19",
+    "canonical": "https://xfederiko11.github.io/gta-6/hdr-oled/samsung-s90f/",
+    "source_record": "data/hdr_oled.json",
+    "original_links": [
+      "https://www.samsung.com/it/support/model/QE55S90FAEXZT/",
+      "https://images.samsung.com/is/content/samsung/assets/it/offer/samsung-promozioni/madeforitaly/PrimaModifica_MadeorItaly4.0_DEF.pdf"
+    ],
+    "decision": "Conservare il canonical; ampliare solo con nuovi riscontri pertinenti."
+  },
+  {
+    "path": "hdr-oled/samsung-s90h/",
+    "intent": "HDR PS5: Samsung OLED S90H",
+    "category": "HDR OLED",
+    "published": "2026-11-19",
+    "canonical": "https://xfederiko11.github.io/gta-6/hdr-oled/samsung-s90h/",
+    "source_record": "data/hdr_oled.json",
+    "original_links": [
+      "https://www.samsung.com/it/tvs/oled-tv/s90h-42-inch-4k-smart-tv-qe42s90haexzt/",
+      "https://www.samsung.com/it/business/tvs/oled-tv/s90h-55-inch-4k-smart-tv-qe55s90haexzt/",
+      "https://www.samsung.com/it/business/tvs/oled-tv/s90h-77-inch-4k-smart-tv-qe77s90hatxzt/"
+    ],
+    "decision": "Conservare il canonical; ampliare solo con nuovi riscontri pertinenti."
+  },
+  {
+    "path": "hdr-oled/samsung-s95d/",
+    "intent": "HDR PS5: Samsung OLED S95D",
+    "category": "HDR OLED",
+    "published": "2026-11-19",
+    "canonical": "https://xfederiko11.github.io/gta-6/hdr-oled/samsung-s95d/",
+    "source_record": "data/hdr_oled.json",
+    "original_links": [
+      "https://www.samsung.com/it/support/model/QE55S95DATXZT/",
+      "https://www.samsung.com/it/business/tvs/oled-tv/s95d-65-inch-oled-4k-tizen-os-smart-tv-qe65s95datxzt/",
+      "https://www.samsung.com/it/support/model/QE77S95DATXZT/"
+    ],
+    "decision": "Conservare il canonical; ampliare solo con nuovi riscontri pertinenti."
+  },
+  {
+    "path": "hdr-oled/samsung-s95f/",
+    "intent": "HDR PS5: Samsung OLED S95F",
+    "category": "HDR OLED",
+    "published": "2026-11-19",
+    "canonical": "https://xfederiko11.github.io/gta-6/hdr-oled/samsung-s95f/",
+    "source_record": "data/hdr_oled.json",
+    "original_links": [
+      "https://images.samsung.com/is/content/samsung/assets/it/offer/samsung-promozioni/madeforitaly/PrimaModifica_MadeorItaly4.0_DEF.pdf",
+      "https://images.samsung.com/is/content/samsung/assets/au/tvs/product-specs/55-83_S95F_OLED_4K_TV_Spec_Sheet.pdf"
+    ],
+    "decision": "Conservare il canonical; ampliare solo con nuovi riscontri pertinenti."
+  },
+  {
+    "path": "hdr-oled/samsung-s95h/",
+    "intent": "HDR PS5: Samsung OLED S95H",
+    "category": "HDR OLED",
+    "published": "2026-11-19",
+    "canonical": "https://xfederiko11.github.io/gta-6/hdr-oled/samsung-s95h/",
+    "source_record": "data/hdr_oled.json",
+    "original_links": [
+      "https://www.samsung.com/it/business/tvs/oled-tv/s95h-48-inch-4k-smart-tv-qe48s95haexzt/",
+      "https://www.samsung.com/it/tvs/oled-tv/s95h-55-inch-4k-smart-tv-qe55s95hftxzt/",
+      "https://www.samsung.com/it/tvs/oled-tv/s95h-65-inch-4k-smart-tv-qe65s95hftxzt/",
+      "https://www.samsung.com/it/tvs/oled-tv/s95h-77-inch-4k-smart-tv-qe77s95hftxzt/"
+    ],
+    "decision": "Conservare il canonical; ampliare solo con nuovi riscontri pertinenti."
+  },
+  {
+    "path": "hdr-oled/sony-a80l/",
+    "intent": "HDR PS5: Sony BRAVIA A80L",
+    "category": "HDR OLED",
+    "published": "2026-11-19",
+    "canonical": "https://xfederiko11.github.io/gta-6/hdr-oled/sony-a80l/",
+    "source_record": "data/hdr_oled.json",
+    "original_links": [
+      "https://www.sony.it/electronics/support/televisions-projectors-monitors/articles/00232437",
+      "https://www.sony.it/electronics/support/televisions-projectors-oled-tvs-android-/xr-55a80l"
+    ],
+    "decision": "Conservare il canonical; ampliare solo con nuovi riscontri pertinenti."
+  },
+  {
+    "path": "hdr-oled/sony-bravia-8-ii/",
+    "intent": "HDR PS5: Sony BRAVIA 8 II (XR8M2)",
+    "category": "HDR OLED",
+    "published": "2026-11-19",
+    "canonical": "https://xfederiko11.github.io/gta-6/hdr-oled/sony-bravia-8-ii/",
+    "source_record": "data/hdr_oled.json",
+    "original_links": [
+      "https://www.sony.it/bravia/products/bravia-8m2",
+      "https://www.sony.it/electronics/support/televisions-projectors-oled-tvs-android-/k-55xr8m2"
+    ],
+    "decision": "Conservare il canonical; ampliare solo con nuovi riscontri pertinenti."
+  },
+  {
+    "path": "hdr-oled/sony-bravia-8/",
+    "intent": "HDR PS5: Sony BRAVIA 8 (XR80)",
+    "category": "HDR OLED",
+    "published": "2026-11-19",
+    "canonical": "https://xfederiko11.github.io/gta-6/hdr-oled/sony-bravia-8/",
+    "source_record": "data/hdr_oled.json",
+    "original_links": [
+      "https://www.sony.it/bravia/products/bravia-8",
+      "https://electronics.sony.com/tv-video/televisions/all-tvs/p/xr55a75l"
+    ],
+    "decision": "Conservare il canonical; ampliare solo con nuovi riscontri pertinenti."
+  },
+  {
+    "path": "trucchi/armatura/",
+    "intent": "Ottieni armatura: codice PS5",
+    "category": "Trucchi",
+    "published": "2026-11-19",
+    "canonical": "https://xfederiko11.github.io/gta-6/trucchi/armatura/",
+    "source_record": "data/trucchi.json",
+    "original_links": [
+      "https://www.powerpyx.com/gta-6-all-cheats/",
+      "https://gtadb.net/gta-6/cheats/"
+    ],
+    "decision": "Conservare il canonical; ampliare solo con nuovi riscontri pertinenti."
+  },
+  {
+    "path": "trucchi/attack-force/",
+    "intent": "Attack Force: codice PS5",
+    "category": "Trucchi",
+    "published": "2026-11-19",
+    "canonical": "https://xfederiko11.github.io/gta-6/trucchi/attack-force/",
+    "source_record": "data/trucchi.json",
+    "original_links": [
+      "https://www.powerpyx.com/gta-6-all-cheats/",
+      "https://www.pcgamer.com/games/grand-theft-auto/gta-6-cheats-list/"
+    ],
+    "decision": "Conservare il canonical; ampliare solo con nuovi riscontri pertinenti."
+  },
+  {
+    "path": "trucchi/aumenta-livello-calore/",
+    "intent": "Aumenta il livello di calore: codice PS5",
+    "category": "Trucchi",
+    "published": "2026-11-19",
+    "canonical": "https://xfederiko11.github.io/gta-6/trucchi/aumenta-livello-calore/",
+    "source_record": "data/trucchi.json",
+    "original_links": [
+      "https://www.powerpyx.com/gta-6-all-cheats/",
+      "https://www.pcgamer.com/games/grand-theft-auto/gta-6-cheats-list/"
+    ],
+    "decision": "Conservare il canonical; ampliare solo con nuovi riscontri pertinenti."
+  },
+  {
+    "path": "trucchi/cambia-meteo/",
+    "intent": "Cambia il meteo: codice PS5",
+    "category": "Trucchi",
+    "published": "2026-11-19",
+    "canonical": "https://xfederiko11.github.io/gta-6/trucchi/cambia-meteo/",
+    "source_record": "data/trucchi.json",
+    "original_links": [
+      "https://www.powerpyx.com/gta-6-all-cheats/",
+      "https://www.pcgamer.com/games/grand-theft-auto/gta-6-cheats-list/"
+    ],
+    "decision": "Conservare il canonical; ampliare solo con nuovi riscontri pertinenti."
+  },
+  {
+    "path": "trucchi/cataclysm/",
+    "intent": "Filtro Cataclysm: codice PS5",
+    "category": "Trucchi",
+    "published": "2026-11-19",
+    "canonical": "https://xfederiko11.github.io/gta-6/trucchi/cataclysm/",
+    "source_record": "data/trucchi.json",
+    "original_links": [
+      "https://www.powerpyx.com/gta-6-all-cheats/",
+      "https://gtadb.net/gta-6/cheats/"
+    ],
+    "decision": "Conservare il canonical; ampliare solo con nuovi riscontri pertinenti."
+  },
+  {
+    "path": "trucchi/concentrazione-illimitata/",
+    "intent": "Concentrazione illimitata: codice PS5",
+    "category": "Trucchi",
+    "published": "2026-11-19",
+    "canonical": "https://xfederiko11.github.io/gta-6/trucchi/concentrazione-illimitata/",
+    "source_record": "data/trucchi.json",
+    "original_links": [
+      "https://www.powerpyx.com/gta-6-all-cheats/",
+      "https://www.pcgamer.com/games/grand-theft-auto/gta-6-cheats-list/"
+    ],
+    "decision": "Conservare il canonical; ampliare solo con nuovi riscontri pertinenti."
+  },
+  {
+    "path": "trucchi/dollhouse/",
+    "intent": "Filtro Dollhouse: codice PS5",
+    "category": "Trucchi",
+    "published": "2026-11-19",
+    "canonical": "https://xfederiko11.github.io/gta-6/trucchi/dollhouse/",
+    "source_record": "data/trucchi.json",
+    "original_links": [
+      "https://www.powerpyx.com/gta-6-all-cheats/",
+      "https://www.pcgamer.com/games/grand-theft-auto/gta-6-cheats-list/"
+    ],
+    "decision": "Conservare il canonical; ampliare solo con nuovi riscontri pertinenti."
+  },
+  {
+    "path": "trucchi/faded-glory/",
+    "intent": "Filtro Faded Glory: codice PS5",
+    "category": "Trucchi",
+    "published": "2026-11-19",
+    "canonical": "https://xfederiko11.github.io/gta-6/trucchi/faded-glory/",
+    "source_record": "data/trucchi.json",
+    "original_links": [
+      "https://www.powerpyx.com/gta-6-all-cheats/",
+      "https://gtadb.net/gta-6/cheats/"
+    ],
+    "decision": "Conservare il canonical; ampliare solo con nuovi riscontri pertinenti."
+  },
+  {
+    "path": "trucchi/hvy-bulldozer/",
+    "intent": "Genera HVY Bulldozer: codice PS5",
+    "category": "Trucchi",
+    "published": "2026-11-19",
+    "canonical": "https://xfederiko11.github.io/gta-6/trucchi/hvy-bulldozer/",
+    "source_record": "data/trucchi.json",
+    "original_links": [
+      "https://www.powerpyx.com/gta-6-all-cheats/",
+      "https://www.pcgamer.com/games/grand-theft-auto/gta-6-cheats-list/"
+    ],
+    "decision": "Conservare il canonical; ampliare solo con nuovi riscontri pertinenti."
+  },
+  {
+    "path": "trucchi/maibatsu-boomazoom/",
+    "intent": "Genera Maibatsu Boomazoom: codice PS5",
+    "category": "Trucchi",
+    "published": "2026-11-19",
+    "canonical": "https://xfederiko11.github.io/gta-6/trucchi/maibatsu-boomazoom/",
+    "source_record": "data/trucchi.json",
+    "original_links": [
+      "https://www.powerpyx.com/gta-6-all-cheats/",
+      "https://www.pcgamer.com/games/grand-theft-auto/gta-6-cheats-list/"
+    ],
+    "decision": "Conservare il canonical; ampliare solo con nuovi riscontri pertinenti."
+  },
+  {
+    "path": "trucchi/mtl-pumper/",
+    "intent": "Genera MTL Pumper: codice PS5",
+    "category": "Trucchi",
+    "published": "2026-11-19",
+    "canonical": "https://xfederiko11.github.io/gta-6/trucchi/mtl-pumper/",
+    "source_record": "data/trucchi.json",
+    "original_links": [
+      "https://www.powerpyx.com/gta-6-all-cheats/",
+      "https://gtadb.net/gta-6/cheats/"
+    ],
+    "decision": "Conservare il canonical; ampliare solo con nuovi riscontri pertinenti."
+  },
+  {
+    "path": "trucchi/munizioni-infinite/",
+    "intent": "Munizioni infinite: codice PS5",
+    "category": "Trucchi",
+    "published": "2026-11-19",
+    "canonical": "https://xfederiko11.github.io/gta-6/trucchi/munizioni-infinite/",
+    "source_record": "data/trucchi.json",
+    "original_links": [
+      "https://www.powerpyx.com/gta-6-all-cheats/",
+      "https://gtadb.net/gta-6/cheats/"
+    ],
+    "decision": "Conservare il canonical; ampliare solo con nuovi riscontri pertinenti."
+  },
+  {
+    "path": "trucchi/munizioni-massime/",
+    "intent": "Munizioni al massimo: codice PS5",
+    "category": "Trucchi",
+    "published": "2026-11-19",
+    "canonical": "https://xfederiko11.github.io/gta-6/trucchi/munizioni-massime/",
+    "source_record": "data/trucchi.json",
+    "original_links": [
+      "https://www.powerpyx.com/gta-6-all-cheats/",
+      "https://gtadb.net/gta-6/cheats/"
+    ],
+    "decision": "Conservare il canonical; ampliare solo con nuovi riscontri pertinenti."
+  },
+  {
+    "path": "trucchi/palloni-esplosivi/",
+    "intent": "Palloni esplosivi: codice PS5",
+    "category": "Trucchi",
+    "published": "2026-11-19",
+    "canonical": "https://xfederiko11.github.io/gta-6/trucchi/palloni-esplosivi/",
+    "source_record": "data/trucchi.json",
+    "original_links": [
+      "https://www.powerpyx.com/gta-6-all-cheats/",
+      "https://www.pcgamer.com/games/grand-theft-auto/gta-6-cheats-list/"
+    ],
+    "decision": "Conservare il canonical; ampliare solo con nuovi riscontri pertinenti."
+  },
+  {
+    "path": "trucchi/senza-ricarica/",
+    "intent": "Non ricaricare: codice PS5",
+    "category": "Trucchi",
+    "published": "2026-11-19",
+    "canonical": "https://xfederiko11.github.io/gta-6/trucchi/senza-ricarica/",
+    "source_record": "data/trucchi.json",
+    "original_links": [
+      "https://www.powerpyx.com/gta-6-all-cheats/",
+      "https://gtadb.net/gta-6/cheats/"
+    ],
+    "decision": "Conservare il canonical; ampliare solo con nuovi riscontri pertinenti."
+  },
+  {
+    "path": "trucchi/soldi-250000/",
+    "intent": "250.000 $ immediati: codice PS5",
+    "category": "Trucchi",
+    "published": "2026-11-19",
+    "canonical": "https://xfederiko11.github.io/gta-6/trucchi/soldi-250000/",
+    "source_record": "data/trucchi.json",
+    "original_links": [
+      "https://www.powerpyx.com/gta-6-all-cheats/",
+      "https://www.pcgamer.com/games/grand-theft-auto/gta-6-cheats-list/"
+    ],
+    "decision": "Conservare il canonical; ampliare solo con nuovi riscontri pertinenti."
+  },
+  {
+    "path": "trucchi/vehicle-force/",
+    "intent": "Vehicle Force: codice PS5",
+    "category": "Trucchi",
+    "published": "2026-11-19",
+    "canonical": "https://xfederiko11.github.io/gta-6/trucchi/vehicle-force/",
+    "source_record": "data/trucchi.json",
+    "original_links": [
+      "https://www.powerpyx.com/gta-6-all-cheats/",
+      "https://gtadb.net/gta-6/cheats/"
+    ],
+    "decision": "Conservare il canonical; ampliare solo con nuovi riscontri pertinenti."
+  },
+  {
+    "path": "guide-e-tutorial/70-sfide-100-percento/",
+    "intent": "100% GTA VI: completa 70 sfide e risparmia tempo",
+    "category": "Trofei",
+    "published": "2026-11-18",
+    "canonical": "https://xfederiko11.github.io/gta-6/guide-e-tutorial/70-sfide-100-percento/",
+    "source_record": "data/guide.json",
+    "original_links": [
+      "https://www.powerpyx.com/gta-6-all-challenges-guide/",
+      "https://www.powerpyx.com/gta-6-100-completion-checklist-guide/"
+    ],
+    "decision": "Conservare il canonical; ampliare solo con nuovi riscontri pertinenti."
+  },
+  {
+    "path": "guide-e-tutorial/meditazione-capitolo-1/",
+    "intent": "GTA VI: 18 meditazioni, 10 luoghi e trofeo Positive Mental Attitude",
+    "category": "Trofei",
+    "published": "2026-11-18",
+    "canonical": "https://xfederiko11.github.io/gta-6/guide-e-tutorial/meditazione-capitolo-1/",
+    "source_record": "data/guide.json",
+    "original_links": [
+      "https://www.powerpyx.com/gta-6-all-meditation-spot-locations/"
+    ],
+    "decision": "Conservare il canonical; ampliare solo con nuovi riscontri pertinenti."
+  },
+  {
+    "path": "guide-e-tutorial/poligoni-concentrazione/",
+    "intent": "Poligoni di tiro: Concentrazione e medaglie Oro",
+    "category": "Trofei",
+    "published": "2026-11-18",
+    "canonical": "https://xfederiko11.github.io/gta-6/guide-e-tutorial/poligoni-concentrazione/",
+    "source_record": "data/guide.json",
+    "original_links": [
+      "https://www.powerpyx.com/gta-6-all-shooting-range-gold-medal-challenges/",
+      "https://www.powerpyx.com/gta-6-100-completion-checklist-guide/"
+    ],
+    "decision": "Conservare il canonical; ampliare solo con nuovi riscontri pertinenti."
+  },
+  {
+    "path": "guide-e-tutorial/scansionare-veicoli/",
+    "intent": "GTA VI: WAiNK su PS5 — scanner auto, tracker e 200 veicoli",
+    "category": "Collezionabili",
+    "published": "2026-11-18",
+    "canonical": "https://xfederiko11.github.io/gta-6/guide-e-tutorial/scansionare-veicoli/",
+    "source_record": "data/guide.json",
+    "original_links": [
+      "https://www.powerpyx.com/gta-6-how-to-study-animals-scan-vehicles/",
+      "https://www.powerpyx.com/gta-6-100-completion-checklist-guide/",
+      "https://www.powerpyx.com/gta-6-moses-take-a-vehicle-to-moses-walkthrough/",
+      "https://www.powerpyx.com/gta-6-how-to-get-key-cloner/",
+      "https://www.gtabase.com/articles/gta-6/gta-6-car-stealing-guide-how-to-steal-sell-keep-vehicles"
+    ],
+    "decision": "Conservare il canonical; ampliare solo con nuovi riscontri pertinenti."
+  },
+  {
+    "path": "guide-e-tutorial/studiare-animali/",
+    "intent": "Come studiare gli animali senza cacciarli",
+    "category": "Collezionabili",
+    "published": "2026-11-18",
+    "canonical": "https://xfederiko11.github.io/gta-6/guide-e-tutorial/studiare-animali/",
+    "source_record": "data/guide.json",
+    "original_links": [
+      "https://www.powerpyx.com/gta-6-how-to-study-animals-scan-vehicles/",
+      "https://www.powerpyx.com/gta-6-100-completion-checklist-guide/",
+      "https://gta.tech4gamers.com/gta-6/guides/study-animals-binoculars/",
+      "https://www.powerpyx.com/gta-6-all-aquatic-animals/",
+      "https://www.powerpyx.com/gta-6-all-birds/",
+      "https://www.powerpyx.com/gta-6-all-reptiles-amphibians/",
+      "https://www.powerpyx.com/gta-6-all-cats-dogs/"
+    ],
+    "decision": "Conservare il canonical; ampliare solo con nuovi riscontri pertinenti."
+  },
+  {
+    "path": "guide-e-tutorial/viaggio-rapido-taxi/",
+    "intent": "Viaggio rapido in GTA VI: usa Paradise Taxi",
+    "category": "Guide legittime",
+    "published": "2026-11-18",
+    "canonical": "https://xfederiko11.github.io/gta-6/guide-e-tutorial/viaggio-rapido-taxi/",
+    "source_record": "data/guide.json",
+    "original_links": [
+      "https://www.powerpyx.com/gta-6-how-to-fast-travel/",
+      "https://www.gtabase.com/gta-6/articles/how-to-fast-travel-in-gta-6",
+      "https://www.gamesradar.com/games/grand-theft-auto/gta-6-how-to-fast-travel/"
+    ],
+    "decision": "Conservare il canonical; ampliare solo con nuovi riscontri pertinenti."
+  },
+  {
+    "path": "trofei/medaglie-oro/",
+    "intent": "Trofei Oro e medaglie Oro",
+    "category": "Trofei",
+    "published": "2026-11-18",
+    "canonical": "https://xfederiko11.github.io/gta-6/trofei/medaglie-oro/",
+    "source_record": "article_chronology_v1.py",
+    "original_links": [],
+    "decision": "Conservare il canonical; ampliare solo con nuovi riscontri pertinenti."
+  },
+  {
+    "path": "trofei/trofeo-01-il-vizio-ha-un-prezzo/",
+    "intent": "Trofeo Il vizio ha un prezzo!",
+    "category": "Trofei",
+    "published": "2026-11-18",
+    "canonical": "https://xfederiko11.github.io/gta-6/trofei/trofeo-01-il-vizio-ha-un-prezzo/",
+    "source_record": "data/trofei.json",
+    "original_links": [
+      "https://www.powerpyx.com/gta-6-grand-theft-auto-vi-trophy-guide-roadmap/"
+    ],
+    "decision": "Conservare il canonical; ampliare solo con nuovi riscontri pertinenti."
+  },
+  {
+    "path": "trofei/trofeo-02-come-in-paradiso/",
+    "intent": "Trofeo segreto n. 2",
+    "category": "Trofei",
+    "published": "2026-11-18",
+    "canonical": "https://xfederiko11.github.io/gta-6/trofei/trofeo-02-come-in-paradiso/",
+    "source_record": "data/trofei.json",
+    "original_links": [
+      "https://www.powerpyx.com/gta-6-grand-theft-auto-vi-trophy-guide-roadmap/"
+    ],
+    "decision": "Conservare il canonical; ampliare solo con nuovi riscontri pertinenti."
+  },
+  {
+    "path": "trofei/trofeo-03-paradiso-perduto/",
+    "intent": "Trofeo segreto n. 3",
+    "category": "Trofei",
+    "published": "2026-11-18",
+    "canonical": "https://xfederiko11.github.io/gta-6/trofei/trofeo-03-paradiso-perduto/",
+    "source_record": "data/trofei.json",
+    "original_links": [
+      "https://www.powerpyx.com/gta-6-grand-theft-auto-vi-trophy-guide-roadmap/"
+    ],
+    "decision": "Conservare il canonical; ampliare solo con nuovi riscontri pertinenti."
+  },
+  {
+    "path": "trofei/trofeo-04-t-e-culi-bei-soldoni/",
+    "intent": "Trofeo segreto n. 4",
+    "category": "Trofei",
+    "published": "2026-11-18",
+    "canonical": "https://xfederiko11.github.io/gta-6/trofei/trofeo-04-t-e-culi-bei-soldoni/",
+    "source_record": "data/trofei.json",
+    "original_links": [
+      "https://www.powerpyx.com/gta-6-grand-theft-auto-vi-trophy-guide-roadmap/"
+    ],
+    "decision": "Conservare il canonical; ampliare solo con nuovi riscontri pertinenti."
+  },
+  {
+    "path": "trofei/trofeo-05-vice-city-baby/",
+    "intent": "Trofeo segreto n. 5",
+    "category": "Trofei",
+    "published": "2026-11-18",
+    "canonical": "https://xfederiko11.github.io/gta-6/trofei/trofeo-05-vice-city-baby/",
+    "source_record": "data/trofei.json",
+    "original_links": [
+      "https://www.powerpyx.com/gta-6-grand-theft-auto-vi-trophy-guide-roadmap/"
+    ],
+    "decision": "Conservare il canonical; ampliare solo con nuovi riscontri pertinenti."
+  },
+  {
+    "path": "trofei/trofeo-06-sulla-vetta-del-mondo-ma/",
+    "intent": "Trofeo segreto n. 6",
+    "category": "Trofei",
+    "published": "2026-11-18",
+    "canonical": "https://xfederiko11.github.io/gta-6/trofei/trofeo-06-sulla-vetta-del-mondo-ma/",
+    "source_record": "data/trofei.json",
+    "original_links": [
+      "https://www.powerpyx.com/gta-6-grand-theft-auto-vi-trophy-guide-roadmap/"
+    ],
+    "decision": "Conservare il canonical; ampliare solo con nuovi riscontri pertinenti."
+  },
+  {
+    "path": "trofei/trofeo-07-devi-sapere-quando-scendere/",
+    "intent": "Trofeo segreto n. 7",
+    "category": "Trofei",
+    "published": "2026-11-18",
+    "canonical": "https://xfederiko11.github.io/gta-6/trofei/trofeo-07-devi-sapere-quando-scendere/",
+    "source_record": "data/trofei.json",
+    "original_links": [
+      "https://www.powerpyx.com/gta-6-grand-theft-auto-vi-trophy-guide-roadmap/"
+    ],
+    "decision": "Conservare il canonical; ampliare solo con nuovi riscontri pertinenti."
+  },
+  {
+    "path": "trofei/trofeo-08-mi-fido/",
+    "intent": "Trofeo segreto n. 8",
+    "category": "Trofei",
+    "published": "2026-11-18",
+    "canonical": "https://xfederiko11.github.io/gta-6/trofei/trofeo-08-mi-fido/",
+    "source_record": "data/trofei.json",
+    "original_links": [
+      "https://www.powerpyx.com/gta-6-grand-theft-auto-vi-trophy-guide-roadmap/"
+    ],
+    "decision": "Conservare il canonical; ampliare solo con nuovi riscontri pertinenti."
+  },
+  {
+    "path": "trofei/trofeo-09-sbanca-tutto/",
+    "intent": "Trofeo segreto n. 9",
+    "category": "Trofei",
+    "published": "2026-11-18",
+    "canonical": "https://xfederiko11.github.io/gta-6/trofei/trofeo-09-sbanca-tutto/",
+    "source_record": "data/trofei.json",
+    "original_links": [
+      "https://www.powerpyx.com/gta-6-grand-theft-auto-vi-trophy-guide-roadmap/"
+    ],
+    "decision": "Conservare il canonical; ampliare solo con nuovi riscontri pertinenti."
+  },
+  {
+    "path": "trofei/trofeo-10-questioni-di-famiglia/",
+    "intent": "Trofeo segreto n. 10",
+    "category": "Trofei",
+    "published": "2026-11-18",
+    "canonical": "https://xfederiko11.github.io/gta-6/trofei/trofeo-10-questioni-di-famiglia/",
+    "source_record": "data/trofei.json",
+    "original_links": [
+      "https://www.powerpyx.com/gta-6-grand-theft-auto-vi-trophy-guide-roadmap/"
+    ],
+    "decision": "Conservare il canonical; ampliare solo con nuovi riscontri pertinenti."
+  },
+  {
+    "path": "trofei/trofeo-11-dwnfall/",
+    "intent": "Trofeo segreto n. 11",
+    "category": "Trofei",
+    "published": "2026-11-18",
+    "canonical": "https://xfederiko11.github.io/gta-6/trofei/trofeo-11-dwnfall/",
+    "source_record": "data/trofei.json",
+    "original_links": [
+      "https://www.powerpyx.com/gta-6-grand-theft-auto-vi-trophy-guide-roadmap/"
+    ],
+    "decision": "Conservare il canonical; ampliare solo con nuovi riscontri pertinenti."
+  },
+  {
+    "path": "trofei/trofeo-12-muscoli-in-volo/",
+    "intent": "Trofeo segreto n. 12",
+    "category": "Trofei",
+    "published": "2026-11-18",
+    "canonical": "https://xfederiko11.github.io/gta-6/trofei/trofeo-12-muscoli-in-volo/",
+    "source_record": "data/trofei.json",
+    "original_links": [
+      "https://www.powerpyx.com/gta-6-grand-theft-auto-vi-trophy-guide-roadmap/"
+    ],
+    "decision": "Conservare il canonical; ampliare solo con nuovi riscontri pertinenti."
+  },
+  {
+    "path": "trofei/trofeo-13-coltre-bianca/",
+    "intent": "Trofeo segreto n. 13",
+    "category": "Trofei",
+    "published": "2026-11-18",
+    "canonical": "https://xfederiko11.github.io/gta-6/trofei/trofeo-13-coltre-bianca/",
+    "source_record": "data/trofei.json",
+    "original_links": [
+      "https://www.powerpyx.com/gta-6-grand-theft-auto-vi-trophy-guide-roadmap/"
+    ],
+    "decision": "Conservare il canonical; ampliare solo con nuovi riscontri pertinenti."
+  },
+  {
+    "path": "trofei/trofeo-14-una-lunga-strada/",
+    "intent": "Trofeo Una lunga strada",
+    "category": "Trofei",
+    "published": "2026-11-18",
+    "canonical": "https://xfederiko11.github.io/gta-6/trofei/trofeo-14-una-lunga-strada/",
+    "source_record": "data/trofei.json",
+    "original_links": [
+      "https://www.powerpyx.com/gta-6-grand-theft-auto-vi-trophy-guide-roadmap/"
+    ],
+    "decision": "Conservare il canonical; ampliare solo con nuovi riscontri pertinenti."
+  },
+  {
+    "path": "trofei/trofeo-15-stunt-da-capogiro/",
+    "intent": "Trofeo Stunt da capogiro",
+    "category": "Trofei",
+    "published": "2026-11-18",
+    "canonical": "https://xfederiko11.github.io/gta-6/trofei/trofeo-15-stunt-da-capogiro/",
+    "source_record": "data/trofei.json",
+    "original_links": [
+      "https://www.powerpyx.com/gta-6-grand-theft-auto-vi-trophy-guide-roadmap/"
+    ],
+    "decision": "Conservare il canonical; ampliare solo con nuovi riscontri pertinenti."
+  },
+  {
+    "path": "trofei/trofeo-16-tuttofare/",
+    "intent": "Trofeo Tuttofare",
+    "category": "Trofei",
+    "published": "2026-11-18",
+    "canonical": "https://xfederiko11.github.io/gta-6/trofei/trofeo-16-tuttofare/",
+    "source_record": "data/trofei.json",
+    "original_links": [
+      "https://www.powerpyx.com/gta-6-grand-theft-auto-vi-trophy-guide-roadmap/"
+    ],
+    "decision": "Conservare il canonical; ampliare solo con nuovi riscontri pertinenti."
+  },
+  {
+    "path": "trofei/trofeo-17-cecchino/",
+    "intent": "Trofeo Cecchino",
+    "category": "Trofei",
+    "published": "2026-11-18",
+    "canonical": "https://xfederiko11.github.io/gta-6/trofei/trofeo-17-cecchino/",
+    "source_record": "data/trofei.json",
+    "original_links": [
+      "https://www.powerpyx.com/gta-6-grand-theft-auto-vi-trophy-guide-roadmap/"
+    ],
+    "decision": "Conservare il canonical; ampliare solo con nuovi riscontri pertinenti."
+  },
+  {
+    "path": "trofei/trofeo-18-top-fun/",
+    "intent": "Trofeo Top Fun",
+    "category": "Trofei",
+    "published": "2026-11-18",
+    "canonical": "https://xfederiko11.github.io/gta-6/trofei/trofeo-18-top-fun/",
+    "source_record": "data/trofei.json",
+    "original_links": [
+      "https://www.powerpyx.com/gta-6-grand-theft-auto-vi-trophy-guide-roadmap/"
+    ],
+    "decision": "Conservare il canonical; ampliare solo con nuovi riscontri pertinenti."
+  },
+  {
+    "path": "trofei/trofeo-19-guadagna-i-soldi-non-la-gloria/",
+    "intent": "Trofeo Guadagna i soldi, non la gloria",
+    "category": "Trofei",
+    "published": "2026-11-18",
+    "canonical": "https://xfederiko11.github.io/gta-6/trofei/trofeo-19-guadagna-i-soldi-non-la-gloria/",
+    "source_record": "data/trofei.json",
+    "original_links": [
+      "https://www.powerpyx.com/gta-6-grand-theft-auto-vi-trophy-guide-roadmap/"
+    ],
+    "decision": "Conservare il canonical; ampliare solo con nuovi riscontri pertinenti."
+  },
+  {
+    "path": "trofei/trofeo-20-esca-preparata/",
+    "intent": "Trofeo Esca preparata",
+    "category": "Trofei",
+    "published": "2026-11-18",
+    "canonical": "https://xfederiko11.github.io/gta-6/trofei/trofeo-20-esca-preparata/",
+    "source_record": "data/trofei.json",
+    "original_links": [
+      "https://www.powerpyx.com/gta-6-grand-theft-auto-vi-trophy-guide-roadmap/"
+    ],
+    "decision": "Conservare il canonical; ampliare solo con nuovi riscontri pertinenti."
+  },
+  {
+    "path": "trofei/trofeo-21-smanettone/",
+    "intent": "Trofeo Smanettone",
+    "category": "Trofei",
+    "published": "2026-11-18",
+    "canonical": "https://xfederiko11.github.io/gta-6/trofei/trofeo-21-smanettone/",
+    "source_record": "data/trofei.json",
+    "original_links": [
+      "https://www.powerpyx.com/gta-6-grand-theft-auto-vi-trophy-guide-roadmap/"
+    ],
+    "decision": "Conservare il canonical; ampliare solo con nuovi riscontri pertinenti."
+  },
+  {
+    "path": "trofei/trofeo-22-percorso-di-riabilitazione/",
+    "intent": "Trofeo segreto n. 22",
+    "category": "Trofei",
+    "published": "2026-11-18",
+    "canonical": "https://xfederiko11.github.io/gta-6/trofei/trofeo-22-percorso-di-riabilitazione/",
+    "source_record": "data/trofei.json",
+    "original_links": [
+      "https://www.powerpyx.com/gta-6-grand-theft-auto-vi-trophy-guide-roadmap/"
+    ],
+    "decision": "Conservare il canonical; ampliare solo con nuovi riscontri pertinenti."
+  },
+  {
+    "path": "trofei/trofeo-23-ci-serve-una-barca-piu-grossa/",
+    "intent": "Trofeo segreto n. 23",
+    "category": "Trofei",
+    "published": "2026-11-18",
+    "canonical": "https://xfederiko11.github.io/gta-6/trofei/trofeo-23-ci-serve-una-barca-piu-grossa/",
+    "source_record": "data/trofei.json",
+    "original_links": [
+      "https://www.powerpyx.com/gta-6-grand-theft-auto-vi-trophy-guide-roadmap/"
+    ],
+    "decision": "Conservare il canonical; ampliare solo con nuovi riscontri pertinenti."
+  },
+  {
+    "path": "trofei/trofeo-24-il-centauro-solitario/",
+    "intent": "Trofeo segreto n. 24",
+    "category": "Trofei",
+    "published": "2026-11-18",
+    "canonical": "https://xfederiko11.github.io/gta-6/trofei/trofeo-24-il-centauro-solitario/",
+    "source_record": "data/trofei.json",
+    "original_links": [
+      "https://www.powerpyx.com/gta-6-grand-theft-auto-vi-trophy-guide-roadmap/"
+    ],
+    "decision": "Conservare il canonical; ampliare solo con nuovi riscontri pertinenti."
+  },
+  {
+    "path": "trofei/trofeo-25-sconosciuti-e-folli/",
+    "intent": "Trofeo Sconosciuti e folli",
+    "category": "Trofei",
+    "published": "2026-11-18",
+    "canonical": "https://xfederiko11.github.io/gta-6/trofei/trofeo-25-sconosciuti-e-folli/",
+    "source_record": "data/trofei.json",
+    "original_links": [
+      "https://www.powerpyx.com/gta-6-grand-theft-auto-vi-trophy-guide-roadmap/"
+    ],
+    "decision": "Conservare il canonical; ampliare solo con nuovi riscontri pertinenti."
+  },
+  {
+    "path": "trofei/trofeo-26-domanda-e-offerta/",
+    "intent": "Trofeo segreto n. 26",
+    "category": "Trofei",
+    "published": "2026-11-18",
+    "canonical": "https://xfederiko11.github.io/gta-6/trofei/trofeo-26-domanda-e-offerta/",
+    "source_record": "data/trofei.json",
+    "original_links": [
+      "https://www.powerpyx.com/gta-6-grand-theft-auto-vi-trophy-guide-roadmap/"
+    ],
+    "decision": "Conservare il canonical; ampliare solo con nuovi riscontri pertinenti."
+  },
+  {
+    "path": "trofei/trofeo-27-centrifugami-questo/",
+    "intent": "Trofeo segreto n. 27",
+    "category": "Trofei",
+    "published": "2026-11-18",
+    "canonical": "https://xfederiko11.github.io/gta-6/trofei/trofeo-27-centrifugami-questo/",
+    "source_record": "data/trofei.json",
+    "original_links": [
+      "https://www.powerpyx.com/gta-6-grand-theft-auto-vi-trophy-guide-roadmap/"
+    ],
+    "decision": "Conservare il canonical; ampliare solo con nuovi riscontri pertinenti."
+  },
+  {
+    "path": "trofei/trofeo-28-mentalita-positiva/",
+    "intent": "Trofeo Mentalità positiva",
+    "category": "Trofei",
+    "published": "2026-11-18",
+    "canonical": "https://xfederiko11.github.io/gta-6/trofei/trofeo-28-mentalita-positiva/",
+    "source_record": "data/trofei.json",
+    "original_links": [
+      "https://www.powerpyx.com/gta-6-grand-theft-auto-vi-trophy-guide-roadmap/"
+    ],
+    "decision": "Conservare il canonical; ampliare solo con nuovi riscontri pertinenti."
+  },
+  {
+    "path": "trofei/trofeo-29-bersagli-leciti/",
+    "intent": "Trofeo segreto n. 29",
+    "category": "Trofei",
+    "published": "2026-11-18",
+    "canonical": "https://xfederiko11.github.io/gta-6/trofei/trofeo-29-bersagli-leciti/",
+    "source_record": "data/trofei.json",
+    "original_links": [
+      "https://www.powerpyx.com/gta-6-grand-theft-auto-vi-trophy-guide-roadmap/"
+    ],
+    "decision": "Conservare il canonical; ampliare solo con nuovi riscontri pertinenti."
+  },
+  {
+    "path": "trofei/trofeo-30-non-toccare-il-mio-mazzo/",
+    "intent": "Trofeo Non toccare il mio mazzo",
+    "category": "Trofei",
+    "published": "2026-11-18",
+    "canonical": "https://xfederiko11.github.io/gta-6/trofei/trofeo-30-non-toccare-il-mio-mazzo/",
+    "source_record": "data/trofei.json",
+    "original_links": [
+      "https://www.powerpyx.com/gta-6-grand-theft-auto-vi-trophy-guide-roadmap/"
+    ],
+    "decision": "Conservare il canonical; ampliare solo con nuovi riscontri pertinenti."
+  },
+  {
+    "path": "trofei/trofeo-31-scansionamelo-tutto/",
+    "intent": "Trofeo Scansionamelo tutto!",
+    "category": "Trofei",
+    "published": "2026-11-18",
+    "canonical": "https://xfederiko11.github.io/gta-6/trofei/trofeo-31-scansionamelo-tutto/",
+    "source_record": "data/trofei.json",
+    "original_links": [
+      "https://www.powerpyx.com/gta-6-grand-theft-auto-vi-trophy-guide-roadmap/"
+    ],
+    "decision": "Conservare il canonical; ampliare solo con nuovi riscontri pertinenti."
+  },
+  {
+    "path": "trofei/trofeo-32-un-ultima-cosa/",
+    "intent": "Trofeo Un'ultima cosa…",
+    "category": "Trofei",
+    "published": "2026-11-18",
+    "canonical": "https://xfederiko11.github.io/gta-6/trofei/trofeo-32-un-ultima-cosa/",
+    "source_record": "data/trofei.json",
+    "original_links": [
+      "https://www.powerpyx.com/gta-6-grand-theft-auto-vi-trophy-guide-roadmap/"
+    ],
+    "decision": "Conservare il canonical; ampliare solo con nuovi riscontri pertinenti."
+  },
+  {
+    "path": "trofei/trofeo-33-coppia-di-fuggitivi/",
+    "intent": "Trofeo Coppia di fuggitivi",
+    "category": "Trofei",
+    "published": "2026-11-18",
+    "canonical": "https://xfederiko11.github.io/gta-6/trofei/trofeo-33-coppia-di-fuggitivi/",
+    "source_record": "data/trofei.json",
+    "original_links": [
+      "https://www.powerpyx.com/gta-6-grand-theft-auto-vi-trophy-guide-roadmap/"
+    ],
+    "decision": "Conservare il canonical; ampliare solo con nuovi riscontri pertinenti."
+  },
+  {
+    "path": "trofei/trofeo-34-shopping-compulsivo/",
+    "intent": "Trofeo Shopping compulsivo",
+    "category": "Trofei",
+    "published": "2026-11-18",
+    "canonical": "https://xfederiko11.github.io/gta-6/trofei/trofeo-34-shopping-compulsivo/",
+    "source_record": "data/trofei.json",
+    "original_links": [
+      "https://www.powerpyx.com/gta-6-grand-theft-auto-vi-trophy-guide-roadmap/"
+    ],
+    "decision": "Conservare il canonical; ampliare solo con nuovi riscontri pertinenti."
+  },
+  {
+    "path": "trofei/trofeo-35-quattro-cento-ruote/",
+    "intent": "Trofeo Quattro(cento) ruote",
+    "category": "Trofei",
+    "published": "2026-11-18",
+    "canonical": "https://xfederiko11.github.io/gta-6/trofei/trofeo-35-quattro-cento-ruote/",
+    "source_record": "data/trofei.json",
+    "original_links": [
+      "https://www.powerpyx.com/gta-6-grand-theft-auto-vi-trophy-guide-roadmap/"
+    ],
+    "decision": "Conservare il canonical; ampliare solo con nuovi riscontri pertinenti."
+  },
+  {
+    "path": "trofei/trofeo-36-pistolero/",
+    "intent": "Trofeo Pistolero",
+    "category": "Trofei",
+    "published": "2026-11-18",
+    "canonical": "https://xfederiko11.github.io/gta-6/trofei/trofeo-36-pistolero/",
+    "source_record": "data/trofei.json",
+    "original_links": [
+      "https://www.powerpyx.com/gta-6-grand-theft-auto-vi-trophy-guide-roadmap/"
+    ],
+    "decision": "Conservare il canonical; ampliare solo con nuovi riscontri pertinenti."
+  },
+  {
+    "path": "trofei/trofeo-37-prova-a-prendermi/",
+    "intent": "Trofeo segreto n. 37",
+    "category": "Trofei",
+    "published": "2026-11-18",
+    "canonical": "https://xfederiko11.github.io/gta-6/trofei/trofeo-37-prova-a-prendermi/",
+    "source_record": "data/trofei.json",
+    "original_links": [
+      "https://www.powerpyx.com/gta-6-grand-theft-auto-vi-trophy-guide-roadmap/"
+    ],
+    "decision": "Conservare il canonical; ampliare solo con nuovi riscontri pertinenti."
+  },
+  {
+    "path": "trofei/trofeo-38-pelle-coriacea/",
+    "intent": "Trofeo segreto n. 38",
+    "category": "Trofei",
+    "published": "2026-11-18",
+    "canonical": "https://xfederiko11.github.io/gta-6/trofei/trofeo-38-pelle-coriacea/",
+    "source_record": "data/trofei.json",
+    "original_links": [
+      "https://www.powerpyx.com/gta-6-grand-theft-auto-vi-trophy-guide-roadmap/"
+    ],
+    "decision": "Conservare il canonical; ampliare solo con nuovi riscontri pertinenti."
+  },
+  {
+    "path": "trofei/trofeo-39-mani-di-fata/",
+    "intent": "Trofeo Mani di fata",
+    "category": "Trofei",
+    "published": "2026-11-18",
+    "canonical": "https://xfederiko11.github.io/gta-6/trofei/trofeo-39-mani-di-fata/",
+    "source_record": "data/trofei.json",
+    "original_links": [
+      "https://www.powerpyx.com/gta-6-grand-theft-auto-vi-trophy-guide-roadmap/"
+    ],
+    "decision": "Conservare il canonical; ampliare solo con nuovi riscontri pertinenti."
+  },
+  {
+    "path": "trofei/trofeo-40-prelievo-massimo/",
+    "intent": "Trofeo Prelievo massimo",
+    "category": "Trofei",
+    "published": "2026-11-18",
+    "canonical": "https://xfederiko11.github.io/gta-6/trofei/trofeo-40-prelievo-massimo/",
+    "source_record": "data/trofei.json",
+    "original_links": [
+      "https://www.powerpyx.com/gta-6-grand-theft-auto-vi-trophy-guide-roadmap/"
+    ],
+    "decision": "Conservare il canonical; ampliare solo con nuovi riscontri pertinenti."
+  },
+  {
+    "path": "trofei/trofeo-41-un-classico-blitz/",
+    "intent": "Trofeo Un classico blitz",
+    "category": "Trofei",
+    "published": "2026-11-18",
+    "canonical": "https://xfederiko11.github.io/gta-6/trofei/trofeo-41-un-classico-blitz/",
+    "source_record": "data/trofei.json",
+    "original_links": [
+      "https://www.powerpyx.com/gta-6-grand-theft-auto-vi-trophy-guide-roadmap/"
+    ],
+    "decision": "Conservare il canonical; ampliare solo con nuovi riscontri pertinenti."
+  },
+  {
+    "path": "trofei/trofeo-42-lo-stato-del-divertimento/",
+    "intent": "Trofeo Lo Stato del divertimento",
+    "category": "Trofei",
+    "published": "2026-11-18",
+    "canonical": "https://xfederiko11.github.io/gta-6/trofei/trofeo-42-lo-stato-del-divertimento/",
+    "source_record": "data/trofei.json",
+    "original_links": [
+      "https://www.powerpyx.com/gta-6-grand-theft-auto-vi-trophy-guide-roadmap/"
+    ],
+    "decision": "Conservare il canonical; ampliare solo con nuovi riscontri pertinenti."
+  },
+  {
+    "path": "trofei/trofeo-43-disinfestazione/",
+    "intent": "Trofeo Disinfestazione",
+    "category": "Trofei",
+    "published": "2026-11-18",
+    "canonical": "https://xfederiko11.github.io/gta-6/trofei/trofeo-43-disinfestazione/",
+    "source_record": "data/trofei.json",
+    "original_links": [
+      "https://www.powerpyx.com/gta-6-grand-theft-auto-vi-trophy-guide-roadmap/"
+    ],
+    "decision": "Conservare il canonical; ampliare solo con nuovi riscontri pertinenti."
+  },
+  {
+    "path": "trofei/trofeo-44-in-principio/",
+    "intent": "Trofeo segreto n. 44",
+    "category": "Trofei",
+    "published": "2026-11-18",
+    "canonical": "https://xfederiko11.github.io/gta-6/trofei/trofeo-44-in-principio/",
+    "source_record": "data/trofei.json",
+    "original_links": [
+      "https://www.powerpyx.com/gta-6-grand-theft-auto-vi-trophy-guide-roadmap/"
+    ],
+    "decision": "Conservare il canonical; ampliare solo con nuovi riscontri pertinenti."
+  },
+  {
+    "path": "trofei/trofeo-45-corsia-preferenziale/",
+    "intent": "Trofeo segreto n. 45",
+    "category": "Trofei",
+    "published": "2026-11-18",
+    "canonical": "https://xfederiko11.github.io/gta-6/trofei/trofeo-45-corsia-preferenziale/",
+    "source_record": "data/trofei.json",
+    "original_links": [
+      "https://www.powerpyx.com/gta-6-grand-theft-auto-vi-trophy-guide-roadmap/"
+    ],
+    "decision": "Conservare il canonical; ampliare solo con nuovi riscontri pertinenti."
+  },
+  {
+    "path": "trofei/trofeo-46-giochiamo-a-bowling/",
+    "intent": "Trofeo segreto n. 46",
+    "category": "Trofei",
+    "published": "2026-11-18",
+    "canonical": "https://xfederiko11.github.io/gta-6/trofei/trofeo-46-giochiamo-a-bowling/",
+    "source_record": "data/trofei.json",
+    "original_links": [
+      "https://www.powerpyx.com/gta-6-grand-theft-auto-vi-trophy-guide-roadmap/"
+    ],
+    "decision": "Conservare il canonical; ampliare solo con nuovi riscontri pertinenti."
+  },
+  {
+    "path": "trofei/trofeo-47-record-personale/",
+    "intent": "Trofeo segreto n. 47",
+    "category": "Trofei",
+    "published": "2026-11-18",
+    "canonical": "https://xfederiko11.github.io/gta-6/trofei/trofeo-47-record-personale/",
+    "source_record": "data/trofei.json",
+    "original_links": [
+      "https://www.powerpyx.com/gta-6-grand-theft-auto-vi-trophy-guide-roadmap/"
+    ],
+    "decision": "Conservare il canonical; ampliare solo con nuovi riscontri pertinenti."
+  },
+  {
+    "path": "trofei/trofeo-48-contano-i-fatti/",
+    "intent": "Trofeo segreto n. 48",
+    "category": "Trofei",
+    "published": "2026-11-18",
+    "canonical": "https://xfederiko11.github.io/gta-6/trofei/trofeo-48-contano-i-fatti/",
+    "source_record": "data/trofei.json",
+    "original_links": [
+      "https://www.powerpyx.com/gta-6-grand-theft-auto-vi-trophy-guide-roadmap/"
+    ],
+    "decision": "Conservare il canonical; ampliare solo con nuovi riscontri pertinenti."
+  },
+  {
+    "path": "trofei/trofeo-49-sfortuna-forse/",
+    "intent": "Trofeo segreto n. 49",
+    "category": "Trofei",
+    "published": "2026-11-18",
+    "canonical": "https://xfederiko11.github.io/gta-6/trofei/trofeo-49-sfortuna-forse/",
+    "source_record": "data/trofei.json",
+    "original_links": [
+      "https://www.powerpyx.com/gta-6-grand-theft-auto-vi-trophy-guide-roadmap/"
+    ],
+    "decision": "Conservare il canonical; ampliare solo con nuovi riscontri pertinenti."
+  },
+  {
+    "path": "trofei/trofeo-50-la-verita-e-la-fuori/",
+    "intent": "Trofeo segreto n. 50",
+    "category": "Trofei",
+    "published": "2026-11-18",
+    "canonical": "https://xfederiko11.github.io/gta-6/trofei/trofeo-50-la-verita-e-la-fuori/",
+    "source_record": "data/trofei.json",
+    "original_links": [
+      "https://www.powerpyx.com/gta-6-grand-theft-auto-vi-trophy-guide-roadmap/"
+    ],
+    "decision": "Conservare il canonical; ampliare solo con nuovi riscontri pertinenti."
+  },
+  {
+    "path": "trofei/trofeo-51-strike/",
+    "intent": "Trofeo segreto n. 51",
+    "category": "Trofei",
+    "published": "2026-11-18",
+    "canonical": "https://xfederiko11.github.io/gta-6/trofei/trofeo-51-strike/",
+    "source_record": "data/trofei.json",
+    "original_links": [
+      "https://www.powerpyx.com/gta-6-grand-theft-auto-vi-trophy-guide-roadmap/"
+    ],
+    "decision": "Conservare il canonical; ampliare solo con nuovi riscontri pertinenti."
+  },
+  {
+    "path": "trofei/trofeo-52-un-centesimo-dopo-l-altro/",
+    "intent": "Trofeo Un centesimo dopo l'altro",
+    "category": "Trofei",
+    "published": "2026-11-18",
+    "canonical": "https://xfederiko11.github.io/gta-6/trofei/trofeo-52-un-centesimo-dopo-l-altro/",
+    "source_record": "data/trofei.json",
+    "original_links": [
+      "https://www.powerpyx.com/gta-6-grand-theft-auto-vi-trophy-guide-roadmap/"
+    ],
+    "decision": "Conservare il canonical; ampliare solo con nuovi riscontri pertinenti."
+  },
+  {
+    "path": "trofei/trofeo-53-trattati-bene/",
+    "intent": "Trofeo Trattati bene",
+    "category": "Trofei",
+    "published": "2026-11-18",
+    "canonical": "https://xfederiko11.github.io/gta-6/trofei/trofeo-53-trattati-bene/",
+    "source_record": "data/trofei.json",
+    "original_links": [
+      "https://www.powerpyx.com/gta-6-grand-theft-auto-vi-trophy-guide-roadmap/"
+    ],
+    "decision": "Conservare il canonical; ampliare solo con nuovi riscontri pertinenti."
+  },
+  {
+    "path": "trofei/trofeo-54-posto-riservato/",
+    "intent": "Trofeo Posto riservato",
+    "category": "Trofei",
+    "published": "2026-11-18",
+    "canonical": "https://xfederiko11.github.io/gta-6/trofei/trofeo-54-posto-riservato/",
+    "source_record": "data/trofei.json",
+    "original_links": [
+      "https://www.powerpyx.com/gta-6-grand-theft-auto-vi-trophy-guide-roadmap/"
+    ],
+    "decision": "Conservare il canonical; ampliare solo con nuovi riscontri pertinenti."
+  },
+  {
+    "path": "trofei/trofeo-55-ci-metto-un-secondo/",
+    "intent": "Trofeo Ci metto un secondo",
+    "category": "Trofei",
+    "published": "2026-11-18",
+    "canonical": "https://xfederiko11.github.io/gta-6/trofei/trofeo-55-ci-metto-un-secondo/",
+    "source_record": "data/trofei.json",
+    "original_links": [
+      "https://www.powerpyx.com/gta-6-grand-theft-auto-vi-trophy-guide-roadmap/"
+    ],
+    "decision": "Conservare il canonical; ampliare solo con nuovi riscontri pertinenti."
+  },
+  {
+    "path": "guide-e-tutorial/comandi-nascosti-ps5/",
+    "intent": "GTA 6: 20 comandi nascosti e trucchi su PS5 e PS5 Pro",
+    "category": "Guide legittime",
+    "published": null,
+    "canonical": "https://xfederiko11.github.io/gta-6/guide-e-tutorial/comandi-nascosti-ps5/",
+    "source_record": "data/guide.json",
+    "original_links": [
+      "https://as.com/meristation/guia_pagina/28-consejos-trucos-controles-y-acciones-avanzadas-que-gta-6-no-te-explica-tan-bien-como-deberia-f202611-n/",
+      "https://www.pushsquare.com/guides/gta-6-secret-controls-the-game-doesnt-tell-you",
+      "https://support.rockstargames.com/articles/4jUHNdP22SmaKSF8DWqhXC/how-to-change-grand-theft-auto-vi-settings",
+      "https://x.com/xFederiko11/status/2127003240189280546"
+    ],
+    "decision": "Conservare il canonical; ampliare solo con nuovi riscontri pertinenti."
+  }
+]

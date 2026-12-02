@@ -55,6 +55,51 @@
       "platform": "PS5 e dispositivi mobili compatibili",
       "game_patch": "non applicabile: configurazione Sony; nessuna prova di gameplay eseguita",
       "original_markdown_sha256": "66c7a9e1b74f34c668495576b0223e5b2d98b117c758092209cf8dd7a33814f0"
+    },
+    {
+      "id": "vestiti-guardaroba-bagagliaio",
+      "article_sha256": "38d780cb5bbf2c7bc637a5bedc6f56ab4d7be3f04292e6fb82e56fb71dc1c4b2",
+      "cover_sha256": "e9eef732b1379c598ebb0b6d028b0be13c69b80a9c79b68990b2511a16d7e176",
+      "channels": [
+        "site",
+        "x"
+      ],
+      "reviewed_on": "2026-12-02",
+      "valid_through": "2026-12-16",
+      "copy": "Dove comprare i vestiti e come ritrovare un cambio nel bagagliaio: il percorso dalla mappa al guardaroba in GTA VI.",
+      "rights": "Schema originale GTA VI Italia per questo articolo e il relativo post X: testi e geometrie propri, font DejaVu Sans. Riutilizzo editoriale su sito e X.",
+      "media_source": "https://github.com/xFederiko11/gta-6/blob/main/editorial/media/vestiti-guardaroba-bagagliaio.jpg",
+      "renderer": "https://github.com/xFederiko11/gta-6/blob/main/editorial/render_support_cards_v1.py"
+    },
+    {
+      "id": "stock-305-negozio-ultimate",
+      "article_sha256": "d2a289876e41f4eca40a0147ab169ca0d5a32f6922a0c0ce85ec59418b28715e",
+      "cover_sha256": "ea8898afa34a62a96dfe3ebb20969c11db14f7c995f2a61dbb59cfbc189b400e",
+      "channels": [
+        "site",
+        "x"
+      ],
+      "reviewed_on": "2026-12-02",
+      "valid_through": "2026-12-16",
+      "copy": "Cerchi Stock 305 nella Ultimate Edition? Parti dal filtro Casual & Street e controlla il nome del negozio a Stockyard.",
+      "rights": "Schema originale GTA VI Italia per questo articolo e il relativo post X: testi e geometrie propri, font DejaVu Sans. Riutilizzo editoriale su sito e X.",
+      "media_source": "https://github.com/xFederiko11/gta-6/blob/main/editorial/media/stock-305-negozio-ultimate.jpg",
+      "renderer": "https://github.com/xFederiko11/gta-6/blob/main/editorial/render_support_cards_v1.py"
+    },
+    {
+      "id": "ultimate-varianti-armi-armadietto",
+      "article_sha256": "c78038932c74c2e87ec1d8971b7a1fa7e86922d8c223e3865cdc14dcad1a1d50",
+      "cover_sha256": "b579f84e8a53ea71a1c94973eb862a1b7454d4c731e489327e29094a3894d7af",
+      "channels": [
+        "site",
+        "x"
+      ],
+      "reviewed_on": "2026-12-02",
+      "valid_through": "2026-12-16",
+      "copy": "Girardi ES9, Klose K17 e Morgan: dove controllare i bonus della Ultimate Edition in GTA VI e quando cercarli con Lucia.",
+      "rights": "Schema originale GTA VI Italia per questo articolo e il relativo post X: testi e geometrie propri, font DejaVu Sans. Riutilizzo editoriale su sito e X.",
+      "media_source": "https://github.com/xFederiko11/gta-6/blob/main/editorial/media/ultimate-varianti-armi-armadietto.jpg",
+      "renderer": "https://github.com/xFederiko11/gta-6/blob/main/editorial/render_support_cards_v1.py"
     }
   ]
 }
