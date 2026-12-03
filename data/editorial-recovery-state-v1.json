@@ -2972,7 +2972,21 @@
           "https://www.pushsquare.com/guides/gta-6-los-santos-panic-card-locations"
         ],
         "finding": "Le due fonti concordano sul numero di carte del set; la checklist locale include soltanto i punti già descritti.",
-        "limitations": "Confronto limitato al totale e alla copertura; non certifica tutti i luoghi o sicurezza trofei."
+        "limitations": "Confronto limitato al totale e alla copertura; non certifica tutti i luoghi o sicurezza trofei.",
+        "draft_section": {
+          "state": "Bozza",
+          "classification": "Verificato",
+          "target_page": "collezionabili/percorsi/",
+          "heading": "Los Santos Panic",
+          "text": "Per completare il set Los Santos Panic servono 24 carte. Confronta questo totale con le carte che hai già raccolto.",
+          "sources": [
+            "https://www.powerpyx.com/gta-6-los-santos-panic-collectible-card-set-locations/",
+            "https://www.pushsquare.com/guides/gta-6-los-santos-panic-card-locations"
+          ],
+          "reviewed_on": "2026-12-01",
+          "excluded": "Confronto limitato al totale e alla copertura; non certifica tutti i luoghi o sicurezza trofei.",
+          "next": "Confrontare con il testo attuale del canonical; integrare solo un delta sostanziale."
+        }
       }
     },
     {
@@ -3007,7 +3021,21 @@
           "https://www.pushsquare.com/guides/gta-6-los-santos-corkers-collectible-card-locations"
         ],
         "finding": "Le due fonti concordano sul numero di carte del set; la checklist locale include soltanto i punti già descritti.",
-        "limitations": "La carta #2 Victor Maravilla è indicata allo Starlet Motel da Push Square e ad Ambrosia da PowerPyx: posizione e mancabilità non risolte."
+        "limitations": "La carta #2 Victor Maravilla è indicata allo Starlet Motel da Push Square e ad Ambrosia da PowerPyx: posizione e mancabilità non risolte.",
+        "draft_section": {
+          "state": "Bozza",
+          "classification": "Verificato",
+          "target_page": "collezionabili/percorsi/",
+          "heading": "Los Santos Corkers",
+          "text": "Per completare il set Los Santos Corkers servono 24 carte. Confronta questo totale con le carte che hai già raccolto.",
+          "sources": [
+            "https://www.powerpyx.com/gta-6-los-santos-corkers-collectible-card-set-locations/",
+            "https://www.pushsquare.com/guides/gta-6-los-santos-corkers-collectible-card-locations"
+          ],
+          "reviewed_on": "2026-12-01",
+          "excluded": "La carta #2 Victor Maravilla è indicata allo Starlet Motel da Push Square e ad Ambrosia da PowerPyx: posizione e mancabilità non risolte.",
+          "next": "Confrontare con il testo attuale del canonical; integrare solo un delta sostanziale."
+        }
       }
     },
     {
@@ -3042,7 +3070,21 @@
           "https://www.pushsquare.com/guides/gta-6-vice-city-club-de-futbol-card-locations"
         ],
         "finding": "Le due fonti concordano sul numero di carte del set; la checklist locale include soltanto i punti già descritti.",
-        "limitations": "Confronto limitato al totale e alla copertura; non certifica tutti i luoghi o sicurezza trofei."
+        "limitations": "Confronto limitato al totale e alla copertura; non certifica tutti i luoghi o sicurezza trofei.",
+        "draft_section": {
+          "state": "Bozza",
+          "classification": "Verificato",
+          "target_page": "collezionabili/percorsi/",
+          "heading": "Vice City Club de Fútbol",
+          "text": "Per completare il set Vice City Club de Fútbol servono 30 carte. Confronta questo totale con le carte che hai già raccolto.",
+          "sources": [
+            "https://www.powerpyx.com/gta-6-vice-city-club-de-futbol-collectible-card-set-locations/",
+            "https://www.pushsquare.com/guides/gta-6-vice-city-club-de-futbol-card-locations"
+          ],
+          "reviewed_on": "2026-12-01",
+          "excluded": "Confronto limitato al totale e alla copertura; non certifica tutti i luoghi o sicurezza trofei.",
+          "next": "Confrontare con il testo attuale del canonical; integrare solo un delta sostanziale."
+        }
       }
     },
     {
@@ -3122,7 +3164,21 @@
           "https://www.pushsquare.com/guides/gta-6-ed-comics-universe-card-locations"
         ],
         "finding": "Le due fonti concordano sul numero di carte del set; la checklist locale include soltanto i punti già descritti.",
-        "limitations": "Confronto limitato al totale e alla copertura; non certifica tutti i luoghi o sicurezza trofei."
+        "limitations": "Confronto limitato al totale e alla copertura; non certifica tutti i luoghi o sicurezza trofei.",
+        "draft_section": {
+          "state": "Bozza",
+          "classification": "Verificato",
+          "target_page": "collezionabili/percorsi/",
+          "heading": "ED Comics Universe",
+          "text": "Per completare il set ED Comics Universe servono 36 carte. Confronta questo totale con le carte che hai già raccolto.",
+          "sources": [
+            "https://www.powerpyx.com/gta-6-ed-comics-universe-collectible-card-set-locations/",
+            "https://www.pushsquare.com/guides/gta-6-ed-comics-universe-card-locations"
+          ],
+          "reviewed_on": "2026-12-01",
+          "excluded": "Confronto limitato al totale e alla copertura; non certifica tutti i luoghi o sicurezza trofei.",
+          "next": "Confrontare con il testo attuale del canonical; integrare solo un delta sostanziale."
+        }
       }
     },
     {
@@ -5111,6 +5167,369 @@
       }
     },
     {
+      "id": "e2cb2b049b38a01d1a0289e2",
+      "title": "GTA 6 America’s Next Top Hooker Collectible Card Set Locations",
+      "url": "https://powerpyx.com/gta-6-americas-next-top-hooker-collectible-card-set-locations",
+      "state": "In revisione",
+      "owner": "WORK 02 → WORK 04; media WORK 01",
+      "reason": "Metadati di fonte: non prova delle affermazioni o licenza media.",
+      "next": "Estrarre fatti verificabili; struttura e valore indipendenti; aggiornare pagina se già coperta.",
+      "proof": "https://powerpyx.com/gta-6-americas-next-top-hooker-collectible-card-set-locations",
+      "published_utc": "2026-12-03T06:27:12+00:00",
+      "dossier": {
+        "gameplay_publishable": false,
+        "auto_publish": false,
+        "missing": [
+          "reviewed_claims",
+          "independent_corroboration",
+          "patch_platform_test",
+          "specific_media_reuse"
+        ],
+        "status": "evidence_incomplete"
+      }
+    },
+    {
+      "id": "53010024c31a11d2e030fc23",
+      "title": "GTA 6 Backyard Wrestling Collectible Card Set Locations",
+      "url": "https://powerpyx.com/gta-6-backyard-wrestling-collectible-card-set-locations",
+      "state": "In revisione",
+      "owner": "WORK 02 → WORK 04; media WORK 01",
+      "reason": "Metadati di fonte: non prova delle affermazioni o licenza media.",
+      "next": "Estrarre fatti verificabili; struttura e valore indipendenti; aggiornare pagina se già coperta.",
+      "proof": "https://powerpyx.com/gta-6-backyard-wrestling-collectible-card-set-locations",
+      "published_utc": "2026-12-03T05:30:11+00:00",
+      "dossier": {
+        "gameplay_publishable": false,
+        "auto_publish": false,
+        "missing": [
+          "reviewed_claims",
+          "independent_corroboration",
+          "patch_platform_test",
+          "specific_media_reuse"
+        ],
+        "status": "evidence_incomplete"
+      }
+    },
+    {
+      "id": "bea6e4e159adb2ee3877dc9a",
+      "title": "GTA 6 Delights Dancers Collectible Card Set Locations",
+      "url": "https://powerpyx.com/gta-6-delights-dancers-collectible-card-set-locations",
+      "state": "In revisione",
+      "owner": "WORK 02 → WORK 04; media WORK 01",
+      "reason": "Metadati di fonte: non prova delle affermazioni o licenza media.",
+      "next": "Estrarre fatti verificabili; struttura e valore indipendenti; aggiornare pagina se già coperta.",
+      "proof": "https://powerpyx.com/gta-6-delights-dancers-collectible-card-set-locations",
+      "published_utc": "2026-12-03T04:28:13+00:00",
+      "dossier": {
+        "gameplay_publishable": false,
+        "auto_publish": false,
+        "missing": [
+          "reviewed_claims",
+          "independent_corroboration",
+          "patch_platform_test",
+          "specific_media_reuse"
+        ],
+        "status": "evidence_incomplete"
+      }
+    },
+    {
+      "id": "fe58d63f03169ed7888e3cf3",
+      "title": "How to Use Nitrous Boost in GTA 6 and Install It at a Mod Shop",
+      "url": "https://gtabase.com/gta-6/articles/how-to-use-nitrous-boost-in-gta-6-and-install-it-at-a-mod-shop",
+      "state": "In revisione",
+      "owner": "WORK 02 → WORK 04; media WORK 01",
+      "reason": "Metadati di fonte: non prova delle affermazioni o licenza media.",
+      "next": "Estrarre fatti verificabili; struttura e valore indipendenti; aggiornare pagina se già coperta.",
+      "proof": "https://gtabase.com/gta-6/articles/how-to-use-nitrous-boost-in-gta-6-and-install-it-at-a-mod-shop",
+      "published_utc": "2026-12-02T22:01:04+00:00",
+      "dossier": {
+        "gameplay_publishable": false,
+        "auto_publish": false,
+        "missing": [
+          "reviewed_claims",
+          "independent_corroboration",
+          "patch_platform_test",
+          "specific_media_reuse"
+        ],
+        "status": "evidence_incomplete"
+      }
+    },
+    {
+      "id": "78855e5dc0b3a79a2bfcaea5",
+      "title": "How to Get Pristine Animal Carcasses in GTA 6",
+      "url": "https://gtabase.com/gta-6/articles/how-to-get-pristine-animal-carcasses-in-gta-6",
+      "state": "In revisione",
+      "owner": "WORK 02 → WORK 04; media WORK 01",
+      "reason": "Metadati di fonte: non prova delle affermazioni o licenza media.",
+      "next": "Estrarre fatti verificabili; struttura e valore indipendenti; aggiornare pagina se già coperta.",
+      "proof": "https://gtabase.com/gta-6/articles/how-to-get-pristine-animal-carcasses-in-gta-6",
+      "published_utc": "2026-12-02T21:26:09+00:00",
+      "dossier": {
+        "gameplay_publishable": false,
+        "auto_publish": false,
+        "missing": [
+          "reviewed_claims",
+          "independent_corroboration",
+          "patch_platform_test",
+          "specific_media_reuse"
+        ],
+        "status": "evidence_incomplete"
+      }
+    },
+    {
+      "id": "6b3045d6a40676b97234f052",
+      "title": "How to Use a Parachute in GTA 6 and All Base Jump Locations & Rewards",
+      "url": "https://gtabase.com/gta-6/articles/how-to-use-a-parachute-in-gta-6-and-all-base-jump-locations-rewards",
+      "state": "In revisione",
+      "owner": "WORK 02 → WORK 04; media WORK 01",
+      "reason": "Metadati di fonte: non prova delle affermazioni o licenza media.",
+      "next": "Estrarre fatti verificabili; struttura e valore indipendenti; aggiornare pagina se già coperta.",
+      "proof": "https://gtabase.com/gta-6/articles/how-to-use-a-parachute-in-gta-6-and-all-base-jump-locations-rewards",
+      "published_utc": "2026-12-02T20:52:24+00:00",
+      "dossier": {
+        "gameplay_publishable": false,
+        "auto_publish": false,
+        "missing": [
+          "reviewed_claims",
+          "independent_corroboration",
+          "patch_platform_test",
+          "specific_media_reuse"
+        ],
+        "status": "evidence_incomplete"
+      }
+    },
+    {
+      "id": "d7845cdff2701628b96d9620",
+      "title": "Some Information Regarding GTA 6 Online Has Recently Leaked",
+      "url": "https://gtabase.com/gta-6/articles/some-information-about-gta-6-online-has-recently-leaked",
+      "state": "In revisione",
+      "owner": "WORK 02 → WORK 04; media WORK 01",
+      "reason": "Metadati di fonte: non prova delle affermazioni o licenza media.",
+      "next": "Estrarre fatti verificabili; struttura e valore indipendenti; aggiornare pagina se già coperta.",
+      "proof": "https://gtabase.com/gta-6/articles/some-information-about-gta-6-online-has-recently-leaked",
+      "published_utc": "2026-12-02T19:32:29+00:00",
+      "dossier": {
+        "gameplay_publishable": false,
+        "auto_publish": false,
+        "missing": [
+          "reviewed_claims",
+          "independent_corroboration",
+          "patch_platform_test",
+          "specific_media_reuse"
+        ],
+        "status": "evidence_incomplete"
+      }
+    },
+    {
+      "id": "ab0188408fd8dbec07a9908f",
+      "title": "How to Get Steroids in GTA 6 and Are They Worth It?",
+      "url": "https://gtabase.com/gta-6/articles/how-to-get-steroids-in-gta-6-and-are-they-worth-it",
+      "state": "In revisione",
+      "owner": "WORK 02 → WORK 04; media WORK 01",
+      "reason": "Metadati di fonte: non prova delle affermazioni o licenza media.",
+      "next": "Estrarre fatti verificabili; struttura e valore indipendenti; aggiornare pagina se già coperta.",
+      "proof": "https://gtabase.com/gta-6/articles/how-to-get-steroids-in-gta-6-and-are-they-worth-it",
+      "published_utc": "2026-12-02T18:58:31+00:00",
+      "dossier": {
+        "gameplay_publishable": false,
+        "auto_publish": false,
+        "missing": [
+          "reviewed_claims",
+          "independent_corroboration",
+          "patch_platform_test",
+          "specific_media_reuse"
+        ],
+        "status": "evidence_incomplete"
+      }
+    },
+    {
+      "id": "def2a97b11d8da2cf0380f13",
+      "title": "[GTA 6] Fastest Money duping Glitch (working after Patch)",
+      "url": "",
+      "state": "In revisione",
+      "owner": "WORK 02 → WORK 04; media WORK 01",
+      "reason": "Segnalazione Community: affermazioni, piattaforma, patch e media non verificati da questa acquisizione.",
+      "next": "Leggere originale; cercare riscontro indipendente, confrontare pagina esistente e diritti media.",
+      "proof": "https://github.com/xFederiko11/federiko-gta-playstation-bot/issues/336",
+      "published_utc": "2026-12-03T10:34:13Z",
+      "dossier": {
+        "gameplay_publishable": false,
+        "auto_publish": false,
+        "missing": [
+          "reviewed_claims",
+          "independent_corroboration",
+          "patch_platform_test",
+          "specific_media_reuse"
+        ],
+        "status": "evidence_incomplete"
+      }
+    },
+    {
+      "id": "08785a7ebbf82a74fcfceef4",
+      "title": "Translucent rectangular UI/buffer glitches during combat/chases on PS5 Slim in GTA VI",
+      "url": "",
+      "state": "In revisione",
+      "owner": "WORK 02 → WORK 04; media WORK 01",
+      "reason": "Segnalazione Community: affermazioni, piattaforma, patch e media non verificati da questa acquisizione.",
+      "next": "Leggere originale; cercare riscontro indipendente, confrontare pagina esistente e diritti media.",
+      "proof": "https://github.com/xFederiko11/federiko-gta-playstation-bot/issues/337",
+      "published_utc": "2026-12-03T13:44:26Z",
+      "dossier": {
+        "gameplay_publishable": false,
+        "auto_publish": false,
+        "missing": [
+          "reviewed_claims",
+          "independent_corroboration",
+          "patch_platform_test",
+          "specific_media_reuse"
+        ],
+        "status": "evidence_incomplete"
+      }
+    },
+    {
+      "id": "e0a3da5ea6dc0391f8cbd79a",
+      "title": "GTA 6 Mission #45 - Car Service (Chapter 3) [Full Walkthrough - PS5 4K]",
+      "url": "https://youtube.com/watch?v=CJPnWAbSXGk",
+      "state": "In revisione",
+      "owner": "WORK 02 → WORK 04; media WORK 01",
+      "reason": "Metadati di fonte: non prova delle affermazioni o licenza media.",
+      "next": "Estrarre fatti verificabili; struttura e valore indipendenti; aggiornare pagina se già coperta.",
+      "proof": "https://youtube.com/watch?v=CJPnWAbSXGk",
+      "published_utc": "2026-12-03T12:30:05+00:00",
+      "dossier": {
+        "gameplay_publishable": false,
+        "auto_publish": false,
+        "missing": [
+          "reviewed_claims",
+          "independent_corroboration",
+          "patch_platform_test",
+          "specific_media_reuse"
+        ],
+        "status": "evidence_incomplete"
+      }
+    },
+    {
+      "id": "480ec457ddae32ed5289b032",
+      "title": "GTA Online Weekly Update (December 3 - 9): Operation Paper Trail and Money Laundering, Bonuses & Discounts",
+      "url": "https://gtabase.com/grand-theft-auto-v/news-updates/gta-online-weekly-update-december-3-9-operation-paper-trail-and-money-laundering-bonuses-discounts",
+      "state": "In revisione",
+      "owner": "WORK 02 → WORK 04; media WORK 01",
+      "reason": "Metadati di fonte: non prova delle affermazioni o licenza media.",
+      "next": "Estrarre fatti verificabili; struttura e valore indipendenti; aggiornare pagina se già coperta.",
+      "proof": "https://gtabase.com/grand-theft-auto-v/news-updates/gta-online-weekly-update-december-3-9-operation-paper-trail-and-money-laundering-bonuses-discounts",
+      "published_utc": "2026-12-03T12:11:40+00:00",
+      "dossier": {
+        "gameplay_publishable": false,
+        "auto_publish": false,
+        "missing": [
+          "reviewed_claims",
+          "independent_corroboration",
+          "patch_platform_test",
+          "specific_media_reuse"
+        ],
+        "status": "evidence_incomplete"
+      }
+    },
+    {
+      "id": "104db2677fc5624b27770015",
+      "title": "GTA 6 Nine1Nine Dancers Collectible Card Set Locations",
+      "url": "https://powerpyx.com/gta-6-nine1nine-dancers-collectible-card-set-locations",
+      "state": "In revisione",
+      "owner": "WORK 02 → WORK 04; media WORK 01",
+      "reason": "Metadati di fonte: non prova delle affermazioni o licenza media.",
+      "next": "Estrarre fatti verificabili; struttura e valore indipendenti; aggiornare pagina se già coperta.",
+      "proof": "https://powerpyx.com/gta-6-nine1nine-dancers-collectible-card-set-locations",
+      "published_utc": "2026-12-03T10:50:14+00:00",
+      "dossier": {
+        "gameplay_publishable": false,
+        "auto_publish": false,
+        "missing": [
+          "reviewed_claims",
+          "independent_corroboration",
+          "patch_platform_test",
+          "specific_media_reuse"
+        ],
+        "status": "evidence_incomplete"
+      }
+    },
+    {
+      "id": "62fb1b37938d614c536d79a1",
+      "title": "[GTA 6] MONEY GLITCH STILL WORKS AFTER PATCH!  NEW Fast Money Method  Step by Step Tutorial",
+      "url": "",
+      "state": "In revisione",
+      "owner": "WORK 02 → WORK 04; media WORK 01",
+      "reason": "Segnalazione Community: affermazioni, piattaforma, patch e media non verificati da questa acquisizione.",
+      "next": "Leggere originale; cercare riscontro indipendente, confrontare pagina esistente e diritti media.",
+      "proof": "https://github.com/xFederiko11/federiko-gta-playstation-bot/issues/339",
+      "published_utc": "2026-12-03T17:39:17Z",
+      "dossier": {
+        "gameplay_publishable": false,
+        "auto_publish": false,
+        "missing": [
+          "reviewed_claims",
+          "independent_corroboration",
+          "patch_platform_test",
+          "specific_media_reuse"
+        ],
+        "status": "evidence_incomplete"
+      }
+    },
+    {
+      "id": "launch-watch-v134.json:official-853559e80d16d8e7a7",
+      "title": "https://www.rockstargames.com/newswire/article/759127o57o8148/shop-new-additions-to-the-grand-theft-auto-vi-collection-at-the-rockst",
+      "url": "https://www.rockstargames.com/newswire/article/759127o57o8148/shop-new-additions-to-the-grand-theft-auto-vi-collection-at-the-rockst",
+      "state": "unknown_review_buffer",
+      "owner": "WORK 03",
+      "reason": "Esito non conclusivo: conservare prenotazione e verificare ricevuta per ID, senza nuova creazione.",
+      "next": "Controllare ricevuta esistente; eventuale aggiornamento editoriale separato sul sito.",
+      "proof": ".state/launch-watch-v134.json",
+      "buffer_id": null
+    },
+    {
+      "id": "32eb2f0587823e14d10d0534",
+      "title": "Dev behind unofficial GTA 6 PC port allegedly arrested over $600000 Claude AI exploit",
+      "url": "",
+      "state": "In revisione",
+      "owner": "WORK 02 → WORK 04; media WORK 01",
+      "reason": "Segnalazione Community: affermazioni, piattaforma, patch e media non verificati da questa acquisizione.",
+      "next": "Leggere originale; cercare riscontro indipendente, confrontare pagina esistente e diritti media.",
+      "proof": "https://github.com/xFederiko11/federiko-gta-playstation-bot/issues/340",
+      "published_utc": "2026-12-03T21:04:12Z",
+      "dossier": {
+        "gameplay_publishable": false,
+        "auto_publish": false,
+        "missing": [
+          "reviewed_claims",
+          "independent_corroboration",
+          "patch_platform_test",
+          "specific_media_reuse"
+        ],
+        "status": "evidence_incomplete"
+      }
+    },
+    {
+      "id": "2f8fafbd5d0ef95bac8dd419",
+      "title": "GTA 6 Mission #46 - Top Billing (Chapter 3) [Full Walkthrough - PS5 4K]",
+      "url": "https://youtube.com/watch?v=M1FgQ1pbVQE",
+      "state": "In revisione",
+      "owner": "WORK 02 → WORK 04; media WORK 01",
+      "reason": "Metadati di fonte: non prova delle affermazioni o licenza media.",
+      "next": "Estrarre fatti verificabili; struttura e valore indipendenti; aggiornare pagina se già coperta.",
+      "proof": "https://youtube.com/watch?v=M1FgQ1pbVQE",
+      "published_utc": "2026-12-03T21:45:00+00:00",
+      "dossier": {
+        "gameplay_publishable": false,
+        "auto_publish": false,
+        "missing": [
+          "reviewed_claims",
+          "independent_corroboration",
+          "patch_platform_test",
+          "specific_media_reuse"
+        ],
+        "status": "evidence_incomplete"
+      }
+    },
+    {
       "id": "pesca-ps5-canna-levette",
       "title": "Come pescare in GTA VI su PS5: lancio, abboccata e recupero",
       "url": "https://xfederiko11.github.io/gta-6/articoli/pesca-ps5-canna-levette/",
@@ -5119,7 +5538,7 @@
       "reason": "Corroborazione documentale, foto hardware in pagina e grafica originale X.",
       "next": "Ciclo ordinario CODEX02 con tutti i gate.",
       "proof": "https://www.gtabase.com/gta-6/articles/how-to-fish-in-gta-6",
-      "revision": "927361e08154f952724bc9500e353c9023182f5ecbbaa2fe2858f5aad733ec7f",
+      "revision": "1b673a55ad38d3a510540b4f12c7ff8a6eb693bf7d302a33f478ea1d2514249a",
       "cover_sha256": "50f289614d26cc3e36aed2bb129e80cda1a42b560b89d291f82d08dbfed85e17",
       "body_photo_sha256": "6ec209c3b9d9d5b59be7c594a86baaa495137b23dc01de907070c22362f93a01",
       "sources": [
@@ -5139,7 +5558,7 @@
       "editorial_review": {
         "status": "READY",
         "path": "reviews/coverage-2026-12-02/visual-2026-12-03.md",
-        "sha256": "927361e08154f952724bc9500e353c9023182f5ecbbaa2fe2858f5aad733ec7f"
+        "sha256": "1b673a55ad38d3a510540b4f12c7ff8a6eb693bf7d302a33f478ea1d2514249a"
       }
     },
     {

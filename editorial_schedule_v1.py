@@ -5,8 +5,8 @@ from pathlib import Path
 import argparse,json
 from urllib.request import urlopen
 ROME=ZoneInfo('Europe/Rome')
-SLOTS=(('10:00','Sito'),('12:00','X'),('15:00','Community'),('18:00','Sito'),('19:00','Community'),('20:00','X'))
-def calendar(now,queue=(),history=(),*,source_ok=True,buffer_entries=()):
+SLOTS=(('10:00','Sito'),('12:00','X'),('14:00','Sito'),('16:00','X'),('15:00','Community'),('18:00','Sito'),('19:00','Community'),('20:00','X'))
+def calendar(now,queue=(),history=(),*,source_ok=True,buffer_entries=(),proposals=()):
  if now.tzinfo is None:raise ValueError('aware clock required')
  published={r['id'] for r in history};pending=[r for r in queue if r.get('id') not in published]
  lines=['## Calendario mobile: obiettivi e blocchi','', 'Orari Europe/Rome. Solo le ricevute Buffer specifiche e recenti confermano una prenotazione. Un candidato di coda non equivale a gate superati; una ricevuta Sent non prova visibilità X.', '', '| Data | Orario previsto di pubblicazione (Europe/Rome) | Titolo | Piattaforma | Stato |','| --- | --- | --- | --- | --- |']
@@ -17,6 +17,10 @@ def calendar(now,queue=(),history=(),*,source_ok=True,buffer_entries=()):
    if platform=='Community':title='Ricerca e bozze manuali: solo permalink e contesto verificati'
    elif platform=='X':title='Collegamento articolo: attende URL online, media e ricevuta Buffer'
    display=hour+' — obiettivo, non programmato'
+   for proposal in proposals:
+    stamp=proposal.get(platform)
+    if stamp and datetime.fromisoformat(stamp).astimezone(ROME)==datetime.combine(day,datetime.strptime(hour,'%H:%M').time(),ROME):
+     title=proposal['title']+' · '+', '.join(proposal['tags']);status='Proposto';display=hour+' — sperimentale, non ancora ottimizzato'
    if platform=='Sito':
     for r in pending:
      try:
@@ -65,5 +69,6 @@ def main():
  try:
   ledger=json.loads(Path('.state/editorial-buffer-slots-v1.json').read_text());entries=list(ledger['entries'].values())
  except (OSError,ValueError,KeyError,TypeError):entries=[]
- with Path(a.append).open('a') as f:f.write('\n'+calendar(datetime.now(ROME),q,h,source_ok=ok,buffer_entries=entries))
+ proposals=json.loads(Path('data/editorial-slot-proposals-v1.json').read_text())['items']
+ with Path(a.append).open('a') as f:f.write('\n'+calendar(datetime.now(ROME),q,h,source_ok=ok,buffer_entries=entries,proposals=proposals))
 if __name__=='__main__':main()
