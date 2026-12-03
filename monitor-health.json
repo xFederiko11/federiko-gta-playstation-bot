@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-03T08:01:07+00:00",
+  "generated_at": "2026-12-03T10:47:41+00:00",
   "history_observed": [
     {
-      "last_observed_at": "2026-12-03T08:00:43Z",
+      "last_observed_at": "2026-12-03T10:47:40Z",
       "record_id": "13651ace596feb29b2bbe1acb29e3010db648b87ef3ddb646041437f2ce95991"
     },
     {
@@ -31,20 +31,20 @@
     {
       "id": "newswire",
       "last_error": null,
-      "last_success": 1796284710.3268108,
-      "next_due": 1796285610.3268108
+      "last_success": 1796294749.1434064,
+      "next_due": 1796295649.1434064
     },
     {
       "id": "support-gta",
       "last_error": null,
-      "last_success": 1796284789.4557369,
-      "next_due": 1796286589.4557369
+      "last_success": 1796294806.8917973,
+      "next_due": 1796296606.8917973
     },
     {
       "id": "support-gta6",
       "last_error": null,
-      "last_success": 1796284736.0154507,
-      "next_due": 1796286536.0154507
+      "last_success": 1796294753.0417414,
+      "next_due": 1796296553.0417414
     },
     {
       "id": "system:PS4",
@@ -55,14 +55,14 @@
     {
       "id": "system:PS5",
       "last_error": null,
-      "last_success": 1796284842.814144,
-      "next_due": 1796288442.814144
+      "last_success": 1796294860.5305533,
+      "next_due": 1796298460.5305533
     },
     {
       "id": "youtube",
       "last_error": null,
-      "last_success": 1796284842.777921,
-      "next_due": 1796288442.777921
+      "last_success": 1796294860.4799075,
+      "next_due": 1796298460.4799075
     }
   ],
   "schema_version": 1,
