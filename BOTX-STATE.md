@@ -2307,3 +2307,15 @@ Report breve: completato, verificato, da risolvere, massimo tre priorità. Aggio
 | ps5-zoom-leggere-mappa-indizi | non ancora verificabile | non ancora verificabile | non ancora verificabile | non ancora verificabile | non ancora verificabile | non ancora verificabile |
 
 Prossimo controllo: esito finale del job sito 144051648031. Conservare la riconciliazione evergreen separata.
+
+## CODEX02 · QA sito #223 dopo il checkpoint #332
+
+Per l’head corrente `6198a8740e09c2fa25fef39da20db1fb608146ad`, la [lista dei run per SHA](https://api.github.com/repos/xFederiko11/gta-6/actions/runs?head_sha=6198a8740e09c2fa25fef39da20db1fb608146ad) contiene un solo run, [47047749861, tentativo 1](https://github.com/xFederiko11/gta-6/actions/runs/47047749861/job/144051648031), cancellato. Manca una QA naturale verde successiva. Coppia sito #223 / bot #331 in attesa.
+
+| ID | Deploy | Pagina online | Media online | Buffer Scheduled | Buffer Sent | Permalink X | Visibilità X |
+|---|---|---|---|---|---|---|---|
+| pesca-ps5-canna-levette | non ancora verificabile | non ancora verificabile | non ancora verificabile | non ancora verificabile | non ancora verificabile | non ancora verificabile | non ancora verificabile |
+| ps5-salvare-clip-recente-telefono | non ancora verificabile | non ancora verificabile | non ancora verificabile | non ancora verificabile | non ancora verificabile | non ancora verificabile | non ancora verificabile |
+| ps5-zoom-leggere-mappa-indizi | non ancora verificabile | non ancora verificabile | non ancora verificabile | non ancora verificabile | non ancora verificabile | non ancora verificabile | non ancora verificabile |
+
+Prossimo passo: attendere una nuova notifica automatica di QA conclusa per #223 prima di valutarne l’esito sul relativo head.
