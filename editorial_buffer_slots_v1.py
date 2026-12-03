@@ -282,6 +282,39 @@ def first_opportunity(now,events,*,evergreen=False,kind="ordinary"):
   due+=timedelta(minutes=5)
  return None,reason
 
+def linked_proposals():
+ return json.loads(Path('data/editorial-slot-proposals-v1.json').read_text())['items']
+
+def update_dependencies(plan,state,reviews,now,fetcher):
+ """Track editorial candidates without making a reservation or contacting Buffer."""
+ changed=False
+ blocked=set()
+ for proposal in plan:
+  ident=proposal['id']
+  if proposal.get('trigger')!='verified_site_revision' or ident in state['entries']:continue
+  prior=state['pending'].get(ident,{})
+  if ident not in reviews and prior.get('reason')=='awaiting_social_media_review' and prior.get('revision')==proposal['section_sha256']:
+   blocked.add(ident);continue
+  url=proposal['canonical']
+  from social_media_gate_v2 import canonical_page_path
+  if canonical_page_path(url) is None:raise ValueError('Invalid proposal canonical')
+  try:
+   page=BeautifulSoup(fetcher(url).decode(),'html.parser')
+   sections=[h.parent for h in page.select('section > h2') if h.get_text(strip=True)==proposal['section_heading']]
+   verified=([link.get('href') for link in page.select('link[rel=canonical]')]==[url]
+             and len(sections)==1 and hashlib.sha256(' '.join(sections[0].stripped_strings).encode()).hexdigest()==proposal['section_sha256'])
+  except (requests.RequestException,ValueError,OSError):verified=False
+  if verified and ident in reviews:continue
+  blocked.add(ident)
+  reason='awaiting_social_media_review' if verified else 'awaiting_public_revision'
+  prior=state['pending'].get(ident,{})
+  if prior.get('reason')!=reason or prior.get('revision')!=proposal['section_sha256']:
+   record={'state':'BLOCKED','reason':reason,'revision':proposal['section_sha256'],'checked_utc':now.isoformat()}
+   if verified:record['site_verified_utc']=now.isoformat()
+   state['pending'][ident]=record
+   changed=True
+ return changed,blocked
+
 def run(fast=False):
  if os.getenv('GITHUB_EVENT_NAME') not in ({'schedule','workflow_run','repository_dispatch'} if fast else {'schedule'}) or not os.getenv('GITHUB_RUN_ID'):
   raise RuntimeError('Natural scheduled Actions cycles only')
@@ -313,6 +346,15 @@ def run(fast=False):
  # Reconcile due receipts first, even when every handoff is already claimed.
  # Any durable entry (also rejected/uncertain) permanently consumes its review.
  reviews=[r for r in json.loads(REVIEWS.read_text())['items'] if r['id'] not in state['entries']]
+ if fast:
+  plan=linked_proposals()
+  changed,blocked=update_dependencies(plan,state,{r['id'] for r in reviews},now,fetch)
+  if changed:persist(state,'Record site-to-X dependency without Buffer reservation')
+  reviews=[r for r in reviews if r['id'] not in blocked]
+ else:
+  # Linked revisions are handled by the fast consumer at the first eligible slot.
+  linked={p['id'] for p in linked_proposals() if p.get('trigger')=='verified_site_revision'}
+  reviews=[r for r in reviews if r['id'] not in linked]
  if not reviews:
   print('PUBLICATION_CONSUMER_IDLE no unclaimed handoffs; due receipts checked')
   return
@@ -348,7 +390,7 @@ def run(fast=False):
   if fast and not item:
    state['pending'][review['id']]={'state':'BLOCKED','reason':'public_contract_or_review_not_verified','checked_utc':now.isoformat()}
   if not item or any((e.get('url')==item['url'] and review.get('publication_type')!='substantial_update') or e.get('text')==item['text'] or e.get('cover_sha256')==item['cover_sha256'] for e in recorded):continue
-  item['evergreen']=row.get('kind','evergreen')=='evergreen'
+  item['evergreen']=row.get('kind','evergreen') in {'evergreen','update'}
   if fast:item['kind']='official_breaking' if row.get('kind')=='news' and row.get('status')=='Ufficiale' else 'ordinary'
   client=client or BufferClient(expected_username='xFederiko11');verify(client)
   remote=remote_events(client)

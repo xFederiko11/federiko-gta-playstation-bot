@@ -1,6 +1,9 @@
 {
   "timezone": "Europe/Rome",
-  "target_per_day": {"Sito": 3, "X": 3},
+  "target_per_day": {
+    "Sito": 3,
+    "X": 3
+  },
   "minimum_comparable_observations_per_slot": 20,
   "performance_source": "data/publishing-performance-v1.json",
   "sample_size": 0,
@@ -9,14 +12,26 @@
     {
       "id": "percorsi-carte-totali-v1",
       "title": "Quante carte mi mancano? Quattro set a confronto",
-      "tags": ["collezionabili", "carte", "checklist"],
+      "tags": [
+        "collezionabili",
+        "carte",
+        "checklist"
+      ],
       "canonical": "https://xfederiko11.github.io/gta-6/collezionabili/percorsi/",
       "source": "https://github.com/xFederiko11/gta-6/pull/224",
-      "Sito": "2026-12-03T18:00:00+01:00",
-      "X": "2026-12-04T12:00:00+01:00",
       "state": "Proposto",
       "copy": "Hai 10 carte ED Comics Universe? Per arrivare a 36 te ne mancano 26. La checklist spiega come fare il conto per quattro set e dove cercare la prossima carta.",
-      "gates": {"facts":"quattro totali concordanti; totale Pounders escluso","originality":"esempio calcolato e istruzioni di confronto","site_media":"nessun nuovo asset","x_media":"HOLD: manca review social della revisione","seo":"canonical esistente; verifica pubblica post-deploy in attesa","distribution":"nessuna prenotazione"}
+      "gates": {
+        "facts": "quattro totali concordanti; totale Pounders escluso",
+        "originality": "esempio calcolato e istruzioni di confronto",
+        "site_media": "nessun nuovo asset",
+        "x_media": "HOLD: manca review social della revisione",
+        "seo": "canonical esistente; verifica pubblica post-deploy in attesa",
+        "distribution": "nessuna prenotazione"
+      },
+      "trigger": "verified_site_revision",
+      "section_heading": "Quante carte mi mancano?",
+      "section_sha256": "23fce8f458f8282b6c70871a41f63f25ab10858c817e5fd54bcbbc1fed40ac7a"
     }
   ]
 }

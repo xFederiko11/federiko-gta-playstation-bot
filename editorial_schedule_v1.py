@@ -18,7 +18,7 @@ def calendar(now,queue=(),history=(),*,source_ok=True,buffer_entries=(),proposal
    elif platform=='X':title='Collegamento articolo: attende URL online, media e ricevuta Buffer'
    display=hour+' — obiettivo, non programmato'
    for proposal in proposals:
-    stamp=proposal.get(platform)
+    stamp=proposal.get(platform) if platform=='Sito' else None
     if stamp and datetime.fromisoformat(stamp).astimezone(ROME)==datetime.combine(day,datetime.strptime(hour,'%H:%M').time(),ROME):
      title=proposal['title']+' · '+', '.join(proposal['tags']);status='Proposto';display=hour+' — sperimentale, non ancora ottimizzato'
    if platform=='Sito':
@@ -48,6 +48,9 @@ def calendar(now,queue=(),history=(),*,source_ok=True,buffer_entries=(),proposal
    if not source_ok and platform=='Sito':title='Coda sito non disponibile: copertura non verificata'
    lines.append(f'| {day.isoformat()} | {display} | {title} | {platform} | {status} |')
  lines+=['',f'Candidati non ancora pubblicati nel registro sito: {len(pending) if source_ok else "non disponibile"}. Nessun candidato marcato Pronto senza riesame dei gate.']
+ for proposal in proposals:
+  if proposal.get('trigger')=='verified_site_revision':
+   lines.append('- '+proposal['title']+' · X segue la revisione pubblica verificata e la review media. Orario assegnato dal consumer sulla coda reale.')
  for r in pending:
   title=str(r.get('title','')).replace('|','/').replace('\n',' ')
   lines.append('- In revisione: '+title)
