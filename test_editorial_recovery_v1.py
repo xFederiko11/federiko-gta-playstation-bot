@@ -13,7 +13,7 @@ class Recovery(unittest.TestCase):
    with patch.object(module,'STORE',Path(d)/'absent-store.json'):
     r=inventory({'candidates':[]},issues,Path(d))
    self.assertEqual(len(r['items']),122);self.assertEqual(json.loads(p.read_text())['entries']['x']['status'],'rejected')
-   self.assertNotIn('| Pronto',markdown(r));self.assertTrue(r['no_automatic_retry'])
+   self.assertIn('Piste nel registro: 120.',markdown(r));self.assertIn('non disponibile',markdown(r));self.assertNotIn('| Pronto',markdown(r));self.assertTrue(r['no_automatic_retry'])
  def test_lead_survives_feed_expiry_and_delivery_state_updates(self):
   from unittest.mock import patch
   import editorial_recovery_v1 as module

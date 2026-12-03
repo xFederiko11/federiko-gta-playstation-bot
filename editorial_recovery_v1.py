@@ -69,6 +69,11 @@ def markdown(report):
  leads=sorted((r for r in report['items'] if r.get('owner')!='WORK 03'),key=lambda r:r.get('published_utc',''),reverse=True)
  completed=sum(r.get('dossier',{}).get('status')=='source_comparison_completed' for r in report['items'])
  lines+=['Confronti fonti completati: '+str(completed)+'; non equivalgono a metodi verificati dopo patch.','']
+ # Report the full snapshot even when the issue body displays only a sample.
+ from collections import Counter
+ counts=Counter(r['state'] for r in leads)
+ lines+=['Piste nel registro: '+str(len(leads))+'. Stati editoriali: '+(', '.join(safe_md(k)+' '+str(v) for k,v in sorted(counts.items())) or 'nessuna pista')+'.',
+         'Questo inventario non misura i nuovi arrivi del giorno. Pubblicazioni sito, Scheduled, Sent, permalink, visibilità X e metriche: non disponibile in questo report.','']
  for r in (holds+leads)[:24]:
   link=r['proof']
   proof='[Registro/fonte]('+link+')' if public_url(link) else safe_md(link)
