@@ -2972,7 +2972,21 @@
           "https://www.pushsquare.com/guides/gta-6-los-santos-panic-card-locations"
         ],
         "finding": "Le due fonti concordano sul numero di carte del set; la checklist locale include soltanto i punti già descritti.",
-        "limitations": "Confronto limitato al totale e alla copertura; non certifica tutti i luoghi o sicurezza trofei."
+        "limitations": "Confronto limitato al totale e alla copertura; non certifica tutti i luoghi o sicurezza trofei.",
+        "draft_section": {
+          "state": "Bozza",
+          "classification": "Verificato",
+          "target_page": "collezionabili/percorsi/",
+          "heading": "Los Santos Panic",
+          "text": "Per completare il set Los Santos Panic servono 24 carte. Confronta questo totale con le carte che hai già raccolto.",
+          "sources": [
+            "https://www.powerpyx.com/gta-6-los-santos-panic-collectible-card-set-locations/",
+            "https://www.pushsquare.com/guides/gta-6-los-santos-panic-card-locations"
+          ],
+          "reviewed_on": "2026-12-01",
+          "excluded": "Confronto limitato al totale e alla copertura; non certifica tutti i luoghi o sicurezza trofei.",
+          "next": "Confrontare con il testo attuale del canonical; integrare solo un delta sostanziale."
+        }
       }
     },
     {
@@ -3007,7 +3021,21 @@
           "https://www.pushsquare.com/guides/gta-6-los-santos-corkers-collectible-card-locations"
         ],
         "finding": "Le due fonti concordano sul numero di carte del set; la checklist locale include soltanto i punti già descritti.",
-        "limitations": "La carta #2 Victor Maravilla è indicata allo Starlet Motel da Push Square e ad Ambrosia da PowerPyx: posizione e mancabilità non risolte."
+        "limitations": "La carta #2 Victor Maravilla è indicata allo Starlet Motel da Push Square e ad Ambrosia da PowerPyx: posizione e mancabilità non risolte.",
+        "draft_section": {
+          "state": "Bozza",
+          "classification": "Verificato",
+          "target_page": "collezionabili/percorsi/",
+          "heading": "Los Santos Corkers",
+          "text": "Per completare il set Los Santos Corkers servono 24 carte. Confronta questo totale con le carte che hai già raccolto.",
+          "sources": [
+            "https://www.powerpyx.com/gta-6-los-santos-corkers-collectible-card-set-locations/",
+            "https://www.pushsquare.com/guides/gta-6-los-santos-corkers-collectible-card-locations"
+          ],
+          "reviewed_on": "2026-12-01",
+          "excluded": "La carta #2 Victor Maravilla è indicata allo Starlet Motel da Push Square e ad Ambrosia da PowerPyx: posizione e mancabilità non risolte.",
+          "next": "Confrontare con il testo attuale del canonical; integrare solo un delta sostanziale."
+        }
       }
     },
     {
@@ -3042,7 +3070,21 @@
           "https://www.pushsquare.com/guides/gta-6-vice-city-club-de-futbol-card-locations"
         ],
         "finding": "Le due fonti concordano sul numero di carte del set; la checklist locale include soltanto i punti già descritti.",
-        "limitations": "Confronto limitato al totale e alla copertura; non certifica tutti i luoghi o sicurezza trofei."
+        "limitations": "Confronto limitato al totale e alla copertura; non certifica tutti i luoghi o sicurezza trofei.",
+        "draft_section": {
+          "state": "Bozza",
+          "classification": "Verificato",
+          "target_page": "collezionabili/percorsi/",
+          "heading": "Vice City Club de Fútbol",
+          "text": "Per completare il set Vice City Club de Fútbol servono 30 carte. Confronta questo totale con le carte che hai già raccolto.",
+          "sources": [
+            "https://www.powerpyx.com/gta-6-vice-city-club-de-futbol-collectible-card-set-locations/",
+            "https://www.pushsquare.com/guides/gta-6-vice-city-club-de-futbol-card-locations"
+          ],
+          "reviewed_on": "2026-12-01",
+          "excluded": "Confronto limitato al totale e alla copertura; non certifica tutti i luoghi o sicurezza trofei.",
+          "next": "Confrontare con il testo attuale del canonical; integrare solo un delta sostanziale."
+        }
       }
     },
     {
@@ -3122,7 +3164,21 @@
           "https://www.pushsquare.com/guides/gta-6-ed-comics-universe-card-locations"
         ],
         "finding": "Le due fonti concordano sul numero di carte del set; la checklist locale include soltanto i punti già descritti.",
-        "limitations": "Confronto limitato al totale e alla copertura; non certifica tutti i luoghi o sicurezza trofei."
+        "limitations": "Confronto limitato al totale e alla copertura; non certifica tutti i luoghi o sicurezza trofei.",
+        "draft_section": {
+          "state": "Bozza",
+          "classification": "Verificato",
+          "target_page": "collezionabili/percorsi/",
+          "heading": "ED Comics Universe",
+          "text": "Per completare il set ED Comics Universe servono 36 carte. Confronta questo totale con le carte che hai già raccolto.",
+          "sources": [
+            "https://www.powerpyx.com/gta-6-ed-comics-universe-collectible-card-set-locations/",
+            "https://www.pushsquare.com/guides/gta-6-ed-comics-universe-card-locations"
+          ],
+          "reviewed_on": "2026-12-01",
+          "excluded": "Confronto limitato al totale e alla copertura; non certifica tutti i luoghi o sicurezza trofei.",
+          "next": "Confrontare con il testo attuale del canonical; integrare solo un delta sostanziale."
+        }
       }
     },
     {
@@ -5164,6 +5220,116 @@
       "next": "Estrarre fatti verificabili; struttura e valore indipendenti; aggiornare pagina se già coperta.",
       "proof": "https://powerpyx.com/gta-6-delights-dancers-collectible-card-set-locations",
       "published_utc": "2026-12-03T04:28:13+00:00",
+      "dossier": {
+        "gameplay_publishable": false,
+        "auto_publish": false,
+        "missing": [
+          "reviewed_claims",
+          "independent_corroboration",
+          "patch_platform_test",
+          "specific_media_reuse"
+        ],
+        "status": "evidence_incomplete"
+      }
+    },
+    {
+      "id": "fe58d63f03169ed7888e3cf3",
+      "title": "How to Use Nitrous Boost in GTA 6 and Install It at a Mod Shop",
+      "url": "https://gtabase.com/gta-6/articles/how-to-use-nitrous-boost-in-gta-6-and-install-it-at-a-mod-shop",
+      "state": "In revisione",
+      "owner": "WORK 02 → WORK 04; media WORK 01",
+      "reason": "Metadati di fonte: non prova delle affermazioni o licenza media.",
+      "next": "Estrarre fatti verificabili; struttura e valore indipendenti; aggiornare pagina se già coperta.",
+      "proof": "https://gtabase.com/gta-6/articles/how-to-use-nitrous-boost-in-gta-6-and-install-it-at-a-mod-shop",
+      "published_utc": "2026-12-02T22:01:04+00:00",
+      "dossier": {
+        "gameplay_publishable": false,
+        "auto_publish": false,
+        "missing": [
+          "reviewed_claims",
+          "independent_corroboration",
+          "patch_platform_test",
+          "specific_media_reuse"
+        ],
+        "status": "evidence_incomplete"
+      }
+    },
+    {
+      "id": "78855e5dc0b3a79a2bfcaea5",
+      "title": "How to Get Pristine Animal Carcasses in GTA 6",
+      "url": "https://gtabase.com/gta-6/articles/how-to-get-pristine-animal-carcasses-in-gta-6",
+      "state": "In revisione",
+      "owner": "WORK 02 → WORK 04; media WORK 01",
+      "reason": "Metadati di fonte: non prova delle affermazioni o licenza media.",
+      "next": "Estrarre fatti verificabili; struttura e valore indipendenti; aggiornare pagina se già coperta.",
+      "proof": "https://gtabase.com/gta-6/articles/how-to-get-pristine-animal-carcasses-in-gta-6",
+      "published_utc": "2026-12-02T21:26:09+00:00",
+      "dossier": {
+        "gameplay_publishable": false,
+        "auto_publish": false,
+        "missing": [
+          "reviewed_claims",
+          "independent_corroboration",
+          "patch_platform_test",
+          "specific_media_reuse"
+        ],
+        "status": "evidence_incomplete"
+      }
+    },
+    {
+      "id": "6b3045d6a40676b97234f052",
+      "title": "How to Use a Parachute in GTA 6 and All Base Jump Locations & Rewards",
+      "url": "https://gtabase.com/gta-6/articles/how-to-use-a-parachute-in-gta-6-and-all-base-jump-locations-rewards",
+      "state": "In revisione",
+      "owner": "WORK 02 → WORK 04; media WORK 01",
+      "reason": "Metadati di fonte: non prova delle affermazioni o licenza media.",
+      "next": "Estrarre fatti verificabili; struttura e valore indipendenti; aggiornare pagina se già coperta.",
+      "proof": "https://gtabase.com/gta-6/articles/how-to-use-a-parachute-in-gta-6-and-all-base-jump-locations-rewards",
+      "published_utc": "2026-12-02T20:52:24+00:00",
+      "dossier": {
+        "gameplay_publishable": false,
+        "auto_publish": false,
+        "missing": [
+          "reviewed_claims",
+          "independent_corroboration",
+          "patch_platform_test",
+          "specific_media_reuse"
+        ],
+        "status": "evidence_incomplete"
+      }
+    },
+    {
+      "id": "d7845cdff2701628b96d9620",
+      "title": "Some Information Regarding GTA 6 Online Has Recently Leaked",
+      "url": "https://gtabase.com/gta-6/articles/some-information-about-gta-6-online-has-recently-leaked",
+      "state": "In revisione",
+      "owner": "WORK 02 → WORK 04; media WORK 01",
+      "reason": "Metadati di fonte: non prova delle affermazioni o licenza media.",
+      "next": "Estrarre fatti verificabili; struttura e valore indipendenti; aggiornare pagina se già coperta.",
+      "proof": "https://gtabase.com/gta-6/articles/some-information-about-gta-6-online-has-recently-leaked",
+      "published_utc": "2026-12-02T19:32:29+00:00",
+      "dossier": {
+        "gameplay_publishable": false,
+        "auto_publish": false,
+        "missing": [
+          "reviewed_claims",
+          "independent_corroboration",
+          "patch_platform_test",
+          "specific_media_reuse"
+        ],
+        "status": "evidence_incomplete"
+      }
+    },
+    {
+      "id": "ab0188408fd8dbec07a9908f",
+      "title": "How to Get Steroids in GTA 6 and Are They Worth It?",
+      "url": "https://gtabase.com/gta-6/articles/how-to-get-steroids-in-gta-6-and-are-they-worth-it",
+      "state": "In revisione",
+      "owner": "WORK 02 → WORK 04; media WORK 01",
+      "reason": "Metadati di fonte: non prova delle affermazioni o licenza media.",
+      "next": "Estrarre fatti verificabili; struttura e valore indipendenti; aggiornare pagina se già coperta.",
+      "proof": "https://gtabase.com/gta-6/articles/how-to-get-steroids-in-gta-6-and-are-they-worth-it",
+      "published_utc": "2026-12-02T18:58:31+00:00",
       "dossier": {
         "gameplay_publishable": false,
         "auto_publish": false,
