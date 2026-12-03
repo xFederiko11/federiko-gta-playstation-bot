@@ -5,6 +5,19 @@ from editorial_buffer_slots_v1 import first_opportunity
 from publishing_status_v1 import phase,report
 from publishing_event_wait_v1 import ready
 class Consumer(unittest.TestCase):
+ def test_rate_limit_survives_next_natural_cycle(self):
+  import json, tempfile
+  from pathlib import Path
+  import editorial_buffer_slots_v1 as slots
+  with tempfile.TemporaryDirectory() as tmp:
+   ledger=Path(tmp)/'journal.json'
+   error=slots.BufferAPIError('rate limit',status=429,retry_after=7200)
+   start=datetime.now(timezone.utc)
+   with patch.dict('os.environ',{'GITHUB_EVENT_NAME':'workflow_run','GITHUB_RUN_ID':'fixture'}),patch.object(slots,'LEDGER',ledger),patch.object(slots,'consume',side_effect=error) as consume,patch.object(slots,'persist',side_effect=lambda state,_:ledger.write_text(json.dumps(state))):
+    slots.run(fast=True)
+    slots.run(fast=True)
+   self.assertEqual(consume.call_count,1)
+   self.assertGreaterEqual(slots.aware(json.loads(ledger.read_text())['buffer_resume_utc']),start+timedelta(hours=2))
  def test_first_opportunity_obeys_both_neighbours_without_base_slot_wait(self):
   now=datetime(2026,12,1,13,tzinfo=timezone.utc)
   with patch.dict('os.environ',{'EDITORIAL_DIRECTOR_V142_ENABLED':'true'}),patch('editorial_director_v142.read_reservations',return_value=[]),patch('editorial_director_v142.evergreen_allowed',return_value=(True,'ready')):
