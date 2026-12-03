@@ -5473,6 +5473,61 @@
         ],
         "status": "evidence_incomplete"
       }
+    },
+    {
+      "id": "launch-watch-v134.json:official-853559e80d16d8e7a7",
+      "title": "https://www.rockstargames.com/newswire/article/759127o57o8148/shop-new-additions-to-the-grand-theft-auto-vi-collection-at-the-rockst",
+      "url": "https://www.rockstargames.com/newswire/article/759127o57o8148/shop-new-additions-to-the-grand-theft-auto-vi-collection-at-the-rockst",
+      "state": "unknown_review_buffer",
+      "owner": "WORK 03",
+      "reason": "Esito non conclusivo: conservare prenotazione e verificare ricevuta per ID, senza nuova creazione.",
+      "next": "Controllare ricevuta esistente; eventuale aggiornamento editoriale separato sul sito.",
+      "proof": ".state/launch-watch-v134.json",
+      "buffer_id": null
+    },
+    {
+      "id": "32eb2f0587823e14d10d0534",
+      "title": "Dev behind unofficial GTA 6 PC port allegedly arrested over $600000 Claude AI exploit",
+      "url": "",
+      "state": "In revisione",
+      "owner": "WORK 02 → WORK 04; media WORK 01",
+      "reason": "Segnalazione Community: affermazioni, piattaforma, patch e media non verificati da questa acquisizione.",
+      "next": "Leggere originale; cercare riscontro indipendente, confrontare pagina esistente e diritti media.",
+      "proof": "https://github.com/xFederiko11/federiko-gta-playstation-bot/issues/340",
+      "published_utc": "2026-12-03T21:04:12Z",
+      "dossier": {
+        "gameplay_publishable": false,
+        "auto_publish": false,
+        "missing": [
+          "reviewed_claims",
+          "independent_corroboration",
+          "patch_platform_test",
+          "specific_media_reuse"
+        ],
+        "status": "evidence_incomplete"
+      }
+    },
+    {
+      "id": "2f8fafbd5d0ef95bac8dd419",
+      "title": "GTA 6 Mission #46 - Top Billing (Chapter 3) [Full Walkthrough - PS5 4K]",
+      "url": "https://youtube.com/watch?v=M1FgQ1pbVQE",
+      "state": "In revisione",
+      "owner": "WORK 02 → WORK 04; media WORK 01",
+      "reason": "Metadati di fonte: non prova delle affermazioni o licenza media.",
+      "next": "Estrarre fatti verificabili; struttura e valore indipendenti; aggiornare pagina se già coperta.",
+      "proof": "https://youtube.com/watch?v=M1FgQ1pbVQE",
+      "published_utc": "2026-12-03T21:45:00+00:00",
+      "dossier": {
+        "gameplay_publishable": false,
+        "auto_publish": false,
+        "missing": [
+          "reviewed_claims",
+          "independent_corroboration",
+          "patch_platform_test",
+          "specific_media_reuse"
+        ],
+        "status": "evidence_incomplete"
+      }
     }
   ],
   "no_automatic_retry": true,
