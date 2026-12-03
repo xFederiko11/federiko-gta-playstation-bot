@@ -220,6 +220,51 @@
       "rights": "Infografica originale GTA VI Italia. Composizione con geometrie, testo redazionale e caratteri DejaVu Sans. Uso approvato su sito e X per questo articolo.",
       "media_source": "https://github.com/xFederiko11/gta-6/blob/main/editorial/media/ultimate-sara-electric-fang.jpg",
       "renderer": "https://github.com/xFederiko11/gta-6/blob/main/editorial/render_support_cards_v1.py"
+    },
+    {
+      "id": "pesca-ps5-canna-levette",
+      "article_sha256": "927361e08154f952724bc9500e353c9023182f5ecbbaa2fe2858f5aad733ec7f",
+      "cover_sha256": "50f289614d26cc3e36aed2bb129e80cda1a42b560b89d291f82d08dbfed85e17",
+      "channels": [
+        "site",
+        "x"
+      ],
+      "reviewed_on": "2026-12-03",
+      "valid_through": "2026-12-17",
+      "copy": "Il pesce fugge verso destra? Contrasta con la levetta sinistra e recupera con la destra. La guida alla pesca in GTA VI su PS5, dal lancio alla cattura.",
+      "rights": "Schema originale GTA VI Italia, approvato come copertina sito e allegato X. Testi e geometrie originali, font DejaVu Sans. La foto hardware interna ha credito e licenza separati.",
+      "media_source": "https://github.com/xFederiko11/gta-6/blob/main/editorial/media/pesca-ps5-canna-levette.jpg",
+      "renderer": "https://github.com/xFederiko11/gta-6/blob/main/editorial/render_support_cards_v1.py"
+    },
+    {
+      "id": "ps5-salvare-clip-recente-telefono",
+      "article_sha256": "630f1a0db0945f3f5d88e7307767c4ed409bfe95052a1a1686592a475e281d85",
+      "cover_sha256": "b6ceadd382fb89fae22d5f535568796b7e9628b671ab8586f5a19fb964ed87e3",
+      "channels": [
+        "site",
+        "x"
+      ],
+      "reviewed_on": "2026-12-03",
+      "valid_through": "2026-12-17",
+      "copy": "Un dettaglio di GTA VI ti è sfuggito prima di avviare la registrazione? Ecco come recuperare la scena su PS5 e salvarla sul telefono.",
+      "rights": "Schema originale GTA VI Italia, approvato come copertina sito e allegato X. Testi e geometrie originali, font DejaVu Sans. La foto hardware interna ha credito e licenza separati.",
+      "media_source": "https://github.com/xFederiko11/gta-6/blob/main/editorial/media/ps5-salvare-clip-recente-telefono.jpg",
+      "renderer": "https://github.com/xFederiko11/gta-6/blob/main/editorial/render_support_cards_v1.py"
+    },
+    {
+      "id": "ps5-zoom-leggere-mappa-indizi",
+      "article_sha256": "e572851d05a4bc028bd40b95d138aa0572fa7dcd19877d82bd0cc9d3b5d5806c",
+      "cover_sha256": "7e824c202b4a6e63788080f6d6062ef9ef9cd296eac8dc7f59398dc48c83cc93",
+      "channels": [
+        "site",
+        "x"
+      ],
+      "reviewed_on": "2026-12-03",
+      "valid_through": "2026-12-17",
+      "copy": "Una scritta della mappa è troppo piccola? Con PS e quadrato puoi ingrandire la schermata, scegliere l’area e tornare alla vista completa.",
+      "rights": "Schema originale GTA VI Italia, approvato come copertina sito e allegato X. Testi e geometrie originali, font DejaVu Sans. La foto hardware interna ha credito e licenza separati.",
+      "media_source": "https://github.com/xFederiko11/gta-6/blob/main/editorial/media/ps5-zoom-leggere-mappa-indizi.jpg",
+      "renderer": "https://github.com/xFederiko11/gta-6/blob/main/editorial/render_support_cards_v1.py"
     }
   ]
 }

@@ -1,3 +1,13 @@
+## CODEX01 · 3 dicembre 2026 · Tre guide con foto del DualSense
+
+Base concorrente 13417bc, successiva a b7748b2. Otto pagine precedenti già DAILY_EDITORIAL_PUBLIC_OK secondo il checkpoint; verifica home interrotta prima degli eventi. Su X resta evergreen_unresolved_delivery. Nessun nuovo controllo su quegli ID.
+
+Tre nuovi READY P2: pesca-ps5-canna-levette (tecnica di lancio e recupero), ps5-salvare-clip-recente-telefono (scena appena conclusa su smartphone), ps5-zoom-leggere-mappa-indizi (ingrandimento locale e uscita dalla lente). [Registro editoriale](data/editorial-recovery-state-v1.json) · [Testi social e hash](daily-article-social-review-v1.json). Tutti e tre hanno in pagina una foto autentica del DualSense di Alex Cochrane, condivisa dai tre articoli. È una fotografia indipendente di hardware. Zero screenshot o video di GTA VI nei tre READY. Tre copertine e tre allegati X previsti sono grafiche editoriali originali. [Licenza, SHA-256 e verifica per articolo](reviews/coverage-2026-12-02/visual-2026-12-03.md).
+
+Ripristinate in sede le 212 piste del registro dalla revisione 71558bf. Il recupero automatico ricostruiva il JSON perdendo la sezione editoriale: la modifica preserva l’ultima coda remota e il test copre una nota concorrente. Tutti i 214 record correnti conservati; con i tre nuovi diventano 217. Esca preparata: testo di aggiornamento pronto per il canonical esistente, in revisione per il visual specifico. Tallaloko: video candidato e posizione, restano aperte sequenza, importi e prova del player. Tre oEmbed HTTP 403; nessun player o allegato ricostruito. Invariati quattro HOLD storici, Xbox BLOCKED e dubbio sul ritiro Morgan.
+
+QA locale: tre articoli renderizzati con asset e credito visibile; fonti, fingerprint e copertine controllati. 7 test sito e 15 bot superati. Nessun gameplay testato direttamente. Prossimo passo CODEX02: integrare i tre nuovi ID dopo QA delle due PR e seguire il ciclo naturale rispettando i blocchi esistenti.
+
 ## CODEX02 · 2 dicembre 2026 · Chiusura della ripresa #221/#327
 
 PR integrate dopo QA verde sugli head f13e924 e 71558bf. La correzione verifica i 25 link della prima pagina in ordine e i link storici nella pagina d’archivio prevista. Otto coppie di hash articolo/JPEG già verificate. [QA sito](https://github.com/xFederiko11/gta-6/actions/runs/46853949938) · [QA bot](https://github.com/xFederiko11/federiko-gta-playstation-bot/actions/runs/46854833194).

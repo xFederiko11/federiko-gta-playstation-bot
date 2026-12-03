@@ -5,6 +5,22 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from editorial_recovery_v1 import inventory,markdown
 class Recovery(unittest.TestCase):
+ def test_persist_keeps_latest_editorial_backlog(self):
+  import base64
+  import subprocess
+  with TemporaryDirectory() as d:
+   store=Path(d)/'store.json'
+   store.write_text(json.dumps({'items':[],'coverage_2026_12_02':{'queue':['old']}}))
+   with patch.object(module,'STORE',store):
+    report=inventory({'candidates':[]},[],Path(d))
+    self.assertEqual(report['coverage_2026_12_02']['queue'],['old'])
+    remote={**report,'coverage_2026_12_02':{'queue':['new']}}
+    response={'sha':'abc','content':base64.b64encode(json.dumps(remote).encode()).decode()}
+    with patch.dict(module.os.environ,{'GITHUB_EVENT_NAME':'schedule','GITHUB_REPOSITORY':'example/repo'}), patch.object(module.subprocess,'run',return_value=subprocess.CompletedProcess([],0,json.dumps(response),'')) as run:
+     module.persist(report)
+    payload=json.loads(run.call_args.kwargs['input'])
+    saved=json.loads(base64.b64decode(payload['content']))
+    self.assertEqual(saved['coverage_2026_12_02'],remote['coverage_2026_12_02'])
  def test_no_retry_dedup_and_no_cutoff(self):
   with TemporaryDirectory() as d:
    p=Path(d)/'editorial-autopilot-v137.json';p.write_text(json.dumps({'entries':{'x':{'status':'rejected','title':'Rifiutato','url':'https://example.com/a'},'y':{'status':'uncertain','title':'Incerto'}}}))
