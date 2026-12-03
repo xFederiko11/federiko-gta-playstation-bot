@@ -1,3 +1,9 @@
+## 3 dicembre · Calendario proposto e checklist carte
+
+[Bot #333](https://github.com/xFederiko11/federiko-gta-playstation-bot/pull/333): controlli precedenti italian_qa, inbox e research verdi, editorial e editorial_queue saltati; integrabilità UNKNOWN al controllo. Il calendario assegnava soltanto orari espliciti della coda. Ora legge le proposte persistenti e distingue ricevute da ipotesi. Obiettivo 3/3; finestre aggiuntive 14 sito e 16 X, sperimentali, senza modifiche alla cadenza. Zero osservazioni granulari utilizzabili; soglia proposta 20 per combinazione comparabile di piattaforma, giorno, orario, tema/tag e formato. Nessuna ottimizzazione dimostrata.
+
+[Sito #224](https://github.com/xFederiko11/gta-6/pull/224): quattro totali con due fonti ciascuno, quattro esempi e una sola pagina esistente. HOLD circoscritto al totale Pounders e alla posizione Corkers #2. [Calendario e gate](data/editorial-slot-proposals-v1.json): 03/12 18:00 sito, 04/12 12:00 X proposti, nessuna ricevuta della revisione. Copertina X da revisionare. Nessuna verifica degli otto ID storici. Test locali calendario e dossier e test sito completati. Per integrare verificare la CI dei nuovi head.
+
 ## CODEX01 · 3 dicembre · Capacità della ricerca e bozze parziali
 
 Base 107f99c, branch codex01/redazione-autonoma. community_research_v1.collect troncava a 50 URL dopo la deduplica; il cron ricerca è al minuto 17 ogni quattro ore. Ora conserva tutti gli URL e misura gli scarti per URL nel ciclo. dossier_batch_v1.annotate ora prepara sezioni di aggiornamento per totali di collezionabili confermati dalle due fonti revisionate: quattro sezioni, un canonical esistente, una discordanza esclusa. Le bozze arrivano nel registro tramite editorial_recovery_v1.inventory senza promozione dei metodi di gioco o approvazione media.
