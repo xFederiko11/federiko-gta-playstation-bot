@@ -5109,6 +5109,72 @@
         ],
         "status": "evidence_incomplete"
       }
+    },
+    {
+      "id": "e2cb2b049b38a01d1a0289e2",
+      "title": "GTA 6 America’s Next Top Hooker Collectible Card Set Locations",
+      "url": "https://powerpyx.com/gta-6-americas-next-top-hooker-collectible-card-set-locations",
+      "state": "In revisione",
+      "owner": "WORK 02 → WORK 04; media WORK 01",
+      "reason": "Metadati di fonte: non prova delle affermazioni o licenza media.",
+      "next": "Estrarre fatti verificabili; struttura e valore indipendenti; aggiornare pagina se già coperta.",
+      "proof": "https://powerpyx.com/gta-6-americas-next-top-hooker-collectible-card-set-locations",
+      "published_utc": "2026-12-03T06:27:12+00:00",
+      "dossier": {
+        "gameplay_publishable": false,
+        "auto_publish": false,
+        "missing": [
+          "reviewed_claims",
+          "independent_corroboration",
+          "patch_platform_test",
+          "specific_media_reuse"
+        ],
+        "status": "evidence_incomplete"
+      }
+    },
+    {
+      "id": "53010024c31a11d2e030fc23",
+      "title": "GTA 6 Backyard Wrestling Collectible Card Set Locations",
+      "url": "https://powerpyx.com/gta-6-backyard-wrestling-collectible-card-set-locations",
+      "state": "In revisione",
+      "owner": "WORK 02 → WORK 04; media WORK 01",
+      "reason": "Metadati di fonte: non prova delle affermazioni o licenza media.",
+      "next": "Estrarre fatti verificabili; struttura e valore indipendenti; aggiornare pagina se già coperta.",
+      "proof": "https://powerpyx.com/gta-6-backyard-wrestling-collectible-card-set-locations",
+      "published_utc": "2026-12-03T05:30:11+00:00",
+      "dossier": {
+        "gameplay_publishable": false,
+        "auto_publish": false,
+        "missing": [
+          "reviewed_claims",
+          "independent_corroboration",
+          "patch_platform_test",
+          "specific_media_reuse"
+        ],
+        "status": "evidence_incomplete"
+      }
+    },
+    {
+      "id": "bea6e4e159adb2ee3877dc9a",
+      "title": "GTA 6 Delights Dancers Collectible Card Set Locations",
+      "url": "https://powerpyx.com/gta-6-delights-dancers-collectible-card-set-locations",
+      "state": "In revisione",
+      "owner": "WORK 02 → WORK 04; media WORK 01",
+      "reason": "Metadati di fonte: non prova delle affermazioni o licenza media.",
+      "next": "Estrarre fatti verificabili; struttura e valore indipendenti; aggiornare pagina se già coperta.",
+      "proof": "https://powerpyx.com/gta-6-delights-dancers-collectible-card-set-locations",
+      "published_utc": "2026-12-03T04:28:13+00:00",
+      "dossier": {
+        "gameplay_publishable": false,
+        "auto_publish": false,
+        "missing": [
+          "reviewed_claims",
+          "independent_corroboration",
+          "patch_platform_test",
+          "specific_media_reuse"
+        ],
+        "status": "evidence_incomplete"
+      }
     }
   ],
   "no_automatic_retry": true,
