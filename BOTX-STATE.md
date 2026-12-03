@@ -2293,3 +2293,17 @@ Report breve: completato, verificato, da risolvere, massimo tre priorità. Aggio
 - Verifica live pre-modifica: homepage e guida `comandi-nascosti-ps5` aperte; schermata desktop mostra cover originale etichettata come illustrazione, contenuto e navigazione. Nessuna foto di gameplay aggiunta.
 - [QA PR 46315928069](https://github.com/xFederiko11/gta-6/actions/runs/46315928069): controlli contenuti, SEO e continuità pagine completati success; al controllo del 29/11 22:10Z il job build era ancora in corso sul passo browser “Check responsive theme, visible spoiler notices and zoom in a real browser”. Attendere l’esito prima di ogni merge/deploy.
 - Stato progetto al controllo: sito pubblicato, ultimo deploy schedulato [46312465491](https://github.com/xFederiko11/gta-6/actions/runs/46312465491) success; generazione continuativa di nuovi articoli non autonoma. X: pubblicazione WAiNK con immagine confermata e permalink [2127144550317662272](https://x.com/xFederiko11/status/2127144550317662272), run [46309224062](https://github.com/xFederiko11/federiko-gta-playstation-bot/actions/runs/46309224062); ciò prova un invio end-to-end, non il ritmo giornaliero.
+
+## CODEX02 · 3 dicembre 2026, 07:20 Europe/Rome · handoff DualSense
+
+[Consegna #29](https://github.com/xFederiko11/federiko-gta-playstation-bot/issues/29#issuecomment-7369501787). Hash articolo e JPEG dei tre ID corrispondenti alla consegna. Nel sorgente della revisione sito la foto DualSense è attribuita ad Alex Cochrane con collegamento alla licenza CC BY-SA 4.0. SHA-256 WebP 6ec209c3b9d9d5b59be7c594a86baaa495137b23dc01de907070c22362f93a01.
+
+[QA sito #223](https://github.com/xFederiko11/gta-6/actions/runs/47047749861/job/144051648031), head 6198a874, in corso al passo browser responsive. [QA bot #331](https://github.com/xFederiko11/federiko-gta-playstation-bot/actions/runs/47047736027/job/144051598729), head f9ac8325, superata. Entrambe le PR aperte al rilevamento.
+
+| ID | Foto, credito, licenza e copertina online | Evento sito | Buffer Scheduled | Buffer Sent | Permalink pubblico | Visibilità X |
+|---|---|---|---|---|---|---|
+| pesca-ps5-canna-levette | non ancora verificabile | non ancora verificabile | non ancora verificabile | non ancora verificabile | non ancora verificabile | non ancora verificabile |
+| ps5-salvare-clip-recente-telefono | non ancora verificabile | non ancora verificabile | non ancora verificabile | non ancora verificabile | non ancora verificabile | non ancora verificabile |
+| ps5-zoom-leggere-mappa-indizi | non ancora verificabile | non ancora verificabile | non ancora verificabile | non ancora verificabile | non ancora verificabile | non ancora verificabile |
+
+Prossimo controllo: esito finale del job sito 144051648031. Conservare la riconciliazione evergreen separata.
