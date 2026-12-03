@@ -5451,6 +5451,28 @@
         ],
         "status": "evidence_incomplete"
       }
+    },
+    {
+      "id": "62fb1b37938d614c536d79a1",
+      "title": "[GTA 6] MONEY GLITCH STILL WORKS AFTER PATCH!  NEW Fast Money Method  Step by Step Tutorial",
+      "url": "",
+      "state": "In revisione",
+      "owner": "WORK 02 → WORK 04; media WORK 01",
+      "reason": "Segnalazione Community: affermazioni, piattaforma, patch e media non verificati da questa acquisizione.",
+      "next": "Leggere originale; cercare riscontro indipendente, confrontare pagina esistente e diritti media.",
+      "proof": "https://github.com/xFederiko11/federiko-gta-playstation-bot/issues/339",
+      "published_utc": "2026-12-03T17:39:17Z",
+      "dossier": {
+        "gameplay_publishable": false,
+        "auto_publish": false,
+        "missing": [
+          "reviewed_claims",
+          "independent_corroboration",
+          "patch_platform_test",
+          "specific_media_reuse"
+        ],
+        "status": "evidence_incomplete"
+      }
     }
   ],
   "no_automatic_retry": true,
