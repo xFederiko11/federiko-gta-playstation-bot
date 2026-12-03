@@ -2,6 +2,7 @@ import json
 import sqlite3
 import tempfile
 import unittest
+from unittest.mock import Mock, patch
 from pathlib import Path
 from patch_history_v1 import OFFICIAL_ARTICLE, parse_patch_records
 import history
@@ -46,6 +47,82 @@ class PatchHistoryTests(unittest.TestCase):
         self.assertEqual(recent["first_observed_at"],NOW)
         self.assertEqual(recent["last_observed_at"],"2026-11-25T21:00:00Z")
         db.close()
+
+
+
+STANDALONE_URL = ("https://support.rockstargames.com/articles/2Xfk96a8GyQSMKFrogTzNL/"
+                  "gtavi-title-update-930-087-001-notes-ps5-xbox-series-x-or-s")
+LATER = "2026-12-03T22:00:00Z"
+STANDALONE_HTML = f"""<html><head><link rel="canonical" href="{STANDALONE_URL}"></head>
+<body><article><h1 data-testid="page-title">GTAVI Title Update 930.087.001 Notes (PS5 / XBOX Series X|S)</h1>
+<p>Last Updated: December 2, 2026</p>
+<p><strong>[November 30, 2026]</strong></p><h2>Headline Fixes:</h2>
+<ul><li>Made a synthetic test improvement.</li><li><p>Fixed a synthetic test issue:</p>
+<ul><li>Detail about the issue.</li><li>Another detail.</li></ul></li></ul>
+<h3>Still need help?</h3><ul><li>Contact support.</li></ul></article></body></html>"""
+
+
+class StandalonePatchHistoryTests(unittest.TestCase):
+    def test_exact_official_version_date_and_nested_detail(self):
+        records = parse_patch_records(STANDALONE_HTML, STANDALONE_URL + "?pubDate=20261130", LATER)
+        self.assertEqual(len(records), 1)
+        record = records[0]
+        self.assertEqual(record["version"], "930.087.001")
+        self.assertEqual(record["occurred_at"], "2026-11-30")
+        self.assertEqual(record["source_url"], STANDALONE_URL)
+        self.assertEqual(record["metadata"]["platforms"], ["PS5", "Xbox Series X|S"])
+        self.assertEqual(record["metadata"]["entry_count"], 2)
+        self.assertEqual(record["metadata"]["detail_count"], 2)
+        self.assertNotIn("Detail about the issue", json.dumps(record))
+        self.assertIsNone(record.get("size_bytes"))
+
+    def test_conflicting_title_url_date_and_naked_digest_fail_closed(self):
+        cases = [
+            (STANDALONE_HTML.replace("930.087.001", "930.087.002"), STANDALONE_URL),
+            (STANDALONE_HTML.replace("PS5 / XBOX Series X|S", "PS4 / XBOX Series X|S"), STANDALONE_URL),
+            (STANDALONE_HTML.replace("[November 30, 2026]", "[December 4, 2026]"), STANDALONE_URL),
+            (STANDALONE_HTML.replace("[November 30, 2026]", "November 30, 2026"), STANDALONE_URL),
+            (STANDALONE_HTML.replace(STANDALONE_URL, STANDALONE_URL.replace("2Xfk", "WRNG")), STANDALONE_URL),
+            (STANDALONE_HTML, STANDALONE_URL.replace("support.rockstargames.com", "support.rockstargames.com.evil.example")),
+            (STANDALONE_HTML, STANDALONE_URL + "?redirect=1"),
+            (STANDALONE_HTML.replace("Made a synthetic test improvement.", "d41d8cd98f00b204e9800998ecf8427e"), STANDALONE_URL),
+            (STANDALONE_HTML.replace("Headline Fixes:", "[December 2, 2026]"), STANDALONE_URL),
+        ]
+        for raw, url in cases:
+            with self.subTest(url=url, body=raw[:90]):
+                self.assertEqual(parse_patch_records(raw, url, LATER), [])
+
+    def test_nested_amendment_changes_digest_not_history_identity(self):
+        first = parse_patch_records(STANDALONE_HTML, STANDALONE_URL, LATER)
+        second = parse_patch_records(STANDALONE_HTML.replace("Another detail.", "A revised detail."),
+                                     STANDALONE_URL, "2026-12-03T23:00:00Z")
+        self.assertNotEqual(first[0]["metadata"]["content_sha256"], second[0]["metadata"]["content_sha256"])
+        with sqlite3.connect(":memory:") as db:
+            self.assertEqual(history.import_history(db, first), 1)
+            self.assertEqual(history.import_history(db, second), 0)
+
+    def test_collector_reuses_reads_and_keeps_launch_and_standalone_records(self):
+        from sources import collect_links
+        source = next(row for row in json.loads(Path("sources.free.json").read_text())["sources"]
+                      if row["id"] == "support-gta6")
+        listing = f'<a href="{OFFICIAL_ARTICLE}">GTA VI Launch Updates</a><a href="{STANDALONE_URL}">GTAVI Title Update</a>'
+        with (patch("sources.get_html", side_effect=[listing, HTML, STANDALONE_HTML]) as fetch,
+              patch("history.utc_now", return_value=LATER)):
+            events, state = collect_links(source, {})
+        self.assertEqual(events, []) # baseline, not a breaking/publishing event
+        self.assertEqual(len(state["patch_history_records"]), 3)
+        self.assertEqual(state["patch_history_records"][-1]["version"], "930.087.001")
+        self.assertEqual(fetch.call_count, 3) # exactly listing plus the two article reads
+
+    def test_exact_article_http_redirect_does_not_yield_evidence(self):
+        from sources import get_html
+        source = next(row for row in json.loads(Path("sources.free.json").read_text())["sources"]
+                      if row["id"] == "support-gta6")
+        response = Mock(status_code=302, url=STANDALONE_URL, text=STANDALONE_HTML)
+        with patch("sources.requests.get", return_value=response) as request:
+            with self.assertRaisesRegex(ValueError, "official patch article redirect"):
+                get_html(source, STANDALONE_URL, source["article_selector"])
+        self.assertFalse(request.call_args.kwargs["allow_redirects"])
 
 if __name__=="__main__":
     unittest.main()
