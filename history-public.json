@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-03T03:15:58Z",
+  "generated_at": "2026-12-03T05:44:57Z",
   "records": [
     {
       "date_precision": "local_time",
@@ -138,6 +138,30 @@
       "version": null,
       "first_observed_at": "2026-11-26T22:30:33Z",
       "last_observed_at": "2026-11-30T10:05:39Z"
+    },
+    {
+      "date_precision": "unknown",
+      "event_type": "system_software_available",
+      "game": "PlayStation",
+      "metric_kind": "availability",
+      "notes": "Versione corrente dichiarata da Sony; data di rilascio non specificata.",
+      "observed_at": "2026-12-03T05:44:34Z",
+      "occurred_at": null,
+      "package_id": null,
+      "platform": "PS5",
+      "qualifier": "not_applicable",
+      "record_id": "13651ace596feb29b2bbe1acb29e3010db648b87ef3ddb646041437f2ce95991",
+      "region": "not_specified",
+      "size_bytes": null,
+      "sku": null,
+      "source_tier": "primary",
+      "source_url": "https://www.playstation.com/it-it/support/hardware/ps5/system-software-info/",
+      "unit_original": null,
+      "value": null,
+      "verification": "verified",
+      "version": "26.08-14.40.00",
+      "first_observed_at": "2026-12-03T05:44:34Z",
+      "last_observed_at": "2026-12-03T05:44:34Z"
     }
   ],
   "gaps": [
