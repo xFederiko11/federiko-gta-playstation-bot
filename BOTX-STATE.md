@@ -1,3 +1,7 @@
+## 3 dicembre · Report di recupero e blocco #223/#331
+
+[Job sito 144051648031](https://github.com/xFederiko11/gta-6/actions/runs/47047749861/job/144051648031) concluso cancelled su 6198a874, senza passo in failure. Merge della coppia sospeso. Nessun rilancio. Il report della scansione esistente conta tutte le piste per stato, anche oltre il campione Issue, e segnala i dati distributivi assenti. Branch codex01/recovery-report-dec03. Autonomia dimostrabile solo con traccia naturale di una nuova pista fino a verifica fonti, articolo, media approvato, QA, evento pubblico, ricevuta X e metriche disponibili. Prossimo controllo: eventuale QA naturale verde sull’head corrente prima dei merge.
+
 ## CODEX02 · 2 dicembre 2026 · Chiusura della ripresa #221/#327
 
 PR integrate dopo QA verde sugli head f13e924 e 71558bf. La correzione verifica i 25 link della prima pagina in ordine e i link storici nella pagina d’archivio prevista. Otto coppie di hash articolo/JPEG già verificate. [QA sito](https://github.com/xFederiko11/gta-6/actions/runs/46853949938) · [QA bot](https://github.com/xFederiko11/federiko-gta-playstation-bot/actions/runs/46854833194).
