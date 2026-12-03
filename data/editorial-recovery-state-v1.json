@@ -4353,7 +4353,7 @@
       "reason": "Metadati di fonte: non prova delle affermazioni o licenza media.",
       "next": "Estrarre fatti verificabili; struttura e valore indipendenti; aggiornare pagina se già coperta.",
       "proof": "https://youtube.com/watch?v=awzpXtSqAwc",
-      "published_utc": "2026-12-02T03:18:01+00:00",
+      "published_utc": "2026-12-02T23:18:44+00:00",
       "dossier": {
         "gameplay_publishable": false,
         "auto_publish": false,
@@ -5054,6 +5054,50 @@
       "next": "Estrarre fatti verificabili; struttura e valore indipendenti; aggiornare pagina se già coperta.",
       "proof": "https://gtabase.com/gta-6/articles/some-information-regarding-gta-6-online-has-recently-leaked",
       "published_utc": "2026-12-02T19:32:29+00:00",
+      "dossier": {
+        "gameplay_publishable": false,
+        "auto_publish": false,
+        "missing": [
+          "reviewed_claims",
+          "independent_corroboration",
+          "patch_platform_test",
+          "specific_media_reuse"
+        ],
+        "status": "evidence_incomplete"
+      }
+    },
+    {
+      "id": "d268bcf4fea747f1160667e7",
+      "title": "GTA 6 Mission #44 - Yasmani's Jewelry Jobs (Chapter 3) [Full Walkthrough - PS5 4K]",
+      "url": "https://youtube.com/watch?v=UqM-FcpR87w",
+      "state": "In revisione",
+      "owner": "WORK 02 → WORK 04; media WORK 01",
+      "reason": "Metadati di fonte: non prova delle affermazioni o licenza media.",
+      "next": "Estrarre fatti verificabili; struttura e valore indipendenti; aggiornare pagina se già coperta.",
+      "proof": "https://youtube.com/watch?v=UqM-FcpR87w",
+      "published_utc": "2026-12-02T23:42:56+00:00",
+      "dossier": {
+        "gameplay_publishable": false,
+        "auto_publish": false,
+        "missing": [
+          "reviewed_claims",
+          "independent_corroboration",
+          "patch_platform_test",
+          "specific_media_reuse"
+        ],
+        "status": "evidence_incomplete"
+      }
+    },
+    {
+      "id": "75cd45dd35d1afab026af07f",
+      "title": "GTA 6 - 100% Walkthrough Part 16 | 4K Livestream [No Commentary]",
+      "url": "https://youtube.com/watch?v=ovKwLhdHFA4",
+      "state": "In revisione",
+      "owner": "WORK 02 → WORK 04; media WORK 01",
+      "reason": "Metadati di fonte: non prova delle affermazioni o licenza media.",
+      "next": "Estrarre fatti verificabili; struttura e valore indipendenti; aggiornare pagina se già coperta.",
+      "proof": "https://youtube.com/watch?v=ovKwLhdHFA4",
+      "published_utc": "2026-12-02T23:40:18+00:00",
       "dossier": {
         "gameplay_publishable": false,
         "auto_publish": false,
