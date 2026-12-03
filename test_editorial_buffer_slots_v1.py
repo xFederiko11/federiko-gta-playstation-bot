@@ -64,6 +64,12 @@ class EditorialSlots(unittest.TestCase):
   fetch=lambda u,*a:data[u]
   now=datetime(2026,12,1,11,tzinfo=timezone.utc)
   self.assertIsNotNone(s.approved(review,row,now,fetch))
+  mobile={**review,'copy_style':'mobile_v1','copy':'Cerchi la licenza?\n\nApri il controllo della console.'}
+  item=s.approved(mobile,row,now,fetch)
+  self.assertEqual(item['text'],mobile['copy']+'\n\n'+url)
+  self.assertEqual(item['media_url'],media)
+  self.assertIsNone(s.approved(mobile,row,now+timedelta(days=15),fetch))
+  self.assertIsNone(s.approved({**mobile,'cover_sha256':'invalid'},row,now,fetch))
   self.assertIsNone(s.approved({**review,'rights':''},row,now,fetch))
   self.assertIsNone(s.approved({**review,'renderer':'https://example.com/unreviewed.py'},row,now,fetch))
   renderer='https://raw.githubusercontent.com/xFederiko11/gta-6/main/editorial/render_support_cards_v1.py'
@@ -73,6 +79,28 @@ class EditorialSlots(unittest.TestCase):
   data[media]=b'changed';self.assertIsNone(s.approved(review,row,now,fetch))
   data[media]=b'owned';data[url]=html.replace('canonical','other').encode();self.assertIsNone(s.approved(review,row,now,fetch))
   self.assertIsNone(s.approved(review,{**row,'title':'Unreviewed change'},now,fetch))
+
+ def test_mobile_copy_has_two_short_blocks_and_one_canonical(self):
+  url=s.BASE+'articoli/fixture/'
+  copy='🚤 Cerchi lo Squalo?\n\nApri la mappa e cerca il pontile.'
+  review={'copy':copy,'copy_style':'mobile_v1'}
+  self.assertEqual(s.render_reviewed_copy(review,url,'evergreen'),copy+'\n\n'+url)
+  self.assertEqual(s.render_reviewed_copy({'copy':'Testo già approvato.'},url,'evergreen'),
+                   '📖 Testo già approvato.\n\n'+url+'\n#GTAVI')
+  for bad in (copy+' https://example.com',copy+' esempio.it',copy+' #GTAVI',copy+'\nTerza riga',
+              'x'*73+'\n\nUna dritta.', 'Titolo.\n\n'+'x'*121, ' Titolo.\n\nUna dritta.'):
+   with self.subTest(bad=bad):
+    self.assertIsNone(s.render_reviewed_copy({**review,'copy':bad},url,'evergreen'))
+  self.assertIsNone(s.render_reviewed_copy(review,url+'?ref=x','evergreen'))
+  self.assertIsNone(s.render_reviewed_copy({**review,'copy_style':'future'},url,'evergreen'))
+ def test_live_mobile_handoffs_pass_and_preserve_expiry(self):
+  records=json.loads(s.REVIEWS.read_text())['items']
+  found=[r for r in records if r.get('copy_style')=='mobile_v1']
+  self.assertGreaterEqual(len(found),4)
+  for row in found:
+   with self.subTest(article=row['id']):
+    url=s.BASE+'articoli/'+row['id']+'/'
+    self.assertEqual(s.render_reviewed_copy(row,url,'evergreen'),row['copy']+'\n\n'+url)
  def test_one_custom_scheduled_mutation_and_unknown_receipt(self):
   due=datetime(2026,12,1,19,tzinfo=timezone.utc)
   c=BufferClient('fixture','channel-1','myfan');c._graphql=Mock(return_value={'createPost':{'post':{'id':'buffer-123','status':'scheduled','channelId':'channel-1','dueAt':due.isoformat()}}})
