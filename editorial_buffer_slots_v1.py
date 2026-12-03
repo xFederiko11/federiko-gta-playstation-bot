@@ -289,13 +289,28 @@ def run(fast=False):
  state=json.loads(LEDGER.read_text()) if LEDGER.exists() else {'schema':'editorial-buffer-slots-v1','entries':{}}
  if state.get('schema')!='editorial-buffer-slots-v1' or not isinstance(state.get('entries'),dict):raise ValueError('Invalid slot journal')
  state.setdefault('pending',{})
+ if state.get('buffer_resume_utc') and now<aware(state['buffer_resume_utc']):
+  print('BUFFER_RATE_LIMIT_HOLD',state['buffer_resume_utc'])
+  return
+ try:
+  consume(state,now,fast)
+ except BufferAPIError as error:
+  if error.status!=429:raise
+  # The journal survives the runner. A later natural cycle may read again.
+  resume=datetime.now(timezone.utc)+timedelta(seconds=max(error.retry_after,3600))
+  state['buffer_resume_utc']=resume.isoformat()
+  persist(state,'Respect Buffer rate limit across editorial cycles')
+  print('BUFFER_RATE_LIMIT_HOLD',state['buffer_resume_utc'])
+
+def consume(state,now,fast):
  client=None
  # Read receipts by ID only; unknown/failed creates are never resubmitted.
  for entry in state['entries'].values():
   if entry['status'] not in {'scheduled','sent'} or aware(entry['due_at'])>now:continue
   if entry['status']=='sent' and entry.get('public_x_independently_checked'):continue
   if entry.get('checked_utc') and now-aware(entry['checked_utc'])<timedelta(hours=2):continue
-  client=client or BufferClient(expected_username='xFederiko11');verify(client)
+  if client is None:
+   client=BufferClient(expected_username='xFederiko11');verify(client)
   from buffer_delivery_receipts_v1 import QUERY as RECEIPT_QUERY,receipt
   post=client._graphql(RECEIPT_QUERY,{'id':entry['buffer_id']})['post']
   observed=receipt(post,channel_id=client.channel_id,post_id=entry['buffer_id'],require_image=True)
@@ -350,7 +365,8 @@ def run(fast=False):
   if not item or any((e.get('url')==item['url'] and review.get('publication_type')!='substantial_update') or e.get('text')==item['text'] or e.get('cover_sha256')==item['cover_sha256'] for e in recorded):continue
   item['evergreen']=row.get('kind','evergreen')=='evergreen'
   if fast:item['kind']='official_breaking' if row.get('kind')=='news' and row.get('status')=='Ufficiale' else 'ordinary'
-  client=client or BufferClient(expected_username='xFederiko11');verify(client)
+  if client is None:
+   client=BufferClient(expected_username='xFederiko11');verify(client)
   remote=remote_events(client)
   # Match observed Buffer IDs to persistent claims; unknown remote topics count as evergreen.
   known_ids={e.get('buffer_id') for e in events if e.get('buffer_id')}
@@ -377,6 +393,9 @@ def run(fast=False):
    from buffer_delivery_receipts_v1 import safe_message
    entry['status']='uncertain' if err.outcome_unknown else 'rejected';entry['buffer_id']=err.post_id
    entry['failure']={'reason':safe_message(str(err)),'http_status':err.status,'outcome_unknown':err.outcome_unknown,'stage':'local_policy' if str(err).startswith('Invio bloccato:') else 'buffer_or_receipt'}
+   if err.status==429:
+    state['pending'].pop(review['id'],None)
+    raise
    print('ARTICLE_SCHEDULE_BLOCKED',review['id'],entry['failure']['stage'],entry['failure']['reason'])
   except Exception:
    # Durable attempted record remains; NEVER create again after an unexpected outcome.

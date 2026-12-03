@@ -2335,3 +2335,9 @@ Per l’head corrente `6198a8740e09c2fa25fef39da20db1fb608146ad`, la [lista dei 
 | ps5-zoom-leggere-mappa-indizi | non ancora verificabile | non ancora verificabile | non ancora verificabile | non ancora verificabile | non ancora verificabile | non ancora verificabile | non ancora verificabile |
 
 Prossimo passo: attendere una nuova notifica automatica di QA conclusa per #223 prima di valutarne l’esito sul relativo head.
+
+## CODEX02 · 3 dicembre 2026 · accesso Buffer e arretrati
+
+Il ripristino comunicato dal supporto alle 05:19 CET è riferito dal titolare. Il [consumer naturale](https://github.com/xFederiko11/federiko-gta-playstation-bot/actions/runs/47071047698) ha ricevuto HTTP 429 alle 09:56 CET durante verify_destination prima della riconciliazione. La disponibilità operativa della chiave resta da confermare. Nel registro del consumer su 153bd00 ci sono 10 pending evergreen_unresolved_delivery, 2 rejected, 1 Scheduled (Guardaroba, 6b101333e7740a867be82dfe, previsto 09:47 CET) e 1 Sent storico con permalink verificato (Remote Play, 2 dicembre). Per Guardaroba mancano Sent, permalink e visibilità. La coda remota corrente resta sconosciuta.
+
+Modifica del consumer: conserva nel registro la scadenza del backoff HTTP 429 e verifica il canale una volta per esecuzione. Restano le prenotazioni durevoli prima della mutazione e la verifica della coda prima di ogni nuovo invio. Stato operativo nel pannello .github/control-room/README.md. Prossimo controllo: prima riconciliazione naturale della ricevuta Guardaroba dopo il backoff.
