@@ -1,6 +1,16 @@
 import unittest
 from dossier_batch_v1 import annotate
 class Batch(unittest.TestCase):
+ def test_partial_agreement_produces_draft_only_for_matching_totals(self):
+  import json
+  from dossier_batch_v1 import REVIEWS
+  reviews=json.loads(REVIEWS.read_text())['reviews']
+  rows=annotate([{'id':r['lead_id'],'owner':'WORK 02'} for r in reviews])
+  drafts=[r['dossier']['draft_section'] for r in rows if 'draft_section' in r['dossier']]
+  self.assertEqual(len(drafts),4)
+  self.assertEqual({d['target_page'] for d in drafts},{'collezionabili/percorsi/'})
+  self.assertNotIn('Los Santos Pounders',{d['heading'] for d in drafts})
+  self.assertTrue(all(not r['dossier']['auto_publish'] for r in rows))
  def test_entire_batch_keeps_missing_evidence_and_no_publication(self):
   rows=[{'id':str(i),'owner':'WORK 02'} for i in range(165)]
   result=annotate(rows);self.assertEqual(len(result),165)

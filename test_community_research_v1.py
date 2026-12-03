@@ -104,6 +104,14 @@ class CommunityResearchTests(unittest.TestCase):
         self.assertEqual(next(x for x in result["sources_checked"] if x["source"] == "PowerPyx")["status"], "ok")
         self.assertEqual(result["candidates"], [])
 
+    def test_digest_preserves_more_than_fifty_distinct_urls(self):
+        from unittest.mock import patch
+        entries = [dict(url=f'https://example.com/{i}', published_utc=NOW.isoformat()) for i in range(70)]
+        with patch('community_research_v1.fetch_candidates', return_value=entries):
+            result = collect(self.config, now=NOW)
+        self.assertEqual(len(result['candidates']), 70)
+        self.assertGreater(result['duplicate_urls_in_scan'], 0)
+
     def test_manual_sources_never_scraped(self):
         source = next(x for x in self.config["sources"] if x["name"] == "PowerPyx")
         date = (NOW - timedelta(hours=2)).isoformat()
