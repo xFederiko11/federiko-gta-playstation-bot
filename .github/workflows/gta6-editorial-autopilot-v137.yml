@@ -128,11 +128,13 @@ jobs:
           import os
           from datetime import datetime,timezone
           from editorial_director_v142 import allowed
+          from buffer_backoff_v1 import local_buffer_ready
           now=datetime.now(timezone.utc)
+          buffer_ready,buffer_reason=local_buffer_ready(now)
           ordinary=allowed(now)
           urgent=allowed(now,kind='official_breaking')
-          ready=ordinary[0] or urgent[0]
-          print('CADENCE',ordinary[1],urgent[1])
+          ready=buffer_ready and (ordinary[0] or urgent[0])
+          print('CADENCE',ordinary[1],urgent[1],buffer_reason)
           with open(os.environ['GITHUB_OUTPUT'],'a') as f:
               f.write('ready='+str(ready).lower()+'\n')
           PYCODE
