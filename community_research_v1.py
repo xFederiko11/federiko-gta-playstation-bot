@@ -203,7 +203,8 @@ def collect(registry: dict, *, session=None, now: datetime | None = None) -> dic
             {"name": s["name"], "tier": s["tier"], "url": s["url"]}
             for s in sources if s["collection"] == "manual_review"
         ],
-        "candidates": distinct[:50],
+        "candidates": distinct,
+        "duplicate_urls_in_scan": len(research) - len(distinct),
         "publication": "read_only__no_buffer_post__no_articles_auto_created",
     }
 

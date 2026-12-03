@@ -29,6 +29,16 @@ def annotate(rows):
    result.update(status='source_comparison_completed',scope=known['scope'],target_page=known['target_page'],reviewed_on=known['reviewed_on'],
                  source_urls=[known['powerpyx'],known['pushsquare']],finding=known['fact'],limitations=known['conflict'],
                  missing=['patch_platform_test','trophy_safety_for_new_method','specific_media_reuse_for_new_publication'])
+   total=known.get('powerpyx_total')
+   if (type(total) is int and total>0 and total==known.get('pushsquare_total')
+       and total==known.get('set_total')):
+    result['draft_section']={
+     'state':'Bozza','classification':'Verificato','target_page':known['target_page'],
+     'heading':known['topic'],
+     'text':f"Per completare il set {known['topic']} servono {total} carte. Confronta questo totale con le carte che hai già raccolto.",
+     'sources':result['source_urls'],'reviewed_on':known['reviewed_on'],
+     'excluded':known['conflict'],'next':'Confrontare con il testo attuale del canonical; integrare solo un delta sostanziale.',
+    }
   else:result['status']='evidence_incomplete'
   if row['id'] in methods:
    result['method_review']=methods[row['id']]

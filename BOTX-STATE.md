@@ -1,3 +1,19 @@
+## 3 dicembre · Calendario proposto e checklist carte
+
+[Bot #333](https://github.com/xFederiko11/federiko-gta-playstation-bot/pull/333): controlli precedenti italian_qa, inbox e research verdi, editorial e editorial_queue saltati; integrabilità UNKNOWN al controllo. Il calendario assegnava soltanto orari espliciti della coda. Ora legge le proposte persistenti e distingue ricevute da ipotesi. Obiettivo 3/3; finestre aggiuntive 14 sito e 16 X, sperimentali, senza modifiche alla cadenza. Zero osservazioni granulari utilizzabili; soglia proposta 20 per combinazione comparabile di piattaforma, giorno, orario, tema/tag e formato. Nessuna ottimizzazione dimostrata.
+
+[Sito #224](https://github.com/xFederiko11/gta-6/pull/224): quattro totali con due fonti ciascuno, quattro esempi e una sola pagina esistente. HOLD circoscritto al totale Pounders e alla posizione Corkers #2. [Calendario e gate](data/editorial-slot-proposals-v1.json): 03/12 18:00 sito, 04/12 12:00 X proposti, nessuna ricevuta della revisione. Copertina X da revisionare. Nessuna verifica degli otto ID storici. Test locali calendario e dossier e test sito completati. Per integrare verificare la CI dei nuovi head.
+
+## CODEX01 · 3 dicembre · Capacità della ricerca e bozze parziali
+
+Base 107f99c, branch codex01/redazione-autonoma. community_research_v1.collect troncava a 50 URL dopo la deduplica; il cron ricerca è al minuto 17 ogni quattro ore. Ora conserva tutti gli URL e misura gli scarti per URL nel ciclo. dossier_batch_v1.annotate ora prepara sezioni di aggiornamento per totali di collezionabili confermati dalle due fonti revisionate: quattro sezioni, un canonical esistente, una discordanza esclusa. Le bozze arrivano nel registro tramite editorial_recovery_v1.inventory senza promozione dei metodi di gioco o approvazione media.
+
+Snapshot main: 217 record, 188 in revisione, 11 marcati READY storicamente, 8 rejected; 16 ID in coda sito tutti già nel registro release. Nuovi giornalieri e duplicati storici non disponibili. 212 piste di copertura conservate nella revisione bot 71558bf, assenti dalla chiave corrente su main (ripristino proposto separatamente in #331). Quattro HOLD editoriali storici oltre a Xbox BLOCKED. Performance del 2 dicembre: 3 articoli verificati, 1 Sent osservato e 1 visibilità verificata. Non sono metriche del 3 dicembre.
+
+publishing_batch_v1.stage consuma tutti gli idonei; daily_editorial.review/corroborate richiedono testo, fonti, fingerprint e media. editorial_buffer_slots_v1.cadence applica 120 minuti globali, 20 ore evergreen e budget mobile. La coda X richiede verifica pubblica e consegne risolte. Tre evergreen al giorno non sono compatibili con questa cadenza. Mancano ancora verifica fattuale automatica dei nuovi originali e passaggio da bozza a guida completa revisionata. Nessuna modifica ai gate o alle risposte manuali.
+
+Criterio di accettazione: un ciclo schedulato deve salvare piste nuove deduplicate e bozza con fonti; occorre poi tracciare per ID tre distinti eventi pubblici sito e tre permalink X verificati nel medesimo giorno di Roma, per più giorni, con attribuzione alle piste naturali. Target operativo 3/3, mai quota di riempimento. Nessun run manuale.
+
 ## CODEX02 · 2 dicembre 2026 · Chiusura della ripresa #221/#327
 
 PR integrate dopo QA verde sugli head f13e924 e 71558bf. La correzione verifica i 25 link della prima pagina in ordine e i link storici nella pagina d’archivio prevista. Otto coppie di hash articolo/JPEG già verificate. [QA sito](https://github.com/xFederiko11/gta-6/actions/runs/46853949938) · [QA bot](https://github.com/xFederiko11/federiko-gta-playstation-bot/actions/runs/46854833194).
