@@ -142,6 +142,11 @@ def _browser_html(source, address, selector=None):
                 phase = "origin"
                 if is_support and urlsplit(page.url).hostname != "support.rockstargames.com":
                     raise SupportBrowserFailure("origin", "left the approved host")
+                if is_support and source.get("trust") == "official":
+                    from patch_history_v1 import patch_article_identity
+                    expected = patch_article_identity(address)
+                    if expected and patch_article_identity(page.url) != expected:
+                        raise SupportBrowserFailure("origin", "left the approved patch article")
                 selected = selector or source["selector"]
                 phase = "selector"
                 page.wait_for_selector(selected, state="attached", timeout=20000)
@@ -198,11 +203,18 @@ def get_html(source, url=None, selector=None):
     fallback = (support and source.get("browser_fallback_on_timeout") is True
                 and urlsplit(address).hostname == "support.rockstargames.com")
     selected = selector or source.get("selector")
+    expected = None
+    if support and source.get("trust") == "official":
+        from patch_history_v1 import patch_article_identity
+        expected = patch_article_identity(address)
     for attempt in range(2 if support else 1):
         try:
             response = requests.get(
-                address, headers=headers, timeout=(5, 12) if support else 30)
+                address, headers=headers, timeout=(5, 12) if support else 30,
+                **({"allow_redirects": False} if expected else {}))
             response.raise_for_status()
+            if expected and (response.status_code != 200 or patch_article_identity(response.url) != expected):
+                raise ValueError("Rockstar Support: official patch article redirect or unavailable")
             if fallback and selected and not BeautifulSoup(response.text, "html.parser").select(selected):
                 # An HTML shell with no official link/article is not a valid
                 # source snapshot; render JavaScript rather than clearing it.
@@ -398,11 +410,12 @@ def collect_links(source, previous):
             raw = get_html(source, url, source.get("article_selector", "main"))
             # Reuse the already successful official article read; no extra HTTP.
             if source.get("id") == "support-gta6" and source.get("trust") == "official":
-                from patch_history_v1 import OFFICIAL_ARTICLE, parse_patch_records
-                if url == OFFICIAL_ARTICLE:
+                from patch_history_v1 import patch_article_identity, parse_patch_records
+                if patch_article_identity(url):
                     from history import utc_now
-                    patch_records = parse_patch_records(raw, url, utc_now())
-                    LOG.info("PATCH_EVIDENCE_%s dates=%d", "OBSERVED" if patch_records else "UNCONFIRMED", len(patch_records))
+                    records = parse_patch_records(raw, url, utc_now())
+                    patch_records.extend(records)
+                    LOG.info("PATCH_EVIDENCE_%s dates=%d", "OBSERVED" if records else "UNCONFIRMED", len(records))
             body = text_from_html(raw, source.get("article_selector", "main"), source.get("article_exclude_selector"))
             heading = BeautifulSoup(raw, "html.parser").select_one("h1,[data-testid='page-title']")
             headline = heading.get_text(" ", strip=True) if heading else title
