@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-04T01:36:13Z",
+  "generated_at": "2026-12-04T03:25:16Z",
   "records": [
     {
       "date_precision": "local_time",
@@ -145,7 +145,7 @@
       "game": "PlayStation",
       "metric_kind": "availability",
       "notes": "Versione corrente dichiarata da Sony; data di rilascio non specificata.",
-      "observed_at": "2026-12-04T01:35:46Z",
+      "observed_at": "2026-12-04T03:24:54Z",
       "occurred_at": null,
       "package_id": null,
       "platform": "PS5",
@@ -161,7 +161,7 @@
       "verification": "verified",
       "version": "26.08-14.40.00",
       "first_observed_at": "2026-12-03T05:44:34Z",
-      "last_observed_at": "2026-12-04T01:35:46Z"
+      "last_observed_at": "2026-12-04T03:24:54Z"
     }
   ],
   "gaps": [
