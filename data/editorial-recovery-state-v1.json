@@ -5597,6 +5597,50 @@
         ],
         "status": "evidence_incomplete"
       }
+    },
+    {
+      "id": "4768cb8e57660cb3910cdb81",
+      "title": "GTA 6 Mission #47 - Dubious Provenance Part 2 (Chapter 3) [Full Walkthrough - PS5 4K]",
+      "url": "https://youtube.com/watch?v=lNdGgRHtK1o",
+      "state": "In revisione",
+      "owner": "WORK 02 → WORK 04; media WORK 01",
+      "reason": "Metadati di fonte: non prova delle affermazioni o licenza media.",
+      "next": "Estrarre fatti verificabili; struttura e valore indipendenti; aggiornare pagina se già coperta.",
+      "proof": "https://youtube.com/watch?v=lNdGgRHtK1o",
+      "published_utc": "2026-12-04T12:15:26+00:00",
+      "dossier": {
+        "gameplay_publishable": false,
+        "auto_publish": false,
+        "missing": [
+          "reviewed_claims",
+          "independent_corroboration",
+          "patch_platform_test",
+          "specific_media_reuse"
+        ],
+        "status": "evidence_incomplete"
+      }
+    },
+    {
+      "id": "7a52a205e88568c73d7af475",
+      "title": "The Fastest Cars Worth Stealing in GTA 6",
+      "url": "https://gtabase.com/gta-6/articles/the-fastest-cars-worth-stealing-in-gta-6",
+      "state": "In revisione",
+      "owner": "WORK 02 → WORK 04; media WORK 01",
+      "reason": "Metadati di fonte: non prova delle affermazioni o licenza media.",
+      "next": "Estrarre fatti verificabili; struttura e valore indipendenti; aggiornare pagina se già coperta.",
+      "proof": "https://gtabase.com/gta-6/articles/the-fastest-cars-worth-stealing-in-gta-6",
+      "published_utc": "2026-12-03T12:20:06+00:00",
+      "dossier": {
+        "gameplay_publishable": false,
+        "auto_publish": false,
+        "missing": [
+          "reviewed_claims",
+          "independent_corroboration",
+          "patch_platform_test",
+          "specific_media_reuse"
+        ],
+        "status": "evidence_incomplete"
+      }
     }
   ],
   "no_automatic_retry": true,
