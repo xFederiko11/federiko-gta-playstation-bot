@@ -5550,6 +5550,28 @@
         ],
         "status": "evidence_incomplete"
       }
+    },
+    {
+      "id": "3b7b148247c8ae8ad3cb984b",
+      "title": "GTA 6 - All 24 America's Next Top Hooker Card Locations (Collectibles Guide)",
+      "url": "https://youtube.com/watch?v=YRBDlInq1U0",
+      "state": "In revisione",
+      "owner": "WORK 02 → WORK 04; media WORK 01",
+      "reason": "Metadati di fonte: non prova delle affermazioni o licenza media.",
+      "next": "Estrarre fatti verificabili; struttura e valore indipendenti; aggiornare pagina se già coperta.",
+      "proof": "https://youtube.com/watch?v=YRBDlInq1U0",
+      "published_utc": "2026-12-04T03:30:14+00:00",
+      "dossier": {
+        "gameplay_publishable": false,
+        "auto_publish": false,
+        "missing": [
+          "reviewed_claims",
+          "independent_corroboration",
+          "patch_platform_test",
+          "specific_media_reuse"
+        ],
+        "status": "evidence_incomplete"
+      }
     }
   ],
   "no_automatic_retry": true,
