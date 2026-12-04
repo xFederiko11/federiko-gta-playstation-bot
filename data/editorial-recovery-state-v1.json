@@ -5153,7 +5153,7 @@
       "reason": "Metadati di fonte: non prova delle affermazioni o licenza media.",
       "next": "Estrarre fatti verificabili; struttura e valore indipendenti; aggiornare pagina se già coperta.",
       "proof": "https://youtube.com/watch?v=ovKwLhdHFA4",
-      "published_utc": "2026-12-02T23:40:18+00:00",
+      "published_utc": "2026-12-03T22:57:01+00:00",
       "dossier": {
         "gameplay_publishable": false,
         "auto_publish": false,
@@ -5517,6 +5517,28 @@
       "next": "Estrarre fatti verificabili; struttura e valore indipendenti; aggiornare pagina se già coperta.",
       "proof": "https://youtube.com/watch?v=M1FgQ1pbVQE",
       "published_utc": "2026-12-03T21:45:00+00:00",
+      "dossier": {
+        "gameplay_publishable": false,
+        "auto_publish": false,
+        "missing": [
+          "reviewed_claims",
+          "independent_corroboration",
+          "patch_platform_test",
+          "specific_media_reuse"
+        ],
+        "status": "evidence_incomplete"
+      }
+    },
+    {
+      "id": "acd87b70d4b4938e1f647bc3",
+      "title": "GTA 6 - 100% Walkthrough Part 17 | 4K Livestream [No Commentary]",
+      "url": "https://youtube.com/watch?v=2seAZeQ5lDM",
+      "state": "In revisione",
+      "owner": "WORK 02 → WORK 04; media WORK 01",
+      "reason": "Metadati di fonte: non prova delle affermazioni o licenza media.",
+      "next": "Estrarre fatti verificabili; struttura e valore indipendenti; aggiornare pagina se già coperta.",
+      "proof": "https://youtube.com/watch?v=2seAZeQ5lDM",
+      "published_utc": "2026-12-03T23:52:39+00:00",
       "dossier": {
         "gameplay_publishable": false,
         "auto_publish": false,
