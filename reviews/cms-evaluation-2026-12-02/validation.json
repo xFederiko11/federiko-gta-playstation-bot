@@ -1,0 +1,14 @@
+{
+  "checked_utc": "2026-12-02T00:06:33.448155+00:00",
+  "source_fixtures_verified": 4,
+  "live_http_and_canonical_samples_verified": 6,
+  "dependent_source_hashes": "passed",
+  "json_parse": "passed",
+  "southside_steps_ast_count": 8,
+  "vat_example_calculations": "passed",
+  "site_worktree_clean": true,
+  "cms_tests_performed": false,
+  "physical_iphone_test_performed": false,
+  "staging_built": false,
+  "scope": "Proposal and evidence validation only; not a CMS integration or staging result."
+}

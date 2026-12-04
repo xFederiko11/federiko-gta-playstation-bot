@@ -1,0 +1,1068 @@
+{
+  "checked_utc": "2026-12-02T07:37:19.663378+00:00",
+  "source_pr": 319,
+  "source_commit": "030ff26b532b049ecde44656bb7fc49b3e039483",
+  "site_source_commit": "a51b10a31dcb7a205378bfe77817fa21e49cb7ad",
+  "handoff_sha256sums": "6 of 6 original files verified",
+  "scope": "LOCAL ONLY; no production publishing or provider validation",
+  "images": {
+    "wordpress": "wordpress@sha256:5514072bf6fadd563e98959724880fbc0afb99455a8644e878d373aabf7706d5",
+    "mariadb": "mariadb@sha256:3142de550b6cd60c30636e2b260eb2f923fe10a5675e88dc86a8ea09eacda8c5"
+  },
+  "setup": {
+    "wp_version": "7.1.5",
+    "api_role": "botx_draft_only",
+    "publish_posts": false,
+    "edit_others_posts": false,
+    "upload_files": false
+  },
+  "samples-evidence": [
+    {
+      "content_id": "registrare-auto-personale",
+      "source_hash_verified": true,
+      "dependent_hashes_verified": 3,
+      "text_sha256": "8bc59abc659848d7769a540fe5ee36f3722f9be04608d22a9344f442be0a8abb",
+      "blocks": 302,
+      "expected_steps": 7,
+      "legacy_path": "/gta-6/salvare-auto/"
+    },
+    {
+      "content_id": "patch-gta-vi-2026-11-30",
+      "source_hash_verified": true,
+      "dependent_hashes_verified": 3,
+      "text_sha256": "eaedbb81f2dbc39bc2cd78acc6b719b361dad0c0f37f31d461e455e6638bf06d",
+      "blocks": 71,
+      "expected_steps": null,
+      "legacy_path": "/gta-6/patch/2026-11-30/"
+    },
+    {
+      "content_id": "prima-persona-glitch-ps5",
+      "source_hash_verified": true,
+      "dependent_hashes_verified": 3,
+      "text_sha256": "8a8fc9e7b31e29529585d0018ac2280a9d5605e4f8ac82a3dbe5c66f7ed16fcd",
+      "blocks": 166,
+      "expected_steps": 6,
+      "legacy_path": "/gta-6/guide-e-tutorial/glitch-prima-persona-ps5/"
+    },
+    {
+      "content_id": "southside-storage",
+      "source_hash_verified": true,
+      "dependent_hashes_verified": 2,
+      "text_sha256": "7330aa9f98fed162b121248fdf80e10840626ffb6fc12e834eaa48ced241e0f7",
+      "blocks": 179,
+      "expected_steps": 8,
+      "legacy_path": "/gta-6/garage-gratuiti/southside-storage/"
+    }
+  ],
+  "api-report": {
+    "scope": "real local WordPress REST, no production or provider access",
+    "binding_loopback_only": true,
+    "network_internal": true,
+    "api_secret_mode": "0600",
+    "checks": {
+      "four_drafts_roundtrip": true,
+      "four_concurrent_duplicates_one_id": true,
+      "concurrent_first_delivery_unique_constraint": true,
+      "uncertain_response_reconciled_get_only": true,
+      "same_revision_different_payload_409": true,
+      "human_core_edit_revision_conflict_409": true,
+      "explicit_reconciliation_new_revision": true,
+      "dedicated_principal_non_draft_rejected": true,
+      "media_not_granted_by_cms": true,
+      "revoked_application_password_401": true
+    },
+    "samples": [
+      {
+        "content_id": "registrare-auto-personale",
+        "cms_id": 5,
+        "status": "draft",
+        "legacy_path": "/gta-6/salvare-auto/",
+        "blocks": 302,
+        "payload_sha256": "182b32f2defb3be06ca8148ee2fe888ba030955048d254d0ecd2ec79831adaf5",
+        "content_sha256": "c421d36bfcea586d26d73b3c9c94445693bbf131a108983d157ec35be2aa95e2",
+        "normalized_text_sha256": "8bc59abc659848d7769a540fe5ee36f3722f9be04608d22a9344f442be0a8abb",
+        "roundtrip_all_payload_fields": true
+      },
+      {
+        "content_id": "patch-gta-vi-2026-11-30",
+        "cms_id": 6,
+        "status": "draft",
+        "legacy_path": "/gta-6/patch/2026-11-30/",
+        "blocks": 71,
+        "payload_sha256": "9025094e1a5e52062fc6ff7472f1b21356392bacc25a080b4bfeea8d849f4073",
+        "content_sha256": "1928eb4585b56f99decee99059d9a210ae4f4e6317c9b4bc747ca0e40dbcc21a",
+        "normalized_text_sha256": "eaedbb81f2dbc39bc2cd78acc6b719b361dad0c0f37f31d461e455e6638bf06d",
+        "roundtrip_all_payload_fields": true
+      },
+      {
+        "content_id": "prima-persona-glitch-ps5",
+        "cms_id": 7,
+        "status": "draft",
+        "legacy_path": "/gta-6/guide-e-tutorial/glitch-prima-persona-ps5/",
+        "blocks": 166,
+        "payload_sha256": "ae96e77cfb20103ed77757d144eff984e55245134bcf81c945e0fc1470abedf7",
+        "content_sha256": "03a21adad5d51a53f61f42d6cc2a1fca2646527b19313bbaae8f8faf27773752",
+        "normalized_text_sha256": "8a8fc9e7b31e29529585d0018ac2280a9d5605e4f8ac82a3dbe5c66f7ed16fcd",
+        "roundtrip_all_payload_fields": true
+      },
+      {
+        "content_id": "southside-storage",
+        "cms_id": 8,
+        "status": "draft",
+        "legacy_path": "/gta-6/garage-gratuiti/southside-storage/",
+        "blocks": 179,
+        "payload_sha256": "2d8b44b025e05484f8fe5fcec06f1837ad3901e4fe19e2780c7367f4e53ca7a9",
+        "content_sha256": "953a6eba9ec3122d2927b634ac18d56bdf58d76c738d7a521b42afc747f95b8e",
+        "normalized_text_sha256": "7330aa9f98fed162b121248fdf80e10840626ffb6fc12e834eaa48ced241e0f7",
+        "roundtrip_all_payload_fields": true
+      }
+    ],
+    "anonymous_access": {
+      "/": 401,
+      "/gta-6/salvare-auto/": 401,
+      "/?p=5&preview=true": 401,
+      "/?rest_route=/botx/v1/drafts/registrare-auto-personale": 401,
+      "/?rest_route=/wp/v2/posts": 401,
+      "/?feed=rss2": 401,
+      "/?s=auto": 401,
+      "/wp-sitemap.xml": 401,
+      "/?attachment_id=99": 401,
+      "/robots.txt": 401
+    },
+    "counts": {
+      "publish": 0,
+      "future": 0,
+      "draft": "4",
+      "pending": 0,
+      "private": 0,
+      "trash": 0,
+      "auto-draft": 0,
+      "inherit": 0,
+      "request-pending": 0,
+      "request-confirmed": 0,
+      "request-failed": 0,
+      "request-completed": 0
+    },
+    "not_verified": [
+      "physical iPhone/Safari",
+      "hosted provider",
+      "production migration or redirects",
+      "new media rights",
+      "Pages CMS hosted service"
+    ]
+  },
+  "restore-report": {
+    "real_second_wordpress_instance": true,
+    "real_second_database_volume": true,
+    "posts": 4,
+    "published": 0,
+    "snapshot_exact_match": true,
+    "mapping_ids_revisions_hashes_dates_content_preserved": true,
+    "sql_sha256": "255ee5a200da39728d40efc48af9176d0644f507b601e42e9ce073514af6ce55",
+    "content_archive_sha256": "69d9a7676dacaa0bafddb885b192865325056d91fc8504cb0f8183615601da17",
+    "mu_plugin_exact_match": true,
+    "attachments_imported": 0,
+    "private_files_not_git": true,
+    "configuration": "same immutable images/plugin; new DB connection secrets, home/siteurl intentionally local to second port"
+  },
+  "mobile-report": {
+    "engine": "Chromium 156.0.8078.79",
+    "physical_iphone_verified": false,
+    "zoom_method": "CSS zoom 2, not browser/Safari zoom",
+    "authenticated_owner_login": true,
+    "authenticated_preview": true,
+    "focus_visible": true,
+    "palette_contrast_ratios": {
+      "text": 17.065937072034124,
+      "link": 8.528201473362893
+    },
+    "viewports": [
+      {
+        "width": 360,
+        "path": "/",
+        "css_zoom": 1,
+        "overflow": false,
+        "bodyFont": "18px",
+        "lineHeight": "29.7px",
+        "controls": [
+          {
+            "height": 45.6875,
+            "width": 67.21875
+          },
+          {
+            "height": 45.6875,
+            "width": 142.046875
+          },
+          {
+            "height": 49.6875,
+            "width": 280
+          },
+          {
+            "height": 49.6875,
+            "width": 67.34375
+          },
+          {
+            "height": 45.6875,
+            "width": 61.078125
+          },
+          {
+            "height": 45.6875,
+            "width": 135.09375
+          },
+          {
+            "height": 45.6875,
+            "width": 64.0625
+          },
+          {
+            "height": 45.6875,
+            "width": 128.65625
+          }
+        ],
+        "canonical": "http://127.0.0.1:3100/",
+        "robots": "noindex,nofollow",
+        "searchBottom": 333.515625,
+        "firstAnswer": 665.03125,
+        "externalMedia": 0
+      },
+      {
+        "width": 360,
+        "path": "/",
+        "css_zoom": 2,
+        "overflow": false,
+        "bodyFont": "18px",
+        "lineHeight": "29.7px",
+        "controls": [
+          {
+            "height": 91.390625,
+            "width": 134.421875
+          },
+          {
+            "height": 150.78125,
+            "width": 280
+          },
+          {
+            "height": 99.390625,
+            "width": 280
+          },
+          {
+            "height": 99.390625,
+            "width": 134.6875
+          },
+          {
+            "height": 91.390625,
+            "width": 122.15625
+          },
+          {
+            "height": 91.390625,
+            "width": 270.1875
+          },
+          {
+            "height": 91.390625,
+            "width": 128.125
+          },
+          {
+            "height": 91.390625,
+            "width": 257.296875
+          }
+        ],
+        "canonical": "http://127.0.0.1:3100/",
+        "robots": "noindex,nofollow",
+        "searchBottom": 1083.234375,
+        "firstAnswer": 2228.375,
+        "externalMedia": 0
+      },
+      {
+        "width": 360,
+        "path": "/gta-6/salvare-auto/",
+        "css_zoom": 1,
+        "overflow": false,
+        "bodyFont": "18px",
+        "lineHeight": "29.7px",
+        "controls": [
+          {
+            "height": 45.6875,
+            "width": 67.21875
+          },
+          {
+            "height": 45.6875,
+            "width": 142.046875
+          }
+        ],
+        "canonical": "http://127.0.0.1:3100/gta-6/salvare-auto/",
+        "robots": "noindex,nofollow",
+        "searchBottom": null,
+        "firstAnswer": 275.515625,
+        "externalMedia": 0
+      },
+      {
+        "width": 360,
+        "path": "/gta-6/salvare-auto/",
+        "css_zoom": 2,
+        "overflow": false,
+        "bodyFont": "18px",
+        "lineHeight": "29.7px",
+        "controls": [
+          {
+            "height": 91.390625,
+            "width": 134.421875
+          },
+          {
+            "height": 150.78125,
+            "width": 280
+          }
+        ],
+        "canonical": "http://127.0.0.1:3100/gta-6/salvare-auto/",
+        "robots": "noindex,nofollow",
+        "searchBottom": null,
+        "firstAnswer": 907.796875,
+        "externalMedia": 0
+      },
+      {
+        "width": 360,
+        "path": "/gta-6/patch/2026-11-30/",
+        "css_zoom": 1,
+        "overflow": false,
+        "bodyFont": "18px",
+        "lineHeight": "29.7px",
+        "controls": [
+          {
+            "height": 45.6875,
+            "width": 67.21875
+          },
+          {
+            "height": 45.6875,
+            "width": 142.046875
+          }
+        ],
+        "canonical": "http://127.0.0.1:3100/gta-6/patch/2026-11-30/",
+        "robots": "noindex,nofollow",
+        "searchBottom": null,
+        "firstAnswer": 275.515625,
+        "externalMedia": 0
+      },
+      {
+        "width": 360,
+        "path": "/gta-6/patch/2026-11-30/",
+        "css_zoom": 2,
+        "overflow": false,
+        "bodyFont": "18px",
+        "lineHeight": "29.7px",
+        "controls": [
+          {
+            "height": 91.390625,
+            "width": 134.421875
+          },
+          {
+            "height": 150.78125,
+            "width": 280
+          }
+        ],
+        "canonical": "http://127.0.0.1:3100/gta-6/patch/2026-11-30/",
+        "robots": "noindex,nofollow",
+        "searchBottom": null,
+        "firstAnswer": 973.078125,
+        "externalMedia": 0
+      },
+      {
+        "width": 360,
+        "path": "/gta-6/guide-e-tutorial/glitch-prima-persona-ps5/",
+        "css_zoom": 1,
+        "overflow": false,
+        "bodyFont": "18px",
+        "lineHeight": "29.7px",
+        "controls": [
+          {
+            "height": 45.6875,
+            "width": 67.21875
+          },
+          {
+            "height": 45.6875,
+            "width": 142.046875
+          }
+        ],
+        "canonical": "http://127.0.0.1:3100/gta-6/guide-e-tutorial/glitch-prima-persona-ps5/",
+        "robots": "noindex,nofollow",
+        "searchBottom": null,
+        "firstAnswer": 242.875,
+        "externalMedia": 0
+      },
+      {
+        "width": 360,
+        "path": "/gta-6/guide-e-tutorial/glitch-prima-persona-ps5/",
+        "css_zoom": 2,
+        "overflow": false,
+        "bodyFont": "18px",
+        "lineHeight": "29.7px",
+        "controls": [
+          {
+            "height": 91.390625,
+            "width": 134.421875
+          },
+          {
+            "height": 150.78125,
+            "width": 280
+          }
+        ],
+        "canonical": "http://127.0.0.1:3100/gta-6/guide-e-tutorial/glitch-prima-persona-ps5/",
+        "robots": "noindex,nofollow",
+        "searchBottom": null,
+        "firstAnswer": 973.078125,
+        "externalMedia": 0
+      },
+      {
+        "width": 360,
+        "path": "/gta-6/garage-gratuiti/southside-storage/",
+        "css_zoom": 1,
+        "overflow": false,
+        "bodyFont": "18px",
+        "lineHeight": "29.7px",
+        "controls": [
+          {
+            "height": 45.6875,
+            "width": 67.21875
+          },
+          {
+            "height": 45.6875,
+            "width": 142.046875
+          }
+        ],
+        "canonical": "http://127.0.0.1:3100/gta-6/garage-gratuiti/southside-storage/",
+        "robots": "noindex,nofollow",
+        "searchBottom": null,
+        "firstAnswer": 275.515625,
+        "externalMedia": 0
+      },
+      {
+        "width": 360,
+        "path": "/gta-6/garage-gratuiti/southside-storage/",
+        "css_zoom": 2,
+        "overflow": false,
+        "bodyFont": "18px",
+        "lineHeight": "29.7px",
+        "controls": [
+          {
+            "height": 91.390625,
+            "width": 134.421875
+          },
+          {
+            "height": 150.78125,
+            "width": 280
+          }
+        ],
+        "canonical": "http://127.0.0.1:3100/gta-6/garage-gratuiti/southside-storage/",
+        "robots": "noindex,nofollow",
+        "searchBottom": null,
+        "firstAnswer": 907.796875,
+        "externalMedia": 0
+      },
+      {
+        "width": 390,
+        "path": "/",
+        "css_zoom": 1,
+        "overflow": false,
+        "bodyFont": "18px",
+        "lineHeight": "29.7px",
+        "controls": [
+          {
+            "height": 45.6875,
+            "width": 67.21875
+          },
+          {
+            "height": 45.6875,
+            "width": 142.046875
+          },
+          {
+            "height": 49.6875,
+            "width": 280
+          },
+          {
+            "height": 49.6875,
+            "width": 67.34375
+          },
+          {
+            "height": 45.6875,
+            "width": 61.078125
+          },
+          {
+            "height": 45.6875,
+            "width": 135.09375
+          },
+          {
+            "height": 45.6875,
+            "width": 64.0625
+          },
+          {
+            "height": 45.6875,
+            "width": 128.65625
+          }
+        ],
+        "canonical": "http://127.0.0.1:3100/",
+        "robots": "noindex,nofollow",
+        "searchBottom": 283.828125,
+        "firstAnswer": 570.796875,
+        "externalMedia": 0
+      },
+      {
+        "width": 390,
+        "path": "/",
+        "css_zoom": 2,
+        "overflow": false,
+        "bodyFont": "18px",
+        "lineHeight": "29.7px",
+        "controls": [
+          {
+            "height": 91.390625,
+            "width": 134.421875
+          },
+          {
+            "height": 91.390625,
+            "width": 284.078125
+          },
+          {
+            "height": 99.390625,
+            "width": 310
+          },
+          {
+            "height": 99.390625,
+            "width": 134.6875
+          },
+          {
+            "height": 91.390625,
+            "width": 122.15625
+          },
+          {
+            "height": 91.390625,
+            "width": 270.1875
+          },
+          {
+            "height": 91.390625,
+            "width": 128.125
+          },
+          {
+            "height": 91.390625,
+            "width": 257.296875
+          }
+        ],
+        "canonical": "http://127.0.0.1:3100/",
+        "robots": "noindex,nofollow",
+        "searchBottom": 958.5625,
+        "firstAnswer": 2103.703125,
+        "externalMedia": 0
+      },
+      {
+        "width": 390,
+        "path": "/gta-6/salvare-auto/",
+        "css_zoom": 1,
+        "overflow": false,
+        "bodyFont": "18px",
+        "lineHeight": "29.7px",
+        "controls": [
+          {
+            "height": 45.6875,
+            "width": 67.21875
+          },
+          {
+            "height": 45.6875,
+            "width": 142.046875
+          }
+        ],
+        "canonical": "http://127.0.0.1:3100/gta-6/salvare-auto/",
+        "robots": "noindex,nofollow",
+        "searchBottom": null,
+        "firstAnswer": 242.875,
+        "externalMedia": 0
+      },
+      {
+        "width": 390,
+        "path": "/gta-6/salvare-auto/",
+        "css_zoom": 2,
+        "overflow": false,
+        "bodyFont": "18px",
+        "lineHeight": "29.7px",
+        "controls": [
+          {
+            "height": 91.390625,
+            "width": 134.421875
+          },
+          {
+            "height": 91.390625,
+            "width": 284.078125
+          }
+        ],
+        "canonical": "http://127.0.0.1:3100/gta-6/salvare-auto/",
+        "robots": "noindex,nofollow",
+        "searchBottom": null,
+        "firstAnswer": 848.40625,
+        "externalMedia": 0
+      },
+      {
+        "width": 390,
+        "path": "/gta-6/patch/2026-11-30/",
+        "css_zoom": 1,
+        "overflow": false,
+        "bodyFont": "18px",
+        "lineHeight": "29.7px",
+        "controls": [
+          {
+            "height": 45.6875,
+            "width": 67.21875
+          },
+          {
+            "height": 45.6875,
+            "width": 142.046875
+          }
+        ],
+        "canonical": "http://127.0.0.1:3100/gta-6/patch/2026-11-30/",
+        "robots": "noindex,nofollow",
+        "searchBottom": null,
+        "firstAnswer": 242.875,
+        "externalMedia": 0
+      },
+      {
+        "width": 390,
+        "path": "/gta-6/patch/2026-11-30/",
+        "css_zoom": 2,
+        "overflow": false,
+        "bodyFont": "18px",
+        "lineHeight": "29.7px",
+        "controls": [
+          {
+            "height": 91.390625,
+            "width": 134.421875
+          },
+          {
+            "height": 91.390625,
+            "width": 284.078125
+          }
+        ],
+        "canonical": "http://127.0.0.1:3100/gta-6/patch/2026-11-30/",
+        "robots": "noindex,nofollow",
+        "searchBottom": null,
+        "firstAnswer": 913.6875,
+        "externalMedia": 0
+      },
+      {
+        "width": 390,
+        "path": "/gta-6/guide-e-tutorial/glitch-prima-persona-ps5/",
+        "css_zoom": 1,
+        "overflow": false,
+        "bodyFont": "18px",
+        "lineHeight": "29.7px",
+        "controls": [
+          {
+            "height": 45.6875,
+            "width": 67.21875
+          },
+          {
+            "height": 45.6875,
+            "width": 142.046875
+          }
+        ],
+        "canonical": "http://127.0.0.1:3100/gta-6/guide-e-tutorial/glitch-prima-persona-ps5/",
+        "robots": "noindex,nofollow",
+        "searchBottom": null,
+        "firstAnswer": 242.875,
+        "externalMedia": 0
+      },
+      {
+        "width": 390,
+        "path": "/gta-6/guide-e-tutorial/glitch-prima-persona-ps5/",
+        "css_zoom": 2,
+        "overflow": false,
+        "bodyFont": "18px",
+        "lineHeight": "29.7px",
+        "controls": [
+          {
+            "height": 91.390625,
+            "width": 134.421875
+          },
+          {
+            "height": 91.390625,
+            "width": 284.078125
+          }
+        ],
+        "canonical": "http://127.0.0.1:3100/gta-6/guide-e-tutorial/glitch-prima-persona-ps5/",
+        "robots": "noindex,nofollow",
+        "searchBottom": null,
+        "firstAnswer": 913.6875,
+        "externalMedia": 0
+      },
+      {
+        "width": 390,
+        "path": "/gta-6/garage-gratuiti/southside-storage/",
+        "css_zoom": 1,
+        "overflow": false,
+        "bodyFont": "18px",
+        "lineHeight": "29.7px",
+        "controls": [
+          {
+            "height": 45.6875,
+            "width": 67.21875
+          },
+          {
+            "height": 45.6875,
+            "width": 142.046875
+          }
+        ],
+        "canonical": "http://127.0.0.1:3100/gta-6/garage-gratuiti/southside-storage/",
+        "robots": "noindex,nofollow",
+        "searchBottom": null,
+        "firstAnswer": 242.875,
+        "externalMedia": 0
+      },
+      {
+        "width": 390,
+        "path": "/gta-6/garage-gratuiti/southside-storage/",
+        "css_zoom": 2,
+        "overflow": false,
+        "bodyFont": "18px",
+        "lineHeight": "29.7px",
+        "controls": [
+          {
+            "height": 91.390625,
+            "width": 134.421875
+          },
+          {
+            "height": 91.390625,
+            "width": 284.078125
+          }
+        ],
+        "canonical": "http://127.0.0.1:3100/gta-6/garage-gratuiti/southside-storage/",
+        "robots": "noindex,nofollow",
+        "searchBottom": null,
+        "firstAnswer": 848.40625,
+        "externalMedia": 0
+      },
+      {
+        "width": 430,
+        "path": "/",
+        "css_zoom": 1,
+        "overflow": false,
+        "bodyFont": "18px",
+        "lineHeight": "29.7px",
+        "controls": [
+          {
+            "height": 45.6875,
+            "width": 67.21875
+          },
+          {
+            "height": 45.6875,
+            "width": 142.046875
+          },
+          {
+            "height": 49.6875,
+            "width": 280
+          },
+          {
+            "height": 49.6875,
+            "width": 67.34375
+          },
+          {
+            "height": 45.6875,
+            "width": 61.078125
+          },
+          {
+            "height": 45.6875,
+            "width": 135.09375
+          },
+          {
+            "height": 45.6875,
+            "width": 64.0625
+          },
+          {
+            "height": 45.6875,
+            "width": 128.65625
+          }
+        ],
+        "canonical": "http://127.0.0.1:3100/",
+        "robots": "noindex,nofollow",
+        "searchBottom": 283.828125,
+        "firstAnswer": 570.796875,
+        "externalMedia": 0
+      },
+      {
+        "width": 430,
+        "path": "/",
+        "css_zoom": 2,
+        "overflow": false,
+        "bodyFont": "18px",
+        "lineHeight": "29.7px",
+        "controls": [
+          {
+            "height": 91.390625,
+            "width": 134.421875
+          },
+          {
+            "height": 91.390625,
+            "width": 284.078125
+          },
+          {
+            "height": 99.390625,
+            "width": 350
+          },
+          {
+            "height": 99.390625,
+            "width": 134.6875
+          },
+          {
+            "height": 91.390625,
+            "width": 122.15625
+          },
+          {
+            "height": 91.390625,
+            "width": 270.1875
+          },
+          {
+            "height": 91.390625,
+            "width": 128.125
+          },
+          {
+            "height": 91.390625,
+            "width": 257.296875
+          }
+        ],
+        "canonical": "http://127.0.0.1:3100/",
+        "robots": "noindex,nofollow",
+        "searchBottom": 958.5625,
+        "firstAnswer": 2014.609375,
+        "externalMedia": 0
+      },
+      {
+        "width": 430,
+        "path": "/gta-6/salvare-auto/",
+        "css_zoom": 1,
+        "overflow": false,
+        "bodyFont": "18px",
+        "lineHeight": "29.7px",
+        "controls": [
+          {
+            "height": 45.6875,
+            "width": 67.21875
+          },
+          {
+            "height": 45.6875,
+            "width": 142.046875
+          }
+        ],
+        "canonical": "http://127.0.0.1:3100/gta-6/salvare-auto/",
+        "robots": "noindex,nofollow",
+        "searchBottom": null,
+        "firstAnswer": 242.875,
+        "externalMedia": 0
+      },
+      {
+        "width": 430,
+        "path": "/gta-6/salvare-auto/",
+        "css_zoom": 2,
+        "overflow": false,
+        "bodyFont": "18px",
+        "lineHeight": "29.7px",
+        "controls": [
+          {
+            "height": 91.390625,
+            "width": 134.421875
+          },
+          {
+            "height": 91.390625,
+            "width": 284.078125
+          }
+        ],
+        "canonical": "http://127.0.0.1:3100/gta-6/salvare-auto/",
+        "robots": "noindex,nofollow",
+        "searchBottom": null,
+        "firstAnswer": 848.40625,
+        "externalMedia": 0
+      },
+      {
+        "width": 430,
+        "path": "/gta-6/patch/2026-11-30/",
+        "css_zoom": 1,
+        "overflow": false,
+        "bodyFont": "18px",
+        "lineHeight": "29.7px",
+        "controls": [
+          {
+            "height": 45.6875,
+            "width": 67.21875
+          },
+          {
+            "height": 45.6875,
+            "width": 142.046875
+          }
+        ],
+        "canonical": "http://127.0.0.1:3100/gta-6/patch/2026-11-30/",
+        "robots": "noindex,nofollow",
+        "searchBottom": null,
+        "firstAnswer": 242.875,
+        "externalMedia": 0
+      },
+      {
+        "width": 430,
+        "path": "/gta-6/patch/2026-11-30/",
+        "css_zoom": 2,
+        "overflow": false,
+        "bodyFont": "18px",
+        "lineHeight": "29.7px",
+        "controls": [
+          {
+            "height": 91.390625,
+            "width": 134.421875
+          },
+          {
+            "height": 91.390625,
+            "width": 284.078125
+          }
+        ],
+        "canonical": "http://127.0.0.1:3100/gta-6/patch/2026-11-30/",
+        "robots": "noindex,nofollow",
+        "searchBottom": null,
+        "firstAnswer": 848.40625,
+        "externalMedia": 0
+      },
+      {
+        "width": 430,
+        "path": "/gta-6/guide-e-tutorial/glitch-prima-persona-ps5/",
+        "css_zoom": 1,
+        "overflow": false,
+        "bodyFont": "18px",
+        "lineHeight": "29.7px",
+        "controls": [
+          {
+            "height": 45.6875,
+            "width": 67.21875
+          },
+          {
+            "height": 45.6875,
+            "width": 142.046875
+          }
+        ],
+        "canonical": "http://127.0.0.1:3100/gta-6/guide-e-tutorial/glitch-prima-persona-ps5/",
+        "robots": "noindex,nofollow",
+        "searchBottom": null,
+        "firstAnswer": 242.875,
+        "externalMedia": 0
+      },
+      {
+        "width": 430,
+        "path": "/gta-6/guide-e-tutorial/glitch-prima-persona-ps5/",
+        "css_zoom": 2,
+        "overflow": false,
+        "bodyFont": "18px",
+        "lineHeight": "29.7px",
+        "controls": [
+          {
+            "height": 91.390625,
+            "width": 134.421875
+          },
+          {
+            "height": 91.390625,
+            "width": 284.078125
+          }
+        ],
+        "canonical": "http://127.0.0.1:3100/gta-6/guide-e-tutorial/glitch-prima-persona-ps5/",
+        "robots": "noindex,nofollow",
+        "searchBottom": null,
+        "firstAnswer": 783.125,
+        "externalMedia": 0
+      },
+      {
+        "width": 430,
+        "path": "/gta-6/garage-gratuiti/southside-storage/",
+        "css_zoom": 1,
+        "overflow": false,
+        "bodyFont": "18px",
+        "lineHeight": "29.7px",
+        "controls": [
+          {
+            "height": 45.6875,
+            "width": 67.21875
+          },
+          {
+            "height": 45.6875,
+            "width": 142.046875
+          }
+        ],
+        "canonical": "http://127.0.0.1:3100/gta-6/garage-gratuiti/southside-storage/",
+        "robots": "noindex,nofollow",
+        "searchBottom": null,
+        "firstAnswer": 242.875,
+        "externalMedia": 0
+      },
+      {
+        "width": 430,
+        "path": "/gta-6/garage-gratuiti/southside-storage/",
+        "css_zoom": 2,
+        "overflow": false,
+        "bodyFont": "18px",
+        "lineHeight": "29.7px",
+        "controls": [
+          {
+            "height": 91.390625,
+            "width": 134.421875
+          },
+          {
+            "height": 91.390625,
+            "width": 284.078125
+          }
+        ],
+        "canonical": "http://127.0.0.1:3100/gta-6/garage-gratuiti/southside-storage/",
+        "robots": "noindex,nofollow",
+        "searchBottom": null,
+        "firstAnswer": 848.40625,
+        "externalMedia": 0
+      }
+    ],
+    "screenshots": "private local runtime only; not editorial media"
+  },
+  "pages-report": {
+    "scope": "local JSON merge model and example YAML only; no Pages CMS hosted/API/App test",
+    "active_configuration": false,
+    "samples": [
+      {
+        "content_id": "registrare-auto-personale",
+        "unknown_protected_fields_preserved": true,
+        "original_field_count": 13,
+        "changed_fields": [
+          "summary",
+          "title"
+        ]
+      },
+      {
+        "content_id": "patch-gta-vi-2026-11-30",
+        "unknown_protected_fields_preserved": true,
+        "original_field_count": 13,
+        "changed_fields": [
+          "summary",
+          "title"
+        ]
+      },
+      {
+        "content_id": "prima-persona-glitch-ps5",
+        "unknown_protected_fields_preserved": true,
+        "original_field_count": 13,
+        "changed_fields": [
+          "summary",
+          "title"
+        ]
+      },
+      {
+        "content_id": "southside-storage",
+        "unknown_protected_fields_preserved": true,
+        "original_field_count": 13,
+        "changed_fields": [
+          "summary",
+          "title"
+        ]
+      }
+    ]
+  },
+  "runtime_cleanup": {
+    "bridge_stopped": true,
+    "containers_removed": 4,
+    "volumes_removed": 4,
+    "internal_networks_removed": 2,
+    "application_password_revocation_verified": true,
+    "local_secret_and_dump_files_removed": true,
+    "private_preview_active": false
+  }
+}

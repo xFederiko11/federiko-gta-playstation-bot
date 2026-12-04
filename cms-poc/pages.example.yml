@@ -1,0 +1,17 @@
+# EXAMPLE ONLY: intentionally not named .pages.yml, no App or service connected.
+content:
+  - name: local_sample
+    label: Bozze locali di prova
+    type: file
+    path: cms-poc/.runtime/pages-sample.json
+    format: json
+    fields:
+      - name: title
+        label: Titolo
+        type: string
+      - name: summary
+        label: Sommario
+        type: text
+settings:
+  content:
+    merge: true
