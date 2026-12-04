@@ -11,8 +11,8 @@ def public_url(url):
   u=urlsplit(str(url));return u.scheme=='https' and bool(u.hostname) and not u.username and not u.password
  except ValueError:return False
 def inventory(digest,issues,root=Path('.state')):
- prior=json.loads(STORE.read_text()).get('items',[]) if STORE.exists() else []
- rows={r['id']:r for r in prior}
+ stored=json.loads(STORE.read_text()) if STORE.exists() else {}
+ rows={r['id']:r for r in stored.get('items',[])}
  def add(key,*,recheck_on_metadata_change=False,**row):
   if key not in rows:
    aliased=next((k for k,v in rows.items() if key in v.get('lead_aliases',[])),None)
@@ -62,7 +62,7 @@ def inventory(digest,issues,root=Path('.state')):
   key=hashlib.sha256(item['url'].encode()).hexdigest()[:24]
   add(key,recheck_on_metadata_change=True,title=item['title'],url=item['url'],state='In revisione',owner='WORK 02 → WORK 04; media WORK 01',reason='Metadati di fonte: non prova delle affermazioni o licenza media.',next='Estrarre fatti verificabili; struttura e valore indipendenti; aggiornare pagina se già coperta.',proof=item['url'],published_utc=item.get('published_utc',''))
  from dossier_batch_v1 import annotate
- return {'schema':SCHEMA,'items':annotate(list(rows.values())),'no_automatic_retry':True,'coverage':'Tutte le pagine Issues fornite e tutti i registri presenti. Un digest è limitato dalla scansione originaria, non rappresenta tutto il web.'}
+ return {**stored,'schema':SCHEMA,'items':annotate(list(rows.values())),'no_automatic_retry':True,'coverage':'Tutte le pagine Issues fornite e tutti i registri presenti. Un digest è limitato dalla scansione originaria, non rappresenta tutto il web.'}
 def markdown(report):
  lines=['## Recupero permanente della coda — quattro WORK','',report['coverage'],'','| Elemento | Stato / causa | Responsabile | Prossima azione | Prova |','| --- | --- | --- | --- | --- |']
  holds=[r for r in report['items'] if r.get('owner')=='WORK 03']
@@ -82,11 +82,13 @@ def persist(report):
  payload={'message':'Persist complete editorial recovery inventory without publication','branch':'main'}
  if result.returncode:
   if 'HTTP 404' not in result.stderr:raise RuntimeError('Recovery store unavailable, no overwrite')
-  previous=[]
+  current={k:v for k,v in report.items() if k!='items'}
  else:
-  data=json.loads(result.stdout);payload['sha']=data['sha'];previous=json.loads(base64.b64decode(data['content']))['items']
- merged={r['id']:r for r in previous};merged.update({r['id']:r for r in report['items']})
- saved={**report,'items':list(merged.values())}
+  data=json.loads(result.stdout);payload['sha']=data['sha'];current=json.loads(base64.b64decode(data['content']))
+ merged={r['id']:r for r in current.get('items',[])};merged.update({r['id']:r for r in report['items']})
+ # The editorial backlog belongs to the editors. A scheduled inventory may be older
+ # than the latest remote review, so update only the fields this job produces.
+ saved={**current,**{k:report[k] for k in ('schema','no_automatic_retry','coverage')},'items':list(merged.values())}
  raw=json.dumps(saved,ensure_ascii=False,indent=2).encode()
  if len(raw)>900000:raise RuntimeError('Recovery store exceeds technical bound; archive without dropping leads')
  payload['content']=base64.b64encode(raw).decode()
