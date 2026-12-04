@@ -5572,6 +5572,18 @@
         ],
         "status": "evidence_incomplete"
       }
+    },
+    {
+      "id": "7f4df49704f5d9496e38e0fd",
+      "title": "Weird hell glitch GTA VI",
+      "url": "https://www.reddit.com/r/GTAVI/comments/1yc50yq/",
+      "proof": "https://github.com/xFederiko11/federiko-gta-playstation-bot/issues/345",
+      "state": "In revisione",
+      "owner": "CODEX01",
+      "reason": "Community, solo metadati ricevuti; nessuna affermazione verificata.",
+      "next": "Verificare originale, piattaforma, patch, riscontri e media; aggiornare pagina se esistente.",
+      "published_utc": "2026-12-04T08:24:25+00:00",
+      "date_basis": "GitHub intake, not Reddit publication date"
     }
   ],
   "no_automatic_retry": true,
