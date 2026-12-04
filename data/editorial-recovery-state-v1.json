@@ -5153,7 +5153,7 @@
       "reason": "Metadati di fonte: non prova delle affermazioni o licenza media.",
       "next": "Estrarre fatti verificabili; struttura e valore indipendenti; aggiornare pagina se già coperta.",
       "proof": "https://youtube.com/watch?v=ovKwLhdHFA4",
-      "published_utc": "2026-12-02T23:40:18+00:00",
+      "published_utc": "2026-12-03T22:57:01+00:00",
       "dossier": {
         "gameplay_publishable": false,
         "auto_publish": false,
@@ -5528,6 +5528,62 @@
         ],
         "status": "evidence_incomplete"
       }
+    },
+    {
+      "id": "acd87b70d4b4938e1f647bc3",
+      "title": "GTA 6 - 100% Walkthrough Part 17 | 4K Livestream [No Commentary]",
+      "url": "https://youtube.com/watch?v=2seAZeQ5lDM",
+      "state": "In revisione",
+      "owner": "WORK 02 → WORK 04; media WORK 01",
+      "reason": "Metadati di fonte: non prova delle affermazioni o licenza media.",
+      "next": "Estrarre fatti verificabili; struttura e valore indipendenti; aggiornare pagina se già coperta.",
+      "proof": "https://youtube.com/watch?v=2seAZeQ5lDM",
+      "published_utc": "2026-12-03T23:52:39+00:00",
+      "dossier": {
+        "gameplay_publishable": false,
+        "auto_publish": false,
+        "missing": [
+          "reviewed_claims",
+          "independent_corroboration",
+          "patch_platform_test",
+          "specific_media_reuse"
+        ],
+        "status": "evidence_incomplete"
+      }
+    },
+    {
+      "id": "3b7b148247c8ae8ad3cb984b",
+      "title": "GTA 6 - All 24 America's Next Top Hooker Card Locations (Collectibles Guide)",
+      "url": "https://youtube.com/watch?v=YRBDlInq1U0",
+      "state": "In revisione",
+      "owner": "WORK 02 → WORK 04; media WORK 01",
+      "reason": "Metadati di fonte: non prova delle affermazioni o licenza media.",
+      "next": "Estrarre fatti verificabili; struttura e valore indipendenti; aggiornare pagina se già coperta.",
+      "proof": "https://youtube.com/watch?v=YRBDlInq1U0",
+      "published_utc": "2026-12-04T03:30:14+00:00",
+      "dossier": {
+        "gameplay_publishable": false,
+        "auto_publish": false,
+        "missing": [
+          "reviewed_claims",
+          "independent_corroboration",
+          "patch_platform_test",
+          "specific_media_reuse"
+        ],
+        "status": "evidence_incomplete"
+      }
+    },
+    {
+      "id": "7f4df49704f5d9496e38e0fd",
+      "title": "Weird hell glitch GTA VI",
+      "url": "https://www.reddit.com/r/GTAVI/comments/1yc50yq/",
+      "proof": "https://github.com/xFederiko11/federiko-gta-playstation-bot/issues/345",
+      "state": "In revisione",
+      "owner": "CODEX01",
+      "reason": "Community, solo metadati ricevuti; nessuna affermazione verificata.",
+      "next": "Verificare originale, piattaforma, patch, riscontri e media; aggiornare pagina se esistente.",
+      "published_utc": "2026-12-04T08:24:25+00:00",
+      "date_basis": "GitHub intake, not Reddit publication date"
     },
     {
       "id": "pesca-ps5-canna-levette",
