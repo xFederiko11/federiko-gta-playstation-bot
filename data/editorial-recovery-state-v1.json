@@ -5531,14 +5531,14 @@
     },
     {
       "id": "acd87b70d4b4938e1f647bc3",
-      "title": "GTA 6 - 100% Walkthrough Part 17 | 4K Livestream [No Commentary]",
+      "title": "GTA 6 - 100% Walkthrough Part 17 | Merch Giveaways [No Commentary]",
       "url": "https://youtube.com/watch?v=2seAZeQ5lDM",
       "state": "In revisione",
       "owner": "WORK 02 → WORK 04; media WORK 01",
       "reason": "Metadati di fonte: non prova delle affermazioni o licenza media.",
       "next": "Estrarre fatti verificabili; struttura e valore indipendenti; aggiornare pagina se già coperta.",
       "proof": "https://youtube.com/watch?v=2seAZeQ5lDM",
-      "published_utc": "2026-12-03T23:52:39+00:00",
+      "published_utc": "2026-12-05T00:23:47+00:00",
       "dossier": {
         "gameplay_publishable": false,
         "auto_publish": false,
@@ -5674,6 +5674,138 @@
       "next": "Estrarre fatti verificabili; struttura e valore indipendenti; aggiornare pagina se già coperta.",
       "proof": "https://youtube.com/watch?v=5o2AX0Kt88s",
       "published_utc": "2026-12-04T20:34:53+00:00",
+      "dossier": {
+        "gameplay_publishable": false,
+        "auto_publish": false,
+        "missing": [
+          "reviewed_claims",
+          "independent_corroboration",
+          "patch_platform_test",
+          "specific_media_reuse"
+        ],
+        "status": "evidence_incomplete"
+      }
+    },
+    {
+      "id": "6712c08fd73982053421562b",
+      "title": "I found the worst glitch in GTA 6",
+      "url": "",
+      "state": "In revisione",
+      "owner": "WORK 02 → WORK 04; media WORK 01",
+      "reason": "Segnalazione Community: affermazioni, piattaforma, patch e media non verificati da questa acquisizione.",
+      "next": "Leggere originale; cercare riscontro indipendente, confrontare pagina esistente e diritti media.",
+      "proof": "https://github.com/xFederiko11/federiko-gta-playstation-bot/issues/349",
+      "published_utc": "2026-12-04T22:39:31Z",
+      "dossier": {
+        "gameplay_publishable": false,
+        "auto_publish": false,
+        "missing": [
+          "reviewed_claims",
+          "independent_corroboration",
+          "patch_platform_test",
+          "specific_media_reuse"
+        ],
+        "status": "evidence_incomplete"
+      }
+    },
+    {
+      "id": "d7c5a3703978b75d935d2abb",
+      "title": "I found the worst glitch in [GTA 6]",
+      "url": "",
+      "state": "In revisione",
+      "owner": "WORK 02 → WORK 04; media WORK 01",
+      "reason": "Segnalazione Community: affermazioni, piattaforma, patch e media non verificati da questa acquisizione.",
+      "next": "Leggere originale; cercare riscontro indipendente, confrontare pagina esistente e diritti media.",
+      "proof": "https://github.com/xFederiko11/federiko-gta-playstation-bot/issues/348",
+      "published_utc": "2026-12-04T22:24:05Z",
+      "dossier": {
+        "gameplay_publishable": false,
+        "auto_publish": false,
+        "missing": [
+          "reviewed_claims",
+          "independent_corroboration",
+          "patch_platform_test",
+          "specific_media_reuse"
+        ],
+        "status": "evidence_incomplete"
+      }
+    },
+    {
+      "id": "3883385bd8b4b19e65bb9b71",
+      "title": "GTA 6 - 100% Walkthrough Part 18 | Merch Giveaways [No Commentary]",
+      "url": "https://youtube.com/watch?v=3cdupwyyhFw",
+      "state": "In revisione",
+      "owner": "WORK 02 → WORK 04; media WORK 01",
+      "reason": "Metadati di fonte: non prova delle affermazioni o licenza media.",
+      "next": "Estrarre fatti verificabili; struttura e valore indipendenti; aggiornare pagina se già coperta.",
+      "proof": "https://youtube.com/watch?v=3cdupwyyhFw",
+      "published_utc": "2026-12-05T00:19:43+00:00",
+      "dossier": {
+        "gameplay_publishable": false,
+        "auto_publish": false,
+        "missing": [
+          "reviewed_claims",
+          "independent_corroboration",
+          "patch_platform_test",
+          "specific_media_reuse"
+        ],
+        "status": "evidence_incomplete"
+      }
+    },
+    {
+      "id": "f46750acc5500106004f83db",
+      "title": "GTA 6 Liberty City Wrath Collectible Card Set Locations",
+      "url": "https://powerpyx.com/gta-6-liberty-city-wrath-collectible-card-set-locations",
+      "state": "In revisione",
+      "owner": "WORK 02 → WORK 04; media WORK 01",
+      "reason": "Metadati di fonte: non prova delle affermazioni o licenza media.",
+      "next": "Estrarre fatti verificabili; struttura e valore indipendenti; aggiornare pagina se già coperta.",
+      "proof": "https://powerpyx.com/gta-6-liberty-city-wrath-collectible-card-set-locations",
+      "published_utc": "2026-12-04T22:03:08+00:00",
+      "dossier": {
+        "gameplay_publishable": false,
+        "auto_publish": false,
+        "missing": [
+          "reviewed_claims",
+          "independent_corroboration",
+          "patch_platform_test",
+          "specific_media_reuse"
+        ],
+        "status": "evidence_incomplete"
+      }
+    },
+    {
+      "id": "3cd44ad03e7ef85b9258cbd8",
+      "title": "GTA 6 Liberty City Penetrators Collectible Card Set Locations",
+      "url": "https://powerpyx.com/gta-6-liberty-city-penetrators-collectible-card-set-locations",
+      "state": "In revisione",
+      "owner": "WORK 02 → WORK 04; media WORK 01",
+      "reason": "Metadati di fonte: non prova delle affermazioni o licenza media.",
+      "next": "Estrarre fatti verificabili; struttura e valore indipendenti; aggiornare pagina se già coperta.",
+      "proof": "https://powerpyx.com/gta-6-liberty-city-penetrators-collectible-card-set-locations",
+      "published_utc": "2026-12-04T22:02:07+00:00",
+      "dossier": {
+        "gameplay_publishable": false,
+        "auto_publish": false,
+        "missing": [
+          "reviewed_claims",
+          "independent_corroboration",
+          "patch_platform_test",
+          "specific_media_reuse"
+        ],
+        "status": "evidence_incomplete"
+      }
+    },
+    {
+      "id": "1415f1273ccf156bbdcabe7a",
+      "title": "GTA 6 Liberty City Swingers Collectible Card Set Locations",
+      "url": "https://powerpyx.com/gta-6-liberty-city-swingers-collectible-card-set-locations",
+      "state": "In revisione",
+      "owner": "WORK 02 → WORK 04; media WORK 01",
+      "reason": "Metadati di fonte: non prova delle affermazioni o licenza media.",
+      "next": "Estrarre fatti verificabili; struttura e valore indipendenti; aggiornare pagina se già coperta.",
+      "proof": "https://powerpyx.com/gta-6-liberty-city-swingers-collectible-card-set-locations",
+      "published_utc": "2026-12-04T22:01:06+00:00",
       "dossier": {
         "gameplay_publishable": false,
         "auto_publish": false,
