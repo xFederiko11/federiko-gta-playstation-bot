@@ -86,6 +86,32 @@ def owned_cover_proof(review,row,fetcher=fetch):
  original='https://raw.githubusercontent.com/xFederiko11/gta-6/main/editorial/media/'+ident+'.jpg'
  return hashlib.sha256(fetcher(original,1_600_000)).hexdigest()==review.get('cover_sha256')
 
+def render_reviewed_copy(review,url,kind):
+ """Keep legacy review wording; opt in to an exact two-block mobile format."""
+ copy=review.get('copy')
+ if not isinstance(copy,str):return None
+ style=review.get('copy_style')
+ if style is None:
+  text=copy+'\n\n'+url+'\n#GTAVI'
+  decorated=('📰 ' if kind=='news' else '📖 ')+text
+  if x_weight(decorated)<=235:text=decorated
+ elif style=='mobile_v1':
+  from social_media_gate_v2 import canonical_page_path
+  if not re.fullmatch(r'articoli/[a-z0-9-]+/',canonical_page_path(url) or ''):return None
+  blocks=copy.split('\n\n')
+  if len(blocks)!=2:return None
+  for block,limit in zip(blocks,(72,120)):
+   if (not block or block!=block.strip() or not block.isprintable()
+       or x_weight(block)>limit
+       or re.search(r'(?:[a-z][a-z0-9+.-]*://|www\.|\b[\w-]+\.(?:com|net|org|it|io|gg|tv|me|co)\b|(?<!\w)[#@]\w+)',block,re.I)):
+    return None
+  text=copy+'\n\n'+url
+  if x_weight(text)>215:return None
+ else:return None
+ if len(re.findall(r'https://[^\s]+',text))!=1 or x_weight(text)>235:return None
+ return text
+
+
 def approved(review,row,now,fetcher=fetch):
  """Exact reviewed facts, source passages, public fingerprint, canonical and media."""
  raw={k:v for k,v in row.items() if k not in {'published','release_slot'}}
@@ -93,16 +119,14 @@ def approved(review,row,now,fetcher=fetch):
      or not date.fromisoformat(review['reviewed_on'])<=now.astimezone(ROME).date()<=date.fromisoformat(review['valid_through'])
      or row['cover']['kind'] not in {'original_illustration','approved_gameplay'} or review['channels']!=['site','x']
      or row['cover']['sha256']!=review['cover_sha256']):return None
- if row['cover']['kind']=='original_illustration' and not owned_cover_proof(review,row,fetcher):return None
  url=BASE+'articoli/'+row['id']+'/'
- media=cover_for(url);text=review['copy']+'\n\n'+url+'\n#GTAVI'
- decorated=('📰 ' if row.get('kind')=='news' else '📖 ')+text
- if x_weight(decorated)<=235:text=decorated
- if len(re.findall(r'https://[^\s]+',text))!=1:return None
+ text=render_reviewed_copy(review,url,row.get('kind'))
+ if text is None:return None
+ if row['cover']['kind']=='original_illustration' and not owned_cover_proof(review,row,fetcher):return None
+ media=cover_for(url)
  if row['cover']['kind']=='approved_gameplay':
   from photo_rights_v1 import attachment_allowed
   if not attachment_allowed(media,url):return None
- if x_weight(text)>235:return None
  page=BeautifulSoup(fetcher(url).decode(),'html.parser')
  if ([x.get('href') for x in page.select('link[rel="canonical"]')]!=[url]
      or [x.get('content') for x in page.select('meta[property="og:image"]')]!=[media]
