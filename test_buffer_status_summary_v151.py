@@ -1,6 +1,8 @@
 """No-network tests for read-only Buffer reauthorization diagnostics."""
+import json
 import tempfile
 import unittest
+from datetime import datetime, timezone
 from pathlib import Path
 from unittest.mock import Mock, patch
 
@@ -9,6 +11,40 @@ from buffer_status_summary_v151 import check, tip_gate
 
 
 class BufferStatusSummaryTests(unittest.TestCase):
+    def setUp(self):
+        workdir = self.enterContext(tempfile.TemporaryDirectory())
+        self.slot_ledger = Path(workdir) / "slots.json"
+        self.now = datetime(2026, 12, 5, 9, tzinfo=timezone.utc)
+
+    def test_active_hold_never_constructs_buffer_client(self):
+        self.slot_ledger.write_text(json.dumps({
+            "schema": "editorial-buffer-slots-v1",
+            "buffer_resume_utc": "2026-12-17T20:44:21+00:00",
+        }), encoding="utf-8")
+        with patch("buffer_status_summary_v151.BufferClient") as factory:
+            code = check(buffer_slot_ledger=self.slot_ledger, now=self.now)
+        self.assertEqual(code, 4)
+        factory.assert_not_called()
+
+    def test_invalid_hold_never_constructs_buffer_client(self):
+        self.slot_ledger.write_text("{", encoding="utf-8")
+        with patch("buffer_status_summary_v151.BufferClient") as factory:
+            code = check(buffer_slot_ledger=self.slot_ledger, now=self.now)
+        self.assertEqual(code, 4)
+        factory.assert_not_called()
+
+    def test_preflight_returns_after_hold_elapsed_exactly(self):
+        self.slot_ledger.write_text(json.dumps({
+            "schema": "editorial-buffer-slots-v1",
+            "buffer_resume_utc": self.now.isoformat(),
+        }), encoding="utf-8")
+        client = Mock()
+        client.verify_destination.return_value = {"isQueuePaused": False}
+        code = check(client=client, buffer_slot_ledger=self.slot_ledger,
+                     now=self.now, ledger_path=self.slot_ledger)
+        self.assertEqual(code, 0)
+        client.verify_destination.assert_called_once_with()
+
     def test_single_rejected_waink_requires_manual_opt_in(self):
         state = {"entries": {"old": {
             "source": "PowerPyx Tips", "status": "rejected",
@@ -35,7 +71,7 @@ class BufferStatusSummaryTests(unittest.TestCase):
         }
         with tempfile.TemporaryDirectory() as tmp:
             summary = str(Path(tmp) / "summary.md")
-            code = check(client=client, ledger_path=Path(tmp) / "missing.json",
+            code = check(client=client, buffer_slot_ledger=self.slot_ledger, ledger_path=Path(tmp) / "missing.json",
                          opt_in=False, summary_path=summary)
             result = Path(summary).read_text(encoding="utf-8")
         self.assertEqual(code, 3)
@@ -52,7 +88,7 @@ class BufferStatusSummaryTests(unittest.TestCase):
         client.verify_destination.side_effect = BufferConfigurationError("secret id")
         with tempfile.TemporaryDirectory() as tmp:
             summary = str(Path(tmp) / "summary.md")
-            code = check(client=client, summary_path=summary)
+            code = check(client=client, buffer_slot_ledger=self.slot_ledger, summary_path=summary)
             result = Path(summary).read_text(encoding="utf-8")
         self.assertEqual(code, 2)
         self.assertIn("BUFFER_PREFLIGHT_FAILED", result)
