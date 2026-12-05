@@ -8,11 +8,14 @@ from __future__ import annotations
 
 import json
 import os
+from datetime import datetime, timezone
 from pathlib import Path
 
+from buffer_backoff_v1 import LEDGER as BUFFER_SLOT_LEDGER, local_buffer_ready
 from buffer_publisher import BufferAPIError, BufferClient, BufferConfigurationError
 
 LEDGER = Path(".state/editorial-autopilot-v137.json")
+BUFFER_HOLD_EXIT = 4
 CHANNELS_URL = "https://publish.buffer.com/settings/channels"
 
 
@@ -56,7 +59,8 @@ def _report(lines: list[str], summary_path: str | None) -> None:
 
 
 def check(*, client=None, ledger_path: Path | None = None,
-          opt_in: bool | None = None, summary_path: str | None = None) -> int:
+          opt_in: bool | None = None, summary_path: str | None = None,
+          buffer_slot_ledger: Path = BUFFER_SLOT_LEDGER, now: datetime | None = None) -> int:
     """Return 0 only if Buffer's intended X destination is accessible.
 
     The editorial workflow stops before reservation on a failing return code.
@@ -64,6 +68,16 @@ def check(*, client=None, ledger_path: Path | None = None,
     """
     if summary_path is None:
         summary_path = os.getenv("GITHUB_STEP_SUMMARY")
+    ready, reason = local_buffer_ready(now or datetime.now(timezone.utc), buffer_slot_ledger)
+    if not ready:
+        active = reason == "buffer_rate_limit_hold"
+        status = "BUFFER_PREFLIGHT_RATE_LIMIT_HOLD" if active else "BUFFER_PREFLIGHT_HOLD_UNREADABLE"
+        title = "pausa API attiva" if active else "stato della pausa non leggibile"
+        _report([
+            f"## ⏸ Buffer/X: {title}",
+            f"{status}; no Buffer requests; no posts created",
+        ], summary_path)
+        return BUFFER_HOLD_EXIT
     try:
         destination = (client or BufferClient(expected_username="xFederiko11")).verify_destination()
     except (BufferAPIError, BufferConfigurationError) as exc:

@@ -65,6 +65,12 @@ def summarize_runs(runs: list[dict], now: datetime) -> list[dict]:
 
 def buffer_health(stdout: str, exit_code: int) -> dict:
     """Only interpret the existing read-only diagnostic output."""
+    if exit_code == 4:
+        markers = {line.partition(";")[0] for line in stdout.splitlines()}
+        if "BUFFER_PREFLIGHT_RATE_LIMIT_HOLD" in markers:
+            return {"status": "degraded", "reason": "buffer_rate_limit_hold"}
+        if "BUFFER_PREFLIGHT_HOLD_UNREADABLE" in markers:
+            return {"status": "degraded", "reason": "buffer_hold_unreadable"}
     if exit_code:
         return {"status": "degraded", "reason": "buffer_preflight_failed"}
     if "BUFFER_PREFLIGHT_OK" not in stdout:
@@ -271,7 +277,11 @@ def main() -> None:
         lines.extend(f"- {row['id']}: {row['status']} — {row['reason']}" for row in coverage["sources"])
         lines += ["", "## Buffer / X", "",
                   f"**{result['buffer']['status']}** — {result['buffer']['reason']}", "",
-                  "Per ripristinare un canale scollegato serve conferma manuale; non riattivare i Quick Tips senza controllare i post su X.",
+                  ({
+                      "buffer_rate_limit_hold": "Pausa per limite API attiva: nessuna richiesta Buffer; non è una diagnosi di canale scollegato.",
+                      "buffer_hold_unreadable": "Stato della pausa non leggibile: nessuna richiesta Buffer. Verificare il registro prima di riprendere.",
+                  }.get(result["buffer"]["reason"],
+                        "Per ripristinare un canale scollegato serve conferma manuale; non riattivare i Quick Tips senza controllare i post su X.")),
                   "Se questa issue viene chiusa, le prossime verifiche potranno riaprirla su nuovi errori."]
         evidence=result["publication_evidence"]
         lines += ["", "## Autonomia e risultati documentati", "",
