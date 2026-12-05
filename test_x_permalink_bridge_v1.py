@@ -3,6 +3,8 @@ from datetime import datetime,timezone
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import json,unittest
+from unittest.mock import patch
+import x_permalink_bridge_v1 as bridge
 from x_permalink_bridge_v1 import (real_x_permalink,clean_article,parse_sent,
                                    ledger_map,records,merge,collect,SCHEMA)
 NOW=datetime(2026,11,20,10,0,tzinfo=timezone.utc)
@@ -60,7 +62,7 @@ class PermalinkTests(unittest.TestCase):
         self.assertIn("- cron: '50 21 * * *'",workflow)
         self.assertEqual(workflow.count("- cron:"),1)
         self.assertIn("timezone: Europe/Rome",workflow)
-        self.assertIn("if: github.event_name != 'pull_request'",workflow)
+        self.assertEqual(workflow.count("if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'"),3)
         self.assertIn("python buffer_ledger_reconcile_v1.py",workflow)
         self.assertNotIn("createPost",workflow)
 
@@ -73,4 +75,13 @@ class PermalinkTests(unittest.TestCase):
         self.assertNotIn("likes",rendered)
         self.assertNotIn("impressions",rendered)
         self.assertIn(SCHEMA,rendered)
+class HoldTests(unittest.TestCase):
+    def test_cli_does_not_open_client_or_rewrite_receipts_during_hold(self):
+        with patch("buffer_backoff_v1.local_buffer_ready", return_value=(False, "buffer_rate_limit_hold")), \
+                patch.object(bridge, "BufferClient") as client, patch.object(bridge, "OUTPUT") as output:
+            bridge.main()
+        client.assert_not_called()
+        output.parent.mkdir.assert_not_called()
+        output.write_text.assert_not_called()
+
 if __name__=="__main__":unittest.main()
