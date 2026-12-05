@@ -170,10 +170,15 @@ def collect(state,*,client,now=None,previous=None,max_pages=MAX_PAGES):
             "note":"Buffer delivery receipts verified; live X existence and engagement are not independently checked"}
 
 def main():
-    import os
+    from buffer_backoff_v1 import local_buffer_ready
+    now = datetime.now(timezone.utc)
+    ready, reason = local_buffer_ready(now)
+    if not ready:
+        print("BUFFER_X_PERMALINKS_SKIPPED", reason, "no_buffer_requests=true")
+        return
     state=json.loads(STATE.read_text(encoding="utf-8"))
     client=BufferClient(expected_username="xFederiko11")
-    data=collect(state,client=client,previous=read_existing())
+    data=collect(state,client=client,now=now,previous=read_existing())
     OUTPUT.parent.mkdir(parents=True,exist_ok=True)
     result=json.dumps(data,ensure_ascii=False,indent=2)+"\n"
     OUTPUT.write_text(result,encoding="utf-8")
