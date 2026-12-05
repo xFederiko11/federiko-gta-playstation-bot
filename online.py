@@ -19,6 +19,7 @@ from free_editor import article_events, catalog_event
 from presentation import group_platform_events, render_card, format_post, demo_events
 from editorial_language_it import contains_english_prose, italian_title, TranslationUnavailable
 from buffer_publisher import BufferClient, BufferAPIError, BufferPending, BufferDeliveryFailed
+from buffer_backoff_v1 import LEDGER as BUFFER_HOLD_LEDGER, local_buffer_ready
 from editorial_policy import approved_source, event_allowed, history_record_allowed
 from news_center import thread_for_event, news_center_preview
 from official_media import official_image_for_event, official_media_for_event, OfficialMediaUnavailable
@@ -585,6 +586,11 @@ def main():
     source_policy(config)
     mode = os.getenv("RUN_MODE", "check")
     publishing_enabled = os.getenv("AUTO_PUBLISH", "false").strip().lower() == "true"
+    buffer_ready = False
+    if mode == "setup" or (mode == "run" and publishing_enabled):
+        buffer_ready, buffer_reason = local_buffer_ready(datetime.now(timezone.utc), ROOT / BUFFER_HOLD_LEDGER)
+        if not buffer_ready:
+            LOG.info("GTA_MONITOR_BUFFER_HOLD %s; nessuna chiamata Buffer", buffer_reason)
     # The first deployment of the guard establishes a no-backfill baseline.
     # Setup only lists Buffer channels and never changes publication state.
     first_baseline = mode in {"check", "collect", "run"} and needs_first_publication_baseline(db)
@@ -597,6 +603,8 @@ def main():
             # Arricchisce solo il ledger con qualità 'reported', mai una coda di notizie appena uscite.
             history.import_history(db, json.loads(reported_path.read_text()))
         if mode == "setup":
+            if not buffer_ready:
+                return
             client = BufferClient(request_guard=FreeRequestBudget(db))
             for channel in client.list_channels():
                 if channel.get("service") in {"twitter", "x"}:
@@ -647,7 +655,7 @@ def main():
                 print(f"Filtro anti-arretrati: {suppressed} bozze archiviate "+
                       "senza invio; storico e chiavi anti-duplicato conservati")
         if mode == "run":
-            if publishing_enabled:
+            if publishing_enabled and buffer_ready:
                 # Nessun client Buffer su cicli vuoti: niente query sprecate.
                 waiting = db.execute("SELECT count(*) FROM publish_jobs WHERE status IN ('draft','accepted')").fetchone()[0]
                 if waiting:
@@ -661,7 +669,7 @@ def main():
                                 require_official_media=config.get("official_images_only", False))
                     except FreeQuotaExceeded:
                         LOG.warning("Quota gratuita locale esaurita: bozze conservate, nessun acquisto")
-            else:
+            elif not publishing_enabled:
                 LOG.info("AUTO_PUBLISH=false: raccolta e anteprime senza coda pubblicabile; nessun invio")
         elif mode == "collect":
             print(f"MONITOR_RELEASE_COLLECTION_OK errors={errors}; no Buffer calls or preview text")
@@ -708,7 +716,7 @@ def main():
                 v13_report(db, ROOT / '.runtime' / 'editorial-v13-report.json')
                 errors += v13_status['errors']
                 v13_auto = os.getenv('EDITORIAL_V13_AUTOPUBLISH','false').strip().lower() == 'true'
-                if mode == 'run' and publishing_enabled and v13_auto:
+                if mode == 'run' and publishing_enabled and buffer_ready and v13_auto:
                     pending = db.execute("SELECT COUNT(*) FROM editorial_v13_articles WHERE status IN ('ready','accepted')").fetchone()[0]
                     if pending:
                         v13_client = BufferClient(request_guard=FreeRequestBudget(db))
