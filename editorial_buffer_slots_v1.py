@@ -331,6 +331,11 @@ def consume(state,now,fast):
  if not reviews:
   print('PUBLICATION_CONSUMER_IDLE no unclaimed handoffs; due receipts checked')
   return
+ from next_articles_readiness_v1 import filter_delivered_reviews
+ reviews=filter_delivered_reviews(reviews,Path('.'),now)
+ if not reviews:
+  print('PUBLICATION_CONSUMER_IDLE verified Sent receipts already account for remaining new articles')
+  return
  if not fast:
   slots=upcoming(now)
   if not slots:print('BASE_SLOT_HOLD outside 20–90 minute preparation window');return
