@@ -7,10 +7,21 @@ import editorial_buffer_slots_v1 as s
 from buffer_publisher import BufferClient,BufferAPIError
 
 class EditorialSlots(unittest.TestCase):
+ def test_revision_and_media_are_independent_dependencies(self):
+  url=s.BASE+'collezionabili/percorsi/'
+  row={'id':'cards','canonical':url,'trigger':'verified_site_revision','section_heading':'Set','section_sha256':s.hashlib.sha256(b'Set 24').hexdigest()}
+  state={'pending':{},'entries':{}};now=datetime.now(timezone.utc)
+  fetch=Mock(return_value=f'<link rel="canonical" href="{url}"><section><h2>Set</h2>18</section>'.encode())
+  self.assertEqual(s.update_dependencies([row],state,{'cards'},now,fetch),(True,{'cards'}))
+  fetch.return_value=fetch.return_value.replace(b'18',b'24')
+  self.assertEqual(s.update_dependencies([row],state,set(),now,fetch),(True,{'cards'}))
+  self.assertEqual(state['pending']['cards']['reason'],'awaiting_social_media_review')
+  self.assertEqual(s.update_dependencies([row],state,{'cards'},now,fetch),(False,set()))
+  self.assertFalse(state['entries'])
  def test_claimed_handoffs_skip_external_scan_without_reopening_any_status(self):
   entries={status:{'status':status,'due_at':'2099-12-01T11:00:00+00:00'} for status in ('scheduled','sent','attempted','uncertain','rejected')}
   state={'schema':'editorial-buffer-slots-v1','entries':entries}
-  with TemporaryDirectory() as d,patch.object(s,'LEDGER',Path(d)/'state.json'),patch.object(s,'REVIEWS',Path(d)/'review.json'):
+  with TemporaryDirectory() as d,patch.object(s,'linked_proposals',return_value=[]),patch.object(s,'LEDGER',Path(d)/'state.json'),patch.object(s,'REVIEWS',Path(d)/'review.json'):
    s.LEDGER.write_text(json.dumps(state));s.REVIEWS.write_text(json.dumps({'items':[{'id':key} for key in entries]}))
    with patch.dict('os.environ',{'GITHUB_EVENT_NAME':'schedule','GITHUB_RUN_ID':'fixture'}),patch.object(s,'fetch') as fetch,patch.object(s,'BufferClient') as client,patch('editorial_director_v142.read_reservations') as reservations,patch.object(s,'persist') as persist:
     s.run(fast=True)
@@ -20,7 +31,7 @@ class EditorialSlots(unittest.TestCase):
   entry={'status':'scheduled','due_at':'2020-01-01T11:00:00+00:00','buffer_id':'buffer-123','url':s.BASE+'articoli/fixture/'}
   state={'schema':'editorial-buffer-slots-v1','entries':{'fixture':entry}}
   observed={'outcome':'sent_receipt','sent_at':'2026-12-02T11:00:00+00:00','external_url':'https://x.com/xFederiko11/status/123','image_present':True}
-  with TemporaryDirectory() as d,patch.object(s,'LEDGER',Path(d)/'state.json'),patch.object(s,'REVIEWS',Path(d)/'review.json'):
+  with TemporaryDirectory() as d,patch.object(s,'linked_proposals',return_value=[]),patch.object(s,'LEDGER',Path(d)/'state.json'),patch.object(s,'REVIEWS',Path(d)/'review.json'):
    s.LEDGER.write_text(json.dumps(state));s.REVIEWS.write_text(json.dumps({'items':[{'id':'fixture'}]}))
    client=Mock(channel_id='channel-1');client._graphql.return_value={'post':{}};client._delivery.return_value=Mock(status='sent')
    def save(value,*a):s.LEDGER.write_text(json.dumps(value))
@@ -89,7 +100,7 @@ class EditorialSlots(unittest.TestCase):
  def test_failed_durable_claim_prevents_mutation_and_unknown_is_not_retried(self):
   now=datetime.now(timezone.utc);due=now+timedelta(minutes=45)
   item={'url':s.BASE+'articoli/fixture/','title':'Fixture','text':'Review fixture','cover_sha256':'owned','media_url':'https://example.com/owned.jpg','evergreen':True}
-  with TemporaryDirectory() as d,patch.object(s,'LEDGER',Path(d)/'state.json'),patch.object(s,'REVIEWS',Path(d)/'review.json'):
+  with TemporaryDirectory() as d,patch.object(s,'linked_proposals',return_value=[]),patch.object(s,'LEDGER',Path(d)/'state.json'),patch.object(s,'REVIEWS',Path(d)/'review.json'):
    s.REVIEWS.write_text(json.dumps({'items':[{'id':'fixture','valid_through':(now+timedelta(days=2)).date().isoformat()}]}))
    client=Mock();client.channel_id='channel-1';client.verify_destination.return_value={'isQueuePaused':False}
    with patch.dict('os.environ',{'GITHUB_EVENT_NAME':'schedule','GITHUB_RUN_ID':'fixture'}),patch.object(s,'upcoming',return_value=[due]),patch.object(s,'fetch',return_value=b'[{"id":"fixture"}]'),patch.object(s,'approved',return_value=item),patch.object(s,'BufferClient',return_value=client),patch.object(s,'remote_events',return_value=[]),patch('editorial_director_v142.read_reservations',return_value=[]),patch('editorial_director_v142.evergreen_allowed',return_value=(True,'ready')),patch.object(s,'schedule') as mutation:
