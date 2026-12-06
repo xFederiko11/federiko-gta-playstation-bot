@@ -96,6 +96,16 @@ class BotHealthTests(unittest.TestCase):
         result=assess(rows,"BUFFER_PREFLIGHT_OK\nQUICK_TIPS_READY",0,NOW,heartbeat())
         self.assertEqual(result["overall"],"healthy")
 
+    def test_buffer_hold_report_preserves_source_and_workflow_checks(self):
+        marker = "BUFFER_PREFLIGHT_RATE_LIMIT_HOLD; no Buffer requests; no posts created"
+        report = assess([run(x, 60) for x in REQUIRED], marker, 4, NOW, heartbeat())
+        self.assertEqual(report["buffer"], {"status": "degraded", "reason": "buffer_rate_limit_hold"})
+        self.assertEqual(report["overall"], "degraded")
+        self.assertEqual(report["source_coverage"]["status"], "healthy")
+        self.assertTrue(report["workflows"])
+        self.assertEqual(buffer_health(marker, 2)["reason"], "buffer_preflight_failed")
+        self.assertEqual(buffer_health("BUFFER_PREFLIGHT_HOLD_UNREADABLE; no Buffer requests", 4)["reason"], "buffer_hold_unreadable")
+
     def test_buffer_read_only_status_never_claims_delivery(self):
         self.assertEqual(buffer_health("BUFFER_PREFLIGHT_OK\nQUICK_TIPS_PAUSED",0)["status"],"degraded")
         self.assertEqual(buffer_health("BUFFER_PREFLIGHT_FAILED",2)["status"],"degraded")
