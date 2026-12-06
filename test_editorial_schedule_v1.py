@@ -12,7 +12,8 @@ class Calendar(unittest.TestCase):
   from pathlib import Path
   rows=json.loads(Path('data/editorial-slot-proposals-v1.json').read_text())['items']
   text=calendar(datetime(2026,12,3,9,tzinfo=ROME),proposals=rows)
-  self.assertEqual(text.count('| Proposto |'),2)
+  self.assertEqual(text.count('| Proposto |'),0)
+  self.assertIn('X segue la revisione pubblica verificata',text)
   self.assertNotIn('| Programmato |',text)
  def test_missing_source_not_empty_queue_claim(self):
   text=calendar(datetime(2026,12,1,9,tzinfo=ROME),source_ok=False)
