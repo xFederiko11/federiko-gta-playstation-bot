@@ -1,6 +1,9 @@
 """Network-free Buffer queue health audit tests."""
 from datetime import datetime,timezone
-from unittest.mock import Mock
+from unittest.mock import Mock, patch
+from pathlib import Path
+from tempfile import TemporaryDirectory
+import json
 import unittest
 import buffer_queue_health_v1 as h
 
@@ -104,8 +107,63 @@ class BufferQueueAuditTests(unittest.TestCase):
         workflow=(Path(__file__).parent/".github/workflows/gta6-buffer-queue-health-v1.yml").read_text(encoding="utf-8")
         self.assertIn("27 22 * * *",workflow)
         self.assertIn("timezone: Europe/Rome",workflow)
-        self.assertEqual(workflow.count("if: (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')"),5)
+        self.assertEqual(workflow.count("if: (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')"),4)
         self.assertNotIn("if: github.event_name != 'pull_request'",workflow)
+
+    def _nightly_client(self):
+        from buffer_insights_probe_v1 import POST_METRICS
+        fake = Mock()
+        fake.channel_id = "chan"
+        fake.verify_destination.return_value = {"service": "twitter", "isQueuePaused": False}
+        fake.list_channels.return_value = [{"id": "chan", "service": "twitter", "organization_id": "org"}]
+        responses = {
+            h.ORGANIZATIONS_QUERY: {"account": {"organizations": [{"id": "org"}]}},
+            h.POST_QUERY: payload(),
+            POST_METRICS: {"posts": {"edges": []}},
+        }
+        fake._graphql.side_effect = lambda query, variables: responses[query]
+        return fake
+
+    def test_nightly_reuses_verification_without_combining_fragile_queries(self):
+        fake = self._nightly_client()
+        with TemporaryDirectory() as tmp:
+            queue, metrics = h.nightly_snapshots(NOW, client=fake, buffer_slot_ledger=Path(tmp)/"absent")
+        self.assertEqual((queue["status"], metrics["status"]), ("ok", "not_reported"))
+        fake.verify_destination.assert_called_once_with()
+        fake.list_channels.assert_called_once_with(organization_id="org")
+        self.assertEqual(fake._graphql.call_count, 3)
+
+    def test_nightly_active_or_bad_hold_constructs_no_client(self):
+        with TemporaryDirectory() as tmp:
+            ledger = Path(tmp)/"slots.json"
+            for raw, expected in ((json.dumps({"schema":"editorial-buffer-slots-v1",
+                                 "buffer_resume_utc":"2026-12-17T20:44:21+00:00"}), "buffer_rate_limit_hold"),
+                                  ("{", "buffer_hold_unreadable")):
+                ledger.write_text(raw, encoding="utf-8")
+                with patch.object(h, "BufferClient") as factory:
+                    queue, metrics = h.nightly_snapshots(NOW, buffer_slot_ledger=ledger)
+                self.assertEqual((queue["reason"], metrics["reason"]), (expected, expected))
+                factory.assert_not_called()
+
+    def test_nightly_stops_immediately_on_queue_http_429(self):
+        fake = self._nightly_client()
+        fake._graphql.side_effect = [
+            {"account":{"organizations":[{"id":"org"}]}},
+            h.BufferAPIError("limit", status=429),
+        ]
+        with TemporaryDirectory() as tmp:
+            queue, metrics = h.nightly_snapshots(NOW, client=fake, buffer_slot_ledger=Path(tmp)/"absent")
+        self.assertEqual((queue["reason"], metrics["reason"]), ("buffer_api_rate_limited",)*2)
+        fake.list_channels.assert_not_called()
+        self.assertEqual(fake._graphql.call_count, 2)
+
+    def test_bad_metrics_never_invalidate_queue(self):
+        fake = self._nightly_client()
+        fake.list_channels.return_value = [{"id":"chan","service":"twitter","organization_id":"wrong"}]
+        with TemporaryDirectory() as tmp:
+            queue, metrics = h.nightly_snapshots(NOW, client=fake, buffer_slot_ledger=Path(tmp)/"absent")
+        self.assertEqual((queue["status"],metrics["status"]), ("ok","unavailable"))
+        self.assertEqual(fake._graphql.call_count, 2)
 
     def test_api_diagnostic_has_no_post_mutations(self):
         fake=Mock()

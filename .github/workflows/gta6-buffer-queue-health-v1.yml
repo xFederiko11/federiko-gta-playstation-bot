@@ -67,31 +67,22 @@ jobs:
           python x_automation_safety_v1.py
       # Push/PR events run offline QA only; a code update must not use the
       # nightly Buffer API allowance. Manual audit remains explicit.
-      - name: Read Buffer scheduled sent error and compare today's slots against GitHub ledger
+      - name: Read Buffer queue and X insights using one verified destination
         if: (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
         env:
           BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
           BUFFER_CHANNEL_ID: ${{ secrets.BUFFER_CHANNEL_ID }}
           BUFFER_EXPECTED_USERNAME: xFederiko11
         run: |
-          python buffer_queue_health_v1.py --output previews/buffer-x-health-v1.md
+          python buffer_queue_health_v1.py --output previews/buffer-x-health-v1.md --insights-output previews/buffer-x-insights-v1.md
           test -s previews/buffer-x-health-v1.md
-          cat previews/buffer-x-health-v1.md >> "$GITHUB_STEP_SUMMARY"
+          test -s previews/buffer-x-insights-v1.md
+          cat previews/buffer-x-health-v1.md previews/buffer-x-insights-v1.md >> "$GITHUB_STEP_SUMMARY"
       - name: Append independently sourced daily GTA VI launch delivery audit
         if: (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
         run: |
           python launch_delivery_audit_v1.py --append-to previews/buffer-x-health-v1.md
           tail -n 20 previews/buffer-x-health-v1.md >> "$GITHUB_STEP_SUMMARY"
-      - name: Probe Buffer's experimental X insights only once daily (read-only)
-        if: (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && (github.event_name != 'schedule' || github.event.schedule == '27 22 * * *')
-        env:
-          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
-          BUFFER_CHANNEL_ID: ${{ secrets.BUFFER_CHANNEL_ID }}
-          BUFFER_EXPECTED_USERNAME: xFederiko11
-        run: |
-          python buffer_insights_probe_v1.py --append-to previews/buffer-x-insights-v1.md
-          test -s previews/buffer-x-insights-v1.md
-          cat previews/buffer-x-insights-v1.md >> "$GITHUB_STEP_SUMMARY"
       - name: Update dedicated experimental metrics Issue #72
         if: (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/main' && (github.event_name != 'schedule' || github.event.schedule == '27 22 * * *')
         env:
