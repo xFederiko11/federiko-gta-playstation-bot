@@ -6,6 +6,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 import re
 import argparse
+from buffer_backoff_v1 import LEDGER as BUFFER_SLOT_LEDGER, local_buffer_ready
 from buffer_publisher import BufferClient, BufferAPIError, BufferConfigurationError, ORGANIZATIONS_QUERY
 from buffer_slot_reconcile_v1 import from_ledger, aware
 from buffer_delivery_receipts_v1 import _post_image_attached
@@ -115,6 +116,63 @@ def snapshot(*,client=None):
         return {"status":"unavailable","reason":type(err).__name__,
                 "sent":[],"scheduled":[],"error":[]}
 
+def nightly_snapshots(now, *, client=None, buffer_slot_ledger=BUFFER_SLOT_LEDGER, include_insights=True):
+    """Reuse only the destination and organization proven in this audit run."""
+    from buffer_insights_probe_v1 import POST_METRICS, parse
+
+    def missing_queue(reason):
+        return {"status": "unavailable", "reason": reason, "sent": [], "scheduled": [], "error": []}
+
+    def missing_metrics(reason):
+        return {"status": "unavailable", "reason": reason}
+
+    def reason_for(err):
+        return "buffer_api_rate_limited" if isinstance(err, BufferAPIError) and err.status == 429 else type(err).__name__
+
+    ready, reason = local_buffer_ready(now, buffer_slot_ledger)
+    if not ready:
+        return missing_queue(reason), missing_metrics(reason)
+    errors = (BufferAPIError, BufferConfigurationError, ValueError, TypeError, KeyError)
+    try:
+        c = client or BufferClient(expected_username="xFederiko11")
+        dest = c.verify_destination()
+        if dest.get("service") != "twitter":
+            raise ValueError("Unexpected network")
+        organizations = (c._graphql(ORGANIZATIONS_QUERY, {}).get("account") or {}).get("organizations")
+        if not isinstance(organizations, list) or len(organizations) != 1 or not isinstance(organizations[0], dict):
+            raise ValueError("Ambiguous Buffer organization")
+        org = organizations[0].get("id")
+        if not isinstance(org, str) or not org:
+            raise ValueError("Buffer organization ID missing")
+        variables = {"orgId": org, "channelId": c.channel_id}
+    except errors as err:
+        reason = reason_for(err)
+        return missing_queue(reason), missing_metrics(reason)
+
+    try:
+        queue = summarize(c._graphql(POST_QUERY, variables), paused=dest.get("isQueuePaused"))
+    except errors as err:
+        reason = reason_for(err)
+        queue = missing_queue(reason)
+        if reason == "buffer_api_rate_limited":
+            return queue, missing_metrics(reason)
+
+    if not include_insights:
+        return queue, None
+    try:
+        # Keep the existing stricter channel-ownership check for metrics.
+        matches = [channel for channel in c.list_channels(organization_id=org)
+                   if isinstance(channel, dict) and channel.get("id") == c.channel_id
+                   and channel.get("service") == "twitter"
+                   and channel.get("organization_id") == org]
+        if len(matches) != 1:
+            raise ValueError("Ambiguous channel")
+        insights = parse(c._graphql(POST_METRICS, variables), c.channel_id)
+    except errors as err:
+        insights = missing_metrics(reason_for(err))
+    return queue, insights
+
+
 def sent_sample_by_day(posts,now):
     """Observed records only: dueAt is not evidence of actual dispatch time."""
     rome=ZoneInfo("Europe/Rome")
@@ -198,6 +256,10 @@ def render(snapshot_data,now):
         if snapshot_data["error"]:
             lines += ["Attenzione: post in Error nel campione. Non ripubblicare automaticamente.",
                       "Controllare Buffer Sent/Failed e connessione del canale.", ""]
+    elif snapshot_data.get("reason") in {"buffer_rate_limit_hold", "buffer_hold_unreadable", "buffer_api_rate_limited"}:
+        lines += ["## Dati Buffer non disponibili",
+                  "Verifica sospesa: "+snapshot_data["reason"]+". Nessun conteggio live disponibile.",
+                  "Non significa che la coda sia vuota o che il canale sia scollegato.", ""]
     else:
         lines += ["## Dati Buffer non disponibili",
                   "Errore: "+str(snapshot_data.get("reason","non disponibile")),
@@ -211,15 +273,23 @@ def render(snapshot_data,now):
 def main():
     p=argparse.ArgumentParser()
     p.add_argument("--output",type=Path,required=True)
+    p.add_argument("--insights-output",type=Path)
     args=p.parse_args()
-    result=snapshot()
     now=datetime.now(timezone.utc)
+    result, insights = nightly_snapshots(now, include_insights=bool(args.insights_output))
+    if args.insights_output:
+        from buffer_insights_probe_v1 import markdown
+        args.insights_output.parent.mkdir(parents=True,exist_ok=True)
+        args.insights_output.write_text(markdown(insights, now),encoding="utf-8")
     report=render(result,now)
     report+='\n'+render_photo_readiness()+'\n'+from_ledger(result,now)
     args.output.parent.mkdir(parents=True,exist_ok=True)
     args.output.write_text(report,encoding="utf-8")
-    print("BUFFER_QUEUE_HEALTH",result["status"],"sent",len(result["sent"]),
-          "scheduled",len(result["scheduled"]),"errors",len(result["error"]))
+    if result["status"]=="ok":
+        print("BUFFER_QUEUE_HEALTH",result["status"],"sent",len(result["sent"]),
+              "scheduled",len(result["scheduled"]),"errors",len(result["error"]))
+    else:
+        print("BUFFER_QUEUE_HEALTH",result["status"],result["reason"],"live_counts=unknown")
 
 if __name__=="__main__":
     main()

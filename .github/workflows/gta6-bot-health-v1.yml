@@ -49,14 +49,15 @@ jobs:
         run: |
           python -m py_compile bot_health_v1.py buffer_status_summary_v151.py
           python -m unittest -q test_bot_health_v1 test_actions_runtime_sample_v1 test_buffer_status_summary_v151 test_buffer_backoff_v1
+      # Main pushes and pull requests run offline QA only. Live health stays on its normal schedule.
       - name: Measure bounded scheduled job sample (read only)
-        if: github.event_name != 'pull_request'
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
         continue-on-error: true
         env:
           GH_TOKEN: ${{ github.token }}
         run: timeout 70s python actions_runtime_sample_v1.py
       - name: Buffer / X preflight (read-only)
-        if: github.event_name != 'pull_request'
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
         env:
           BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
           BUFFER_CHANNEL_ID: ${{ secrets.BUFFER_CHANNEL_ID }}
@@ -69,7 +70,7 @@ jobs:
           printf '%s\n' "$?" > previews/buffer-health.exit
           exit 0
       - name: Assess production workflows, official sources and Buffer without publishing
-        if: github.event_name != 'pull_request'
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -78,7 +79,7 @@ jobs:
           echo "BOT_HEALTH_CODE=$?" >> "$GITHUB_ENV"
           exit 0
       - name: Raise or resolve one persistent health alert
-        if: github.event_name != 'pull_request'
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
@@ -107,7 +108,7 @@ jobs:
           fi
           echo "Nessun post Buffer o retry effettuato." >> "$GITHUB_STEP_SUMMARY"
       - name: Fail alert run on degraded services (after updating issue)
-        if: github.event_name != 'pull_request'
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
         run: |
           if [ "${BOT_HEALTH_CODE:-0}" != "0" ]; then
             echo "Degraded service; see persistent Bot Health issue."

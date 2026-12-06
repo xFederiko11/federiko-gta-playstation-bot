@@ -44,17 +44,17 @@ jobs:
           python -m py_compile x_permalink_bridge_v1.py
           python -m unittest -q test_x_permalink_bridge_v1 test_buffer_ledger_reconcile_v1
       - name: Read only sent X posts from verified Buffer channel
-        if: github.event_name != 'pull_request'
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
         env:
           BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
           BUFFER_CHANNEL_ID: ${{ secrets.BUFFER_CHANNEL_ID }}
           BUFFER_EXPECTED_USERNAME: xFederiko11
         run: python x_permalink_bridge_v1.py
       - name: Reconcile prior scheduled ledger entries against actual sent Buffer receipts
-        if: github.event_name != 'pull_request'
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
         run: python buffer_ledger_reconcile_v1.py
       - name: Commit only public X URLs and guide associations
-        if: github.event_name != 'pull_request'
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
         run: |
           set -euo pipefail
           git config user.name 'github-actions[bot]'
