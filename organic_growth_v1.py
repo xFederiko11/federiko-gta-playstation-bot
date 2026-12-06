@@ -297,8 +297,7 @@ def markdown(plan: dict, *, radar_report: Path | str | None = None) -> str:
         "Il coordinatore automatico limita le **prenotazioni pubblicabili** "
         "a "+str(plan["publishing_policy"]["max_rolling_24h"])+" nelle 24 ore mobili, con almeno "
         +str(plan["publishing_policy"]["minimum_gap_minutes"])+
-        " minuti di intervallo complessivo. Il boost del lancio termina il 30/11/2026 "
-        "(successivamente 6 operazioni / 24h e almeno 120 minuti). "
+        " minuti di intervallo complessivo. Le notizie urgenti contano nello stesso tetto. "
         "Soglie volontarie, NON limiti ufficiali di X; "
         "un thread può contenere più di un tweet. Non garantiscono immunità da restrizioni. "
         "Il controllo non elimina post, non riscrive ledger e non ferma la ricerca delle notizie.", "",

@@ -11,6 +11,7 @@ from bs4 import BeautifulSoup
 from buffer_publisher import BufferClient,BufferAPIError,CREATE_MUTATION,ORGANIZATIONS_QUERY
 from editorial_seo_v135 import x_weight
 from social_media_gate_v2 import BASE,cover_for
+from quality_publish_policy_v1 import publication_budget
 
 ROME=ZoneInfo('Europe/Rome')
 JOURNAL='editorial-buffer-slots-v1.json'
@@ -18,7 +19,6 @@ LEDGER=Path('.state')/JOURNAL
 REVIEWS=Path('daily-article-social-review-v1.json')
 SOURCES='https://raw.githubusercontent.com/xFederiko11/gta-6/main/data/daily_editorial_releases.json'
 GAP=timedelta(minutes=120)
-WINDOW=timedelta(hours=24)
 QUERY='''query Slots($org:OrganizationId!,$channel:ChannelId!) {
  posts(first:50,after:__CURSOR__,input:{organizationId:$org,filter:{status:[sent,scheduled,sending],channelIds:[$channel]}}) {
  edges {node {id status channelId text dueAt sentAt externalLink metadata {... on TwitterPostMetadata {thread {text}}}}}
@@ -48,11 +48,7 @@ def cadence(due,events,*,units=1,evergreen=False):
    if not r.get('evergreen'):continue
    if r.get('status') not in {'sent','scheduled'}:return False,'evergreen_uncertain'
    if abs(r['at']-due)<timedelta(hours=20):return False,'evergreen_twenty_hour_gap'
- candidate={'at':due,'units':units,'kind':'ordinary'}
- for end in [due]+[r['at'] for r in rows if due<r['at']<=due+WINDOW]:
-  window=[r for r in rows+[candidate] if end-WINDOW<=r['at']<=end and r.get('kind')!='official_breaking']
-  if len(window)>6 or sum(r.get('units',1) for r in window)>12:return False,'global_future_rolling_budget'
- return True,'ready'
+ return publication_budget(due,rows,units=units)
 
 def fetch(url,maximum=1_500_000):
  with requests.get(url,timeout=(3,8),stream=True,allow_redirects=False) as r:

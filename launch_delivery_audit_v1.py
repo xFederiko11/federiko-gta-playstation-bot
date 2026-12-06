@@ -16,7 +16,7 @@ from urllib.parse import urlsplit
 from zoneinfo import ZoneInfo
 
 from launch_cadence_v1 import START, LAST, TARGET, TARGET_MIN, TARGET_MAX
-from quality_publish_policy_v1 import (START as QUALITY_START, DAILY_GOAL_MIN,
+from quality_publish_policy_v1 import (START as QUALITY_START, CURRENT_CADENCE_START, DAILY_GOAL_MIN,
     DAILY_GOAL_MAX, HOUR_START, HOUR_END)
 
 ZONE = ZoneInfo("Europe/Rome")
@@ -93,10 +93,12 @@ def quality_receipt_window(feed, now):
         if local_day < QUALITY_START:
             continue
         observed = len(counts[local_day])
+        minimum, maximum = ((DAILY_GOAL_MIN, DAILY_GOAL_MAX)
+                            if local_day >= CURRENT_CADENCE_START else (5, 6))
         days.append({"date":local_day.isoformat(),
                      "verified_owned_guide_parent_receipts":observed,
-                     "goal_min":DAILY_GOAL_MIN,"goal_max":DAILY_GOAL_MAX,
-                     "minimum_not_demonstrated_by_receipts":max(0, DAILY_GOAL_MIN-observed),
+                     "goal_min":minimum,"goal_max":maximum,
+                     "minimum_not_demonstrated_by_receipts":max(0, minimum-observed),
                      "all_original_posts_verified":None})
     return {"receipt_checked_utc":checked.isoformat() if checked else None,
             "fresh_within_6h":fresh,"days":days}
@@ -184,13 +186,13 @@ def audit(ledger, feed, now):
 
 def markdown(report):
     current = report.get("current_quality_receipts", {})
-    lines = ["## 📅 Politica corrente: ricevute delle guide / obiettivo 5–6", "",
+    lines = [f"## 📅 Politica corrente: ricevute delle guide / obiettivo {DAILY_GOAL_MIN}–{DAILY_GOAL_MAX}", "",
              "Solo primi post con permalink delle guide del nostro sito, deduplicati per URL X. "
              "Sono un **minimo documentato**, non tutti i post originali (notizie e urgenti possono mancare).",
              "Ultimo controllo ricevute: "+str(current.get("receipt_checked_utc") or "non disponibile"), ""]
     if not current.get("fresh_within_6h"):
         lines += ["⚠️ Ricevute non aggiornate nelle ultime 6 ore: non interpretare i conteggi come stato live.", ""]
-    lines += ["| Giorno (Roma) | Ricevute guide | Distanza documentale dal minimo 5 |",
+    lines += ["| Giorno (Roma) | Ricevute guide | Distanza documentale dal minimo del giorno |",
               "| --- | ---: | ---: |"]
     for row in current.get("days", []):
         lines.append(f"| {row['date']} | {row['verified_owned_guide_parent_receipts']} | "
@@ -221,9 +223,10 @@ def markdown(report):
         "",
         f"Obiettivo STORICO ({START}–{LAST}): **{TARGET_MIN} minimo / {TARGET} riferimento / "
         f"{TARGET_MAX} tetto**, subordinati alle fonti e alla qualità. Questi valori NON sono più attivi.",
-        f"**Politica X dal {QUALITY_START}:** {DAILY_GOAL_MIN}–{DAILY_GOAL_MAX} post originali al giorno, "
+        f"**Politica X dal {QUALITY_START}:** 5–6 post originali fino al 5 dicembre (storico).",
+        f"**Politica X dal {CURRENT_CADENCE_START}:** {DAILY_GOAL_MIN}–{DAILY_GOAL_MAX} post originali al giorno, "
         f"fascia {HOUR_START.strftime('%H:%M')}–{HOUR_END.strftime('%H:%M')} Europe/Rome, "
-        "più soltanto notizie urgenti verificate. Nessun post riempitivo, "
+        "incluse le notizie urgenti verificate. Nessun post riempitivo, "
         "nessuna risposta automatica ad altri utenti. Questa tabella resta "
         "uno storico di novembre, non un obiettivo corrente.",
         "**Secondi post di risposta dei thread: non verificati.** "

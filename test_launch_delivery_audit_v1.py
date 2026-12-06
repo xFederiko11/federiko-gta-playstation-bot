@@ -140,7 +140,12 @@ class LaunchDeliveryAuditTests(unittest.TestCase):
         report=quality_receipt_window(feed(),datetime(2026,12,27,12,tzinfo=timezone.utc))
         self.assertEqual(len(report["days"]),7)
         self.assertEqual(report["days"][-1]["date"],"2026-12-27")
-        self.assertEqual(report["days"][-1]["goal_min"],5)
+        self.assertEqual(report["days"][-1]["goal_min"],2)
+
+    def test_receipt_report_keeps_target_per_local_day_across_policy_change(self):
+        rows=quality_receipt_window(feed(),datetime(2026,12,6,12,tzinfo=timezone.utc))["days"]
+        self.assertEqual((rows[-2]["date"],rows[-2]["goal_min"],rows[-2]["goal_max"]),("2026-12-05",5,6))
+        self.assertEqual((rows[-1]["date"],rows[-1]["goal_min"],rows[-1]["goal_max"]),("2026-12-06",2,5))
 
     def test_only_passed_campaign_dates_reported(self):
         older = audit(ledger(), feed(), datetime(2026, 11, 19, 10, 0, tzinfo=timezone.utc))

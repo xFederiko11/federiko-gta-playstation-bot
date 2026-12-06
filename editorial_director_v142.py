@@ -15,9 +15,9 @@ from launch_cadence_v1 import (active as launch_active, in_hours as launch_in_ho
     TARGET_MAX as LAUNCH_DAILY_CAP, MIN_PACING as LAUNCH_GAP,
     MAX_BUFFER_X_MESSAGES_24H as LAUNCH_MESSAGE_CAP, local as launch_local)
 from quality_publish_policy_v1 import (
-    START as QUALITY_START, ORDINARY_LIMIT_POSTS_24H, ORDINARY_LIMIT_MESSAGES_24H,
+    START as QUALITY_START, ORDINARY_LIMIT_POSTS_24H,
     ORDINARY_MIN_GAP, URGENT_LIMIT_24H, URGENT_MIN_GAP,
-    ordinary_hours, verified_urgent, local as quality_local)
+    ordinary_hours, verified_urgent, publication_budget, local as quality_local)
 
 STATE_DIR=Path(".state")
 # Balanced launch-phase voluntary limits for a new X profile. These are NOT
@@ -169,19 +169,14 @@ def allowed(now:datetime, *,root:Path|None=None, gap:timedelta|None=None,
         recent=[x for x in entries if clock-ROLLING_WINDOW<=x["at"]<=clock]
         if not ordinary_hours(clock):
             return False,"outside_ordinary_07_23_rome"
+        okay,reason=publication_budget(clock,entries,units=units)
+        if not okay:return False,reason
         if kind=="official_breaking":
             if sum(x.get("kind")=="official_breaking" for x in recent)>=URGENT_LIMIT_24H:
                 return False,"verified_breaking_safety_cap"
             if recent and clock-max(x["at"] for x in recent)<URGENT_MIN_GAP:
                 return False,"verified_breaking_minimum_gap"
             return True,"verified_official_breaking"
-        ordinary=[x for x in recent if x.get("kind")!="official_breaking"]
-        # Users count original posts (one thread = one post); retain an
-        # independent hard ceiling on X messages to avoid noisy threads.
-        if len(ordinary)+1>ORDINARY_LIMIT_POSTS_24H:
-            return False,"ordinary_six_post_cap"
-        if sum(x.get("units",1) for x in ordinary)+units>ORDINARY_LIMIT_MESSAGES_24H:
-            return False,"ordinary_twelve_message_safety_cap"
         latest=max((x["at"] for x in recent),default=None)
         if latest and clock-latest<max(ORDINARY_MIN_GAP,gap or ORDINARY_MIN_GAP):
             return False,"ordinary_minimum_gap"
