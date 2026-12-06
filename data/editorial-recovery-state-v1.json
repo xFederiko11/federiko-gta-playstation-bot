@@ -6015,6 +6015,28 @@
         ],
         "status": "evidence_incomplete"
       }
+    },
+    {
+      "id": "dd75fa87a5c6a7aa3f791013",
+      "title": "GTA 6 Mission #53 - Steal the Zorusso for Randy (Chapter 3) [Full Walkthrough - PS5 4K]",
+      "url": "https://youtube.com/watch?v=sbqdipdd2Ss",
+      "state": "In revisione",
+      "owner": "WORK 02 → WORK 04; media WORK 01",
+      "reason": "Metadati di fonte: non prova delle affermazioni o licenza media.",
+      "next": "Estrarre fatti verificabili; struttura e valore indipendenti; aggiornare pagina se già coperta.",
+      "proof": "https://youtube.com/watch?v=sbqdipdd2Ss",
+      "published_utc": "2026-12-06T07:45:38+00:00",
+      "dossier": {
+        "gameplay_publishable": false,
+        "auto_publish": false,
+        "missing": [
+          "reviewed_claims",
+          "independent_corroboration",
+          "patch_platform_test",
+          "specific_media_reuse"
+        ],
+        "status": "evidence_incomplete"
+      }
     }
   ],
   "no_automatic_retry": true,
