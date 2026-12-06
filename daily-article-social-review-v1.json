@@ -81,7 +81,8 @@
       ],
       "reviewed_on": "2026-12-02",
       "valid_through": "2026-12-16",
-      "copy": "Cerchi Stock 305 nella Ultimate Edition? Parti dal filtro Casual & Street e controlla il nome del negozio a Stockyard.",
+      "copy": "🏪 Cerchi il negozio Stock 305?\n\nNella mappa, apri Style → Casual & Street. Cerca Stock 305 nella zona di Stockyard.",
+      "copy_style": "mobile_v1",
       "rights": "Schema originale GTA VI Italia per questo articolo e il relativo post X: testi e geometrie propri, font DejaVu Sans. Riutilizzo editoriale su sito e X.",
       "media_source": "https://github.com/xFederiko11/gta-6/blob/main/editorial/media/stock-305-negozio-ultimate.jpg",
       "renderer": "https://github.com/xFederiko11/gta-6/blob/main/editorial/render_support_cards_v1.py"
@@ -141,7 +142,8 @@
       ],
       "reviewed_on": "2026-12-02",
       "valid_through": "2026-12-16",
-      "copy": "La Mamba GT di Wyman richiede quattro scansioni. Due relitti sono in acqua: ecco come distinguere il punto del Mud Club dal ponte di Bonanza.",
+      "copy": "🚗 Ti manca la Mamba GT di Wyman?\n\nServono quattro scansioni. Due relitti sono in acqua: uno al Mud Club, l’altro sotto il ponte crollato vicino a Bonanza.",
+      "copy_style": "mobile_v1",
       "rights": "Infografica originale GTA VI Italia. Composizione con geometrie, testo redazionale e caratteri DejaVu Sans. Uso approvato su sito e X per questo articolo.",
       "media_source": "https://github.com/xFederiko11/gta-6/blob/main/editorial/media/wyman-mamba-gt.jpg",
       "renderer": "https://github.com/xFederiko11/gta-6/blob/main/editorial/render_support_cards_v1.py"
@@ -171,7 +173,8 @@
       ],
       "reviewed_on": "2026-12-02",
       "valid_through": "2026-12-16",
-      "copy": "Nel capitolo 4 della Ultimate Edition puoi ritirare lo Squalo. Il riferimento da cercare sulla mappa è il pontile del canale di Washington Beach.",
+      "copy": "🚤 Dove si ritira lo Squalo della Ultimate Edition?\n\nNel capitolo 4 apri la mappa, scegli Personal e cerca il pontile sul canale di Washington Beach.",
+      "copy_style": "mobile_v1",
       "rights": "Infografica originale GTA VI Italia. Composizione con geometrie, testo redazionale e caratteri DejaVu Sans. Uso approvato su sito e X per questo articolo.",
       "media_source": "https://github.com/xFederiko11/gta-6/blob/main/editorial/media/squalo-ultimate-washington-beach.jpg",
       "renderer": "https://github.com/xFederiko11/gta-6/blob/main/editorial/render_support_cards_v1.py"
@@ -201,7 +204,8 @@
       ],
       "reviewed_on": "2026-12-02",
       "valid_through": "2026-12-16",
-      "copy": "Il completo di lino di Jason e il miniabito di Lucia arrivano dopo Good Time Gear. Dove controllare i due set della Ultimate Edition e in quale capitolo.",
+      "copy": "👕 Dove sono i vestiti bonus della Ultimate Edition?\n\nControlla il guardaroba di entrambi: Jason ha il completo di lino, Lucia il miniabito con paillettes.",
+      "copy_style": "mobile_v1",
       "rights": "Infografica originale GTA VI Italia. Composizione con geometrie, testo redazionale e caratteri DejaVu Sans. Uso approvato su sito e X per questo articolo.",
       "media_source": "https://github.com/xFederiko11/gta-6/blob/main/editorial/media/ultimate-guardaroba-vice-city-style.jpg",
       "renderer": "https://github.com/xFederiko11/gta-6/blob/main/editorial/render_support_cards_v1.py"
