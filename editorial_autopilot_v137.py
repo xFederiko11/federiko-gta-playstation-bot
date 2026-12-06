@@ -20,7 +20,7 @@ import xml.etree.ElementTree as ET
 import requests
 from editorial_language_it import italian_title, TranslationUnavailable
 from editorial_director_v142 import priority, allowed as director_allowed, evergreen_allowed
-from quality_publish_policy_v1 import is_evergreen, is_priority_news
+from quality_publish_policy_v1 import DAILY_GOAL_MAX, is_evergreen, is_priority_news
 from launch_cadence_v1 import (active as launch_active, in_hours as launch_in_hours,
     count_local_day as launch_day_count, TARGET_MAX as LAUNCH_DAILY_CAP)
 from editorial_double_threads_v1 import double as launch_double
@@ -30,7 +30,7 @@ STATE = Path('.state/editorial-autopilot-v137.json')
 CONFIG = Path('editorial-autopilot-v137-sources.json')
 MAX_DOWNLOAD = 1_800_000
 MAX_AGE_MIN = 720  # catch up on timely launch-day coverage, not only latest 3 hours
-MAX_POSTS_DAY = 6  # original posts, not tweet/reply units; global director still guards all workflows
+MAX_POSTS_DAY = DAILY_GOAL_MAX  # Originals only; the director also guards shared capacity.
 MIN_SPACING_MIN = 45  # avoid back-to-back generic headline posts
 RUN_LIMIT = 1
 MAX_MEDIA_CANDIDATES = 8  # inspect backups, but reserve no more than one post per run

@@ -126,7 +126,7 @@ class EditorialV137Tests(unittest.TestCase):
                 'status':'sent',
                 'reserved_utc':(now-timedelta(hours=2+i)).isoformat()
             }
-            for i in range(5)
+            for i in range(bot.MAX_POSTS_DAY - 1)
         }
         state={'entries':entries,'signatures':{}}
         titles=(
@@ -151,7 +151,7 @@ class EditorialV137Tests(unittest.TestCase):
         self.assertGreaterEqual(len(pool),3,'Inspect independent images before giving up')
         self.assertLessEqual(len(pool),bot.MAX_MEDIA_CANDIDATES)
         self.assertEqual(len({x['key'] for x in pool}),len(pool))
-        self.assertEqual(len(state['entries']),5,'No reservation in read-only selection')
+        self.assertEqual(len(state['entries']),bot.MAX_POSTS_DAY - 1,'No reservation in read-only selection')
         state['entries']['last']={
             'reserved_utc':(now-timedelta(hours=2)).isoformat(),'status':'sent'
         }

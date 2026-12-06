@@ -41,8 +41,9 @@ class EditorialSlots(unittest.TestCase):
   row=lambda t,**kw:dict(at=t,status='sent',units=1,**kw)
   for hours in [-1,1]:self.assertFalse(s.cadence(due,[row(due+timedelta(hours=hours))])[0])
   self.assertTrue(s.cadence(due,[row(due+timedelta(hours=2))])[0])
-  future=[row(due+timedelta(hours=h)) for h in (2,4,6,8,10,12)]
-  self.assertEqual(s.cadence(due,future)[1],'global_future_rolling_budget')
+  future=[row(due+timedelta(hours=h)) for h in (2,4,6,8)]
+  future.append(row(due+timedelta(hours=10),kind="official_breaking"))
+  self.assertEqual(s.cadence(due,future)[1],'global_five_post_cap')
   self.assertFalse(s.cadence(due,[row(due+timedelta(hours=8),evergreen=True)],evergreen=True)[0])
   self.assertTrue(s.cadence(due,[row(due-timedelta(hours=21),evergreen=True)],evergreen=True)[0])
  def test_director_exposes_due_and_holds_other_publishers(self):

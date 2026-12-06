@@ -19,7 +19,7 @@ def stamp(hour,minute=0,day=23):
 
 class QualityFirstPolicyTests(unittest.TestCase):
     def test_times_and_reporting(self):
-        self.assertEqual(ORDINARY_LIMIT_POSTS_24H,6)
+        self.assertEqual(ORDINARY_LIMIT_POSTS_24H,5)
         self.assertEqual(ORDINARY_LIMIT_MESSAGES_24H,12)
         self.assertEqual(URGENT_LIMIT_24H,2)
         self.assertFalse(old_launch_active(stamp(8)))
@@ -29,8 +29,8 @@ class QualityFirstPolicyTests(unittest.TestCase):
         self.assertFalse(ordinary_hours(stamp(22)))
         p=report(stamp(14))
         self.assertEqual(p["ordinary_window"],"07:00-23:00")
-        self.assertEqual(p["ordinary_goal_posts"],[5,6])
-        self.assertEqual(p["ordinary_post_cap_rolling_24h"],6)
+        self.assertEqual(p["ordinary_goal_posts"],[2,5])
+        self.assertEqual(p["ordinary_post_cap_rolling_24h"],5)
         self.assertEqual(p["ordinary_message_safety_cap_rolling_24h"],12)
         self.assertIs(p["filler_posts"],False)
         self.assertIs(p["automatic_external_replies"],False)
@@ -58,31 +58,30 @@ class QualityFirstPolicyTests(unittest.TestCase):
             (directory/"editorial-autopilot-v137.json").write_text(json.dumps({"entries":entries}))
             self.assertEqual(sum(x["units"] for x in read_reservations(directory)),6)
             self.assertEqual(allowed(now,root=directory),(True,"quality_ordinary_ready"))
-            # Six original two-message threads are allowed; the seventh is blocked.
-            for k,hr in enumerate((13,15,17),start=3):
+            # Five original two-message threads are allowed; the sixth is blocked.
+            for k,hr in enumerate((13,15),start=3):
                 entries[str(k)]={"reserved_utc":stamp(hr).isoformat(),
                                  "thread":["Main post","Useful cited reply"],"status":"sent"}
             (directory/"editorial-autopilot-v137.json").write_text(json.dumps({"entries":entries}))
-            self.assertEqual(allowed(stamp(19),root=directory),(False,"ordinary_six_post_cap"))
-            for k in ("3","4","5"):
+            self.assertEqual(allowed(stamp(19),root=directory),(False,"global_five_post_cap"))
+            for k in ("3","4"):
                 entries.pop(k)
             (directory/"editorial-autopilot-v137.json").write_text(json.dumps({"entries":entries}))
             entries.pop("2")
             (directory/"editorial-autopilot-v137.json").write_text(json.dumps({"entries":entries}))
             self.assertEqual(allowed(stamp(10,20),root=directory),(False,"ordinary_minimum_gap"))
-            # Valid X threads are limited to four messages each. A five-thread
-            # history (ten messages) must reject a new four-message thread.
-            for k,hr in enumerate((3,5,7),start=3):
+            # Four prior threads (ten messages) leave one original but only two message units.
+            for k,hr in enumerate((3,5),start=3):
                 entries[str(k)]={"reserved_utc":stamp(hr).isoformat(),
-                                 "thread":["Main post","Useful cited reply"],"status":"sent"}
+                                 "thread":["Main post","Useful cited reply","Additional context"],"status":"sent"}
             (directory/"editorial-autopilot-v137.json").write_text(json.dumps({"entries":entries}))
             self.assertEqual(allowed(now,root=directory,units=4),(False,"ordinary_twelve_message_safety_cap"))
-            for k in ("3","4","5"):
+            for k in ("3","4"):
                 entries.pop(k)
             (directory/"editorial-autopilot-v137.json").write_text(json.dumps({"entries":entries}))
             self.assertEqual(allowed(now,root=directory,units=2),(True,"quality_ordinary_ready"))
 
-    def test_official_breaking_extra_but_limited_and_not_spam_bypass(self):
+    def test_official_breaking_has_sub_limit_and_no_spam_bypass(self):
         event={"trust":"official",
                "source_url":"https://support.rockstargames.com/articles/new-hotfix",
                "title":"GTA VI patch hotfix"}
@@ -112,7 +111,7 @@ class QualityFirstPolicyTests(unittest.TestCase):
         now=stamp(6,30,day=24)  # 07:30 Rome; previous UTC day
         recent={"rome-today":{"reserved_utc":stamp(23,15,day=23).isoformat(),"status":"sent"},
                 "rome-yesterday":{"reserved_utc":stamp(20,30,day=23).isoformat(),"status":"sent"}}
-        self.assertEqual(editorial_day_slots(recent,now),(1,6))
+        self.assertEqual(editorial_day_slots(recent,now),(1,5))
 
     def test_rolling_24h_limits_post_not_only_local_day(self):
         with TemporaryDirectory() as temp,patch.dict("os.environ",{"EDITORIAL_DIRECTOR_V142_ENABLED":"true"}):
@@ -121,7 +120,20 @@ class QualityFirstPolicyTests(unittest.TestCase):
                            "status":"sent","thread":["First","Second"]}
                    for i in range(6)}
             (root/"editorial-autopilot-v137.json").write_text(json.dumps({"entries":items}))
-            self.assertEqual(allowed(stamp(13),root=root),(False,"ordinary_six_post_cap"))
+            self.assertEqual(allowed(stamp(13),root=root),(False,"global_five_post_cap"))
+
+    def test_news_and_ordinary_share_cap_even_when_only_four_ordinary(self):
+        with TemporaryDirectory() as temp,patch.dict("os.environ",{"EDITORIAL_DIRECTOR_V142_ENABLED":"true"}):
+            root=Path(temp)
+            entries={str(i):{"reserved_utc":stamp(hour).isoformat(),"status":"sent",
+                             "kind":"official_breaking" if i==0 else "ordinary"}
+                     for i,hour in enumerate((6,8,10,12,14))}
+            (root/"editorial-autopilot-v137.json").write_text(json.dumps({"entries":entries}))
+            self.assertEqual(allowed(stamp(16),root=root),(False,"global_five_post_cap"))
+            self.assertEqual(allowed(stamp(16),root=root,kind="official_breaking"),(False,"global_five_post_cap"))
+            entries["4"]["status"]="rejected"
+            (root/"editorial-autopilot-v137.json").write_text(json.dumps({"entries":entries}))
+            self.assertTrue(allowed(stamp(16),root=root,kind="official_breaking")[0])
 
     def test_ordinary_gap_blocks_quiet_hour_updates(self):
         with TemporaryDirectory() as tmp,patch.dict("os.environ",{"EDITORIAL_DIRECTOR_V142_ENABLED":"true"}):
