@@ -6081,6 +6081,72 @@
         ],
         "status": "evidence_incomplete"
       }
+    },
+    {
+      "id": "e52c72722e52ee6e362b8286",
+      "title": "GTA 6 Mission #55 - Security Expert (Chapter 3) [Full Walkthrough - PS5 4K]",
+      "url": "https://youtube.com/watch?v=cWKoyiO-dwQ",
+      "state": "In revisione",
+      "owner": "WORK 02 → WORK 04; media WORK 01",
+      "reason": "Metadati di fonte: non prova delle affermazioni o licenza media.",
+      "next": "Estrarre fatti verificabili; struttura e valore indipendenti; aggiornare pagina se già coperta.",
+      "proof": "https://youtube.com/watch?v=cWKoyiO-dwQ",
+      "published_utc": "2026-12-06T18:45:20+00:00",
+      "dossier": {
+        "gameplay_publishable": false,
+        "auto_publish": false,
+        "missing": [
+          "reviewed_claims",
+          "independent_corroboration",
+          "patch_platform_test",
+          "specific_media_reuse"
+        ],
+        "status": "evidence_incomplete"
+      }
+    },
+    {
+      "id": "0f62b3ffeb02d21ca6366027",
+      "title": "How to Play Golf in GTA 6 (Tips, Locations, and Mini-Golf)",
+      "url": "https://gtabase.com/gta-6/articles/how-to-play-golf-in-gta-6-tips-locations-and-mini-golf",
+      "state": "In revisione",
+      "owner": "WORK 02 → WORK 04; media WORK 01",
+      "reason": "Metadati di fonte: non prova delle affermazioni o licenza media.",
+      "next": "Estrarre fatti verificabili; struttura e valore indipendenti; aggiornare pagina se già coperta.",
+      "proof": "https://gtabase.com/gta-6/articles/how-to-play-golf-in-gta-6-tips-locations-and-mini-golf",
+      "published_utc": "2026-12-05T18:46:13+00:00",
+      "dossier": {
+        "gameplay_publishable": false,
+        "auto_publish": false,
+        "missing": [
+          "reviewed_claims",
+          "independent_corroboration",
+          "patch_platform_test",
+          "specific_media_reuse"
+        ],
+        "status": "evidence_incomplete"
+      }
+    },
+    {
+      "id": "75176d9137a51bb9a626e208",
+      "title": "The Ending to GTA 6's Yago Missions Had Me Shook",
+      "url": "https://gtabase.com/gta-6/articles/the-ending-to-gta-6s-yago-missions-had-me-shook",
+      "state": "In revisione",
+      "owner": "WORK 02 → WORK 04; media WORK 01",
+      "reason": "Metadati di fonte: non prova delle affermazioni o licenza media.",
+      "next": "Estrarre fatti verificabili; struttura e valore indipendenti; aggiornare pagina se già coperta.",
+      "proof": "https://gtabase.com/gta-6/articles/the-ending-to-gta-6s-yago-missions-had-me-shook",
+      "published_utc": "2026-12-04T22:43:25+00:00",
+      "dossier": {
+        "gameplay_publishable": false,
+        "auto_publish": false,
+        "missing": [
+          "reviewed_claims",
+          "independent_corroboration",
+          "patch_platform_test",
+          "specific_media_reuse"
+        ],
+        "status": "evidence_incomplete"
+      }
     }
   ],
   "no_automatic_retry": true,
