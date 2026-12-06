@@ -5739,7 +5739,7 @@
       "reason": "Metadati di fonte: non prova delle affermazioni o licenza media.",
       "next": "Estrarre fatti verificabili; struttura e valore indipendenti; aggiornare pagina se già coperta.",
       "proof": "https://youtube.com/watch?v=3cdupwyyhFw",
-      "published_utc": "2026-12-05T00:19:43+00:00",
+      "published_utc": "2026-12-06T00:39:22+00:00",
       "dossier": {
         "gameplay_publishable": false,
         "auto_publish": false,
@@ -5894,6 +5894,50 @@
       "next": "Estrarre fatti verificabili; struttura e valore indipendenti; aggiornare pagina se già coperta.",
       "proof": "https://youtube.com/watch?v=UUpfW_4XApE",
       "published_utc": "2026-12-05T18:30:23+00:00",
+      "dossier": {
+        "gameplay_publishable": false,
+        "auto_publish": false,
+        "missing": [
+          "reviewed_claims",
+          "independent_corroboration",
+          "patch_platform_test",
+          "specific_media_reuse"
+        ],
+        "status": "evidence_incomplete"
+      }
+    },
+    {
+      "id": "60ff9eb063adc7287b968e54",
+      "title": "I think i find the funniest animation glitch of GTA 6",
+      "url": "",
+      "state": "In revisione",
+      "owner": "WORK 02 → WORK 04; media WORK 01",
+      "reason": "Segnalazione Community: affermazioni, piattaforma, patch e media non verificati da questa acquisizione.",
+      "next": "Leggere originale; cercare riscontro indipendente, confrontare pagina esistente e diritti media.",
+      "proof": "https://github.com/xFederiko11/federiko-gta-playstation-bot/issues/355",
+      "published_utc": "2026-12-06T00:14:19Z",
+      "dossier": {
+        "gameplay_publishable": false,
+        "auto_publish": false,
+        "missing": [
+          "reviewed_claims",
+          "independent_corroboration",
+          "patch_platform_test",
+          "specific_media_reuse"
+        ],
+        "status": "evidence_incomplete"
+      }
+    },
+    {
+      "id": "b83e8a33adff791b721451ca",
+      "title": "Rockstars French donation: A quick note about GTA VI being added to a national library thats been collecting cultural works for hundreds of years.",
+      "url": "",
+      "state": "In revisione",
+      "owner": "WORK 02 → WORK 04; media WORK 01",
+      "reason": "Segnalazione Community: affermazioni, piattaforma, patch e media non verificati da questa acquisizione.",
+      "next": "Leggere originale; cercare riscontro indipendente, confrontare pagina esistente e diritti media.",
+      "proof": "https://github.com/xFederiko11/federiko-gta-playstation-bot/issues/354",
+      "published_utc": "2026-12-06T00:14:18Z",
       "dossier": {
         "gameplay_publishable": false,
         "auto_publish": false,
