@@ -117,3 +117,15 @@ class Consumer(unittest.TestCase):
   with patch('photo_rights_v1.attachment_allowed',return_value=True):
    self.assertIsNotNone(approved_update(review,now,fetch))
    self.assertIsNone(approved_update({**review,'content_sha256':'changed'},now,fetch))
+
+class DestinationQuota(unittest.TestCase):
+ def test_read_only_destination_preserves_retry_after(self):
+  from unittest.mock import Mock
+  import editorial_buffer_slots_v1 as slots
+  client=Mock()
+  client.verify_destination.side_effect=slots.BufferAPIError('429',status=429,retry_after=240)
+  with self.assertRaises(slots.DestinationRateLimit) as caught:
+   slots.verify(client)
+  self.assertEqual(caught.exception.retry_after,240)
+  client.verify_destination.assert_called_once_with()
+  self.assertEqual(len(client.mock_calls),1)

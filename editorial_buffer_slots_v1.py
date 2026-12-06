@@ -206,8 +206,15 @@ def previously_scheduled_urls():
  if not isinstance(rows,dict):raise ValueError('Invalid slot journal')
  return {e['url'] for e in rows.values()}
 
+class DestinationRateLimit(BufferAPIError):
+ """Quota reached while reading the channel, before any post reservation."""
+
 def verify(client):
- destination=client.verify_destination()
+ try:
+  destination=client.verify_destination()
+ except BufferAPIError as error:
+  if error.status!=429:raise
+  raise DestinationRateLimit(str(error),status=429,retry_after=error.retry_after) from error
  if destination.get('isQueuePaused') is not False:raise ValueError('Buffer queue paused or unverified')
 
 def owned_article_message_allowed(message,*,now=None):
@@ -297,7 +304,10 @@ def run(fast=False):
  except BufferAPIError as error:
   if error.status!=429:raise
   # The journal survives the runner. A later natural cycle may read again.
-  resume=datetime.now(timezone.utc)+timedelta(seconds=max(error.retry_after,3600))
+  delay=max(error.retry_after,3600)
+  if isinstance(error,DestinationRateLimit) and error.retry_after>0:
+   delay=error.retry_after
+  resume=datetime.now(timezone.utc)+timedelta(seconds=delay)
   state['buffer_resume_utc']=resume.isoformat()
   persist(state,'Respect Buffer rate limit across editorial cycles')
   print('BUFFER_RATE_LIMIT_HOLD',state['buffer_resume_utc'])
