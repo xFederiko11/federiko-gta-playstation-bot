@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-06T21:29:13+00:00",
+  "generated_at": "2026-12-06T22:27:33+00:00",
   "history_observed": [
     {
       "last_observed_at": "2026-12-06T21:28:50Z",
@@ -31,20 +31,20 @@
     {
       "id": "newswire",
       "last_error": null,
-      "last_success": 1796592418.2435777,
-      "next_due": 1796593318.2435777
+      "last_success": 1796595915.7819922,
+      "next_due": 1796596815.7819922
     },
     {
       "id": "support-gta",
       "last_error": null,
-      "last_success": 1796592476.7785873,
-      "next_due": 1796594276.7785873
+      "last_success": 1796595974.625362,
+      "next_due": 1796597774.625362
     },
     {
       "id": "support-gta6",
       "last_error": null,
-      "last_success": 1796592422.2737641,
-      "next_due": 1796594222.2737641
+      "last_success": 1796595921.0504248,
+      "next_due": 1796597721.0504248
     },
     {
       "id": "system:PS4",
@@ -70,44 +70,44 @@
     {
       "has_error": false,
       "id": "gtabase-weekly",
-      "last_success": 1796592532.7465014,
-      "next_due": 1796593132.7465014
+      "last_success": 1796596031.1952736,
+      "next_due": 1796596631.1952736
     },
     {
       "has_error": false,
       "id": "rockstarintel",
-      "last_success": 1796592532.7465014,
-      "next_due": 1796593132.7465014
+      "last_success": 1796596031.1952736,
+      "next_due": 1796596631.1952736
     },
     {
       "has_error": false,
       "id": "rsg-gta-online",
-      "last_success": 1796592532.7465014,
-      "next_due": 1796593132.7465014
+      "last_success": 1796596031.1952736,
+      "next_due": 1796596631.1952736
     },
     {
       "has_error": true,
       "id": "rsg-gtav-patch",
       "last_success": null,
-      "next_due": 1796593432.7465014
+      "next_due": 1796596931.1952736
     },
     {
       "has_error": false,
       "id": "rsg-online-us",
-      "last_success": 1796592532.7465014,
-      "next_due": 1796592832.7465014
+      "last_success": 1796596031.1952736,
+      "next_due": 1796596331.1952736
     },
     {
       "has_error": false,
       "id": "rsg-vi-media",
-      "last_success": 1796592532.7465014,
-      "next_due": 1796593432.7465014
+      "last_success": 1796596031.1952736,
+      "next_due": 1796596931.1952736
     },
     {
       "has_error": false,
       "id": "rsg-vi-video",
-      "last_success": 1796592532.7465014,
-      "next_due": 1796593432.7465014
+      "last_success": 1796596031.1952736,
+      "next_due": 1796596931.1952736
     }
   ]
 }
