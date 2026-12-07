@@ -6301,6 +6301,94 @@
         ],
         "status": "evidence_incomplete"
       }
+    },
+    {
+      "id": "7ab5960d30e14c5cba570ee9",
+      "title": "Looks like I found the new swing set glitch in GTA VI.",
+      "url": "",
+      "state": "In revisione",
+      "owner": "WORK 02 → WORK 04; media WORK 01",
+      "reason": "Segnalazione Community: affermazioni, piattaforma, patch e media non verificati da questa acquisizione.",
+      "next": "Leggere originale; cercare riscontro indipendente, confrontare pagina esistente e diritti media.",
+      "proof": "https://github.com/xFederiko11/federiko-gta-playstation-bot/issues/362",
+      "published_utc": "2026-12-07T14:04:28Z",
+      "dossier": {
+        "gameplay_publishable": false,
+        "auto_publish": false,
+        "missing": [
+          "reviewed_claims",
+          "independent_corroboration",
+          "patch_platform_test",
+          "specific_media_reuse"
+        ],
+        "status": "evidence_incomplete"
+      }
+    },
+    {
+      "id": "5157275bf4fff372979e7666",
+      "title": "made a spoiler-free gta 6 missables checklist for myself while waiting for the pc version",
+      "url": "",
+      "state": "In revisione",
+      "owner": "WORK 02 → WORK 04; media WORK 01",
+      "reason": "Segnalazione Community: affermazioni, piattaforma, patch e media non verificati da questa acquisizione.",
+      "next": "Leggere originale; cercare riscontro indipendente, confrontare pagina esistente e diritti media.",
+      "proof": "https://github.com/xFederiko11/federiko-gta-playstation-bot/issues/361",
+      "published_utc": "2026-12-07T14:04:28Z",
+      "dossier": {
+        "gameplay_publishable": false,
+        "auto_publish": false,
+        "missing": [
+          "reviewed_claims",
+          "independent_corroboration",
+          "patch_platform_test",
+          "specific_media_reuse"
+        ],
+        "status": "evidence_incomplete"
+      }
+    },
+    {
+      "id": "6ec748736ca64b5288cda663",
+      "title": "GTA 6 Mission #59 - Safe Word (Chapter 3) [Full Walkthrough - PS5 4K]",
+      "url": "https://youtube.com/watch?v=5qvDqnGrUKk",
+      "state": "In revisione",
+      "owner": "WORK 02 → WORK 04; media WORK 01",
+      "reason": "Metadati di fonte: non prova delle affermazioni o licenza media.",
+      "next": "Estrarre fatti verificabili; struttura e valore indipendenti; aggiornare pagina se già coperta.",
+      "proof": "https://youtube.com/watch?v=5qvDqnGrUKk",
+      "published_utc": "2026-12-07T13:45:15+00:00",
+      "dossier": {
+        "gameplay_publishable": false,
+        "auto_publish": false,
+        "missing": [
+          "reviewed_claims",
+          "independent_corroboration",
+          "patch_platform_test",
+          "specific_media_reuse"
+        ],
+        "status": "evidence_incomplete"
+      }
+    },
+    {
+      "id": "38c852062d4a43d027452612",
+      "title": "GTA 6: Things to Do Before the Last Mission of Chapter 3",
+      "url": "https://gtabase.com/gta-6/articles/things-to-do-before-the-last-mission-of-chapter-3-in-gta-6",
+      "state": "In revisione",
+      "owner": "WORK 02 → WORK 04; media WORK 01",
+      "reason": "Metadati di fonte: non prova delle affermazioni o licenza media.",
+      "next": "Estrarre fatti verificabili; struttura e valore indipendenti; aggiornare pagina se già coperta.",
+      "proof": "https://gtabase.com/gta-6/articles/things-to-do-before-the-last-mission-of-chapter-3-in-gta-6",
+      "published_utc": "2026-12-05T20:10:19+00:00",
+      "dossier": {
+        "gameplay_publishable": false,
+        "auto_publish": false,
+        "missing": [
+          "reviewed_claims",
+          "independent_corroboration",
+          "patch_platform_test",
+          "specific_media_reuse"
+        ],
+        "status": "evidence_incomplete"
+      }
     }
   ],
   "no_automatic_retry": true,
