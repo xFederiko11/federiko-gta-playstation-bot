@@ -6389,6 +6389,18 @@
         ],
         "status": "evidence_incomplete"
       }
+    },
+    {
+      "id": "82971e78eea22d6d7a8a5bea",
+      "title": "[GTA 6] Infinite Card Bags Glitch",
+      "url": "https://www.reddit.com/r/gtaglitches/comments/1yf9l7j/",
+      "proof": "https://github.com/xFederiko11/federiko-gta-playstation-bot/issues/363",
+      "state": "In revisione",
+      "owner": "CODEX01",
+      "reason": "Community, solo metadati ricevuti; nessuna affermazione verificata.",
+      "next": "Verificare originale, piattaforma, patch, riscontri e media; aggiornare pagina se esistente.",
+      "published_utc": "2026-12-07T17:49:26+00:00",
+      "date_basis": "GitHub intake, not Reddit publication date"
     }
   ],
   "no_automatic_retry": true,
