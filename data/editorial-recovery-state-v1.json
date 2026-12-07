@@ -6157,7 +6157,7 @@
       "reason": "Metadati di fonte: non prova delle affermazioni o licenza media.",
       "next": "Estrarre fatti verificabili; struttura e valore indipendenti; aggiornare pagina se già coperta.",
       "proof": "https://youtube.com/watch?v=6Rm6ac3OFl8",
-      "published_utc": "2026-12-07T01:09:02+00:00",
+      "published_utc": "2026-12-07T20:04:33+00:00",
       "dossier": {
         "gameplay_publishable": false,
         "auto_publish": false,
@@ -6394,13 +6394,48 @@
       "id": "82971e78eea22d6d7a8a5bea",
       "title": "[GTA 6] Infinite Card Bags Glitch",
       "url": "https://www.reddit.com/r/gtaglitches/comments/1yf9l7j/",
-      "proof": "https://github.com/xFederiko11/federiko-gta-playstation-bot/issues/363",
       "state": "In revisione",
-      "owner": "CODEX01",
-      "reason": "Community, solo metadati ricevuti; nessuna affermazione verificata.",
-      "next": "Verificare originale, piattaforma, patch, riscontri e media; aggiornare pagina se esistente.",
-      "published_utc": "2026-12-07T17:49:26+00:00",
-      "date_basis": "GitHub intake, not Reddit publication date"
+      "owner": "WORK 02 → WORK 04; media WORK 01",
+      "reason": "Segnalazione Community: affermazioni, piattaforma, patch e media non verificati da questa acquisizione.",
+      "next": "Leggere originale; cercare riscontro indipendente, confrontare pagina esistente e diritti media.",
+      "proof": "https://github.com/xFederiko11/federiko-gta-playstation-bot/issues/363",
+      "published_utc": "2026-12-07T17:49:26Z",
+      "lead_aliases": [
+        "ea3056d2dc5befc88998daa1"
+      ],
+      "dossier": {
+        "gameplay_publishable": false,
+        "auto_publish": false,
+        "missing": [
+          "reviewed_claims",
+          "independent_corroboration",
+          "patch_platform_test",
+          "specific_media_reuse"
+        ],
+        "status": "evidence_incomplete"
+      }
+    },
+    {
+      "id": "eca9b5c18d972fb85932441a",
+      "title": "GTA 6 Mission #60 - The Missing Link (Chapter 3) [Full Walkthrough - PS5 4K]",
+      "url": "https://youtube.com/watch?v=p3r4U5b6Wr0",
+      "state": "In revisione",
+      "owner": "WORK 02 → WORK 04; media WORK 01",
+      "reason": "Metadati di fonte: non prova delle affermazioni o licenza media.",
+      "next": "Estrarre fatti verificabili; struttura e valore indipendenti; aggiornare pagina se già coperta.",
+      "proof": "https://youtube.com/watch?v=p3r4U5b6Wr0",
+      "published_utc": "2026-12-07T19:15:15+00:00",
+      "dossier": {
+        "gameplay_publishable": false,
+        "auto_publish": false,
+        "missing": [
+          "reviewed_claims",
+          "independent_corroboration",
+          "patch_platform_test",
+          "specific_media_reuse"
+        ],
+        "status": "evidence_incomplete"
+      }
     }
   ],
   "no_automatic_retry": true,
