@@ -38,8 +38,8 @@ class LocalBufferBackoffTests(unittest.TestCase):
     def test_workflow_gates_preflight_and_reservation_before_network(self):
         wf = Path(".github/workflows/gta6-editorial-autopilot-v137.yml").read_text()
         self.assertIn("ready=buffer_ready and (ordinary[0] or urgent[0])", wf)
-        self.assertLess(wf.index("local_buffer_ready(now)"), wf.index("Verify Buffer X destination"))
-        self.assertEqual(wf.count("steps.cadence.outputs.ready == 'true'"), 2)
+        self.assertLess(wf.index("local_buffer_ready(now)"), wf.index("python editorial_autopilot_v137.py --mode reserve"))
+        self.assertEqual(wf.count("steps.cadence.outputs.ready == 'true'"), 1)
 
 
 if __name__ == "__main__":

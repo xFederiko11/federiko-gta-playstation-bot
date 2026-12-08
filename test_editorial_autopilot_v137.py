@@ -317,14 +317,29 @@ class EditorialV137Tests(unittest.TestCase):
              patch('trophy_posts_v142.candidate',return_value=None), \
              patch('social_media_gate_v2.prepare',side_effect=media), \
              patch.dict(os.environ,{'GITHUB_RUN_ID':'backup-test','EDITORIAL_DIRECTOR_V142_ENABLED':'false'}):
-            bot.reserve()
+            calls = []
+            def unavailable():
+                calls.append('unavailable')
+                self.assertFalse(bot.load_state()['entries'])
+                return 2
+            with self.assertRaises(SystemExit) as stopped:
+                bot.reserve(check_destination=unavailable)
+            self.assertEqual(stopped.exception.code, 2)
+            self.assertFalse(bot.load_state()['entries'])
+            attempted.clear()
+            def valid():
+                calls.append('valid')
+                self.assertFalse(bot.load_state()['entries'])
+                return 0
+            bot.reserve(check_destination=valid)
             saved=bot.load_state()['entries']
             self.assertEqual(len(saved),1)
             self.assertEqual(len(attempted),2)
             self.assertNotEqual(attempted[0],attempted[1])
             self.assertEqual(next(iter(saved)),attempted[1])
             self.assertEqual(next(iter(saved.values()))['status'],'reserved')
-            bot.reserve()
+            bot.reserve(check_destination=valid)
+            self.assertEqual(calls, ['unavailable','valid'])
             self.assertEqual(len(bot.load_state()['entries']),1)
 
     def test_item_without_cleared_photo_is_not_reserved_as_source_link(self):
@@ -361,7 +376,7 @@ class EditorialV137Tests(unittest.TestCase):
              patch('photo_rights_v1.load', return_value={}), \
              patch('builtins.print') as output, \
              patch.dict(os.environ, {'GITHUB_RUN_ID':'source-link-fallback'}):
-            bot.reserve()
+            bot.reserve(check_destination=lambda: 0)
             self.assertEqual(bot.load_state()['entries'], {})
             output.assert_any_call('NO POST:', 'no_valid_reviewed_photo_records')
             diagnostics = [args[1] for args, _ in output.call_args_list
@@ -395,7 +410,7 @@ class EditorialV137Tests(unittest.TestCase):
              patch('site_evergreen_posts_v1.candidate', return_value=None), \
              patch('trophy_posts_v142.candidate', return_value=None), \
              patch.dict(os.environ, {'GITHUB_RUN_ID':'official-video-fallback'}):
-            bot.reserve()
+            bot.reserve(check_destination=lambda: 0)
             saved = bot.load_state()['entries']
             self.assertEqual(list(saved), ['official-video-link:gta-vi-now-available-2026'])
             entry = next(iter(saved.values()))
@@ -426,8 +441,8 @@ class EditorialV137Tests(unittest.TestCase):
              }), \
              patch('social_media_gate_v2.probe_image', return_value=True), \
              patch.dict(os.environ, {'GITHUB_RUN_ID': '123456'}):
-            bot.reserve()
-            bot.reserve()
+            bot.reserve(check_destination=lambda: 0)
+            bot.reserve(check_destination=lambda: 0)
             self.assertEqual(len(bot.load_state()['entries']), 1)
             entry=next(iter(bot.load_state()['entries'].values()))
             self.assertIn('/assets/social-cards/', entry['media_url'])

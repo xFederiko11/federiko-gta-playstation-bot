@@ -22,8 +22,9 @@ class BufferApiBudgetScheduleTests(unittest.TestCase):
         self.assertEqual(expressions, ["*/15 7-22 * * *"])
         self.assertIn("timezone: Europe/Rome",text)
         self.assertIn("vars.AUTO_PUBLISH == 'true'",text)
-        self.assertLess(text.index("id: cadence"),text.index("name: Verify Buffer X destination"))
-        self.assertEqual(text.count("steps.cadence.outputs.ready == 'true'"),2)
+        self.assertLess(text.index("id: cadence"),text.index("python editorial_autopilot_v137.py --mode reserve"))
+        self.assertNotIn("python buffer_status_summary_v151.py", text)
+        self.assertEqual(text.count("steps.cadence.outputs.ready == 'true'"),1)
 
     def test_read_only_buffer_workflows_one_daily_scan_each(self):
         for name in (
