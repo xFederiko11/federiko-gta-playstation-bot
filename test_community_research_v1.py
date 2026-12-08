@@ -207,3 +207,20 @@ class CommunityResearchTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+class PublicFeedViewsTests(unittest.TestCase):
+    def test_optional_views_from_youtube_atom_not_likes(self):
+        sources = load_registry()['sources']
+        source = next(s for s in sources if s['name'] == 'GTA Series Videos')
+        atom = f'''<feed xmlns="http://www.w3.org/2005/Atom" xmlns:media="http://search.yahoo.com/mrss/">
+        <entry><title>GTA VI garage guide</title>
+        <published>{NOW.isoformat()}</published>
+        <link href="https://www.youtube.com/watch?v=ABCDEFGHIJK" />
+        <media:group><media:community><media:statistics views="78" />
+        </media:community></media:group></entry></feed>'''.encode()
+        d = fetch_candidates(source, session=HTTP(source['feed'], atom), now=NOW)[0]
+        self.assertEqual(d['audience']['value'], 78)
+        self.assertEqual(d['audience']['origin'], 'youtube_public_atom')
+        self.assertEqual(d['audience']['url'], d['url'])
+        d = fetch_candidates(source, session=HTTP(source['feed'], atom.replace(b'views="78"', b'likes="78"')), now=NOW)[0]
+        self.assertNotIn('audience', d)
