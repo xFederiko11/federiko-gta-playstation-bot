@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-08T11:49:26Z",
+  "generated_at": "2026-12-08T12:55:37Z",
   "records": [
     {
       "date_precision": "local_time",
@@ -155,7 +155,7 @@
       },
       "metric_kind": "availability",
       "notes": "Versione e data indicate nelle note Rockstar. Non provano ora di rilascio, dimensione o test nel gioco.",
-      "observed_at": "2026-12-08T09:41:31Z",
+      "observed_at": "2026-12-08T12:54:21Z",
       "occurred_at": "2026-11-30",
       "package_id": null,
       "platform": "common",
@@ -171,7 +171,7 @@
       "verification": "verified",
       "version": "930.087.001",
       "first_observed_at": "2026-12-08T02:11:29Z",
-      "last_observed_at": "2026-12-08T09:41:31Z"
+      "last_observed_at": "2026-12-08T12:54:21Z"
     },
     {
       "date_precision": "unknown",
@@ -179,7 +179,7 @@
       "game": "PlayStation",
       "metric_kind": "availability",
       "notes": "Versione corrente dichiarata da Sony; data di rilascio non specificata.",
-      "observed_at": "2026-12-08T11:49:06Z",
+      "observed_at": "2026-12-08T12:55:15Z",
       "occurred_at": null,
       "package_id": null,
       "platform": "PS5",
@@ -195,7 +195,41 @@
       "verification": "verified",
       "version": "26.08-14.40.00",
       "first_observed_at": "2026-12-03T05:44:34Z",
-      "last_observed_at": "2026-12-08T11:49:06Z"
+      "last_observed_at": "2026-12-08T12:55:15Z"
+    },
+    {
+      "date_precision": "date",
+      "event_type": "official_patch_notes_available",
+      "game": "GTA VI",
+      "metadata": {
+        "content_sha256": "b06959310f415fb08aecad7b1960f5d27477dc43c88b5da9abecbee51c456774",
+        "detail_count": 3,
+        "entry_count": 11,
+        "kind": "official_patch_note_metadata_v1",
+        "platforms": [
+          "PS5",
+          "Xbox Series X|S"
+        ]
+      },
+      "metric_kind": "availability",
+      "notes": "Versione e data indicate nelle note Rockstar. Non provano ora di rilascio, dimensione o test nel gioco.",
+      "observed_at": "2026-12-08T12:54:21Z",
+      "occurred_at": "2026-12-08",
+      "package_id": null,
+      "platform": "common",
+      "qualifier": "not_applicable",
+      "record_id": "f9dba7eb32e0048fd83864167b4ad1cd51a50621e66e5b8fe83ae68b3fa66f6e",
+      "region": "global",
+      "size_bytes": null,
+      "sku": null,
+      "source_tier": "primary",
+      "source_url": "https://support.rockstargames.com/articles/2Xfk96a8GyQSMKFrogTzNL/gtavi-title-update-930-087-001-notes-ps5-xbox-series-x-or-s",
+      "unit_original": null,
+      "value": null,
+      "verification": "verified",
+      "version": "930.087.001",
+      "first_observed_at": "2026-12-08T12:54:21Z",
+      "last_observed_at": "2026-12-08T12:54:21Z"
     }
   ],
   "gaps": [
