@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-08T01:03:54Z",
+  "generated_at": "2026-12-08T02:12:46Z",
   "records": [
     {
       "date_precision": "local_time",
@@ -140,12 +140,46 @@
       "last_observed_at": "2026-11-30T10:05:39Z"
     },
     {
+      "date_precision": "date",
+      "event_type": "official_patch_notes_available",
+      "game": "GTA VI",
+      "metadata": {
+        "content_sha256": "4c68988395c6b2aa8f32cd21ec0a581ea3e29f0a692c72d0558d63b0ddea3539",
+        "detail_count": 7,
+        "entry_count": 117,
+        "kind": "official_patch_note_metadata_v1",
+        "platforms": [
+          "PS5",
+          "Xbox Series X|S"
+        ]
+      },
+      "metric_kind": "availability",
+      "notes": "Versione e data indicate nelle note Rockstar. Non provano ora di rilascio, dimensione o test nel gioco.",
+      "observed_at": "2026-12-08T02:11:29Z",
+      "occurred_at": "2026-11-30",
+      "package_id": null,
+      "platform": "common",
+      "qualifier": "not_applicable",
+      "record_id": "46e915cfdef05314b45eec37c2d4aebb96d5c6d2d89fb18f4b60d79df92152cc",
+      "region": "global",
+      "size_bytes": null,
+      "sku": null,
+      "source_tier": "primary",
+      "source_url": "https://support.rockstargames.com/articles/2Xfk96a8GyQSMKFrogTzNL/gtavi-title-update-930-087-001-notes-ps5-xbox-series-x-or-s",
+      "unit_original": null,
+      "value": null,
+      "verification": "verified",
+      "version": "930.087.001",
+      "first_observed_at": "2026-12-08T02:11:29Z",
+      "last_observed_at": "2026-12-08T02:11:29Z"
+    },
+    {
       "date_precision": "unknown",
       "event_type": "system_software_available",
       "game": "PlayStation",
       "metric_kind": "availability",
       "notes": "Versione corrente dichiarata da Sony; data di rilascio non specificata.",
-      "observed_at": "2026-12-08T01:03:54Z",
+      "observed_at": "2026-12-08T02:12:22Z",
       "occurred_at": null,
       "package_id": null,
       "platform": "PS5",
@@ -161,7 +195,7 @@
       "verification": "verified",
       "version": "26.08-14.40.00",
       "first_observed_at": "2026-12-03T05:44:34Z",
-      "last_observed_at": "2026-12-08T01:03:54Z"
+      "last_observed_at": "2026-12-08T02:12:22Z"
     }
   ],
   "gaps": [
