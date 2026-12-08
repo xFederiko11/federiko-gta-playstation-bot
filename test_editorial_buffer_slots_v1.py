@@ -84,6 +84,35 @@ class EditorialSlots(unittest.TestCase):
   item=s.approved(review,row,now,lambda u,*a:data[u]);self.assertIsNotNone(item);self.assertIsNone(item['media_url'])
   self.assertIsNone(s.approved({**review,'cover_sha256':'invalid'},row,now,lambda u,*a:data[u]))
   data[url]=html.replace('editorial_text_preview','other').encode();self.assertIsNone(s.approved(review,row,now,lambda u,*a:data[u]))
+ def test_xbox_wire_exact_reviewed_urls_with_source_proof_only(self):
+  snippets={
+   'https://news.xbox.com/en-us/2026/11/23/grand-theft-auto-vi-xbox-cloud-and-remote-play/':'The game uses XBOX Series S graphics settings when cloud-streamed with XBOX Cloud Gaming',
+   'https://news.xbox.com/en-us/2026/11/10/grand-theft-auto-6-comes-to-xbox-cloud-gaming-november-19/':'Grand Theft Auto VI Comes to XBOX One and XBOX Series X|S Through XBOX Cloud Gaming on November 19',
+  }
+  path=s.BASE+'articoli/gta-vi-xbox-cloud-remote-play/'
+  media=s.cover_for(path)
+  now=datetime(2026,12,8,11,tzinfo=timezone.utc)
+  def evaluate(sources,responses):
+   row={'id':'gta-vi-xbox-cloud-remote-play','title':'GTA VI su Xbox','cover':None,'sources':[{'url':u,'evidence':text} for u,text in sources.items()],'published':'2026-12-08'}
+   review={'id':row['id'],'article_sha256':s.digest({k:v for k,v in row.items() if k!='published'}),'channels':['site','x'],'reviewed_on':'2026-12-08','valid_through':'2026-12-10','copy':'Una guida Xbox verificata.'}
+   page=f'<link rel="canonical" href="{path}"><meta property="og:image" content="{media}"><meta name="twitter:image" content="{media}"><meta name="gta6:cover-kind" content="editorial_text_preview"><article data-daily-editorial="{s.digest(row)}"></article>'
+   data={path:page.encode(),s.BASE+'sitemap.xml':f'<loc>{path}</loc>'.encode(),**responses}
+   fetch=Mock(side_effect=lambda u,*a:data[u])
+   result=s.approved(review,row,now,fetch)
+   self.assertNotIn(media,[call.args[0] for call in fetch.call_args_list])
+   return result,fetch
+  responses={u:f'<p>{text}</p>'.encode() for u,text in snippets.items()}
+  candidate,fetch=evaluate(snippets,responses)
+  self.assertIsNotNone(candidate)
+  self.assertIsNone(candidate['media_url'])
+  for u in snippets:
+   fetch.assert_any_call(u,3_000_000)
+  wrong='https://news.xbox.com/en-us/unreviewed/'
+  candidate,fetch=evaluate({wrong:'Unreviewed source'}, {})
+  self.assertIsNone(candidate)
+  self.assertNotIn(wrong,[call.args[0] for call in fetch.call_args_list])
+  bad={**responses,next(iter(snippets)):b'<p>Different source text</p>'}
+  self.assertIsNone(evaluate(snippets,bad)[0])
  def test_one_custom_scheduled_mutation_and_unknown_receipt(self):
   due=datetime(2026,12,1,19,tzinfo=timezone.utc)
   c=BufferClient('fixture','channel-1','myfan');c._graphql=Mock(return_value={'createPost':{'post':{'id':'buffer-123','status':'scheduled','channelId':'channel-1','dueAt':due.isoformat()}}})
