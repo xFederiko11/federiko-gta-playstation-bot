@@ -1,4 +1,4 @@
-"""Read-only evidence triage. Neither feed titles nor views prove a claim."""
+"""Read-only evidence triage. Neither feed titles nor engagement prove a claim."""
 from __future__ import annotations
 
 import argparse
@@ -10,7 +10,7 @@ from urllib.parse import parse_qs, urlsplit
 
 from community_editorial_queue_v1 import safe_md, valid_candidate
 
-MIN_VIEWS = 50
+AUDIENCE_THRESHOLDS = {'views': 50, 'reposts': 10, 'comments': 10, 'likes': 15}
 METRIC_MAX_AGE = timedelta(days=7)
 SCHEMA = 'gta6-community-signal-pilot-v1'
 HOSTS = {
@@ -55,12 +55,25 @@ def source_key(url):
         return None
 
 
-def views_for(report, now):
-    metric = report.get('audience')
-    if not isinstance(metric, dict) or metric.get('kind') != 'views':
+def audience_key(url):
+    """Match the post or comment itself, not just its independent-source group."""
+    key = source_key(url)
+    if key and key[0] == 'reddit':
+        path = urlsplit(url).path.rstrip('/')
+        parts = path.split('/')
+        # /r/<community>/comments/<post>/<title>/<comment>
+        if len(parts) == 7 and re.fullmatch(r'[a-z0-9]+', parts[6], re.I):
+            return (*key, parts[6].lower())
+        if len(parts) > 6:
+            return None
+    return key
+
+
+def verified_metric(metric, url, now):
+    if not isinstance(metric, dict):
         return None
-    value = metric.get('value')
-    if type(value) is not int or value < 0:
+    kind, value = metric.get('kind'), metric.get('value')
+    if not isinstance(kind, str) or kind not in AUDIENCE_THRESHOLDS or type(value) is not int or value < 0:
         return None
     try:
         stamp = clock(metric['observed_utc'])
@@ -68,9 +81,37 @@ def views_for(report, now):
         return None
     if not timedelta() <= now - stamp <= METRIC_MAX_AGE:
         return None
-    if source_key(metric.get('url', '')) != source_key(report['url']):
+    key = audience_key(metric.get('url', ''))
+    if key is None or key != audience_key(url):
         return None
-    return value
+    return {'kind': kind, 'value': value, 'observed_utc': stamp.isoformat(),
+            'url': metric['url']}
+
+
+def record_metric(metrics, metric):
+    if metric is None:
+        return
+    kind = metric['kind']
+    old = metrics.get(kind)
+    # Prefer the newest observation; prefer the smaller value if two records
+    # disagree at exactly the same timestamp.
+    if old is None or (clock(metric['observed_utc']), -metric['value']) > (
+            clock(old['observed_utc']), -old['value']):
+        metrics[kind] = metric
+
+
+def metrics_for(report, now, atom_views=None):
+    raw = report.get('audience_metrics')
+    entries = raw if isinstance(raw, list) else []
+    metrics = {}
+    for entry in [report.get('audience'), *entries]:
+        record_metric(metrics, verified_metric(entry, report['url'], now))
+    record_metric(metrics, atom_views)
+    return metrics
+
+
+def independent(a, b):
+    return a[0] != b[0] and a[1] != b[1] and a[2] != b[2]
 
 
 def score(topic, digest, now):
@@ -84,10 +125,8 @@ def score(topic, digest, now):
         audience = lead.get('audience')
         if (key and key[0] == 'youtube' and lead.get('tier') == 'specialist_video'
                 and isinstance(audience, dict) and audience.get('origin') == 'youtube_public_atom'
-                and views_for(lead, now) is not None):
-            previous = feed_views.get(key)
-            if previous is None or clock(audience['observed_utc']) > clock(previous['observed_utc']):
-                feed_views[key] = audience
+                and audience.get('kind') == 'views'):
+            record_metric(feed_views.setdefault(key, {}), verified_metric(audience, lead['url'], now))
     for row in topic['reports']:
         key = source_key(row.get('url', ''))
         author, origin = row.get('author_id'), row.get('origin_id')
@@ -99,17 +138,13 @@ def score(topic, digest, now):
         if row.get('stance') == 'contradicts':
             contradictions.append(row['url'])
         elif row.get('stance') == 'supports':
-            stored = views_for(row, now)
-            current = feed_views.get(key)
-            if current is not None and (stored is None or
-                                        clock(current['observed_utc']) > clock(row['audience']['observed_utc'])):
-                stored = current['value']
-            positive.append((key, author, origin, row, stored))
-    pair = any(a[0] != b[0] and a[1] != b[1] and a[2] != b[2]
-               for i, a in enumerate(positive) for b in positive[i+1:])
-    qualifies = any(a[4] is not None and a[4] >= MIN_VIEWS and
-                    any(a[0] != b[0] and a[1] != b[1] and a[2] != b[2]
-                        for b in positive) for a in positive)
+            metrics = metrics_for(row, now, feed_views.get(key, {}).get('views'))
+            positive.append((key, author, origin, row, metrics))
+    paired = [a for a in positive if any(independent(a, b) for b in positive)]
+    pair = bool(paired)
+    qualifying_signal = next((a[4][kind] for a in paired
+                              for kind, floor in AUDIENCE_THRESHOLDS.items()
+                              if kind in a[4] and a[4][kind]['value'] >= floor), None)
     test = topic.get('reproduction') or {}
     working = (test.get('claim_id') == topic['id']
                and test.get('platform') in PLATFORMS
@@ -124,7 +159,7 @@ def score(topic, digest, now):
         status = 'RISCONTRI_CONTRASTANTI'
     elif working:
         status = 'WORKING_DA_REVISIONARE'
-    elif qualifies:
+    elif qualifying_signal is not None:
         status = 'COMMUNITY'
     elif pair:
         status = 'REVISIONE_METRICHE'
@@ -136,8 +171,10 @@ def score(topic, digest, now):
                if valid_candidate(row) and keywords
                and any(word in row['title'].casefold() for word in keywords)]
     return {'topic_id': topic['id'], 'claim': topic['claim'], 'status': status,
-            'independent_pair': pair, 'views_required_on_one_source': MIN_VIEWS,
-            'evidence': [{'url': p[3]['url'], 'views': p[4]} for p in positive],
+            'independent_pair': pair, 'audience_thresholds': dict(AUDIENCE_THRESHOLDS),
+            'qualifying_signal': qualifying_signal,
+            'evidence': [{'url': p[3]['url'], 'views': p[4].get('views', {}).get('value'),
+                          'metrics': p[4]} for p in positive],
             'excluded': excluded, 'contradictions': contradictions,
             'unreviewed_leads': list(dict.fromkeys(related))[:10],
             'official': False, 'auto_publish': False}
@@ -157,14 +194,18 @@ def build(pilot, digest, now):
 
 
 def render(result):
+    names = {'views': 'visualizzazioni', 'reposts': 'repost', 'comments': 'commenti', 'likes': 'like'}
+    thresholds = ' oppure '.join(f'{floor} {names[kind]}' for kind, floor in AUDIENCE_THRESHOLDS.items())
     lines = ['', '## Radar Community · pilota di revisione', '',
-             'Community richiede due testimonianze indipendenti e almeno 50 visualizzazioni '
-             'osservate su una delle due. Non sommiamo contatori, like o repost. '
-             'Un contatore mancante resta non disponibile. Nessun articolo o post automatico.', '']
+             f'Community: due testimonianze indipendenti e, su una delle due, almeno {thresholds}. '
+             'Non sommiamo contatori, metriche o piattaforme. Un contatore mancante resta non disponibile. '
+             'Nessun articolo o post automatico.', '']
     for row in result['decisions']:
         # No unreviewed content or raw quotes in the public editorial issue.
+        signal = row['qualifying_signal']
+        signal_text = f" · Soglia superata: {signal['value']} {names[signal['kind']]}" if signal else ''
         lines += [f"- **{row['status']}** · {safe_md(row['claim'])} · "
-                  f"Coppia indipendente: {'sì' if row['independent_pair'] else 'no'} · "
+                  f"Coppia indipendente: {'sì' if row['independent_pair'] else 'no'}{signal_text} · "
                   f"Piste non revisionate: {len(row['unreviewed_leads'])}."]
     return '\n'.join(lines) + '\n'
 
