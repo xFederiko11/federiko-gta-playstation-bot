@@ -16,6 +16,7 @@ import re
 from editorial_seo_v135 import compose_official_alert, finish, x_weight, category_from_title
 from urllib.parse import urljoin, urlsplit, urlunsplit
 from zoneinfo import ZoneInfo
+from buffer_backoff_v1 import LEDGER as BUFFER_HOLD_LEDGER, local_buffer_ready
 
 START = datetime(2026, 11, 18, 11, tzinfo=timezone.utc)
 STOP = datetime(2026, 12, 15, 0, tzinfo=timezone.utc)
@@ -200,6 +201,12 @@ def select(now, ledger, *, listing=None, date_getter=None, root=None):
                              'published': pub.isoformat(), 'tier': 'OFFICIAL_ROCKSTAR'})
     except Exception:
         notes.append('newswire_unavailable_nonfatal')
+        # A lower-coverage official page may offer editorial clues, but none
+        # of its cards are candidates for the reserve/deliver path.
+        if listing is None:
+            from official_newswire_fallback_v1 import review_notes
+            known = (item.get('url') for item in ledger['posts'].values() if isinstance(item, dict))
+            notes.extend(review_notes(now.date(), known))
     if articles:
         articles.sort(key=lambda p: p['published'], reverse=True)
         return articles[:1], notes
@@ -232,12 +239,16 @@ def reserve(now, candidate, ledger, *, path=LEDGER, run_id=RUN_ID):
 
 def deliver(ledger, *, path=LEDGER, run_id=RUN_ID, client_factory=None):
     """Called only AFTER the reservation has been committed and pushed upstream."""
-    from buffer_publisher import BufferClient, BufferPending, BufferAPIError
     pending = [(key, v) for key, v in ledger['posts'].items()
                if v.get('status') == 'reserved' and v.get('run_id') == str(run_id)]
     if len(pending) != 1:
         print('DELIVERY_NOT_ATTEMPTED: no unique reservation for current run')
         return 0
+    ready, reason = local_buffer_ready(now_utc(), Path(__file__).parent / BUFFER_HOLD_LEDGER)
+    if not ready:
+        print("DELIVERY_NOT_ATTEMPTED:", reason)
+        return 0
+    from buffer_publisher import BufferClient, BufferPending, BufferAPIError
     key, record = pending[0]
     client = client_factory() if client_factory else BufferClient(expected_username=EXPECTED_X)
     try:
@@ -273,6 +284,11 @@ def main(argv=None):
     print(f'V134 {args.mode}: now_utc={now.isoformat()}, candidates={len(candidates)}, notes={notes}')
     for item in candidates:
         print(f'CANDIDATE {item["id"]} {item["tier"]} {item["topic"]}\n{item["text"]}\n')
+    if args.mode == 'reserve':
+        ready, reason = local_buffer_ready(now, Path(__file__).parent / BUFFER_HOLD_LEDGER)
+        if not ready:
+            print("RESERVATION_NOT_ATTEMPTED:", reason)
+            return 0
     if args.mode == 'reserve' and candidates:
         if os.getenv('LAUNCH_WATCH_V134_AUTOPUBLISH', '').lower() != 'true':
             print('FAIL_CLOSED: LAUNCH_WATCH_V134_AUTOPUBLISH is not true')
