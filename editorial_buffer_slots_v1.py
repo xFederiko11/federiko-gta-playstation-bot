@@ -18,6 +18,11 @@ JOURNAL='editorial-buffer-slots-v1.json'
 LEDGER=Path('.state')/JOURNAL
 REVIEWS=Path('daily-article-social-review-v1.json')
 SOURCES='https://raw.githubusercontent.com/xFederiko11/gta-6/main/data/daily_editorial_releases.json'
+# Xbox Wire exceptions are bound to the reviewed URLs, not the domain.
+XBOX_WIRE_PROOFS=frozenset({
+ 'https://news.xbox.com/en-us/2026/11/23/grand-theft-auto-vi-xbox-cloud-and-remote-play/',
+ 'https://news.xbox.com/en-us/2026/11/10/grand-theft-auto-6-comes-to-xbox-cloud-gaming-november-19/',
+})
 GAP=timedelta(minutes=120)
 QUERY='''query Slots($org:OrganizationId!,$channel:ChannelId!) {
  posts(first:50,after:__CURSOR__,input:{organizationId:$org,filter:{status:[sent,scheduled,sending],channelIds:[$channel]}}) {
@@ -114,7 +119,7 @@ def approved(review,row,now,fetcher=fetch):
   if hashlib.sha256(fetcher(media)).hexdigest()!=review['cover_sha256']:return None
  for source in row['sources']:
   from urllib.parse import urlsplit
-  if urlsplit(source['url']).hostname not in {'www.playstation.com','www.rockstargames.com','support.rockstargames.com','www.powerpyx.com','www.gtabase.com','www.pcgamer.com','gtaseries.com','www.ign.com','insider-gaming.com'}:return None
+  if source['url'] not in XBOX_WIRE_PROOFS and urlsplit(source['url']).hostname not in {'www.playstation.com','www.rockstargames.com','support.rockstargames.com','www.powerpyx.com','www.gtabase.com','www.pcgamer.com','gtaseries.com','www.ign.com','insider-gaming.com'}:return None
   soup=BeautifulSoup(fetcher(source['url'],3_000_000).decode(),'html.parser')
   for el in soup(['script','style']):el.decompose()
   norm=lambda s:' '.join(re.findall(r'\w+',s.casefold()))
