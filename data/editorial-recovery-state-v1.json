@@ -6524,6 +6524,116 @@
         ],
         "status": "evidence_incomplete"
       }
+    },
+    {
+      "id": "bbfff871ee53c2fdbfde3035",
+      "title": "GTA 6 - All 24 Vice City Narcos Card Locations (Collectibles Guide)",
+      "url": "https://youtube.com/watch?v=QBM5dcVH2o8",
+      "state": "In revisione",
+      "owner": "WORK 02 → WORK 04; media WORK 01",
+      "reason": "Metadati di fonte: non prova delle affermazioni o licenza media.",
+      "next": "Estrarre fatti verificabili; struttura e valore indipendenti; aggiornare pagina se già coperta.",
+      "proof": "https://youtube.com/watch?v=QBM5dcVH2o8",
+      "published_utc": "2026-12-08T07:45:11+00:00",
+      "dossier": {
+        "gameplay_publishable": false,
+        "auto_publish": false,
+        "missing": [
+          "reviewed_claims",
+          "independent_corroboration",
+          "patch_platform_test",
+          "specific_media_reuse"
+        ],
+        "status": "evidence_incomplete"
+      }
+    },
+    {
+      "id": "919e87b4d44a0578e7d13df1",
+      "title": "Where to Get Scuba Gear in GTA 6 After Chapter 1",
+      "url": "https://gtabase.com/gta-6/articles/where-to-get-scuba-gear-in-gta-6-after-chapter-1",
+      "state": "In revisione",
+      "owner": "WORK 02 → WORK 04; media WORK 01",
+      "reason": "Metadati di fonte: non prova delle affermazioni o licenza media.",
+      "next": "Estrarre fatti verificabili; struttura e valore indipendenti; aggiornare pagina se già coperta.",
+      "proof": "https://gtabase.com/gta-6/articles/where-to-get-scuba-gear-in-gta-6-after-chapter-1",
+      "published_utc": "2026-12-07T22:11:10+00:00",
+      "dossier": {
+        "gameplay_publishable": false,
+        "auto_publish": false,
+        "missing": [
+          "reviewed_claims",
+          "independent_corroboration",
+          "patch_platform_test",
+          "specific_media_reuse"
+        ],
+        "status": "evidence_incomplete"
+      }
+    },
+    {
+      "id": "f853f5c211d083bad0fd4c51",
+      "title": "How to Get a Rocket Launcher Early in GTA 6 (Chapter 1)",
+      "url": "https://gtabase.com/gta-6/articles/how-to-get-a-rocket-launcher-in-chapter-1-in-gta-6",
+      "state": "In revisione",
+      "owner": "WORK 02 → WORK 04; media WORK 01",
+      "reason": "Metadati di fonte: non prova delle affermazioni o licenza media.",
+      "next": "Estrarre fatti verificabili; struttura e valore indipendenti; aggiornare pagina se già coperta.",
+      "proof": "https://gtabase.com/gta-6/articles/how-to-get-a-rocket-launcher-in-chapter-1-in-gta-6",
+      "published_utc": "2026-12-07T21:46:38+00:00",
+      "dossier": {
+        "gameplay_publishable": false,
+        "auto_publish": false,
+        "missing": [
+          "reviewed_claims",
+          "independent_corroboration",
+          "patch_platform_test",
+          "specific_media_reuse"
+        ],
+        "status": "evidence_incomplete"
+      }
+    },
+    {
+      "id": "37b642885f1801de61b919c5",
+      "title": "How to Get Adrenaline in GTA 6: Where to Find It and How to Use It",
+      "url": "https://gtabase.com/gta-6/articles/how-to-get-adrenaline-in-gta-6",
+      "state": "In revisione",
+      "owner": "WORK 02 → WORK 04; media WORK 01",
+      "reason": "Metadati di fonte: non prova delle affermazioni o licenza media.",
+      "next": "Estrarre fatti verificabili; struttura e valore indipendenti; aggiornare pagina se già coperta.",
+      "proof": "https://gtabase.com/gta-6/articles/how-to-get-adrenaline-in-gta-6",
+      "published_utc": "2026-12-07T21:12:57+00:00",
+      "dossier": {
+        "gameplay_publishable": false,
+        "auto_publish": false,
+        "missing": [
+          "reviewed_claims",
+          "independent_corroboration",
+          "patch_platform_test",
+          "specific_media_reuse"
+        ],
+        "status": "evidence_incomplete"
+      }
+    },
+    {
+      "id": "619a22a6c38ff58fe9643021",
+      "title": "How to Get Chrome Wheels in GTA 6: Pro Builds and Anodized Rims",
+      "url": "https://gtabase.com/gta-6/articles/how-to-get-chrome-wheels-in-gta-6",
+      "state": "In revisione",
+      "owner": "WORK 02 → WORK 04; media WORK 01",
+      "reason": "Metadati di fonte: non prova delle affermazioni o licenza media.",
+      "next": "Estrarre fatti verificabili; struttura e valore indipendenti; aggiornare pagina se già coperta.",
+      "proof": "https://gtabase.com/gta-6/articles/how-to-get-chrome-wheels-in-gta-6",
+      "published_utc": "2026-12-07T19:47:03+00:00",
+      "dossier": {
+        "gameplay_publishable": false,
+        "auto_publish": false,
+        "missing": [
+          "reviewed_claims",
+          "independent_corroboration",
+          "patch_platform_test",
+          "specific_media_reuse"
+        ],
+        "status": "evidence_incomplete"
+      }
     }
   ],
   "no_automatic_retry": true,
