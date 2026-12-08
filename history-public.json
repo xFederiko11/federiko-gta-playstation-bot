@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-08T03:27:24Z",
+  "generated_at": "2026-12-08T04:42:29Z",
   "records": [
     {
       "date_precision": "local_time",
@@ -155,7 +155,7 @@
       },
       "metric_kind": "availability",
       "notes": "Versione e data indicate nelle note Rockstar. Non provano ora di rilascio, dimensione o test nel gioco.",
-      "observed_at": "2026-12-08T03:26:06Z",
+      "observed_at": "2026-12-08T04:41:12Z",
       "occurred_at": "2026-11-30",
       "package_id": null,
       "platform": "common",
@@ -171,7 +171,7 @@
       "verification": "verified",
       "version": "930.087.001",
       "first_observed_at": "2026-12-08T02:11:29Z",
-      "last_observed_at": "2026-12-08T03:26:06Z"
+      "last_observed_at": "2026-12-08T04:41:12Z"
     },
     {
       "date_precision": "unknown",
@@ -179,7 +179,7 @@
       "game": "PlayStation",
       "metric_kind": "availability",
       "notes": "Versione corrente dichiarata da Sony; data di rilascio non specificata.",
-      "observed_at": "2026-12-08T03:27:00Z",
+      "observed_at": "2026-12-08T04:42:06Z",
       "occurred_at": null,
       "package_id": null,
       "platform": "PS5",
@@ -195,7 +195,7 @@
       "verification": "verified",
       "version": "26.08-14.40.00",
       "first_observed_at": "2026-12-03T05:44:34Z",
-      "last_observed_at": "2026-12-08T03:27:00Z"
+      "last_observed_at": "2026-12-08T04:42:06Z"
     }
   ],
   "gaps": [
