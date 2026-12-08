@@ -166,7 +166,7 @@ def collect(state, *, run_id, client):
             # Link-only fallbacks are an explicit per-item exception;
             # unknown current modes still fail closed.
             no_image_mode = entry.get('media_mode') in {
-                'source_link_only', 'official_video_link'}
+                'source_link_only', 'official_video_link', 'approved_reviewed_article_text_only'}
             item = receipt(data.get('post'), channel_id=client.channel_id,
                            post_id=str(post_id),
                            require_image=(
