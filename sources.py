@@ -142,6 +142,11 @@ def _browser_html(source, address, selector=None):
                 phase = "origin"
                 if is_support and urlsplit(page.url).hostname != "support.rockstargames.com":
                     raise SupportBrowserFailure("origin", "left the approved host")
+                if is_support and source.get("trust") == "official":
+                    from patch_history_v1 import patch_article_identity
+                    expected = patch_article_identity(address)
+                    if expected and patch_article_identity(page.url) != expected:
+                        raise SupportBrowserFailure("origin", "left the approved patch article")
                 selected = selector or source["selector"]
                 phase = "selector"
                 page.wait_for_selector(selected, state="attached", timeout=20000)
@@ -198,11 +203,18 @@ def get_html(source, url=None, selector=None):
     fallback = (support and source.get("browser_fallback_on_timeout") is True
                 and urlsplit(address).hostname == "support.rockstargames.com")
     selected = selector or source.get("selector")
+    expected = None
+    if support and source.get("trust") == "official":
+        from patch_history_v1 import patch_article_identity
+        expected = patch_article_identity(address)
     for attempt in range(2 if support else 1):
         try:
             response = requests.get(
-                address, headers=headers, timeout=(5, 12) if support else 30)
+                address, headers=headers, timeout=(5, 12) if support else 30,
+                **({"allow_redirects": False} if expected else {}))
             response.raise_for_status()
+            if expected and (response.status_code != 200 or patch_article_identity(response.url) != expected):
+                raise ValueError("Rockstar Support: official patch article redirect or unavailable")
             if fallback and selected and not BeautifulSoup(response.text, "html.parser").select(selected):
                 # An HTML shell with no official link/article is not a valid
                 # source snapshot; render JavaScript rather than clearing it.
@@ -387,28 +399,50 @@ def collect_links(source, previous):
     # First use of the broader index is a baseline for newly discovered URLs,
     # not breaking news. Existing watched URLs may still produce revisions.
     seed_index = using_index and not previous.get("article_index_baseline")
+    official_support = (source.get("id") == "support-gta6"
+                        and source.get("trust") == "official"
+                        and source.get("url") == "https://support.rockstargames.com/VI")
+    if official_support:
+        from patch_history_v1 import patch_article_identity, parse_patch_records
+    seeding = seed_index or not previous or previous.get("link_baseline_incomplete", False)
     events = []
     patch_records = []
+    failures = []
+    accepted_links = {}
+    read_count = 0
     article_hashes = dict(previous.get("article_hashes", {}))
     article_sequences = dict(previous.get("article_sequences", {}))
     for url, title in links.items():
         is_new = bool(previous) and url not in previous.get("links", {})
         watch = bool(source.get("watch_existing_pattern") and re.search(source["watch_existing_pattern"], url, re.I))
         if is_new or watch:
-            raw = get_html(source, url, source.get("article_selector", "main"))
-            # Reuse the already successful official article read; no extra HTTP.
-            if source.get("id") == "support-gta6" and source.get("trust") == "official":
-                from patch_history_v1 import OFFICIAL_ARTICLE, parse_patch_records
-                if url == OFFICIAL_ARTICLE:
+            official_patch = official_support and patch_article_identity(url)
+            try:
+                raw = get_html(source, url, source.get("article_selector", "main"))
+                body = text_from_html(raw, source.get("article_selector", "main"), source.get("article_exclude_selector"))
+                if official_patch:
                     from history import utc_now
-                    patch_records = parse_patch_records(raw, url, utc_now())
-                    LOG.info("PATCH_EVIDENCE_%s dates=%d", "OBSERVED" if patch_records else "UNCONFIRMED", len(patch_records))
-            body = text_from_html(raw, source.get("article_selector", "main"), source.get("article_exclude_selector"))
+                    records = parse_patch_records(raw, url, utc_now())
+                    if not records:
+                        raise ValueError("Rockstar Support: official patch evidence not verified")
+                    patch_records.extend(records)
+                    LOG.info("PATCH_EVIDENCE_OBSERVED dates=%d", len(records))
+                read_count += 1
+            except (requests.RequestException, ValueError) as error:
+                # A temporary problem with one Rockstar article is not proof
+                # that its siblings are unavailable. A 429 still aborts the
+                # entire source immediately and uses the existing backoff.
+                response = getattr(error, "response", None)
+                if (not official_support or (response is not None
+                        and (response.status_code < 500 or response.status_code > 599))):
+                    raise
+                failures.append(error)
+                continue
             heading = BeautifulSoup(raw, "html.parser").select_one("h1,[data-testid='page-title']")
             headline = heading.get_text(" ", strip=True) if heading else title
             image_url = image_from_official_html(raw, url)
             image_meta = {"official_image_url": image_url} if image_url else {}
-            if is_new and not seed_index:
+            if is_new and not seeding:
                 events.append(event(source, digest(url), headline + "\n" + body, url, headline=headline, **image_meta))
             elif watch and url in article_hashes and article_hashes[url] != digest(body):
                 sequence = article_sequences.get(url, 0) + 1
@@ -417,11 +451,18 @@ def collect_links(source, previous):
                                     headline + "\n" + body, url, headline=headline, change_context="patch note aggiornata", **image_meta))
             if watch:
                 article_hashes[url] = digest(body)
-    # Mantiene i link usciti dalla prima pagina per non ripubblicarli se ricompaiono.
-    state = {"links": {**previous.get("links", {}), **links}}
+        accepted_links[url] = title
+    if failures and not read_count:
+        raise failures[0]
+    # Keep known URLs, but do not mark a new failed article as seen.
+    state = {"links": {**previous.get("links", {}), **accepted_links}}
     if patch_records:
         state["patch_history_records"] = patch_records
-    if using_index or previous.get("article_index_baseline"):
+    if failures:
+        state["partial_article_failures"] = len(failures)
+        if seeding:
+            state["link_baseline_incomplete"] = True
+    if previous.get("article_index_baseline") or (using_index and not failures):
         state["article_index_baseline"] = True
     if source.get("watch_existing_pattern"):
         state.update(article_hashes=article_hashes, article_sequences=article_sequences)
@@ -513,6 +554,7 @@ def poll(db, config, client=None, force=False):
             # Persist only fresh, parsed primary evidence in the existing ledger.
             # A failed source scan never invents a new observation timestamp.
             patch_records = current.pop("patch_history_records", [])
+            partial = current.pop("partial_article_failures", 0)
             if patch_records:
                 from history import import_history
                 import_history(db, patch_records)
@@ -528,9 +570,16 @@ def poll(db, config, client=None, force=False):
                             db.execute("INSERT OR IGNORE INTO posts(key,source_id,source_json) VALUES (?,?,?)",
                                        (item["key"], item["id"], json.dumps(item, ensure_ascii=False)))
                             db.execute("INSERT OR IGNORE INTO content_seen VALUES (?,?)", (fingerprint, item["key"]))
+                last_success = (row["last_success"] if row else None) if partial else now
+                problem = f"rockstar_support_partial_articles:{partial}" if partial else None
                 db.execute("INSERT OR REPLACE INTO monitors VALUES (?,?,?,?,?)",
-                           (source["id"], json.dumps(current, ensure_ascii=False), now, None, now + interval))
-            LOG.info("Fonte %s: %s", source["id"], "baseline salvata" if not previous else f"{len(events)} segnali raccolti")
+                           (source["id"], json.dumps(current, ensure_ascii=False), last_success, problem, now + interval))
+            if partial:
+                errors += 1
+                LOG.warning("Fonte %s parziale: %d articoli non verificati; %d evidenze patch distinte",
+                            source["id"], partial, len(patch_records))
+            else:
+                LOG.info("Fonte %s: %s", source["id"], "baseline salvata" if not previous else f"{len(events)} segnali raccolti")
         except Exception as error:
             # Una fonte non deve bloccare tutte le altre; niente valori di token nei log.
             errors += 1
