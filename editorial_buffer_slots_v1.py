@@ -87,15 +87,18 @@ def approved(review,row,now,fetcher=fetch):
  raw={k:v for k,v in row.items() if k not in {'published','release_slot'}}
  if (row['id']!=review['id'] or digest(raw)!=review['article_sha256']
      or not date.fromisoformat(review['reviewed_on'])<=now.astimezone(ROME).date()<=date.fromisoformat(review['valid_through'])
-     or row['cover']['kind'] not in {'original_illustration','approved_gameplay'} or review['channels']!=['site','x']
-     or row['cover']['sha256']!=review['cover_sha256']):return None
- if row['cover']['kind']=='original_illustration' and not owned_cover_proof(review,row,fetcher):return None
+     or review['channels']!=['site','x']):return None
+ cover=row.get('cover');text_only=cover is None
+ if text_only:
+  if review.get('cover_sha256') is not None or not row.get('sources'):return None
+ elif (cover['kind'] not in {'original_illustration','approved_gameplay'} or cover['sha256']!=review['cover_sha256']):return None
+ if not text_only and cover['kind']=='original_illustration' and not owned_cover_proof(review,row,fetcher):return None
  url=BASE+'articoli/'+row['id']+'/'
  media=cover_for(url);text=review['copy']+'\n\n'+url+'\n#GTAVI'
  decorated=('📰 ' if row.get('kind')=='news' else '📖 ')+text
  if x_weight(decorated)<=235:text=decorated
  if len(re.findall(r'https://[^\s]+',text))!=1:return None
- if row['cover']['kind']=='approved_gameplay':
+ if not text_only and cover['kind']=='approved_gameplay':
   from photo_rights_v1 import attachment_allowed
   if not attachment_allowed(media,url):return None
  if x_weight(text)>235:return None
@@ -105,7 +108,10 @@ def approved(review,row,now,fetcher=fetch):
      or [x.get('content') for x in page.select('meta[name="twitter:image"]')]!=[media]
      or len(page.select('[data-daily-editorial="'+digest(row)+'"]'))!=1):return None
  if fetcher(BASE+'sitemap.xml').decode().count('<loc>'+url+'</loc>')!=1:return None
- if hashlib.sha256(fetcher(media)).hexdigest()!=review['cover_sha256']:return None
+ if text_only:
+  if [x.get('content') for x in page.select('meta[name="gta6:cover-kind"]')]!=['editorial_text_preview']:return None
+ else:
+  if hashlib.sha256(fetcher(media)).hexdigest()!=review['cover_sha256']:return None
  for source in row['sources']:
   from urllib.parse import urlsplit
   if urlsplit(source['url']).hostname not in {'www.playstation.com','www.rockstargames.com','support.rockstargames.com','www.powerpyx.com','www.gtabase.com','www.pcgamer.com','gtaseries.com','www.ign.com','insider-gaming.com'}:return None
@@ -113,8 +119,8 @@ def approved(review,row,now,fetcher=fetch):
   for el in soup(['script','style']):el.decompose()
   norm=lambda s:' '.join(re.findall(r'\w+',s.casefold()))
   if norm(source['evidence']) not in norm(soup.get_text(' ',strip=True)):return None
- return {'url':url,'title':row['title'],'text':text,'media_url':media,
-         'cover_sha256':review['cover_sha256'],'evergreen':True,'units':1,'kind':'ordinary'}
+ return {'url':url,'title':row['title'],'text':text,'media_url':None if text_only else media,
+         'cover_sha256':review.get('cover_sha256'),'evergreen':True,'units':1,'kind':'ordinary'}
 
 def approved_update(review,now,fetcher=fetch):
  """Explicit CODEX01 substantial revision, existing media rights gates unchanged."""
@@ -183,7 +189,7 @@ def persist(state,message):
 def schedule(client,item,due):
  value={'text':item['text'],'channelId':client.channel_id,'schedulingType':'automatic',
         'mode':'customScheduled','dueAt':aware(due.isoformat()).isoformat().replace('+00:00','Z'),
-        'assets':[{'image':{'url':client._media_url(item['media_url'])}}]}
+        'assets':[{'image':{'url':client._media_url(item['media_url'])}}] if item.get('media_url') else []}
  result=client._graphql(CREATE_MUTATION.replace('channelId externalLink','channelId externalLink dueAt'),{'input':value},mutation=True).get('createPost')
  if not isinstance(result,dict) or not result.get('post'):
   from buffer_delivery_receipts_v1 import safe_message
@@ -214,9 +220,9 @@ def owned_article_message_allowed(message,*,now=None):
  try:
   if not isinstance(message,dict) or not isinstance(message.get('text'),str):return False
   assets=message.get('assets')
-  if not isinstance(assets,list) or len(assets)!=1:return False
-  asset=assets[0]
-  if not isinstance(asset,dict) or set(asset)!={'image'} or not isinstance(asset['image'],dict) or set(asset['image'])!={'url'}:return False
+  if not isinstance(assets,list) or len(assets)>1:return False
+  asset=assets[0] if assets else None
+  if assets and (not isinstance(asset,dict) or set(asset)!={'image'} or not isinstance(asset['image'],dict) or set(asset['image'])!={'url'}):return False
   run=os.getenv('GITHUB_RUN_ID')
   if not run:return False
   state=json.loads(LEDGER.read_text())
@@ -224,8 +230,9 @@ def owned_article_message_allowed(message,*,now=None):
   mine=[(key,row) for key,row in state['entries'].items() if row.get('run_id')==run and row.get('status')=='attempted']
   if len(mine)!=1:return False
   ident,entry=mine[0]
-  if (entry.get('media_mode')!='approved_reviewed_article' or entry.get('text')!=message['text']
-      or entry.get('media_url')!=asset['image']['url']):return False
+  mode='approved_reviewed_article' if assets else 'approved_reviewed_article_text_only'
+  if (entry.get('media_mode')!=mode or entry.get('text')!=message['text']
+      or entry.get('media_url')!=(asset['image']['url'] if assets else None)):return False
   reviews=[r for r in json.loads(REVIEWS.read_text())['items'] if r['id']==ident]
   if len(reviews)!=1 or digest(reviews[0])!=entry.get('article_review_sha256'):return False
   review=reviews[0];clock=now or datetime.now(timezone.utc)
@@ -309,7 +316,7 @@ def consume(state,now,fast):
    client=BufferClient(expected_username='xFederiko11');verify(client)
   from buffer_delivery_receipts_v1 import QUERY as RECEIPT_QUERY,receipt
   post=client._graphql(RECEIPT_QUERY,{'id':entry['buffer_id']})['post']
-  observed=receipt(post,channel_id=client.channel_id,post_id=entry['buffer_id'],require_image=True)
+  observed=receipt(post,channel_id=client.channel_id,post_id=entry['buffer_id'],require_image=entry.get('media_mode')!='approved_reviewed_article_text_only')
   result=client._delivery(post);entry['checked_utc']=now.isoformat()
   entry['receipt']=observed;entry['sent_at']=observed['sent_at']
   entry['buffer_status']=result.status
@@ -358,7 +365,7 @@ def consume(state,now,fast):
    state['pending'][review['id']]={'state':'BLOCKED','reason':'public_or_source_check:'+type(error).__name__,'checked_utc':now.isoformat()};continue
   if fast and not item:
    state['pending'][review['id']]={'state':'BLOCKED','reason':'public_contract_or_review_not_verified','checked_utc':now.isoformat()}
-  if not item or any((e.get('url')==item['url'] and review.get('publication_type')!='substantial_update') or e.get('text')==item['text'] or e.get('cover_sha256')==item['cover_sha256'] for e in recorded):continue
+  if not item or any((e.get('url')==item['url'] and review.get('publication_type')!='substantial_update') or e.get('text')==item['text'] or (item.get('cover_sha256') is not None and e.get('cover_sha256')==item['cover_sha256']) for e in recorded):continue
   item['evergreen']=row.get('kind','evergreen')=='evergreen'
   if fast:item['kind']='official_breaking' if row.get('kind')=='news' and row.get('status')=='Ufficiale' else 'ordinary'
   if client is None:
@@ -379,7 +386,7 @@ def consume(state,now,fast):
   if not fast and due-datetime.now(timezone.utc)<timedelta(minutes=20):print('BASE_SLOT_HOLD late preparation');return
   if due.astimezone(ROME).date()>date.fromisoformat(review['valid_through']):
    state['pending'][review['id']]={'state':'BLOCKED','reason':'review_expires_before_slot','checked_utc':now.isoformat()};continue
-  entry={**item,'publication_revision':digest(row) if row.get('kind')!='update' else None,'media_mode':'approved_reviewed_article','article_review_sha256':digest(review),'site_verified_utc':datetime.now(timezone.utc).isoformat(),'delay_reason':delay_reason if fast else 'base_slot','status':'attempted','reserved_utc':now.isoformat(),'attempted_utc':now.isoformat(),
+  entry={**item,'publication_revision':digest(row) if row.get('kind')!='update' else None,'media_mode':'approved_reviewed_article' if item.get('media_url') else 'approved_reviewed_article_text_only','article_review_sha256':digest(review),'site_verified_utc':datetime.now(timezone.utc).isoformat(),'delay_reason':delay_reason if fast else 'base_slot','status':'attempted','reserved_utc':now.isoformat(),'attempted_utc':now.isoformat(),
          'due_at':slot,'run_id':os.environ['GITHUB_RUN_ID'],'public_x_independently_checked':False}
   state['entries'][review['id']]=entry
   persist(state,'Reserve exact editorial Buffer slot BEFORE mutation')
