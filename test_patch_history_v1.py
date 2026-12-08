@@ -101,6 +101,45 @@ class StandalonePatchHistoryTests(unittest.TestCase):
             self.assertEqual(history.import_history(db, first), 1)
             self.assertEqual(history.import_history(db, second), 0)
 
+    def test_two_body_dates_preserve_prior_digest_and_export_both(self):
+        new_section = """<p><strong>[December 8, 2026]</strong></p><h2>Headline Fixes:</h2>
+<p>Fixed several synthetic mission issues, including:</p>
+<ul><li>Example One: progression restored.</li><li>Example Two: objective restored.</li></ul>
+<h2>General</h2><ul><li>Improved an autosave test.</li></ul>"""
+        dated = STANDALONE_HTML.replace("<p><strong>[November 30", new_section + "<p><strong>[November 30", 1)
+        now = "2026-12-08T12:00:00Z"
+        first = parse_patch_records(STANDALONE_HTML, STANDALONE_URL, LATER)
+        revised = parse_patch_records(dated, STANDALONE_URL, now)
+        self.assertEqual([r["occurred_at"] for r in revised], ["2026-11-30", "2026-12-08"])
+        self.assertEqual(revised[0]["metadata"], first[0]["metadata"])
+        self.assertEqual(revised[1]["metadata"]["entry_count"], 2)
+        self.assertEqual(revised[1]["metadata"]["detail_count"], 2)
+        self.assertNotEqual(revised[0]["metadata"]["content_sha256"], revised[1]["metadata"]["content_sha256"])
+        self.assertNotIn("Example One", json.dumps(revised))
+        nested_revision = parse_patch_records(dated.replace("progression restored", "progression corrected"),
+                                             STANDALONE_URL, now)
+        self.assertEqual(revised[0], nested_revision[0])
+        self.assertNotEqual(revised[1]["metadata"]["content_sha256"], nested_revision[1]["metadata"]["content_sha256"])
+        with tempfile.TemporaryDirectory() as tmp, sqlite3.connect(":memory:") as db:
+            self.assertEqual(history.import_history(db, first), 1)
+            self.assertEqual(history.import_history(db, revised), 1)
+            output = history.export_history(db, Path(tmp) / "history.json")
+        self.assertEqual([r["occurred_at"] for r in output["records"]], ["2026-11-30", "2026-12-08"])
+        self.assertEqual(output["records"][0]["first_observed_at"], LATER)
+        self.assertEqual(output["records"][1]["first_observed_at"], now)
+
+    def test_second_section_does_not_weaken_validation(self):
+        for suffix in (
+            "<h2>[November 30, 2026]</h2><ul><li>Fixed a duplicate section.</li></ul>",
+            "<h2>[December 9, 2026]</h2><ul><li>Fixed a future section.</li></ul>",
+            "<h2>[December 8, 2026]</h2>",
+            "<h2>[December 8, 2026]</h2><ul><li>Unexpected format.</li></ul>",
+            "<h2>[December 8, 2026]</h2><ul><li>Fixed an issue." + "<ul><li>details<ul><li>deep</li></ul></li></ul></li></ul>",
+        ):
+            with self.subTest(suffix=suffix):
+                dated = STANDALONE_HTML.replace("<h3>Still need help?", suffix + "<h3>Still need help?")
+                self.assertEqual(parse_patch_records(dated, STANDALONE_URL, "2026-12-08T12:00:00Z"), [])
+
     def test_collector_reuses_reads_and_keeps_launch_and_standalone_records(self):
         from sources import collect_links
         source = next(row for row in json.loads(Path("sources.free.json").read_text())["sources"]

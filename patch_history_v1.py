@@ -71,9 +71,9 @@ def _own_item_text(node):
 
 
 def _parse_standalone(article, source, version, observed):
+    sections = {}
+    seen_groups = set()
     notes_day = None
-    items = []
-    detail_count = 0
     for node in article.find_all(["h2", "h3", "h4", "h5", "h6", "p", "li"]):
         owning_item = node.find_parent("li")
         if node.name != "li":
@@ -84,44 +84,63 @@ def _parse_standalone(article, source, version, observed):
                 break
             match = STANDALONE_DATE.fullmatch(text)
             if match:
-                if notes_day is not None:
+                day = _patch_day(match[1], observed)
+                if (day is None or day in sections
+                        or (notes_day is not None and not sections[notes_day]["items"])):
                     return []
-                notes_day = _patch_day(match[1], observed)
-                if notes_day is None:
-                    return []
-            elif text.startswith("[") and re.match(r"^\[[A-Za-z]+\s+[0-9]", text):
+                notes_day = day
+                sections[day] = {"items": [], "detail_count": 0}
+            elif re.match(r"^\[[A-Za-z]+\s+[0-9]", text):
                 return []
+            elif notes_day is not None and node.name == "p" and NOTE.match(text) and text.endswith(":"):
+                # Rockstar also introduces a group with a paragraph followed
+                # by its own list, rather than nesting the list inside an li.
+                sibling = node.find_next_sibling()
+                if sibling is not None and sibling.name in ("ul", "ol"):
+                    section = sections[notes_day]
+                    if (len(text) > 4000 or len(section["items"]) + section["detail_count"] >= MAX_PATCH_ITEMS
+                            or not sibling.find("li", recursive=False)):
+                        return []
+                    item = {"change": text, "details": []}
+                    section["items"].append(item)
+                    seen_groups.add(id(sibling))
             continue
 
         if notes_day is None:
             continue
-        if node.parent.name not in ("ul", "ol") or len(items) + detail_count >= MAX_PATCH_ITEMS:
+        section = sections[notes_day]
+        items = section["items"]
+        if node.parent.name not in ("ul", "ol") or len(items) + section["detail_count"] >= MAX_PATCH_ITEMS:
             return []
         text = _own_item_text(node)
         if not text or len(text) > 4000:
             return []
-        if owning_item is None:
+        if id(node.parent) in seen_groups:
+            items[-1]["details"].append(text)
+            section["detail_count"] += 1
+        elif owning_item is None:
             if not NOTE.match(text):
                 return []
             items.append({"change": text, "details": []})
         else:
-            if (not items or owning_item.find_parent("li") is not None):
+            if (not items or owning_item.find_parent("li") is not None
+                    or id(owning_item.parent) in seen_groups):
                 return []
             items[-1]["details"].append(text)
-            detail_count += 1
-    if notes_day is None or not items:
+            section["detail_count"] += 1
+    if not sections or not sections[notes_day]["items"]:
         return []
     return [{
         "game": "GTA VI", "platform": "common", "region": "global", "version": version,
         "event_type": "official_patch_notes_available", "metric_kind": "availability",
-        "occurred_at": notes_day.isoformat(), "date_precision": "date", "source_url": source,
+        "occurred_at": day.isoformat(), "date_precision": "date", "source_url": source,
         "source_tier": "primary", "verification": "verified",
         "observed_at": observed.isoformat(timespec="seconds").replace("+00:00", "Z"),
         "notes": "Versione e data indicate nelle note Rockstar. Non provano ora di rilascio, dimensione o test nel gioco.",
         "metadata": {"kind": "official_patch_note_metadata_v1", "platforms": ["PS5", "Xbox Series X|S"],
-                     "entry_count": len(items), "detail_count": detail_count,
-                     "content_sha256": sha256(json.dumps(items, ensure_ascii=False, separators=(",", ":")).encode()).hexdigest()}
-    }]
+                     "entry_count": len(section["items"]), "detail_count": section["detail_count"],
+                     "content_sha256": sha256(json.dumps(section["items"], ensure_ascii=False, separators=(",", ":")).encode()).hexdigest()}
+    } for day, section in sorted(sections.items())]
 
 
 def parse_patch_records(raw, url, observed_at):
