@@ -43,6 +43,38 @@
           }
         }
       ]
+    },
+    {
+      "id": "southside-post-1010-assente",
+      "claim": "Alcuni giocatori non hanno trovato il post di @1010 nel feed di Snapmatic, anche durante il Capitolo 3.",
+      "lead_terms": ["1010 post", "1010 snapmatic"],
+      "reports": [
+        {
+          "claim_id": "southside-post-1010-assente",
+          "url": "https://www.reddit.com/r/GTA6/comments/1ybbhnm/anybody_else_just_completely_give_up_looking_for/",
+          "author_id": "reddit-rockyoboma",
+          "origin_id": "reddit-1ybbhnm",
+          "first_hand": true,
+          "stance": "supports",
+          "audience_metrics": [
+            {
+              "kind": "comments",
+              "value": 10,
+              "count_type": "at_least",
+              "observed_utc": "2026-12-08T11:04:04Z",
+              "url": "https://www.reddit.com/r/GTA6/comments/1ybbhnm/anybody_else_just_completely_give_up_looking_for/"
+            }
+          ]
+        },
+        {
+          "claim_id": "southside-post-1010-assente",
+          "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1yayu2i/1010_post_never_appeared_has_anyone_tried_the/",
+          "author_id": "reddit-secret-web-9169",
+          "origin_id": "reddit-1yayu2i",
+          "first_hand": true,
+          "stance": "supports"
+        }
+      ]
     }
   ]
 }
