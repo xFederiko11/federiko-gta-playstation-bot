@@ -74,6 +74,16 @@ class EditorialSlots(unittest.TestCase):
   data[media]=b'changed';self.assertIsNone(s.approved(review,row,now,fetch))
   data[media]=b'owned';data[url]=html.replace('canonical','other').encode();self.assertIsNone(s.approved(review,row,now,fetch))
   self.assertIsNone(s.approved(review,{**row,'title':'Unreviewed change'},now,fetch))
+ def test_verified_text_only_requires_exact_public_article_and_source(self):
+  row={'id':'fixture','title':'Guida verificata','sources':[{'url':'https://www.powerpyx.com/fixture/','evidence':'Passaggio verificato'}],'published':'2026-12-01'}
+  review={'id':'fixture','article_sha256':s.digest({k:v for k,v in row.items() if k!='published'}),'channels':['site','x'],'reviewed_on':'2026-12-01','valid_through':'2026-12-15','copy':'Una guida verificata.'}
+  url=s.BASE+'articoli/fixture/';media=s.cover_for(url)
+  html='<link rel="canonical" href="'+url+'"><meta property="og:image" content="'+media+'"><meta name="twitter:image" content="'+media+'"><meta name="gta6:cover-kind" content="editorial_text_preview"><article data-daily-editorial="'+s.digest(row)+'"></article>'
+  data={url:html.encode(),s.BASE+'sitemap.xml':('<loc>'+url+'</loc>').encode(),row['sources'][0]['url']:b'<p>Passaggio verificato</p>'}
+  now=datetime(2026,12,1,11,tzinfo=timezone.utc)
+  item=s.approved(review,row,now,lambda u,*a:data[u]);self.assertIsNotNone(item);self.assertIsNone(item['media_url'])
+  self.assertIsNone(s.approved({**review,'cover_sha256':'invalid'},row,now,lambda u,*a:data[u]))
+  data[url]=html.replace('editorial_text_preview','other').encode();self.assertIsNone(s.approved(review,row,now,lambda u,*a:data[u]))
  def test_one_custom_scheduled_mutation_and_unknown_receipt(self):
   due=datetime(2026,12,1,19,tzinfo=timezone.utc)
   c=BufferClient('fixture','channel-1','myfan');c._graphql=Mock(return_value={'createPost':{'post':{'id':'buffer-123','status':'scheduled','channelId':'channel-1','dueAt':due.isoformat()}}})
