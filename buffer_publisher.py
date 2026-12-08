@@ -241,7 +241,8 @@ class BufferClient:
                         raise BufferAPIError("Invio bloccato: messaggio del thread vuoto",
                                              status=400, outcome_unknown=False)
                 elif not (link_only_message_allowed(message, allow_thread=thread is not None)
-                          or (thread is None and source_link_message_allowed(message))):
+                          or (thread is None and source_link_message_allowed(message))
+                          or (thread is None and __import__('editorial_buffer_slots_v1').owned_article_message_allowed(message))):
                     raise BufferAPIError("Invio bloccato: link ufficiale non approvato per il percorso senza foto",
                                          status=400, outcome_unknown=False)
         if self.request_guard is not None:
