@@ -126,9 +126,10 @@ stesso contenuto. Non contare gli account che si limitano a riprendere la fonte.
 
 * **Segnalazione**: non ci sono ancora due testimonianze indipendenti.
 * **Community**: due testimonianze dirette, pertinenti, di autori e origini
-  differenti. Su almeno una delle due: **50 visualizzazioni, 10 repost,
-  10 commenti oppure 15 like**. Basta un contatore pubblico oltre o alla soglia;
-  non si sommano valori di fonti, piattaforme o metriche diverse.
+  differenti. Su almeno una delle due: **50 visualizzazioni oppure 10
+  interazioni**. Le interazioni sommano soltanto i repost, i commenti e i like
+  osservati sullo stesso contenuto originale (esempio: 4 like + 6 commenti).
+  Le visualizzazioni restano separate; non si uniscono fonti o piattaforme.
 * **Revisione metriche**: ci sono due riscontri ma nessun contatore qualificante;
   una metrica mancante resta non disponibile.
 * **Working da revisionare**: richiede un test ripetibile, passaggi,
@@ -137,20 +138,28 @@ stesso contenuto. Non contare gli account che si limitano a riprendere la fonte.
 * **Ufficiale** non viene assegnato da questo radar. Annunci, sito e post X
   restano distinti e non sono pubblicati da questa fase.
 
-Pilota iniziale: sfida 1010 di Southside. Due testimonianze pertinenti; il video
-con più visualizzazioni non conta come riscontro diretto. Nessun input
-dell'artifact modifica il registro, il CMS, le autorizzazioni media o Buffer.
+Il pilota di Southside distingue due temi. Per il metodo dei cinque murales,
+il video con più visualizzazioni non conta come riscontro diretto. Per
+l'assenza del post @1010 in Snapmatic, due segnalazioni originali distinte
+e almeno 10 commenti visibili sul primo thread costituiscono un segnale
+Community. Non confermano né un limite di avanzamento né una soluzione.
+Nessun input dell'artifact modifica il registro, il CMS, le autorizzazioni
+media o Buffer.
 
 Ogni osservazione da registrare in `audience_metrics` contiene `kind`
 (`views`, `reposts`, `comments` o `likes`), `value` (intero non negativo),
-`url` del contenuto misurato e `observed_utc` con fuso orario.
+`url` del contenuto misurato e `observed_utc` con fuso orario. Se il valore
+è un minimo dimostrabile ma non un totale, aggiungere `"count_type":"at_least"`.
 Il singolo campo preesistente `audience` resta supportato. Non riusare i
 contatori del thread per un suo commento né equiparare voti o score ai like.
 Le osservazioni future o più vecchie di sette giorni sono ignorate. A parità
 di tipo conta l'osservazione più recente. Il report JSON espone
 `audience_thresholds`, `qualifying_signal` (o null) e i contatori validi in
-`evidence[].metrics` per esporre il motivo editoriale senza cambiare lo stato di
-una notizia già pubblicata.
+`evidence[].metrics`. Se il segnale è di interazione, `components` registra ogni
+contatore incluso con il suo orario. L'orario del totale è quello del
+componente meno recente. Un contatore assente non viene aggiunto come zero;
+il totale è un minimo se un contatore manca o è un minimo osservato.
+Queste informazioni non cambiano lo stato di una notizia già pubblicata.
 
 Il feed Atom YouTube già autorizzato può aggiornare il contatore quando
 pubblica esplicitamente le view del medesimo video già rivisto. Il contatore

@@ -10,7 +10,9 @@ from urllib.parse import parse_qs, urlsplit
 
 from community_editorial_queue_v1 import safe_md, valid_candidate
 
-AUDIENCE_THRESHOLDS = {'views': 50, 'reposts': 10, 'comments': 10, 'likes': 15}
+AUDIENCE_THRESHOLDS = {'views': 50, 'interactions': 10}
+INTERACTION_KINDS = ('reposts', 'comments', 'likes')
+METRIC_KINDS = ('views', *INTERACTION_KINDS)
 METRIC_MAX_AGE = timedelta(days=7)
 SCHEMA = 'gta6-community-signal-pilot-v1'
 HOSTS = {
@@ -73,7 +75,10 @@ def verified_metric(metric, url, now):
     if not isinstance(metric, dict):
         return None
     kind, value = metric.get('kind'), metric.get('value')
-    if not isinstance(kind, str) or kind not in AUDIENCE_THRESHOLDS or type(value) is not int or value < 0:
+    if kind not in METRIC_KINDS or type(value) is not int or value < 0:
+        return None
+    count_type = metric.get('count_type', 'exact')
+    if count_type not in ('exact', 'at_least'):
         return None
     try:
         stamp = clock(metric['observed_utc'])
@@ -84,8 +89,11 @@ def verified_metric(metric, url, now):
     key = audience_key(metric.get('url', ''))
     if key is None or key != audience_key(url):
         return None
-    return {'kind': kind, 'value': value, 'observed_utc': stamp.isoformat(),
-            'url': metric['url']}
+    verified = {'kind': kind, 'value': value, 'observed_utc': stamp.isoformat(),
+                'url': metric['url']}
+    if count_type == 'at_least':
+        verified['count_type'] = 'at_least'
+    return verified
 
 
 def record_metric(metrics, metric):
@@ -93,10 +101,12 @@ def record_metric(metrics, metric):
         return
     kind = metric['kind']
     old = metrics.get(kind)
-    # Prefer the newest observation; prefer the smaller value if two records
-    # disagree at exactly the same timestamp.
-    if old is None or (clock(metric['observed_utc']), -metric['value']) > (
-            clock(old['observed_utc']), -old['value']):
+    # Newest observation wins. At a conflicting timestamp, use the smaller
+    # value and retain a lower-bound label if both values are the same.
+    def priority(item):
+        return (clock(item['observed_utc']), -item['value'], item.get('count_type') == 'at_least')
+
+    if old is None or priority(metric) > priority(old):
         metrics[kind] = metric
 
 
@@ -108,6 +118,25 @@ def metrics_for(report, now, atom_views=None):
         record_metric(metrics, verified_metric(entry, report['url'], now))
     record_metric(metrics, atom_views)
     return metrics
+
+
+def qualified_audience(url, metrics):
+    views = metrics.get('views')
+    if views is not None and views['value'] >= AUDIENCE_THRESHOLDS['views']:
+        return {**views, 'url': url}
+    # The signal is tied to the reviewed original's stored URL. The evidence
+    # list retains the observation's URL if it used an equivalent alias.
+    components = [{**metrics[kind], 'url': url} for kind in INTERACTION_KINDS if kind in metrics]
+    value = sum(metric['value'] for metric in components)
+    if value < AUDIENCE_THRESHOLDS['interactions']:
+        return None
+    joined = {'kind': 'interactions', 'value': value, 'url': url,
+              'observed_utc': min(metric['observed_utc'] for metric in components),
+              'components': components}
+    if (len(components) < len(INTERACTION_KINDS)
+            or any(metric.get('count_type') == 'at_least' for metric in components)):
+        joined['count_type'] = 'at_least'
+    return joined
 
 
 def independent(a, b):
@@ -142,9 +171,7 @@ def score(topic, digest, now):
             positive.append((key, author, origin, row, metrics))
     paired = [a for a in positive if any(independent(a, b) for b in positive)]
     pair = bool(paired)
-    qualifying_signal = next((a[4][kind] for a in paired
-                              for kind, floor in AUDIENCE_THRESHOLDS.items()
-                              if kind in a[4] and a[4][kind]['value'] >= floor), None)
+    qualifying_signal = next(filter(None, (qualified_audience(a[3]['url'], a[4]) for a in paired)), None)
     test = topic.get('reproduction') or {}
     working = (test.get('claim_id') == topic['id']
                and test.get('platform') in PLATFORMS
@@ -194,16 +221,30 @@ def build(pilot, digest, now):
 
 
 def render(result):
-    names = {'views': 'visualizzazioni', 'reposts': 'repost', 'comments': 'commenti', 'likes': 'like'}
-    thresholds = ' oppure '.join(f'{floor} {names[kind]}' for kind, floor in AUDIENCE_THRESHOLDS.items())
+    names = {'views': 'visualizzazioni', 'reposts': 'repost', 'comments': 'commenti', 'likes': 'like',
+             'interactions': 'interazioni'}
     lines = ['', '## Radar Community · pilota di revisione', '',
-             f'Community: due testimonianze indipendenti e, su una delle due, almeno {thresholds}. '
-             'Non sommiamo contatori, metriche o piattaforme. Un contatore mancante resta non disponibile. '
-             'Nessun articolo o post automatico.', '']
+             'Community: due testimonianze indipendenti e, su una delle due, almeno '
+             f"{AUDIENCE_THRESHOLDS['views']} visualizzazioni oppure "
+             f"{AUDIENCE_THRESHOLDS['interactions']} interazioni (repost + commenti + like). "
+             'Non sommiamo contatori tra post o piattaforme, né visualizzazioni con interazioni. '
+             'Ammettiamo solo i contatori osservati. Nessun articolo o post automatico.', '']
+
+    def label(metric):
+        prefix = 'almeno ' if metric.get('count_type') == 'at_least' else ''
+        return f"{prefix}{metric['value']} {names[metric['kind']]}"
+
     for row in result['decisions']:
         # No unreviewed content or raw quotes in the public editorial issue.
         signal = row['qualifying_signal']
-        signal_text = f" · Soglia superata: {signal['value']} {names[signal['kind']]}" if signal else ''
+        signal_text = ''
+        if signal:
+            detail = label(signal)
+            if signal['kind'] == 'interactions':
+                components = signal['components']
+                detail = (label(components[0]) if len(components) == 1
+                          else detail + ' (' + ' + '.join(map(label, components)) + ')')
+            signal_text = f' · Soglia raggiunta: {detail}'
         lines += [f"- **{row['status']}** · {safe_md(row['claim'])} · "
                   f"Coppia indipendente: {'sì' if row['independent_pair'] else 'no'}{signal_text} · "
                   f"Piste non revisionate: {len(row['unreviewed_leads'])}."]

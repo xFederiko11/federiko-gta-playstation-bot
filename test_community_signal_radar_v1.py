@@ -6,7 +6,7 @@ import unittest
 
 from community_signal_radar_v1 import build, render, score, source_key
 
-NOW = datetime(2026, 12, 8, 11, tzinfo=timezone.utc)
+NOW = datetime(2026, 12, 8, 11, 5, tzinfo=timezone.utc)
 A = 'https://www.youtube.com/watch?v=7usvV8HY3DU'
 B = 'https://www.reddit.com/r/GTAVI/comments/1yftu8x/description/'
 DIGEST = {'schema': 'gta6-research-digest-v1', 'candidates': []}
@@ -56,7 +56,8 @@ class CommunityRadar(unittest.TestCase):
         self.assertEqual(self.status(), 'SEGNALAZIONE')
 
     def test_unknown_stale_future_or_different_post_counters_do_not_count(self):
-        for bad in ({'kind': 'votes'}, {'kind': ['likes']},
+        for bad in ({'kind': 'votes'}, {'kind': ['likes']}, {'kind': 'interactions'},
+                    {'count_type': 'estimated'},
                     {'observed_utc': '2026-11-29T11:00:00+00:00'},
                     {'observed_utc': '2026-12-09T11:00:00+00:00'}, {'url': B},
                     {'value': True}, {'value': '50'}, {'value': -1},
@@ -71,33 +72,71 @@ class CommunityRadar(unittest.TestCase):
 
     def test_alternative_thresholds_are_inclusive_and_two_digits(self):
         self.topic['reports'][0].pop('audience')
-        for kind, floor in {'views': 50, 'reposts': 10, 'comments': 10, 'likes': 15}.items():
+        for kind, floor in {'views': 50, 'reposts': 10, 'comments': 10, 'likes': 10}.items():
             for value, expected in ((floor - 1, 'REVISIONE_METRICHE'), (floor, 'COMMUNITY')):
                 with self.subTest(kind=kind, value=value):
-                    self.topic['reports'][1]['audience_metrics'] = [metric(B, kind, value)]
+                    obs = metric(B, kind, value)
+                    self.topic['reports'][1]['audience_metrics'] = [obs]
                     result = score(self.topic, DIGEST, NOW)
                     self.assertEqual(result['status'], expected)
-                    self.assertEqual(result['audience_thresholds'][kind], floor)
-                    self.assertEqual(result['qualifying_signal'],
-                                     metric(B, kind, value) if value == floor else None)
+                    self.assertEqual(result['audience_thresholds'], {'views': 50, 'interactions': 10})
+                    if value < floor:
+                        self.assertIsNone(result['qualifying_signal'])
+                    elif kind == 'views':
+                        self.assertEqual(result['qualifying_signal'], obs)
+                    else:
+                        self.assertEqual(result['qualifying_signal'],
+                                         {**obs, 'kind': 'interactions', 'components': [obs],
+                                          'count_type': 'at_least'})
                     self.assertFalse(result['official'])
                     self.assertFalse(result['auto_publish'])
 
-    def test_metrics_across_posts_and_types_are_never_combined(self):
-        self.topic['reports'][0]['audience']['value'] = 40
-        self.topic['reports'][0]['audience_metrics'] = [metric(A, 'comments', 9),
-                                                        metric(A, 'reposts', 9), metric(A, 'likes', 14)]
-        self.topic['reports'][1]['audience_metrics'] = [metric(B, 'views', 25), metric(B, 'likes', 14)]
+    def test_a_sum_can_cross_the_threshold_on_one_original_without_unknown_zeros(self):
+        report = self.topic['reports'][0]
+        report['audience']['value'] = 49
+        alias = 'https://youtu.be/7usvV8HY3DU?feature=shared'
+        oldest = '2026-12-07T11:00:00+00:00'
+        report['audience_metrics'] = [
+            metric(alias, 'likes', 4, oldest),
+            metric(A, 'comments', 6),
+            metric(A, 'reposts', 200, '2026-11-29T11:00:00+00:00'),
+        ]
+        result = score(self.topic, DIGEST, NOW)
+        self.assertEqual(result['status'], 'COMMUNITY')
+        self.assertEqual(result['qualifying_signal'], {
+            'kind': 'interactions', 'value': 10, 'url': A, 'observed_utc': oldest,
+            'count_type': 'at_least', 'components': [metric(A, 'comments', 6),
+                                                    metric(A, 'likes', 4, oldest)]})
+        self.assertEqual(result['evidence'][0]['metrics']['likes']['url'], alias)
+        self.assertEqual(result['evidence'][0]['views'], 49)
+        self.assertNotIn('reposts', result['evidence'][0]['metrics'])
+
+    def test_measured_zero_is_not_the_same_as_a_missing_metric(self):
+        report = self.topic['reports'][0]
+        report.pop('audience')
+        report['audience_metrics'] = [metric(A, 'likes', 4), metric(A, 'comments', 6),
+                                      metric(A, 'reposts', 0)]
+        result = score(self.topic, DIGEST, NOW)
+        self.assertEqual(result['status'], 'COMMUNITY')
+        self.assertNotIn('count_type', result['qualifying_signal'])
+        self.assertIn(metric(A, 'reposts', 0), result['qualifying_signal']['components'])
+
+    def test_mixing_posts_or_adding_views_to_interactions_never_qualifies(self):
+        self.topic['reports'][0]['audience']['value'] = 49
+        self.topic['reports'][0]['audience_metrics'] = [metric(A, 'comments', 4),
+                                                        metric(A, 'reposts', 5)]
+        self.topic['reports'][1]['audience_metrics'] = [metric(B, 'views', 25), metric(B, 'likes', 6)]
         self.assertEqual(self.status(), 'REVISIONE_METRICHE')
 
     def test_newest_same_metric_replaces_old_not_other_kinds(self):
         report = self.topic['reports'][0]
         report['audience']['observed_utc'] = '2026-12-07T11:00:00+00:00'
-        report['audience_metrics'] = [metric(A, 'views', 49), metric(A, 'likes', 15)]
+        report['audience_metrics'] = [metric(A, 'views', 49), metric(A, 'likes', 10)]
         result = score(self.topic, DIGEST, NOW)
-        self.assertEqual(result['qualifying_signal']['kind'], 'likes')
+        self.assertEqual(result['qualifying_signal']['components'], [metric(A, 'likes', 10)])
         self.assertEqual(result['evidence'][0]['views'], 49)
-        report['audience_metrics'].append(metric(A, 'likes', 14))
+        report['audience_metrics'].append(metric(A, 'likes', 9))
+        # The previous 10 and current 9 are two observations of one counter, not 19.
         self.assertEqual(self.status(), 'REVISIONE_METRICHE')
 
     def test_reddit_comment_counter_cannot_borrow_its_thread_or_other_comment_counter(self):
@@ -122,8 +161,8 @@ class CommunityRadar(unittest.TestCase):
     def test_render_shows_policy_and_observed_signal(self):
         result = score(self.topic, DIGEST, NOW)
         output = render({'decisions': [result]})
-        self.assertIn('50 visualizzazioni oppure 10 repost oppure 10 commenti oppure 15 like', output)
-        self.assertIn('Soglia superata: 50 visualizzazioni', output)
+        self.assertIn('50 visualizzazioni oppure 10 interazioni (repost + commenti + like)', output)
+        self.assertIn('Soglia raggiunta: 50 visualizzazioni', output)
 
     def test_working_requires_scope_steps_and_verified_current_version(self):
         self.topic['reports'][0]['audience']['value'] = 1_000_000
@@ -160,6 +199,22 @@ class CommunityRadar(unittest.TestCase):
         self.assertTrue(d['independent_pair'])
         self.assertEqual([x['views'] for x in d['evidence']], [None,15])
         self.assertEqual(len(d['excluded']), 1)
+
+    def test_southside_missing_post_is_separate_and_counts_visible_comments_as_a_minimum(self):
+        pilot = json.loads(Path('data/community-signal-pilot-v1.json').read_text())
+        decisions = build(pilot, DIGEST, NOW)['decisions']
+        self.assertEqual(decisions[0]['status'], 'REVISIONE_METRICHE')
+        symptom = next(item for item in decisions if item['topic_id'] == 'southside-post-1010-assente')
+        self.assertEqual(symptom['status'], 'COMMUNITY')
+        self.assertEqual(symptom['qualifying_signal']['value'], 10)
+        self.assertEqual(symptom['qualifying_signal']['count_type'], 'at_least')
+        self.assertEqual([x['kind'] for x in symptom['qualifying_signal']['components']], ['comments'])
+        self.assertFalse(symptom['official'])
+        self.assertFalse(symptom['auto_publish'])
+        self.assertIn('Soglia raggiunta: almeno 10 commenti', render({'decisions': [symptom]}))
+        after_expiry = datetime(2026, 12, 16, 11, tzinfo=timezone.utc)
+        self.assertEqual(build(pilot, DIGEST, after_expiry)['decisions'][1]['status'],
+                         'REVISIONE_METRICHE')
 
     def test_atom_counter_can_refresh_same_reviewed_video_only(self):
         self.topic['reports'][0]['audience']['value'] = 15
