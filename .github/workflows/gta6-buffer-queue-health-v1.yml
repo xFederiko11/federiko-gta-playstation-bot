@@ -34,7 +34,10 @@ on:
   schedule:
     # One nightly read-only audit; frequent checks consumed paid API quota
     # without affecting publication. The runner reports its real check time.
-    - cron: '27 22 * * *'
+    # Seven queue scans, only one experimental Insights scan per week.
+    - cron: '27 22 * * 0,2-6'
+      timezone: Europe/Rome
+    - cron: '27 22 * * 1'
       timezone: Europe/Rome
   workflow_dispatch:
 
@@ -67,24 +70,34 @@ jobs:
           python x_automation_safety_v1.py
       # Push/PR events run offline QA only; a code update must not use the
       # nightly Buffer API allowance. Manual audit remains explicit.
-      - name: Read Buffer queue and X insights using one verified destination
+      - name: Read Buffer queue daily and experimental X insights weekly
         if: (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
         env:
           BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
           BUFFER_CHANNEL_ID: ${{ secrets.BUFFER_CHANNEL_ID }}
           BUFFER_EXPECTED_USERNAME: xFederiko11
+          AUDIT_INSIGHTS: ${{ github.event_name == 'workflow_dispatch' || github.event.schedule == '27 22 * * 1' }}
         run: |
-          python buffer_queue_health_v1.py --output previews/buffer-x-health-v1.md --insights-output previews/buffer-x-insights-v1.md
+          args=(--output previews/buffer-x-health-v1.md)
+          if [[ "$AUDIT_INSIGHTS" == true ]]; then
+            args+=(--insights-output previews/buffer-x-insights-v1.md)
+          fi
+          python buffer_queue_health_v1.py "${args[@]}"
           test -s previews/buffer-x-health-v1.md
-          test -s previews/buffer-x-insights-v1.md
-          cat previews/buffer-x-health-v1.md previews/buffer-x-insights-v1.md >> "$GITHUB_STEP_SUMMARY"
+          cat previews/buffer-x-health-v1.md >> "$GITHUB_STEP_SUMMARY"
+          if [[ "$AUDIT_INSIGHTS" == true ]]; then
+            test -s previews/buffer-x-insights-v1.md
+            cat previews/buffer-x-insights-v1.md >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo 'Experimental insights not refreshed: weekly quota policy.' >> "$GITHUB_STEP_SUMMARY"
+          fi
       - name: Append independently sourced daily GTA VI launch delivery audit
         if: (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
         run: |
           python launch_delivery_audit_v1.py --append-to previews/buffer-x-health-v1.md
           tail -n 20 previews/buffer-x-health-v1.md >> "$GITHUB_STEP_SUMMARY"
       - name: Update dedicated experimental metrics Issue #72
-        if: (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/main' && (github.event_name != 'schedule' || github.event.schedule == '27 22 * * *')
+        if: (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/main' && (github.event_name != 'schedule' || github.event.schedule == '27 22 * * 1')
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}

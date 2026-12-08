@@ -56,16 +56,16 @@ class OnlineTests(unittest.TestCase):
 
     def test_quota_blocks_before_new_http_call(self):
         budget = online.FreeRequestBudget(self.db)
-        for _ in range(40):
+        for _ in range(25):
             budget()
         with self.assertRaises(online.FreeQuotaExceeded):
             budget()
-        self.assertEqual(self.db.execute("SELECT count(*) FROM buffer_requests").fetchone()[0], 40)
+        self.assertEqual(self.db.execute("SELECT count(*) FROM buffer_requests").fetchone()[0], 25)
 
     def test_monthly_quota_preserves_requests_outside_daily_window(self):
         budget = online.FreeRequestBudget(self.db)
         with self.db:
-            self.db.executemany("INSERT INTO buffer_requests VALUES (?)", [(time.time() - 2*86400,)] * 900)
+            self.db.executemany("INSERT INTO buffer_requests VALUES (?)", [(time.time() - 2*86400,)] * 750)
         with self.assertRaises(online.FreeQuotaExceeded):
             budget()
 

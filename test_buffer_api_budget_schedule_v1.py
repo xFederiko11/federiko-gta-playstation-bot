@@ -29,7 +29,6 @@ class BufferApiBudgetScheduleTests(unittest.TestCase):
     def test_read_only_buffer_workflows_one_daily_scan_each(self):
         for name in (
             "gta6-x-permalinks-v1.yml",
-            "gta6-buffer-queue-health-v1.yml",
             "gta6-bot-health-v1.yml",
         ):
             with self.subTest(name=name):
@@ -37,6 +36,14 @@ class BufferApiBudgetScheduleTests(unittest.TestCase):
                 self.assertEqual(len(expressions), 1)
                 self.assertEqual(text.count("timezone: Europe/Rome"), 1)
                 self.assertEqual(expressions[0].split()[2:], ["*", "*", "*"])
+
+    def test_queue_stays_daily_without_daily_experimental_insights(self):
+        text, expressions = schedule_times("gta6-buffer-queue-health-v1.yml")
+        self.assertEqual(expressions, ["27 22 * * 0,2-6", "27 22 * * 1"])
+        self.assertEqual(text.count("timezone: Europe/Rome"), 2)
+        self.assertIn("AUDIT_INSIGHTS: ${{ github.event_name == 'workflow_dispatch' || github.event.schedule == '27 22 * * 1' }}", text)
+        self.assertIn('if [[ "$AUDIT_INSIGHTS" == true ]]; then', text)
+        self.assertIn("github.event_name != 'schedule' || github.event.schedule == '27 22 * * 1'", text)
 
     def test_urgent_news_monitor_still_separate(self):
         text, expressions = schedule_times("launch-watch-v134.yml")

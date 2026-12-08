@@ -55,7 +55,7 @@ class FreeRequestBudget:
     def __call__(self):
         stamp = time.time()
         quotas = ((900, 100), (86400, 170), (30 * 86400, 2600)) if essentials_window_active() \
-                 else ((900, 100), (86400, 40), (30 * 86400, 900))
+                 else ((900, 100), (86400, 25), (30 * 86400, 750))
         for seconds, maximum in quotas:
             count = self.db.execute("SELECT count(*) FROM buffer_requests WHERE at>?", (stamp - seconds,)).fetchone()[0]
             if count >= maximum:
