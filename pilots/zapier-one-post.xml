@@ -1,0 +1,20 @@
+<?xml version='1.0' encoding='utf-8'?>
+<rss xmlns:media="http://search.yahoo.com/mrss/" version="2.0">
+  <channel>
+    <title>GTA VI Italia: test di pubblicazione singolo</title>
+    <link>https://xfederiko11.github.io/gta-6/</link>
+    <description>Feed isolato con un solo post e nessun articolo in ingresso automatico.</description>
+    <item>
+      <title>GTA VI Ultimate: dove trovare revolver Morgan e varianti delle pistole</title>
+      <link>https://xfederiko11.github.io/gta-6/articoli/ultimate-varianti-armi-armadietto/</link>
+      <description>Girardi ES9, Klose K17 e Morgan: dove controllare i bonus della Ultimate Edition in GTA VI e quando cercarli con Lucia.
+
+https://xfederiko11.github.io/gta-6/articoli/ultimate-varianti-armi-armadietto/
+#GTAVI</description>
+      <pubDate>Tue, 08 Dec 2026 09:10:00 GMT</pubDate>
+      <guid isPermaLink="false">gta-vi-ultimate-varianti-armi-armadietto-zapier-pilot-v1</guid>
+      <enclosure url="https://xfederiko11.github.io/gta-6/assets/social-cards/28630f57b9f91f66.jpg" type="image/jpeg" length="77393" />
+      <media:content url="https://xfederiko11.github.io/gta-6/assets/social-cards/28630f57b9f91f66.jpg" type="image/jpeg" medium="image" />
+    </item>
+  </channel>
+</rss>
