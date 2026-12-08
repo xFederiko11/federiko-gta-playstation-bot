@@ -124,5 +124,67 @@ class StandalonePatchHistoryTests(unittest.TestCase):
                 get_html(source, STANDALONE_URL, source["article_selector"])
         self.assertFalse(request.call_args.kwargs["allow_redirects"])
 
+class PartialSupportScanTests(unittest.TestCase):
+    def setUp(self):
+        from sources import load_config
+        self.source = next(row for row in load_config("sources.free.json")["sources"]
+                           if row["id"] == "support-gta6")
+        self.listing = (f'<a href="{OFFICIAL_ARTICLE}">GTA VI Launch Updates</a>'
+                        f'<a href="{STANDALONE_URL}">GTAVI Title Update</a>')
+
+    def test_partial_read_retains_verified_sibling_and_retries_unread_link_at_regular_poll(self):
+        from sources import collect_links
+        from requests import HTTPError, Response
+        unavailable = Response()
+        unavailable.status_code = 503
+        with (patch("sources.get_html", side_effect=[self.listing, HTML, HTTPError(response=unavailable),
+                                                    self.listing, HTML, STANDALONE_HTML]) as fetch,
+              patch("history.utc_now", return_value=LATER)):
+            events, initial = collect_links(self.source, {})
+            self.assertEqual(events, [])
+            self.assertEqual(initial["partial_article_failures"], 1)
+            self.assertEqual(len(initial["patch_history_records"]), 2)
+            self.assertNotIn(STANDALONE_URL, initial["links"])
+            self.assertTrue(initial["link_baseline_incomplete"])
+            events, complete = collect_links(self.source, initial)
+        self.assertEqual(events, [], "a recovered initial baseline is not breaking news")
+        self.assertIn(STANDALONE_URL, complete["links"])
+        self.assertNotIn("partial_article_failures", complete)
+        self.assertNotIn("link_baseline_incomplete", complete)
+        self.assertEqual(fetch.call_count, 6)
+
+    def test_rate_limit_stops_sibling_reads_and_obeys_retry_after(self):
+        from requests import HTTPError, Response
+        from sources import poll
+        limited = Response()
+        limited.status_code = 429
+        limited.headers["Retry-After"] = "3600"
+        with sqlite3.connect(":memory:") as db:
+            db.row_factory = sqlite3.Row
+            with (patch("sources.get_html", side_effect=[self.listing, HTTPError(response=limited)]) as fetch,
+                  patch("sources.time.time", return_value=100)):
+                self.assertEqual(poll(db, {"sources": [self.source]}), 1)
+            monitor = db.execute("SELECT * FROM monitors").fetchone()
+        self.assertEqual(fetch.call_count, 2)
+        self.assertEqual(monitor["next_due"], 3700)
+        self.assertIsNone(monitor["last_success"])
+
+    def test_polls_preserve_last_success_when_a_patch_claim_is_unverified(self):
+        from sources import poll
+        bad = STANDALONE_HTML.replace("930.087.001", "930.087.900")
+        with sqlite3.connect(":memory:") as db:
+            db.row_factory = sqlite3.Row
+            with (patch("sources.get_html", side_effect=[self.listing, HTML, STANDALONE_HTML,
+                                                        self.listing, HTML, bad]),
+                  patch("history.utc_now", return_value=LATER),
+                  patch("sources.time", Mock(time=Mock(side_effect=[100, 2000])))):
+                self.assertEqual(poll(db, {"sources": [self.source]}), 0)
+                self.assertEqual(poll(db, {"sources": [self.source]}), 1)
+            monitor = db.execute("SELECT * FROM monitors").fetchone()
+        self.assertEqual(monitor["last_success"], 100)
+        self.assertEqual(monitor["last_error"], "rockstar_support_partial_articles:1")
+        self.assertIn(STANDALONE_URL, json.loads(monitor["state_json"])["article_hashes"])
+
+
 if __name__=="__main__":
     unittest.main()
