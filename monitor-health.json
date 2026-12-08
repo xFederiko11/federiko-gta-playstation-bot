@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-08T09:42:46+00:00",
+  "generated_at": "2026-12-08T09:59:41+00:00",
   "history_observed": [
     {
       "last_observed_at": "2026-12-08T09:42:25Z",
@@ -35,8 +35,8 @@
     {
       "id": "newswire",
       "last_error": null,
-      "last_success": 1796722833.692183,
-      "next_due": 1796723733.692183
+      "last_success": 1796723977.156888,
+      "next_due": 1796724877.156888
     },
     {
       "id": "support-gta",
