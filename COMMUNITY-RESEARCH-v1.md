@@ -113,3 +113,34 @@ Il ricevitore non dimostra l'attivazione dell'Applet: verificare un evento
 autentico proveniente dal subreddit prima di dichiarare la fonte automatizzata.
 La fonte Se7enSins resta manuale fino alla verifica di un feed pubblico consentito.
 Nessuno scraping, download di immagini, pubblicazione o interazione automatica.
+
+### Radar Community (pilota di revisione)
+
+Il nuovo artifact `community-signal-review.json` e la sezione del consueto
+report separano i titoli del feed dalle testimonianze riviste, tramite
+`data/community-signal-pilot-v1.json`. Le parole chiave collegano le nuove
+piste al dossier, senza promuoverle. Dopo aver letto una testimonianza,
+associare il permalink originale, l'ID del tema, l'autore, l'origine e se
+l'osservazione è diretta. Dare lo stesso ID di origine alle riprese dello
+stesso contenuto. Non contare gli account che si limitano a riprendere la fonte.
+
+* **Segnalazione**: non ci sono ancora due testimonianze indipendenti.
+* **Community**: due testimonianze dirette, pertinenti, di autori e origini
+  differenti, e almeno 50 view osservate su una delle due in una misura con
+  URL e data. Niente somma di view, like, voto o commenti fra piattaforme.
+* **Revisione metriche**: ci sono due riscontri ma nessun contatore qualificante;
+  una metrica mancante resta non disponibile.
+* **Working da revisionare**: richiede un test ripetibile, passaggi,
+  piattaforma e versione corrente verificata. Se la versione cambia o
+  ci sono riscontri in contrasto, riesaminare; la popolarità non basta.
+* **Ufficiale** non viene assegnato da questo radar. Annunci, sito e post X
+  restano distinti e non sono pubblicati da questa fase.
+
+Pilota iniziale: sfida 1010 di Southside. Due testimonianze pertinenti; il video
+con più visualizzazioni non conta come riscontro diretto. Nessun input
+dell'artifact modifica il registro, il CMS, le autorizzazioni media o Buffer.
+
+Il feed Atom YouTube già autorizzato può aggiornare il contatore quando
+pubblica esplicitamente le view del medesimo video già rivisto. Il contatore
+non attribuisce nuove testimonianze. Nessuna chiamata aggiuntiva a YouTube,
+X, Reddit o forum; dove il dato non è esposto resta da verificare.

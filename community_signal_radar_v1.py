@@ -1,0 +1,186 @@
+"""Read-only evidence triage. Neither feed titles nor views prove a claim."""
+from __future__ import annotations
+
+import argparse
+from datetime import datetime, timedelta, timezone
+import json
+from pathlib import Path
+import re
+from urllib.parse import parse_qs, urlsplit
+
+from community_editorial_queue_v1 import safe_md, valid_candidate
+
+MIN_VIEWS = 50
+METRIC_MAX_AGE = timedelta(days=7)
+SCHEMA = 'gta6-community-signal-pilot-v1'
+HOSTS = {
+    'youtube.com', 'm.youtube.com', 'youtu.be', 'reddit.com', 'old.reddit.com',
+    'x.com', 'twitter.com', 'gtaforums.com', 'se7ensins.com',
+    'rarethief.com', 'powerpyx.com', 'gtabase.com',
+}
+ID = re.compile(r'[a-z0-9][a-z0-9-]{0,79}')
+VERSION = re.compile(r'\d+(?:\.\d+){1,5}')
+PLATFORMS = {'PS5', 'PS5 Pro', 'Xbox Series X', 'Xbox Series S'}
+
+
+def clock(value):
+    stamp = datetime.fromisoformat(value)
+    if stamp.utcoffset() is None:
+        raise ValueError('required timezone')
+    return stamp.astimezone(timezone.utc)
+
+
+def source_key(url):
+    """Deduplicate link aliases without turning a whole thread into several sources."""
+    try:
+        split = urlsplit(url)
+        host = (split.hostname or '').removeprefix('www.')
+        if (split.scheme != 'https' or host not in HOSTS or split.username
+                or split.password or split.port not in (None, 443)
+                or re.search(r'[\s<>\\()]', url)):
+            return None
+        path = split.path.rstrip('/')
+        if host in {'youtube.com', 'm.youtube.com', 'youtu.be'}:
+            vid = (parse_qs(split.query).get('v', [''])[0] if path == '/watch'
+                   else path.split('/')[-1] if host == 'youtu.be' or path.startswith('/shorts/') else '')
+            return ('youtube', vid) if re.fullmatch(r'[\w-]{11}', vid) else None
+        if host in {'reddit.com', 'old.reddit.com'}:
+            thread = re.match(r'^/r/[^/]+/comments/([a-z0-9]+)(?:/|$)', path, re.I)
+            return ('reddit', thread[1].lower()) if thread else None
+        if host in {'x.com', 'twitter.com'}:
+            post = re.fullmatch(r'/[A-Za-z0-9_]+/status/(\d{7,25})', path)
+            return ('x', post[1]) if post else None
+        return (host, path.casefold()) if path else None
+    except (ValueError, TypeError, AttributeError):
+        return None
+
+
+def views_for(report, now):
+    metric = report.get('audience')
+    if not isinstance(metric, dict) or metric.get('kind') != 'views':
+        return None
+    value = metric.get('value')
+    if type(value) is not int or value < 0:
+        return None
+    try:
+        stamp = clock(metric['observed_utc'])
+    except (KeyError, ValueError, TypeError):
+        return None
+    if not timedelta() <= now - stamp <= METRIC_MAX_AGE:
+        return None
+    if source_key(metric.get('url', '')) != source_key(report['url']):
+        return None
+    return value
+
+
+def score(topic, digest, now):
+    if not ID.fullmatch(topic['id']) or not topic['claim'].strip():
+        raise ValueError('invalid topic')
+    positive, excluded, contradictions = [], [], []
+    rows = [row for row in digest.get('candidates', []) if isinstance(row, dict)]
+    feed_views = {}
+    for lead in rows:
+        key = source_key(lead.get('url', ''))
+        audience = lead.get('audience')
+        if (key and key[0] == 'youtube' and lead.get('tier') == 'specialist_video'
+                and isinstance(audience, dict) and audience.get('origin') == 'youtube_public_atom'
+                and views_for(lead, now) is not None):
+            previous = feed_views.get(key)
+            if previous is None or clock(audience['observed_utc']) > clock(previous['observed_utc']):
+                feed_views[key] = audience
+    for row in topic['reports']:
+        key = source_key(row.get('url', ''))
+        author, origin = row.get('author_id'), row.get('origin_id')
+        if not key or not all(isinstance(s, str) and ID.fullmatch(s) for s in (author, origin)):
+            raise ValueError('invalid source, author or origin')
+        if row.get('claim_id') != topic['id'] or row.get('first_hand') is not True:
+            excluded.append(row['url'])
+            continue
+        if row.get('stance') == 'contradicts':
+            contradictions.append(row['url'])
+        elif row.get('stance') == 'supports':
+            stored = views_for(row, now)
+            current = feed_views.get(key)
+            if current is not None and (stored is None or
+                                        clock(current['observed_utc']) > clock(row['audience']['observed_utc'])):
+                stored = current['value']
+            positive.append((key, author, origin, row, stored))
+    pair = any(a[0] != b[0] and a[1] != b[1] and a[2] != b[2]
+               for i, a in enumerate(positive) for b in positive[i+1:])
+    qualifies = any(a[4] is not None and a[4] >= MIN_VIEWS and
+                    any(a[0] != b[0] and a[1] != b[1] and a[2] != b[2]
+                        for b in positive) for a in positive)
+    test = topic.get('reproduction') or {}
+    working = (test.get('claim_id') == topic['id']
+               and test.get('platform') in PLATFORMS
+               and isinstance(test.get('version'), str) and VERSION.fullmatch(test['version'])
+               and test.get('outcome') == 'reproduced'
+               and test.get('current_version_verified') is True
+               and test.get('repeatable') is True
+               and isinstance(test.get('steps'), list) and bool(test['steps'])
+               and all(isinstance(step, str) and step.strip() for step in test['steps'])
+               and source_key(test.get('evidence_url', '')) is not None)
+    if contradictions:
+        status = 'RISCONTRI_CONTRASTANTI'
+    elif working:
+        status = 'WORKING_DA_REVISIONARE'
+    elif qualifies:
+        status = 'COMMUNITY'
+    elif pair:
+        status = 'REVISIONE_METRICHE'
+    else:
+        status = 'SEGNALAZIONE'
+    # Feed matches are leads only: a title cannot attest authorship, testing or views.
+    keywords = [word.casefold() for word in topic.get('lead_terms', []) if word.strip()]
+    related = [row['url'] for row in rows
+               if valid_candidate(row) and keywords
+               and any(word in row['title'].casefold() for word in keywords)]
+    return {'topic_id': topic['id'], 'claim': topic['claim'], 'status': status,
+            'independent_pair': pair, 'views_required_on_one_source': MIN_VIEWS,
+            'evidence': [{'url': p[3]['url'], 'views': p[4]} for p in positive],
+            'excluded': excluded, 'contradictions': contradictions,
+            'unreviewed_leads': list(dict.fromkeys(related))[:10],
+            'official': False, 'auto_publish': False}
+
+
+def build(pilot, digest, now):
+    if pilot.get('schema') != SCHEMA or digest.get('schema') != 'gta6-research-digest-v1':
+        raise ValueError('invalid input schema')
+    if now.utcoffset() is None:
+        raise ValueError('required timezone')
+    decisions = [score(topic, digest, now) for topic in pilot['topics']]
+    ids = {x['topic_id'] for x in decisions}
+    if len(ids) != len(decisions):
+        raise ValueError('duplicate topic IDs')
+    return {'schema': 'gta6-community-signal-review-v1', 'auto_publish': False,
+            'generated_utc': now.isoformat(), 'decisions': decisions}
+
+
+def render(result):
+    lines = ['', '## Radar Community · pilota di revisione', '',
+             'Community richiede due testimonianze indipendenti e almeno 50 visualizzazioni '
+             'osservate su una delle due. Non sommiamo contatori, like o repost. '
+             'Un contatore mancante resta non disponibile. Nessun articolo o post automatico.', '']
+    for row in result['decisions']:
+        # No unreviewed content or raw quotes in the public editorial issue.
+        lines += [f"- **{row['status']}** · {safe_md(row['claim'])} · "
+                  f"Coppia indipendente: {'sì' if row['independent_pair'] else 'no'} · "
+                  f"Piste non revisionate: {len(row['unreviewed_leads'])}."]
+    return '\n'.join(lines) + '\n'
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    for flag in ('pilot', 'digest', 'output', 'append'):
+        parser.add_argument('--' + flag, type=Path, required=True)
+    args = parser.parse_args()
+    result = build(json.loads(args.pilot.read_text(encoding='utf-8')),
+                   json.loads(args.digest.read_text(encoding='utf-8')),
+                   datetime.now(timezone.utc))
+    args.output.write_text(json.dumps(result, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+    with args.append.open('a', encoding='utf-8') as file:
+        file.write(render(result))
+
+
+if __name__ == '__main__':
+    main()

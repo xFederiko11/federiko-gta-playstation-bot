@@ -1,0 +1,48 @@
+{
+  "schema": "gta6-community-signal-pilot-v1",
+  "topics": [
+    {
+      "id": "southside-cinque-murales",
+      "claim": "Fotografare i cinque murales della sfida 1010 sblocca Southside Storage.",
+      "lead_terms": ["1010 mural", "southside storage"],
+      "reports": [
+        {
+          "claim_id": "southside-cinque-murales",
+          "url": "https://rarethief.com/gta-vi-1010-murals-and-free-grotti-cheetah-guide/",
+          "author_id": "rare-thief",
+          "origin_id": "rare-thief-test-1010",
+          "first_hand": true,
+          "stance": "supports"
+        },
+        {
+          "claim_id": "southside-cinque-murales",
+          "url": "https://www.youtube.com/watch?v=7usvV8HY3DU",
+          "author_id": "creator-7usvv8hy3du",
+          "origin_id": "creator-mural-playthrough-7usvv8hy3du",
+          "first_hand": true,
+          "stance": "supports",
+          "audience": {
+            "kind": "views",
+            "value": 15,
+            "observed_utc": "2026-12-08T10:37:00Z",
+            "url": "https://www.youtube.com/watch?v=7usvV8HY3DU"
+          }
+        },
+        {
+          "claim_id": "southside-cinque-murales",
+          "url": "https://www.youtube.com/watch?v=QmzQbhdCLwI",
+          "author_id": "creator-qmzqbhdclwi",
+          "origin_id": "commentary-qmzqbhdclwi",
+          "first_hand": false,
+          "stance": "supports",
+          "audience": {
+            "kind": "views",
+            "value": 185,
+            "observed_utc": "2026-12-08T10:37:00Z",
+            "url": "https://www.youtube.com/watch?v=QmzQbhdCLwI"
+          }
+        }
+      ]
+    }
+  ]
+}

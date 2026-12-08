@@ -88,15 +88,19 @@ def parse_research_feed(raw: bytes, source: dict):
         for node in root.findall(".//item"):
             rows.append((node.findtext("title"), node.findtext("link"),
                          node.findtext("pubDate") or
-                         node.findtext("{http://purl.org/dc/elements/1.1/}date")))
+                         node.findtext("{http://purl.org/dc/elements/1.1/}date"), None))
     else:
         ns = "{http://www.w3.org/2005/Atom}"
         for node in root.findall(f".//{ns}entry"):
             alternate = next((x.get("href") for x in node.findall(ns + "link")
                               if x.get("rel") in (None, "alternate") and x.get("href")), "")
+            media_ns = "{http://search.yahoo.com/mrss/}"
+            stat = node.find(f".//{media_ns}statistics")
+            raw_views = stat.get("views", "") if stat is not None else ""
+            views = int(raw_views) if re.fullmatch(r"[0-9]{1,14}", raw_views) else None
             rows.append((node.findtext(ns + "title"), alternate,
-                         node.findtext(ns + "published") or node.findtext(ns + "updated")))
-    for title, link, stamp in rows:
+                         node.findtext(ns + "published") or node.findtext(ns + "updated"), views))
+    for title, link, stamp, views in rows:
         title = clean(title or "")
         reddit_actionable=(source.get("name")=="Reddit r/GTA6"
                            and REDDIT_TOPIC.search(title))
@@ -116,8 +120,12 @@ def parse_research_feed(raw: bytes, source: dict):
                 parsed_url.path.startswith("/r/GTA6/comments/")
                 or parsed_url.path.startswith("/r/gta6/comments/")):
             continue
-        yield {"source": source["name"], "title": title, "url": link,
-               "published": dt.isoformat()}
+        item = {"source": source["name"], "title": title, "url": link, "published": dt.isoformat()}
+        if (views is not None and source["tier"] == "specialist_video"
+                and hostname(source["feed"]) in {"youtube.com", "www.youtube.com"}
+                and parsed_url.hostname in {"youtube.com", "www.youtube.com", "youtu.be"}):
+            item["public_feed_views"] = views
+        yield item
 
 
 def fetch_candidates(source: dict, *, session, now: datetime) -> list[dict]:
@@ -159,6 +167,12 @@ def fetch_candidates(source: dict, *, session, now: datetime) -> list[dict]:
             "status": "RICERCA: da verificare prima di un articolo o post",
             "official_rockstar": False,
         })
+        if "public_feed_views" in item:
+            candidates[-1]["audience"] = {
+                "kind": "views", "value": item["public_feed_views"],
+                "observed_utc": now.isoformat(), "url": item["url"],
+                "origin": "youtube_public_atom",
+            }
     return candidates
 
 
