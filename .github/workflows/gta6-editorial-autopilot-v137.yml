@@ -138,18 +138,10 @@ jobs:
           with open(os.environ['GITHUB_OUTPUT'],'a') as f:
               f.write('ready='+str(ready).lower()+'\n')
           PYCODE
-      - name: Verify Buffer X destination before reservation
-        if: >-
-          steps.cadence.outputs.ready == 'true' &&
-          (github.event_name == 'schedule' ||
-          (github.event_name == 'workflow_dispatch' && inputs.action == 'run'))
-        env:
-          TIPS_REAUTH_CONFIRMED_V149: ${{ vars.TIPS_REAUTH_CONFIRMED_V149 || 'true' }}
-        run: python buffer_status_summary_v151.py
       # Reviewed receipt: Buffer 6affa1e27b0a126ceb99ab72 sent at 2026-11-20T01:26:58.878Z.
       # https://twitter.com/xFederiko11/status/2123588882885186002
       # An explicit repository variable false still overrides this reviewed default.
-      - name: Reserve one fresh item before any Buffer mutation
+      - name: Select locally, verify Buffer, then reserve one fresh item
         id: reserve
         env:
           EDITORIAL_DIRECTOR_V142_ENABLED: 'true'

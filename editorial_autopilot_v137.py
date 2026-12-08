@@ -617,7 +617,7 @@ def quick_tip_media_available(item: dict) -> bool:
     return probe_image(selected)
 
 
-def reserve():
+def reserve(*, check_destination=None):
     run = os.getenv('GITHUB_RUN_ID')
     if not run:
         raise RuntimeError('GitHub Actions run ID required')
@@ -815,6 +815,15 @@ def reserve():
                 print("DIRECTOR_HOLD_AFTER_FORMAT",reason,"X_messages",units)
                 hold_reason = "director_after_format:" + str(reason)
                 selected=[]
+    if selected:
+        # A scan with no eligible editorial item must spend no Buffer quota.
+        # The same read-only destination/queue/hold checks still run before
+        # any durable reservation. Delivery verifies the destination again.
+        if check_destination is None:
+            from buffer_status_summary_v151 import check as check_destination
+        code = check_destination()
+        if code != 0:
+            raise SystemExit(code)
     for item in selected:
         state['entries'][item['key']] = {
             'status': 'reserved', 'run_id': run, 'reserved_utc': now.isoformat(),

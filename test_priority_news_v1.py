@@ -40,7 +40,7 @@ class PriorityNews(unittest.TestCase):
   import editorial_autopilot_v137 as a,os
   state={'entries':{},'run_history':[]}
   with patch.dict(os.environ,{'GITHUB_RUN_ID':'priority-test'}),patch.object(a,'load_state',return_value=state),patch.object(a,'read_feeds',return_value=([],[])),patch.object(a,'load_sources',return_value=[]),patch.object(a,'director_allowed',return_value=(True,'ready')),patch.object(a,'evergreen_allowed',return_value=(False,'evergreen_twenty_hour_gap')),patch.object(p,'candidate',return_value=p.item()),patch.object(a,'media_thread_preflight',return_value=True),patch.object(a,'save_state'),patch.object(a,'powerpyx_spotlight',return_value=None),patch('quick_tips_v146.candidate',return_value=None),patch('site_evergreen_posts_v1.candidate',return_value=None),patch('trophy_posts_v142.candidate',return_value=None),patch('site_article_rotation_v1.candidate',return_value=None),patch.object(a,'select',return_value=[]):
-   a.reserve()
+   a.reserve(check_destination=lambda: 0)
   row=state['entries'][p.item()['key']];self.assertFalse(row['evergreen']);self.assertEqual(row['kind'],'official_breaking');self.assertEqual(row['source_url'],p.OFFICIAL)
 
  def test_ordinary_after_urgent_respects_global_spacing(self):

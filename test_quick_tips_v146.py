@@ -109,7 +109,7 @@ class QuickTipsV146Tests(unittest.TestCase):
              patch("portal_links_v148.guide_if_live",return_value=None), \
              patch("social_media_gate_v2.probe_image",return_value=True), \
              patch.dict(os.environ,{"GITHUB_RUN_ID":"test-run-125"}):
-            bot.reserve()
+            bot.reserve(check_destination=lambda: 0)
             entries=bot.load_state()["entries"]
             self.assertEqual(len(entries),1)
             event=next(iter(entries.values()))
@@ -142,7 +142,7 @@ class QuickTipsV146Tests(unittest.TestCase):
              patch("social_media_gate_v2.probe_image",return_value=False), \
              patch("trophy_posts_v142.candidate",return_value=None), \
              patch.dict(os.environ,{"GITHUB_RUN_ID":"test-run-126"}):
-            bot.reserve()
+            bot.reserve(check_destination=lambda: 0)
             entries = bot.load_state()["entries"]
             self.assertEqual(list(entries), ["official-video-link:gta-vi-now-available-2026"])
             entry = next(iter(entries.values()))
@@ -161,7 +161,7 @@ class QuickTipsV146Tests(unittest.TestCase):
              patch.object(bot, "load_sources", return_value=[]), \
              patch.object(bot, "director_allowed", return_value=(True,"ready")) as director, \
              patch.dict(os.environ, {"GITHUB_RUN_ID":"test-run-afterhours"}):
-            bot.reserve()
+            bot.reserve(check_destination=lambda: 0)
             self.assertFalse(bot.STATE.exists())
             director.assert_not_called()
 
