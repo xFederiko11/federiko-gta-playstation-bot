@@ -105,7 +105,8 @@ class BufferQueueAuditTests(unittest.TestCase):
     def test_queue_audit_does_not_consume_buffer_quota_on_push(self):
         from pathlib import Path
         workflow=(Path(__file__).parent/".github/workflows/gta6-buffer-queue-health-v1.yml").read_text(encoding="utf-8")
-        self.assertIn("27 22 * * *",workflow)
+        self.assertIn("27 22 * * 0,2-6",workflow)
+        self.assertIn("27 22 * * 1",workflow)
         self.assertIn("timezone: Europe/Rome",workflow)
         self.assertEqual(workflow.count("if: (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')"),4)
         self.assertNotIn("if: github.event_name != 'pull_request'",workflow)
