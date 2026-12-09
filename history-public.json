@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-09T16:27:49Z",
+  "generated_at": "2026-12-09T18:02:28Z",
   "records": [
     {
       "date_precision": "local_time",
@@ -144,7 +144,7 @@
       "event_type": "official_patch_notes_available",
       "game": "GTA VI",
       "metadata": {
-        "content_sha256": "4c68988395c6b2aa8f32cd21ec0a581ea3e29f0a692c72d0558d63b0ddea3539",
+        "content_sha256": "0b5f2edf44cb13e6860822ce878d83e4e0725b17ac4993d4688a6e3c72b11edf",
         "detail_count": 7,
         "entry_count": 117,
         "kind": "official_patch_note_metadata_v1",
@@ -155,7 +155,7 @@
       },
       "metric_kind": "availability",
       "notes": "Versione e data indicate nelle note Rockstar. Non provano ora di rilascio, dimensione o test nel gioco.",
-      "observed_at": "2026-12-09T16:26:31Z",
+      "observed_at": "2026-12-09T18:01:08Z",
       "occurred_at": "2026-11-30",
       "package_id": null,
       "platform": "common",
@@ -171,7 +171,7 @@
       "verification": "verified",
       "version": "930.087.001",
       "first_observed_at": "2026-12-08T02:11:29Z",
-      "last_observed_at": "2026-12-09T16:26:31Z"
+      "last_observed_at": "2026-12-09T18:01:08Z"
     },
     {
       "date_precision": "unknown",
@@ -179,7 +179,7 @@
       "game": "PlayStation",
       "metric_kind": "availability",
       "notes": "Versione corrente dichiarata da Sony; data di rilascio non specificata.",
-      "observed_at": "2026-12-09T16:27:26Z",
+      "observed_at": "2026-12-09T18:02:04Z",
       "occurred_at": null,
       "package_id": null,
       "platform": "PS5",
@@ -195,7 +195,7 @@
       "verification": "verified",
       "version": "26.08-14.40.00",
       "first_observed_at": "2026-12-03T05:44:34Z",
-      "last_observed_at": "2026-12-09T16:27:26Z"
+      "last_observed_at": "2026-12-09T18:02:04Z"
     },
     {
       "date_precision": "date",
@@ -213,7 +213,7 @@
       },
       "metric_kind": "availability",
       "notes": "Versione e data indicate nelle note Rockstar. Non provano ora di rilascio, dimensione o test nel gioco.",
-      "observed_at": "2026-12-09T16:26:31Z",
+      "observed_at": "2026-12-09T18:01:08Z",
       "occurred_at": "2026-12-08",
       "package_id": null,
       "platform": "common",
@@ -229,7 +229,7 @@
       "verification": "verified",
       "version": "930.087.001",
       "first_observed_at": "2026-12-08T12:54:21Z",
-      "last_observed_at": "2026-12-09T16:26:31Z"
+      "last_observed_at": "2026-12-09T18:01:08Z"
     }
   ],
   "gaps": [
