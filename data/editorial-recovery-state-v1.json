@@ -6854,6 +6854,28 @@
         ],
         "status": "evidence_incomplete"
       }
+    },
+    {
+      "id": "fec1309a34f37ba959c4cdd1",
+      "title": "GTA 6 - Chapter 3 - All Optional Missions (Missable) [PS5 4K]",
+      "url": "https://youtube.com/watch?v=RnhFVvCl5EE",
+      "state": "In revisione",
+      "owner": "WORK 02 → WORK 04; media WORK 01",
+      "reason": "Metadati di fonte: non prova delle affermazioni o licenza media.",
+      "next": "Estrarre fatti verificabili; struttura e valore indipendenti; aggiornare pagina se già coperta.",
+      "proof": "https://youtube.com/watch?v=RnhFVvCl5EE",
+      "published_utc": "2026-12-09T09:45:03+00:00",
+      "dossier": {
+        "gameplay_publishable": false,
+        "auto_publish": false,
+        "missing": [
+          "reviewed_claims",
+          "independent_corroboration",
+          "patch_platform_test",
+          "specific_media_reuse"
+        ],
+        "status": "evidence_incomplete"
+      }
     }
   ],
   "no_automatic_retry": true,
