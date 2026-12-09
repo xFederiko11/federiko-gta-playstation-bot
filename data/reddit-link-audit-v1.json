@@ -547,6 +547,18 @@
       "target": "https://www.reddit.com/r/gtaglitches/comments/1yfxqhh/",
       "checked_utc": "2026-12-08T18:30:48.095711+00:00",
       "status": "resolved"
+    },
+    {
+      "url": "https://ift.tt/wYxN8tK",
+      "target": "https://www.reddit.com/r/gtaglitches/comments/1ygdvif/",
+      "checked_utc": "2026-12-09T09:39:09.504031+00:00",
+      "status": "resolved"
+    },
+    {
+      "url": "https://ift.tt/9fsSOpY",
+      "target": "https://www.reddit.com/r/GTAVI/comments/1yg6xxw/",
+      "checked_utc": "2026-12-09T09:39:09.665812+00:00",
+      "status": "resolved"
     }
   ],
   "scope": "Initial audit:38 relevant unique links within7days. Existing CLI subsequently checked20 additional historical relevant-title links; retained as cache evidence. Future old-issue lookups disabled."
