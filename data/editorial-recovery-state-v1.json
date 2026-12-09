@@ -6964,6 +6964,18 @@
         ],
         "status": "evidence_incomplete"
       }
+    },
+    {
+      "id": "5835aa52ce62437d7144a9ee",
+      "title": "NEW GTA 6 Stash Bag Money Glitch [GTA 6] (Works After Update 1.003.001)",
+      "url": "https://www.reddit.com/r/gtaglitches/comments/1ygx9yy/",
+      "proof": "https://github.com/xFederiko11/federiko-gta-playstation-bot/issues/389",
+      "state": "In revisione",
+      "owner": "CODEX01",
+      "reason": "Community, solo metadati ricevuti; nessuna affermazione verificata.",
+      "next": "Verificare originale, piattaforma, patch, riscontri e media; aggiornare pagina se esistente.",
+      "published_utc": "2026-12-09T18:34:18+00:00",
+      "date_basis": "GitHub intake, not Reddit publication date"
     }
   ],
   "no_automatic_retry": true,
