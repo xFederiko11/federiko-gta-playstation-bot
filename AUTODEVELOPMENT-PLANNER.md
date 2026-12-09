@@ -31,6 +31,9 @@ I testi estranei non vengono copiati nel piano. Risultato vuoto significa
 La deduplica tra esecuzioni è opzionale: passando un precedente artefatto
 di massimo sette giorni con `--previous` il CLI omette gli ID già proposti.
 Il workflow non scarica artefatti precedenti o effettua notifiche.
+Non fornisce nemmeno il preflight opzionale: la regola per le singole revisioni
+sito → X rimane inattiva nell'esecuzione programmata finché il preflight non
+viene fornito esplicitamente.
 
 ## Prova locale
 
