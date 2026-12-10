@@ -1,0 +1,434 @@
+{
+  "scope": "Read-only live DOM audit with external trackers and images blocked. No editor use, playback, physical iPhone test or Core Web Vitals measurement.",
+  "rows": [
+    {
+      "url": "https://xfederiko11.github.io/gta-6/",
+      "checked_utc": "2026-12-02T00:00:00.457Z",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "engine": "Chromium emulation; not physical iPhone/Safari",
+      "external_assets_blocked": true,
+      "images_media_fonts_blocked": true,
+      "http_status": 200,
+      "html_sha256": "67b9c23ff70655f8b3b857fa899631fd994613a9a93369284718439b89120ce5",
+      "metrics": {
+        "title": "GTA 6 Italia: guide PS5, auto, soldi e platino",
+        "canonical": "https://xfederiko11.github.io/gta-6/",
+        "robots": "index,follow",
+        "document_width": 390,
+        "viewport_width": 390,
+        "horizontal_overflow": false,
+        "visible_headings": [
+          {
+            "text": "LEONIDA.A MODO TUO.",
+            "top": 312
+          },
+          {
+            "text": "Cosa vuoi fare in GTA VI?",
+            "top": 999
+          },
+          {
+            "text": "Video tutorial originali",
+            "top": 1888
+          },
+          {
+            "text": "Ultimi articoli",
+            "top": 2303
+          },
+          {
+            "text": "VICE CITY ÈSOLO L’INIZIO.",
+            "top": 7740
+          },
+          {
+            "text": "Il prossimo passo è qui.",
+            "top": 8101
+          },
+          {
+            "text": "Un mondo da guardare.E da scoprire.",
+            "top": 9652
+          },
+          {
+            "text": "Una scoperta tira l’altra.",
+            "top": 10638
+          }
+        ],
+        "h1_top": 312,
+        "h1_font": "62.4px",
+        "first_main_paragraph": {
+          "font_size": "11.2px",
+          "line_height": "18.48px",
+          "text": "OGNI STRADA, UNA POSSIBILITÀ."
+        },
+        "links_total": 200,
+        "css_files": [
+          "https://xfederiko11.github.io/gta-6/assets/style.css",
+          "https://xfederiko11.github.io/gta-6/assets/visual-v2.css?v=69ae7a1c337f",
+          "https://xfederiko11.github.io/gta-6/assets/creator-video-hub-v1.css?v=20a9440f4bc4",
+          "https://xfederiko11.github.io/gta-6/assets/editorial-articles.css?v=ed38fd9a62e8",
+          "https://xfederiko11.github.io/gta-6/assets/site-focus-v1.css?v=e84c75091fae",
+          "https://xfederiko11.github.io/gta-6/assets/reader-theme.css?v=2e4ca84c10c9",
+          "https://xfederiko11.github.io/gta-6/assets/cinematic-v3.css?v=aa15844119ae",
+          "https://xfederiko11.github.io/gta-6/assets/hero-slideshow.css?v=4891a3df7561",
+          "https://xfederiko11.github.io/gta-6/assets/sunset-blog-v1.css?v=2a7f6a697c1b"
+        ]
+      }
+    },
+    {
+      "url": "https://xfederiko11.github.io/gta-6/salvare-auto/",
+      "checked_utc": "2026-12-02T00:00:01.824Z",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "engine": "Chromium emulation; not physical iPhone/Safari",
+      "external_assets_blocked": true,
+      "images_media_fonts_blocked": true,
+      "http_status": 200,
+      "html_sha256": "268ce98f189133a81662c8bd13bdeb4f949522d6c5d07651efe513e1b7421662",
+      "metrics": {
+        "title": "Come salvare e registrare un’auto in GTA 6 | Guida GTA 6 PS5",
+        "canonical": "https://xfederiko11.github.io/gta-6/salvare-auto/",
+        "robots": "index,follow",
+        "document_width": 390,
+        "viewport_width": 390,
+        "horizontal_overflow": false,
+        "visible_headings": [
+          {
+            "text": "Come salvare e registrare un’auto in GTA 6",
+            "top": 197
+          },
+          {
+            "text": "Prima di iniziare",
+            "top": 551
+          },
+          {
+            "text": "Come fare, passo per passo",
+            "top": 1187
+          },
+          {
+            "text": "Vedi il percorso nel gameplay",
+            "top": 8760
+          },
+          {
+            "text": "Dove andare: luoghi e mappe",
+            "top": 9510
+          },
+          {
+            "text": "Esplora sulla mappa: Come salvare e registrare un’auto in GTA 6",
+            "top": 10441
+          },
+          {
+            "text": "Riferimenti esterni (non sono istruzioni)",
+            "top": 12894
+          },
+          {
+            "text": "Consigli e curiosità",
+            "top": 13082
+          },
+          {
+            "text": "Fonti, immagini e verifica",
+            "top": 14246
+          },
+          {
+            "text": "Ne abbiamo parlato su X",
+            "top": 7726
+          },
+          {
+            "text": "Partecipa alla discussione",
+            "top": 8115
+          },
+          {
+            "text": "Veicoli e garage",
+            "top": 7823
+          }
+        ],
+        "h1_top": 197,
+        "h1_font": "22.23px",
+        "first_main_paragraph": {
+          "font_size": "13.28px",
+          "line_height": "20.1856px",
+          "text": "Serve: Con Lucia completa Girl’s Trip (Find Painkillers), Capitolo 2. Porta da Moses un'auto senza t"
+        },
+        "links_total": 188,
+        "css_files": [
+          "https://xfederiko11.github.io/gta-6/assets/style.css",
+          "https://xfederiko11.github.io/gta-6/assets/visual-v2.css?v=69ae7a1c337f",
+          "https://xfederiko11.github.io/gta-6/assets/interactive-map-v1.css?v=7fe9878b579d",
+          "https://xfederiko11.github.io/gta-6/assets/reader-theme.css?v=2e4ca84c10c9",
+          "https://xfederiko11.github.io/gta-6/assets/guide-flow-v1.css?v=2e4ca84c10c9",
+          "https://xfederiko11.github.io/gta-6/assets/operational-guide-v1.css?v=2e4ca84c10c9",
+          "https://xfederiko11.github.io/gta-6/assets/step-video-opt-in-v1.css?v=2e4ca84c10c9",
+          "https://xfederiko11.github.io/gta-6/assets/cinematic-v3.css?v=aa15844119ae",
+          "https://xfederiko11.github.io/gta-6/assets/article-cover-v1.css?v=ea70e00b6ec9",
+          "https://xfederiko11.github.io/gta-6/assets/sunset-blog-v1.css?v=2a7f6a697c1b"
+        ]
+      }
+    },
+    {
+      "url": "https://xfederiko11.github.io/gta-6/patch/",
+      "checked_utc": "2026-12-02T00:00:02.898Z",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "engine": "Chromium emulation; not physical iPhone/Safari",
+      "external_assets_blocked": true,
+      "images_media_fonts_blocked": true,
+      "http_status": 200,
+      "html_sha256": "b08a8989498348261cc4710826fc8aacaa1d34a07587678af37fcf2d516f9086",
+      "metrics": {
+        "title": "Patch GTA VI: tutte le correzioni ufficiali | GTA 6 Italia",
+        "canonical": "https://xfederiko11.github.io/gta-6/patch/",
+        "robots": "index,follow",
+        "document_width": 390,
+        "viewport_width": 390,
+        "horizontal_overflow": false,
+        "visible_headings": [
+          {
+            "text": "Patch e aggiornamenti GTA VI",
+            "top": 294
+          },
+          {
+            "text": "Ultimi aggiornamenti verificati",
+            "top": 615
+          },
+          {
+            "text": "Osservazioni automatiche delle note ufficiali",
+            "top": 841
+          }
+        ],
+        "h1_top": 294,
+        "h1_font": "33.6px",
+        "first_main_paragraph": {
+          "font_size": "17px",
+          "line_height": "30.6px",
+          "text": "Archivio cronologico delle correzioni confermate da Rockstar Games. Le versioni riportate da fonti i"
+        },
+        "links_total": 114,
+        "css_files": [
+          "https://xfederiko11.github.io/gta-6/assets/style.css",
+          "https://xfederiko11.github.io/gta-6/assets/visual-v2.css?v=69ae7a1c337f",
+          "https://xfederiko11.github.io/gta-6/assets/editorial-articles.css?v=ed38fd9a62e8",
+          "https://xfederiko11.github.io/gta-6/assets/reader-theme.css?v=2e4ca84c10c9",
+          "https://xfederiko11.github.io/gta-6/assets/cinematic-v3.css?v=aa15844119ae",
+          "https://xfederiko11.github.io/gta-6/assets/sunset-blog-v1.css?v=2a7f6a697c1b"
+        ]
+      }
+    },
+    {
+      "url": "https://xfederiko11.github.io/gta-6/guide-e-tutorial/glitch-prima-persona-ps5/",
+      "checked_utc": "2026-12-02T00:00:03.766Z",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "engine": "Chromium emulation; not physical iPhone/Safari",
+      "external_assets_blocked": true,
+      "images_media_fonts_blocked": true,
+      "http_status": 200,
+      "html_sha256": "a1ead0e8f2e91030135169311fc48f0293be7bc3da241cc771996839f8f092f9",
+      "metrics": {
+        "title": "Glitch prima persona GTA VI: come attivarlo | GTA 6 PS5",
+        "canonical": "https://xfederiko11.github.io/gta-6/guide-e-tutorial/glitch-prima-persona-ps5/",
+        "robots": "index,follow",
+        "document_width": 390,
+        "viewport_width": 390,
+        "horizontal_overflow": false,
+        "visible_headings": [
+          {
+            "text": "Glitch prima persona GTA VI: come attivarlo",
+            "top": 197
+          },
+          {
+            "text": "Prima di iniziare",
+            "top": 536
+          },
+          {
+            "text": "Come fare, passo per passo",
+            "top": 903
+          },
+          {
+            "text": "Vedi il percorso nel gameplay",
+            "top": 4405
+          },
+          {
+            "text": "Dove andare: luoghi e mappe",
+            "top": 4769
+          },
+          {
+            "text": "Esplora sulla mappa: Glitch prima persona GTA VI: come attivarlo",
+            "top": 5386
+          },
+          {
+            "text": "Fonti, immagini e verifica",
+            "top": 7249
+          },
+          {
+            "text": "Ne abbiamo parlato su X",
+            "top": 3697
+          },
+          {
+            "text": "Partecipa alla discussione",
+            "top": 4352
+          },
+          {
+            "text": "Glitch ed exploit",
+            "top": 3793
+          }
+        ],
+        "h1_top": 197,
+        "h1_font": "22.23px",
+        "first_main_paragraph": {
+          "font_size": "13.28px",
+          "line_height": "20.1856px",
+          "text": "Serve: GTA VI su PS5 o PS5 Pro, un veicolo guidabile, accesso alle impostazioni del controller e un "
+        },
+        "links_total": 155,
+        "css_files": [
+          "https://xfederiko11.github.io/gta-6/assets/style.css",
+          "https://xfederiko11.github.io/gta-6/assets/visual-v2.css?v=69ae7a1c337f",
+          "https://xfederiko11.github.io/gta-6/assets/interactive-map-v1.css?v=7fe9878b579d",
+          "https://xfederiko11.github.io/gta-6/assets/reader-theme.css?v=2e4ca84c10c9",
+          "https://xfederiko11.github.io/gta-6/assets/guide-flow-v1.css?v=2e4ca84c10c9",
+          "https://xfederiko11.github.io/gta-6/assets/operational-guide-v1.css?v=2e4ca84c10c9",
+          "https://xfederiko11.github.io/gta-6/assets/step-video-opt-in-v1.css?v=2e4ca84c10c9",
+          "https://xfederiko11.github.io/gta-6/assets/cinematic-v3.css?v=aa15844119ae",
+          "https://xfederiko11.github.io/gta-6/assets/article-cover-v1.css?v=ea70e00b6ec9",
+          "https://xfederiko11.github.io/gta-6/assets/sunset-blog-v1.css?v=2a7f6a697c1b"
+        ]
+      }
+    },
+    {
+      "url": "https://xfederiko11.github.io/gta-6/garage-gratuiti/southside-storage/",
+      "checked_utc": "2026-12-02T00:00:04.793Z",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "engine": "Chromium emulation; not physical iPhone/Safari",
+      "external_assets_blocked": true,
+      "images_media_fonts_blocked": true,
+      "http_status": 200,
+      "html_sha256": "d04da63c0c9b0e5fda4f0cee3eae9b09b57587982390a1c36f0124c6cb42273a",
+      "metrics": {
+        "title": "Southside Storage GTA VI: 5 murales e 1010 Cheetah",
+        "canonical": "https://xfederiko11.github.io/gta-6/garage-gratuiti/southside-storage/",
+        "robots": "index,follow",
+        "document_width": 390,
+        "viewport_width": 390,
+        "horizontal_overflow": false,
+        "visible_headings": [
+          {
+            "text": "Southside Storage: mappa dei cinque murales e codice 1010",
+            "top": 346
+          },
+          {
+            "text": "Risposta immediata",
+            "top": 856
+          },
+          {
+            "text": "Esplora sulla mappa: Southside Storage e i cinque murales 1010",
+            "top": 1339
+          },
+          {
+            "text": "Come sbloccarlo: 8 passaggi",
+            "top": 3699
+          },
+          {
+            "text": "Fonti e verifica",
+            "top": 13120
+          },
+          {
+            "text": "Continua con",
+            "top": 13782
+          },
+          {
+            "text": "Veicoli e garage",
+            "top": 14118
+          }
+        ],
+        "h1_top": 346,
+        "h1_font": "27.2px",
+        "first_main_paragraph": {
+          "font_size": "14.08px",
+          "line_height": "22.2464px",
+          "text": "Segui i cinque punti 1010, apri il garage gratuito a Southside e trova la ’95 Grotti Cheetah. Ogni t"
+        },
+        "links_total": 156,
+        "css_files": [
+          "https://xfederiko11.github.io/gta-6/assets/style.css",
+          "https://xfederiko11.github.io/gta-6/assets/visual-v2.css?v=69ae7a1c337f",
+          "https://xfederiko11.github.io/gta-6/assets/interactive-map-v1.css?v=7fe9878b579d",
+          "https://xfederiko11.github.io/gta-6/assets/vehicle-finder-v1.css?v=5157b0c3429b",
+          "https://xfederiko11.github.io/gta-6/assets/reader-theme.css?v=2e4ca84c10c9",
+          "https://xfederiko11.github.io/gta-6/assets/cinematic-v3.css?v=aa15844119ae",
+          "https://xfederiko11.github.io/gta-6/assets/article-cover-v1.css?v=ea70e00b6ec9",
+          "https://xfederiko11.github.io/gta-6/assets/sunset-blog-v1.css?v=2a7f6a697c1b"
+        ]
+      }
+    },
+    {
+      "url": "https://xfederiko11.github.io/gta-6/patch/2026-11-30/",
+      "checked_utc": "2026-12-02T00:00:44.416Z",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "engine": "Chromium emulation; not physical iPhone/Safari",
+      "external_assets_blocked": true,
+      "images_media_fonts_blocked": true,
+      "http_status": 200,
+      "html_sha256": "5b7e91162a3ba12e4e0925760a6551fa779f072753324270ffe33508794aabf6",
+      "metrics": {
+        "title": "Patch GTA VI 930.087.001 del 30 novembre 2026",
+        "canonical": "https://xfederiko11.github.io/gta-6/patch/2026-11-30/",
+        "robots": "index,follow",
+        "document_width": 390,
+        "viewport_width": 390,
+        "horizontal_overflow": false,
+        "visible_headings": [
+          {
+            "text": "Patch GTA VI 930.087.001 del 30 novembre 2026",
+            "top": 384
+          },
+          {
+            "text": "Correzioni ufficiali",
+            "top": 985
+          },
+          {
+            "text": "Glitch dopo la patch: cosa sappiamo",
+            "top": 3243
+          },
+          {
+            "text": "Se riscontri ancora un problema",
+            "top": 5331
+          },
+          {
+            "text": "News e approfondimenti",
+            "top": 5713
+          }
+        ],
+        "h1_top": 384,
+        "h1_font": "33.6px",
+        "first_main_paragraph": {
+          "font_size": "17px",
+          "line_height": "30.6px",
+          "text": "Data delle note Rockstar: 30 novembre 2026 · Fonte consultata il 30 novembre 2026"
+        },
+        "links_total": 131,
+        "css_files": [
+          "https://xfederiko11.github.io/gta-6/assets/style.css",
+          "https://xfederiko11.github.io/gta-6/assets/visual-v2.css?v=69ae7a1c337f",
+          "https://xfederiko11.github.io/gta-6/assets/editorial-articles.css?v=ed38fd9a62e8",
+          "https://xfederiko11.github.io/gta-6/assets/reader-theme.css?v=2e4ca84c10c9",
+          "https://xfederiko11.github.io/gta-6/assets/cinematic-v3.css?v=aa15844119ae",
+          "https://xfederiko11.github.io/gta-6/assets/article-cover-v1.css?v=ea70e00b6ec9",
+          "https://xfederiko11.github.io/gta-6/assets/sunset-blog-v1.css?v=2a7f6a697c1b"
+        ]
+      }
+    }
+  ],
+  "poc_staging_built": false
+}

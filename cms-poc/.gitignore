@@ -1,0 +1,5 @@
+.runtime/
+*.sql
+*.env
+*.sqlite*
+__pycache__/
