@@ -7055,6 +7055,18 @@
         ],
         "status": "evidence_incomplete"
       }
+    },
+    {
+      "id": "86b664c759102f8eac0af308",
+      "title": "GTA6 Garage Bug",
+      "url": "https://www.reddit.com/r/GTAVI/comments/1yhcwd5/",
+      "proof": "https://github.com/xFederiko11/federiko-gta-playstation-bot/issues/390",
+      "state": "In revisione",
+      "owner": "CODEX01",
+      "reason": "Community, solo metadati ricevuti; nessuna affermazione verificata.",
+      "next": "Verificare originale, piattaforma, patch, riscontri e media; aggiornare pagina se esistente.",
+      "published_utc": "2026-12-10T07:59:17+00:00",
+      "date_basis": "GitHub intake, not Reddit publication date"
     }
   ],
   "no_automatic_retry": true,
