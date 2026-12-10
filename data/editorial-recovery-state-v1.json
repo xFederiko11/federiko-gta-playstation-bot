@@ -7060,13 +7060,202 @@
       "id": "86b664c759102f8eac0af308",
       "title": "GTA6 Garage Bug",
       "url": "https://www.reddit.com/r/GTAVI/comments/1yhcwd5/",
-      "proof": "https://github.com/xFederiko11/federiko-gta-playstation-bot/issues/390",
       "state": "In revisione",
-      "owner": "CODEX01",
-      "reason": "Community, solo metadati ricevuti; nessuna affermazione verificata.",
-      "next": "Verificare originale, piattaforma, patch, riscontri e media; aggiornare pagina se esistente.",
-      "published_utc": "2026-12-10T07:59:17+00:00",
-      "date_basis": "GitHub intake, not Reddit publication date"
+      "owner": "WORK 02 → WORK 04; media WORK 01",
+      "reason": "Segnalazione Community: affermazioni, piattaforma, patch e media non verificati da questa acquisizione.",
+      "next": "Leggere originale; cercare riscontro indipendente, confrontare pagina esistente e diritti media.",
+      "proof": "https://github.com/xFederiko11/federiko-gta-playstation-bot/issues/390",
+      "published_utc": "2026-12-10T07:59:17Z",
+      "lead_aliases": [
+        "2569faca57d8d73409aaa1b7"
+      ],
+      "dossier": {
+        "gameplay_publishable": false,
+        "auto_publish": false,
+        "missing": [
+          "reviewed_claims",
+          "independent_corroboration",
+          "patch_platform_test",
+          "specific_media_reuse"
+        ],
+        "status": "evidence_incomplete"
+      }
+    },
+    {
+      "id": "209ca640974d97ff29c56366",
+      "title": "GTA 6 Mission #67 - Lawyer Up (Chapter 4) [Full Walkthrough - PS5 4K]",
+      "url": "https://youtube.com/watch?v=0EWzX-lGPek",
+      "state": "In revisione",
+      "owner": "WORK 02 → WORK 04; media WORK 01",
+      "reason": "Metadati di fonte: non prova delle affermazioni o licenza media.",
+      "next": "Estrarre fatti verificabili; struttura e valore indipendenti; aggiornare pagina se già coperta.",
+      "proof": "https://youtube.com/watch?v=0EWzX-lGPek",
+      "published_utc": "2026-12-10T08:45:36+00:00",
+      "dossier": {
+        "gameplay_publishable": false,
+        "auto_publish": false,
+        "missing": [
+          "reviewed_claims",
+          "independent_corroboration",
+          "patch_platform_test",
+          "specific_media_reuse"
+        ],
+        "status": "evidence_incomplete"
+      }
+    },
+    {
+      "id": "9bf1abfd59e6d56e7c7c8de4",
+      "title": "GTA 6 Online Might Not Arrive Until Summer 2027 Or Later",
+      "url": "https://gtabase.com/gta-6/articles/gta-6-online-might-not-arrive-until-summer-2027-or-later",
+      "state": "In revisione",
+      "owner": "WORK 02 → WORK 04; media WORK 01",
+      "reason": "Metadati di fonte: non prova delle affermazioni o licenza media.",
+      "next": "Estrarre fatti verificabili; struttura e valore indipendenti; aggiornare pagina se già coperta.",
+      "proof": "https://gtabase.com/gta-6/articles/gta-6-online-might-not-arrive-until-summer-2027-or-later",
+      "published_utc": "2026-12-10T08:43:32+00:00",
+      "dossier": {
+        "gameplay_publishable": false,
+        "auto_publish": false,
+        "missing": [
+          "reviewed_claims",
+          "independent_corroboration",
+          "patch_platform_test",
+          "specific_media_reuse"
+        ],
+        "status": "evidence_incomplete"
+      }
+    },
+    {
+      "id": "3cbe7a38bde2972f7f76ebe6",
+      "title": "How to Get a Tank in GTA 6",
+      "url": "https://gtabase.com/gta-6/articles/how-to-get-a-tank-in-gta-6",
+      "state": "In revisione",
+      "owner": "WORK 02 → WORK 04; media WORK 01",
+      "reason": "Metadati di fonte: non prova delle affermazioni o licenza media.",
+      "next": "Estrarre fatti verificabili; struttura e valore indipendenti; aggiornare pagina se già coperta.",
+      "proof": "https://gtabase.com/gta-6/articles/how-to-get-a-tank-in-gta-6",
+      "published_utc": "2026-12-09T21:53:17+00:00",
+      "dossier": {
+        "gameplay_publishable": false,
+        "auto_publish": false,
+        "missing": [
+          "reviewed_claims",
+          "independent_corroboration",
+          "patch_platform_test",
+          "specific_media_reuse"
+        ],
+        "status": "evidence_incomplete"
+      }
+    },
+    {
+      "id": "1c0a66b4e67289ae716f8c45",
+      "title": "How to Do the God Mode Glitch in GTA 6 (Invincibility)",
+      "url": "https://gtabase.com/gta-6/articles/how-to-do-the-god-mode-glitch-in-gta-6",
+      "state": "In revisione",
+      "owner": "WORK 02 → WORK 04; media WORK 01",
+      "reason": "Metadati di fonte: non prova delle affermazioni o licenza media.",
+      "next": "Estrarre fatti verificabili; struttura e valore indipendenti; aggiornare pagina se già coperta.",
+      "proof": "https://gtabase.com/gta-6/articles/how-to-do-the-god-mode-glitch-in-gta-6",
+      "published_utc": "2026-12-08T20:46:45+00:00",
+      "dossier": {
+        "gameplay_publishable": false,
+        "auto_publish": false,
+        "missing": [
+          "reviewed_claims",
+          "independent_corroboration",
+          "patch_platform_test",
+          "specific_media_reuse"
+        ],
+        "status": "evidence_incomplete"
+      }
+    },
+    {
+      "id": "4d5f06d4e5b2e0a0ca421ece",
+      "title": "Can You Sell Luxury Watches in GTA 6? Locations and Cheats",
+      "url": "https://gtabase.com/gta-6/articles/can-you-sell-luxury-watches-in-gta-6",
+      "state": "In revisione",
+      "owner": "WORK 02 → WORK 04; media WORK 01",
+      "reason": "Metadati di fonte: non prova delle affermazioni o licenza media.",
+      "next": "Estrarre fatti verificabili; struttura e valore indipendenti; aggiornare pagina se già coperta.",
+      "proof": "https://gtabase.com/gta-6/articles/can-you-sell-luxury-watches-in-gta-6",
+      "published_utc": "2026-12-08T19:05:16+00:00",
+      "dossier": {
+        "gameplay_publishable": false,
+        "auto_publish": false,
+        "missing": [
+          "reviewed_claims",
+          "independent_corroboration",
+          "patch_platform_test",
+          "specific_media_reuse"
+        ],
+        "status": "evidence_incomplete"
+      }
+    },
+    {
+      "id": "7ce4368ebcb37e9045725773",
+      "title": "How to Get Bonnie and Clyde's Car and Weapons in GTA 6",
+      "url": "https://gtabase.com/gta-6/articles/how-to-get-bonnie-and-clydes-car-and-weapons-in-gta-6",
+      "state": "In revisione",
+      "owner": "WORK 02 → WORK 04; media WORK 01",
+      "reason": "Metadati di fonte: non prova delle affermazioni o licenza media.",
+      "next": "Estrarre fatti verificabili; struttura e valore indipendenti; aggiornare pagina se già coperta.",
+      "proof": "https://gtabase.com/gta-6/articles/how-to-get-bonnie-and-clydes-car-and-weapons-in-gta-6",
+      "published_utc": "2026-12-06T21:05:57+00:00",
+      "dossier": {
+        "gameplay_publishable": false,
+        "auto_publish": false,
+        "missing": [
+          "reviewed_claims",
+          "independent_corroboration",
+          "patch_platform_test",
+          "specific_media_reuse"
+        ],
+        "status": "evidence_incomplete"
+      }
+    },
+    {
+      "id": "0c067b0aa55d2cd29fe925ef",
+      "title": "How to Get Jason's Truck From Chapter 1 Back in GTA 6",
+      "url": "https://gtabase.com/gta-6/articles/how-to-get-jasons-truck-from-chapter-1-back-in-gta-6",
+      "state": "In revisione",
+      "owner": "WORK 02 → WORK 04; media WORK 01",
+      "reason": "Metadati di fonte: non prova delle affermazioni o licenza media.",
+      "next": "Estrarre fatti verificabili; struttura e valore indipendenti; aggiornare pagina se già coperta.",
+      "proof": "https://gtabase.com/gta-6/articles/how-to-get-jasons-truck-from-chapter-1-back-in-gta-6",
+      "published_utc": "2026-12-06T20:44:58+00:00",
+      "dossier": {
+        "gameplay_publishable": false,
+        "auto_publish": false,
+        "missing": [
+          "reviewed_claims",
+          "independent_corroboration",
+          "patch_platform_test",
+          "specific_media_reuse"
+        ],
+        "status": "evidence_incomplete"
+      }
+    },
+    {
+      "id": "dcc2026038d4518ab085a64e",
+      "title": "GTA 6 Hidden Controls You Should Know",
+      "url": "https://gtabase.com/gta-6/articles/gta-6-hidden-controls-you-should-know",
+      "state": "In revisione",
+      "owner": "WORK 02 → WORK 04; media WORK 01",
+      "reason": "Metadati di fonte: non prova delle affermazioni o licenza media.",
+      "next": "Estrarre fatti verificabili; struttura e valore indipendenti; aggiornare pagina se già coperta.",
+      "proof": "https://gtabase.com/gta-6/articles/gta-6-hidden-controls-you-should-know",
+      "published_utc": "2026-12-06T19:07:45+00:00",
+      "dossier": {
+        "gameplay_publishable": false,
+        "auto_publish": false,
+        "missing": [
+          "reviewed_claims",
+          "independent_corroboration",
+          "patch_platform_test",
+          "specific_media_reuse"
+        ],
+        "status": "evidence_incomplete"
+      }
     }
   ],
   "no_automatic_retry": true,
