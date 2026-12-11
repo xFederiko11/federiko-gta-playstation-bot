@@ -7498,6 +7498,18 @@
         ],
         "status": "evidence_incomplete"
       }
+    },
+    {
+      "id": "40f7dbbdf8b1eb8895dcde82",
+      "title": "[GTA 6] Platinum  My last trophy clip is really cool",
+      "url": "https://www.reddit.com/r/GTAVI/comments/1yi5skj/",
+      "proof": "https://github.com/xFederiko11/federiko-gta-playstation-bot/issues/397",
+      "state": "In revisione",
+      "owner": "CODEX01",
+      "reason": "Community, solo metadati ricevuti; nessuna affermazione verificata.",
+      "next": "Verificare originale, piattaforma, patch, riscontri e media; aggiornare pagina se esistente.",
+      "published_utc": "2026-12-11T07:39:13+00:00",
+      "date_basis": "GitHub intake, not Reddit publication date"
     }
   ],
   "no_automatic_retry": true,
