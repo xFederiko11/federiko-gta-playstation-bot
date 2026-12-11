@@ -7454,6 +7454,50 @@
         ],
         "status": "evidence_incomplete"
       }
+    },
+    {
+      "id": "35bfb3244c4bdc82693665e6",
+      "title": "GTA 6 lets players sell loot to Yasmani and Tyrone at any owned garage making robberies much easier",
+      "url": "",
+      "state": "In revisione",
+      "owner": "WORK 02 → WORK 04; media WORK 01",
+      "reason": "Segnalazione Community: affermazioni, piattaforma, patch e media non verificati da questa acquisizione.",
+      "next": "Leggere originale; cercare riscontro indipendente, confrontare pagina esistente e diritti media.",
+      "proof": "https://github.com/xFederiko11/federiko-gta-playstation-bot/issues/396",
+      "published_utc": "2026-12-11T03:59:27Z",
+      "dossier": {
+        "gameplay_publishable": false,
+        "auto_publish": false,
+        "missing": [
+          "reviewed_claims",
+          "independent_corroboration",
+          "patch_platform_test",
+          "specific_media_reuse"
+        ],
+        "status": "evidence_incomplete"
+      }
+    },
+    {
+      "id": "e03303b4b443f9e8de8d2514",
+      "title": "GTA 6 Secures Game of the Year At TGA 2026 With Near Sweep",
+      "url": "https://gtabase.com/gta-6/articles/gta-6-wins-game-of-the-year-with-a-nearly-full-sweep-at-game-awards-2026",
+      "state": "In revisione",
+      "owner": "WORK 02 → WORK 04; media WORK 01",
+      "reason": "Metadati di fonte: non prova delle affermazioni o licenza media.",
+      "next": "Estrarre fatti verificabili; struttura e valore indipendenti; aggiornare pagina se già coperta.",
+      "proof": "https://gtabase.com/gta-6/articles/gta-6-wins-game-of-the-year-with-a-nearly-full-sweep-at-game-awards-2026",
+      "published_utc": "2026-12-11T03:19:15+00:00",
+      "dossier": {
+        "gameplay_publishable": false,
+        "auto_publish": false,
+        "missing": [
+          "reviewed_claims",
+          "independent_corroboration",
+          "patch_platform_test",
+          "specific_media_reuse"
+        ],
+        "status": "evidence_incomplete"
+      }
     }
   ],
   "no_automatic_retry": true,
