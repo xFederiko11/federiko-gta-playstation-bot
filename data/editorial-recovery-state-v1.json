@@ -7545,6 +7545,28 @@
         ],
         "status": "evidence_incomplete"
       }
+    },
+    {
+      "id": "6bff30d708475ca7a0d26939",
+      "title": "In GTA 6 if you equip the glitched furry suit on Jason during a bank robbery the police radio will literally announce \"The suspect has been identified as a furry.\"",
+      "url": "",
+      "state": "In revisione",
+      "owner": "WORK 02 → WORK 04; media WORK 01",
+      "reason": "Segnalazione Community: affermazioni, piattaforma, patch e media non verificati da questa acquisizione.",
+      "next": "Leggere originale; cercare riscontro indipendente, confrontare pagina esistente e diritti media.",
+      "proof": "https://github.com/xFederiko11/federiko-gta-playstation-bot/issues/398",
+      "published_utc": "2026-12-11T14:09:07Z",
+      "dossier": {
+        "gameplay_publishable": false,
+        "auto_publish": false,
+        "missing": [
+          "reviewed_claims",
+          "independent_corroboration",
+          "patch_platform_test",
+          "specific_media_reuse"
+        ],
+        "status": "evidence_incomplete"
+      }
     }
   ],
   "no_automatic_retry": true,
