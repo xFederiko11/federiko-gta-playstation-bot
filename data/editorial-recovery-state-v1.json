@@ -8054,6 +8054,116 @@
         ],
         "status": "evidence_incomplete"
       }
+    },
+    {
+      "id": "8d586d38c9aff84d8f587585",
+      "title": "NEW [GTA 6] Stash Bag Glitch  New Method  ( Post Patch 1.003.001)",
+      "url": "",
+      "state": "In revisione",
+      "owner": "WORK 02 → WORK 04; media WORK 01",
+      "reason": "Segnalazione Community: affermazioni, piattaforma, patch e media non verificati da questa acquisizione.",
+      "next": "Leggere originale; cercare riscontro indipendente, confrontare pagina esistente e diritti media.",
+      "proof": "https://github.com/xFederiko11/federiko-gta-playstation-bot/issues/405",
+      "published_utc": "2026-12-12T19:04:21Z",
+      "dossier": {
+        "gameplay_publishable": false,
+        "auto_publish": false,
+        "missing": [
+          "reviewed_claims",
+          "independent_corroboration",
+          "patch_platform_test",
+          "specific_media_reuse"
+        ],
+        "status": "evidence_incomplete"
+      }
+    },
+    {
+      "id": "f9251f2450d5b0561824af26",
+      "title": "GTA 6 Swamp Style Standout Vehicle Locations",
+      "url": "https://powerpyx.com/gta-6-swamp-style-standout-vehicle-locations",
+      "state": "In revisione",
+      "owner": "WORK 02 → WORK 04; media WORK 01",
+      "reason": "Metadati di fonte: non prova delle affermazioni o licenza media.",
+      "next": "Estrarre fatti verificabili; struttura e valore indipendenti; aggiornare pagina se già coperta.",
+      "proof": "https://powerpyx.com/gta-6-swamp-style-standout-vehicle-locations",
+      "published_utc": "2026-12-12T20:23:36+00:00",
+      "dossier": {
+        "gameplay_publishable": false,
+        "auto_publish": false,
+        "missing": [
+          "reviewed_claims",
+          "independent_corroboration",
+          "patch_platform_test",
+          "specific_media_reuse"
+        ],
+        "status": "evidence_incomplete"
+      }
+    },
+    {
+      "id": "bae3d82140b22c7fc1c5fd80",
+      "title": "GTA 6 Blinged Up Standout Vehicle Locations",
+      "url": "https://powerpyx.com/gta-6-blinged-up-standout-vehicle-locations",
+      "state": "In revisione",
+      "owner": "WORK 02 → WORK 04; media WORK 01",
+      "reason": "Metadati di fonte: non prova delle affermazioni o licenza media.",
+      "next": "Estrarre fatti verificabili; struttura e valore indipendenti; aggiornare pagina se già coperta.",
+      "proof": "https://powerpyx.com/gta-6-blinged-up-standout-vehicle-locations",
+      "published_utc": "2026-12-12T19:55:35+00:00",
+      "dossier": {
+        "gameplay_publishable": false,
+        "auto_publish": false,
+        "missing": [
+          "reviewed_claims",
+          "independent_corroboration",
+          "patch_platform_test",
+          "specific_media_reuse"
+        ],
+        "status": "evidence_incomplete"
+      }
+    },
+    {
+      "id": "fd624510a74c0f8308efbf08",
+      "title": "Things to Do Before the Last Mission of Chapter 4 in GTA 6",
+      "url": "https://gtabase.com/gta-6/articles/things-to-do-before-the-last-mission-of-chapter-4-in-gta-6",
+      "state": "In revisione",
+      "owner": "WORK 02 → WORK 04; media WORK 01",
+      "reason": "Metadati di fonte: non prova delle affermazioni o licenza media.",
+      "next": "Estrarre fatti verificabili; struttura e valore indipendenti; aggiornare pagina se già coperta.",
+      "proof": "https://gtabase.com/gta-6/articles/things-to-do-before-the-last-mission-of-chapter-4-in-gta-6",
+      "published_utc": "2026-12-12T16:52:42+00:00",
+      "dossier": {
+        "gameplay_publishable": false,
+        "auto_publish": false,
+        "missing": [
+          "reviewed_claims",
+          "independent_corroboration",
+          "patch_platform_test",
+          "specific_media_reuse"
+        ],
+        "status": "evidence_incomplete"
+      }
+    },
+    {
+      "id": "a68d833182b5eeb644abd697",
+      "title": "All Red Dead Redemption 2 References in GTA 6",
+      "url": "https://gtabase.com/gta-6/articles/all-red-dead-redemption-2-references-in-gta-6",
+      "state": "In revisione",
+      "owner": "WORK 02 → WORK 04; media WORK 01",
+      "reason": "Metadati di fonte: non prova delle affermazioni o licenza media.",
+      "next": "Estrarre fatti verificabili; struttura e valore indipendenti; aggiornare pagina se già coperta.",
+      "proof": "https://gtabase.com/gta-6/articles/all-red-dead-redemption-2-references-in-gta-6",
+      "published_utc": "2026-12-10T22:09:03+00:00",
+      "dossier": {
+        "gameplay_publishable": false,
+        "auto_publish": false,
+        "missing": [
+          "reviewed_claims",
+          "independent_corroboration",
+          "patch_platform_test",
+          "specific_media_reuse"
+        ],
+        "status": "evidence_incomplete"
+      }
     }
   ],
   "no_automatic_retry": true,
