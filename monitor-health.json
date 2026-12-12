@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-12T20:27:01+00:00",
+  "generated_at": "2026-12-12T21:45:50+00:00",
   "history_observed": [
     {
-      "last_observed_at": "2026-12-12T20:26:35Z",
+      "last_observed_at": "2026-12-12T21:45:27Z",
       "record_id": "13651ace596feb29b2bbe1acb29e3010db648b87ef3ddb646041437f2ce95991"
     },
     {
@@ -10,7 +10,7 @@
       "record_id": "1b90d8ac7cb67f5e4847ab1d9626c7eac7498c81555b28a33d313dd5a35f26f0"
     },
     {
-      "last_observed_at": "2026-12-12T20:25:40Z",
+      "last_observed_at": "2026-12-12T21:44:34Z",
       "record_id": "46e915cfdef05314b45eec37c2d4aebb96d5c6d2d89fb18f4b60d79df92152cc"
     },
     {
@@ -30,7 +30,7 @@
       "record_id": "b8cd257a031f26ac06a0923212ddadfbdd08d3034190b7b998196b09016d69aa"
     },
     {
-      "last_observed_at": "2026-12-12T20:25:40Z",
+      "last_observed_at": "2026-12-12T21:44:34Z",
       "record_id": "f9dba7eb32e0048fd83864167b4ad1cd51a50621e66e5b8fe83ae68b3fa66f6e"
     }
   ],
@@ -39,20 +39,20 @@
     {
       "id": "newswire",
       "last_error": null,
-      "last_success": 1797107082.9309916,
-      "next_due": 1797107982.9309916
+      "last_success": 1797111811.7390232,
+      "next_due": 1797112711.7390232
     },
     {
       "id": "support-gta",
       "last_error": null,
-      "last_success": 1797107140.9559028,
-      "next_due": 1797108940.9559028
+      "last_success": 1797111874.4848611,
+      "next_due": 1797113674.4848611
     },
     {
       "id": "support-gta6",
       "last_error": null,
-      "last_success": 1797107087.1850426,
-      "next_due": 1797108887.1850426
+      "last_success": 1797111821.667702,
+      "next_due": 1797113621.667702
     },
     {
       "id": "system:PS4",
@@ -63,14 +63,14 @@
     {
       "id": "system:PS5",
       "last_error": null,
-      "last_success": 1797107194.7584178,
-      "next_due": 1797110794.7584178
+      "last_success": 1797111926.8451166,
+      "next_due": 1797115526.8451166
     },
     {
       "id": "youtube",
       "last_error": null,
-      "last_success": 1797107194.554224,
-      "next_due": 1797110794.554224
+      "last_success": 1797111926.8020337,
+      "next_due": 1797115526.8020337
     }
   ],
   "schema_version": 1,
@@ -78,44 +78,44 @@
     {
       "has_error": false,
       "id": "gtabase-weekly",
-      "last_success": 1797107198.1641994,
-      "next_due": 1797107798.1641994
+      "last_success": 1797111929.7402606,
+      "next_due": 1797112529.7402606
     },
     {
       "has_error": false,
       "id": "rockstarintel",
-      "last_success": 1797107198.1641994,
-      "next_due": 1797107798.1641994
+      "last_success": 1797111929.7402606,
+      "next_due": 1797112529.7402606
     },
     {
       "has_error": false,
       "id": "rsg-gta-online",
-      "last_success": 1797107198.1641994,
-      "next_due": 1797107798.1641994
+      "last_success": 1797111929.7402606,
+      "next_due": 1797112529.7402606
     },
     {
       "has_error": true,
       "id": "rsg-gtav-patch",
       "last_success": null,
-      "next_due": 1797108098.1641994
+      "next_due": 1797112829.7402606
     },
     {
       "has_error": true,
       "id": "rsg-online-us",
       "last_success": 1797101708.0158913,
-      "next_due": 1797108098.1641994
+      "next_due": 1797112829.7402606
     },
     {
       "has_error": false,
       "id": "rsg-vi-media",
-      "last_success": 1797107198.1641994,
-      "next_due": 1797108098.1641994
+      "last_success": 1797111929.7402606,
+      "next_due": 1797112829.7402606
     },
     {
       "has_error": false,
       "id": "rsg-vi-video",
-      "last_success": 1797107198.1641994,
-      "next_due": 1797108098.1641994
+      "last_success": 1797111929.7402606,
+      "next_due": 1797112829.7402606
     }
   ]
 }
