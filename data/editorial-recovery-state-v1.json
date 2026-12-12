@@ -7897,6 +7897,18 @@
         ],
         "status": "evidence_incomplete"
       }
+    },
+    {
+      "id": "131a2b000670cc917e7f4432",
+      "title": "GTA 6 Online Cash Glitch will be my litmus test",
+      "url": "https://www.reddit.com/r/GTA6/comments/1yj3zgd/",
+      "proof": "https://github.com/xFederiko11/federiko-gta-playstation-bot/issues/401",
+      "state": "In revisione",
+      "owner": "CODEX01",
+      "reason": "Community, solo metadati ricevuti; nessuna affermazione verificata.",
+      "next": "Verificare originale, piattaforma, patch, riscontri e media; aggiornare pagina se esistente.",
+      "published_utc": "2026-12-12T13:44:19+00:00",
+      "date_basis": "GitHub intake, not Reddit publication date"
     }
   ],
   "no_automatic_retry": true,
