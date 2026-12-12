@@ -1,3 +1,11 @@
+## 12 dicembre · CODEX02 · consumer sito → X
+
+[Consumer 49006651637](https://github.com/xFederiko11/federiko-gta-playstation-bot/actions/runs/49006651637): await_site richiede repository_dispatch oppure workflow_run riuscito da push dello stesso repository pubblico. Il padre era schedule; nessuno step avviato e nessun output ready=true per consume. [Autopilot 49006578633](https://github.com/xFederiko11/federiko-gta-playstation-bot/actions/runs/49006578633) aveva già eseguito lo stesso consumer --fast. Log BUFFER_RATE_LIMIT_HOLD fino al 17 dicembre 21:44:21 CET.
+
+22 eventi nel registro sito, 14 review X, 4 ID già registrati (2 rejected, 1 scheduled, 1 sent), 8 eventi senza review corrispondente. Per i 10 ID residui verificati HTTP 200, canonical esatto, fingerprint online e corrispondenza evento/revisione/cover. Tutti hanno pending evergreen_unresolved_delivery; nessuna nuova ricevuta acquisita. [Registro sito](https://github.com/xFederiko11/gta-6/blob/main/data/publication-events-v1.json).
+
+[PR #404](https://github.com/xFederiko11/federiko-gta-playstation-bot/pull/404): fast consumer vincolato all’evento esatto di ogni articolo ordinario, prima della verifica pubblica e della prenotazione persistente. 21 test locali superati. Prossimo passo: verificare la QA automatica della PR prima dell’integrazione.
+
 ## 8 dicembre 2026 · Pubblicazione prima, arricchimento multimediale dopo
 
 Direttiva utente: nessun HOLD per assenza di immagini, video o mappe; pubblicare il testo verificato, promuoverlo su X dopo verifica pubblica e integrare media autentici autorizzati sullo stesso canonical. Nessun costo aggiuntivo; non rimuovere gate editoriali, copyright, deduplica o controlli delle ricevute.
