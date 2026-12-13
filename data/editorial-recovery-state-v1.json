@@ -8274,6 +8274,18 @@
         ],
         "status": "evidence_incomplete"
       }
+    },
+    {
+      "id": "1c6c70159f70bfa455376848",
+      "title": "[GTA 6] A new working first person mode glitch",
+      "url": "https://www.reddit.com/r/gtaglitches/comments/1yjo7db/",
+      "proof": "https://github.com/xFederiko11/federiko-gta-playstation-bot/issues/408",
+      "state": "In revisione",
+      "owner": "CODEX01",
+      "reason": "Community, solo metadati ricevuti; nessuna affermazione verificata.",
+      "next": "Verificare originale, piattaforma, patch, riscontri e media; aggiornare pagina se esistente.",
+      "published_utc": "2026-12-13T06:34:21+00:00",
+      "date_basis": "GitHub intake, not Reddit publication date"
     }
   ],
   "no_automatic_retry": true,
