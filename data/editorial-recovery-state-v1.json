@@ -8343,6 +8343,72 @@
         ],
         "status": "evidence_incomplete"
       }
+    },
+    {
+      "id": "d4fb6aa5bed361b1f020d147",
+      "title": "GTA 6 Patriot Standout Vehicle Locations",
+      "url": "https://powerpyx.com/gta-6-patriot-standout-vehicle-locations",
+      "state": "In revisione",
+      "owner": "WORK 02 → WORK 04; media WORK 01",
+      "reason": "Metadati di fonte: non prova delle affermazioni o licenza media.",
+      "next": "Estrarre fatti verificabili; struttura e valore indipendenti; aggiornare pagina se già coperta.",
+      "proof": "https://powerpyx.com/gta-6-patriot-standout-vehicle-locations",
+      "published_utc": "2026-12-13T16:03:36+00:00",
+      "dossier": {
+        "gameplay_publishable": false,
+        "auto_publish": false,
+        "missing": [
+          "reviewed_claims",
+          "independent_corroboration",
+          "patch_platform_test",
+          "specific_media_reuse"
+        ],
+        "status": "evidence_incomplete"
+      }
+    },
+    {
+      "id": "8f22d95fde5341035d7579b0",
+      "title": "GTA 6 All-Terrain Standout Vehicle Locations",
+      "url": "https://powerpyx.com/gta-6-all-terrain-standout-vehicle-locations",
+      "state": "In revisione",
+      "owner": "WORK 02 → WORK 04; media WORK 01",
+      "reason": "Metadati di fonte: non prova delle affermazioni o licenza media.",
+      "next": "Estrarre fatti verificabili; struttura e valore indipendenti; aggiornare pagina se già coperta.",
+      "proof": "https://powerpyx.com/gta-6-all-terrain-standout-vehicle-locations",
+      "published_utc": "2026-12-13T15:02:34+00:00",
+      "dossier": {
+        "gameplay_publishable": false,
+        "auto_publish": false,
+        "missing": [
+          "reviewed_claims",
+          "independent_corroboration",
+          "patch_platform_test",
+          "specific_media_reuse"
+        ],
+        "status": "evidence_incomplete"
+      }
+    },
+    {
+      "id": "ddbdd8027c8d8ae0fa6d870d",
+      "title": "GTA 6 - All 36 Right Wing: America's Hero Card Locations (Collectibles Guide)",
+      "url": "https://youtube.com/watch?v=rtzSnVa_eAs",
+      "state": "In revisione",
+      "owner": "WORK 02 → WORK 04; media WORK 01",
+      "reason": "Metadati di fonte: non prova delle affermazioni o licenza media.",
+      "next": "Estrarre fatti verificabili; struttura e valore indipendenti; aggiornare pagina se già coperta.",
+      "proof": "https://youtube.com/watch?v=rtzSnVa_eAs",
+      "published_utc": "2026-12-13T14:15:18+00:00",
+      "dossier": {
+        "gameplay_publishable": false,
+        "auto_publish": false,
+        "missing": [
+          "reviewed_claims",
+          "independent_corroboration",
+          "patch_platform_test",
+          "specific_media_reuse"
+        ],
+        "status": "evidence_incomplete"
+      }
     }
   ],
   "no_automatic_retry": true,
