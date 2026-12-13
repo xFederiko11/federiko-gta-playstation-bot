@@ -8409,6 +8409,50 @@
         ],
         "status": "evidence_incomplete"
       }
+    },
+    {
+      "id": "28b243e27d275f75d3338d0d",
+      "title": "GTA 6 NEW Money Glitch After Patch! (Easy Money Guide)",
+      "url": "",
+      "state": "In revisione",
+      "owner": "WORK 02 → WORK 04; media WORK 01",
+      "reason": "Segnalazione Community: affermazioni, piattaforma, patch e media non verificati da questa acquisizione.",
+      "next": "Leggere originale; cercare riscontro indipendente, confrontare pagina esistente e diritti media.",
+      "proof": "https://github.com/xFederiko11/federiko-gta-playstation-bot/issues/410",
+      "published_utc": "2026-12-13T20:19:20Z",
+      "dossier": {
+        "gameplay_publishable": false,
+        "auto_publish": false,
+        "missing": [
+          "reviewed_claims",
+          "independent_corroboration",
+          "patch_platform_test",
+          "specific_media_reuse"
+        ],
+        "status": "evidence_incomplete"
+      }
+    },
+    {
+      "id": "9ce30f2a09b16b30a993028c",
+      "title": "GTA 6 Fine Art Standout Vehicle Locations",
+      "url": "https://powerpyx.com/gta-6-fine-art-standout-vehicle-locations",
+      "state": "In revisione",
+      "owner": "WORK 02 → WORK 04; media WORK 01",
+      "reason": "Metadati di fonte: non prova delle affermazioni o licenza media.",
+      "next": "Estrarre fatti verificabili; struttura e valore indipendenti; aggiornare pagina se già coperta.",
+      "proof": "https://powerpyx.com/gta-6-fine-art-standout-vehicle-locations",
+      "published_utc": "2026-12-13T18:55:37+00:00",
+      "dossier": {
+        "gameplay_publishable": false,
+        "auto_publish": false,
+        "missing": [
+          "reviewed_claims",
+          "independent_corroboration",
+          "patch_platform_test",
+          "specific_media_reuse"
+        ],
+        "status": "evidence_incomplete"
+      }
     }
   ],
   "no_automatic_retry": true,
