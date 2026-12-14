@@ -697,6 +697,12 @@
       "target": "https://www.reddit.com/r/GTAVI/comments/1yk45wu/",
       "checked_utc": "2026-12-14T10:04:09.688416+00:00",
       "status": "resolved"
+    },
+    {
+      "url": "https://ift.tt/LWxgQSN",
+      "target": "https://www.reddit.com/r/gtaglitches/comments/1yklv0v/",
+      "checked_utc": "2026-12-14T14:37:44.575787+00:00",
+      "status": "resolved"
     }
   ],
   "scope": "Initial audit:38 relevant unique links within7days. Existing CLI subsequently checked20 additional historical relevant-title links; retained as cache evidence. Future old-issue lookups disabled."
