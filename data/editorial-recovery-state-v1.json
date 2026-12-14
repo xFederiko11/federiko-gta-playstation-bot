@@ -8563,6 +8563,28 @@
         ],
         "status": "evidence_incomplete"
       }
+    },
+    {
+      "id": "c1e8b5fd56c6c30cb0a396f4",
+      "title": "[GTA Vi] I entered Vicki's hotel room doing the wall/phone glitch",
+      "url": "",
+      "state": "In revisione",
+      "owner": "WORK 02 → WORK 04; media WORK 01",
+      "reason": "Segnalazione Community: affermazioni, piattaforma, patch e media non verificati da questa acquisizione.",
+      "next": "Leggere originale; cercare riscontro indipendente, confrontare pagina esistente e diritti media.",
+      "proof": "https://github.com/xFederiko11/federiko-gta-playstation-bot/issues/412",
+      "published_utc": "2026-12-14T12:44:19Z",
+      "dossier": {
+        "gameplay_publishable": false,
+        "auto_publish": false,
+        "missing": [
+          "reviewed_claims",
+          "independent_corroboration",
+          "patch_platform_test",
+          "specific_media_reuse"
+        ],
+        "status": "evidence_incomplete"
+      }
     }
   ],
   "no_automatic_retry": true,
