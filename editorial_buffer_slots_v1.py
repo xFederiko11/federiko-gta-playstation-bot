@@ -43,6 +43,16 @@ def upcoming(now):
  return [d for h in (12,20) if timedelta(minutes=20)<=
          (d:=datetime.combine(local.date(),time(h),ROME))-local<=timedelta(minutes=90)]
 
+PUBLICATION_EVENTS='https://raw.githubusercontent.com/xFederiko11/gta-6/main/data/publication-events-v1.json'
+
+def has_publication_event(events,row,review):
+ revision=digest(row)
+ event=events.get(revision,{})
+ return (event.get('state')=='PUBLISHED_SITE' and event.get('revision')==revision
+         and event.get('id')==row['id']==review['id']
+         and event.get('url')==BASE+'articoli/'+row['id']+'/'
+         and 'cover_sha256' in event and event['cover_sha256']==review.get('cover_sha256'))
+
 def cadence(due,events,*,units=1,evergreen=False):
  """Both neighbours and every overlapping rolling window include future claims."""
  due=aware(due.isoformat())
@@ -355,6 +365,7 @@ def consume(state,now,fast):
  for name,field in [(JOURNAL,'entries'),('editorial-autopilot-v137.json','entries'),('special-campaign-v139.json','entries'),('launch-watch-v134.json','posts'),('trophies-v142.json','entries'),('monitor-publication-v142.json','entries')]:
   p=Path('.state')/name
   if p.exists():recorded.extend(json.loads(p.read_text())[field].values())
+ site_events=json.loads(fetch(PUBLICATION_EVENTS,500000))['events'] if fast else {}
  rows_by_id={r.get('id'):r for r in rows}
  reviews.sort(key=lambda r:rows_by_id.get(r['id'],{}).get('kind')!='news')
  for review in reviews:
@@ -363,6 +374,9 @@ def consume(state,now,fast):
   if not row and review.get('publication_type')=='substantial_update':row={'id':review['id'],'kind':'update'}
   if not row:
    if fast:state['pending'][review['id']]={'state':'READY','reason':'awaiting_site_publication','checked_utc':now.isoformat()}
+   continue
+  if fast and row.get('kind')!='update' and not has_publication_event(site_events,row,review):
+   state['pending'][review['id']]={'state':'READY','reason':'awaiting_exact_site_event','checked_utc':now.isoformat()}
    continue
   try:item=approved_update(review,now) if row.get('kind')=='update' else approved(review,row,now)
   except (requests.RequestException,OSError,ValueError,KeyError) as error:
