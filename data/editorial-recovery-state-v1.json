@@ -8722,13 +8722,48 @@
       "id": "469ad4af66720c5cda5486b2",
       "title": "My favorite glitch from Skyrim is/was in GTA VI",
       "url": "https://www.reddit.com/r/GTA6/comments/1yl91t9/",
-      "proof": "https://github.com/xFederiko11/federiko-gta-playstation-bot/issues/416",
       "state": "In revisione",
-      "owner": "CODEX01",
-      "reason": "Community, solo metadati ricevuti; nessuna affermazione verificata.",
-      "next": "Verificare originale, piattaforma, patch, riscontri e media; aggiornare pagina se esistente.",
-      "published_utc": "2026-12-15T06:09:12+00:00",
-      "date_basis": "GitHub intake, not Reddit publication date"
+      "owner": "WORK 02 → WORK 04; media WORK 01",
+      "reason": "Segnalazione Community: affermazioni, piattaforma, patch e media non verificati da questa acquisizione.",
+      "next": "Leggere originale; cercare riscontro indipendente, confrontare pagina esistente e diritti media.",
+      "proof": "https://github.com/xFederiko11/federiko-gta-playstation-bot/issues/416",
+      "published_utc": "2026-12-15T06:09:12Z",
+      "lead_aliases": [
+        "69da515b02567f9d7427e621"
+      ],
+      "dossier": {
+        "gameplay_publishable": false,
+        "auto_publish": false,
+        "missing": [
+          "reviewed_claims",
+          "independent_corroboration",
+          "patch_platform_test",
+          "specific_media_reuse"
+        ],
+        "status": "evidence_incomplete"
+      }
+    },
+    {
+      "id": "56903b06423ccbc175c13430",
+      "title": "GTA 6 Mission #79 - Dirty Work (Chapter 4) [Full Walkthrough - PS5 4K]",
+      "url": "https://youtube.com/watch?v=oaJsZRtuadM",
+      "state": "In revisione",
+      "owner": "WORK 02 → WORK 04; media WORK 01",
+      "reason": "Metadati di fonte: non prova delle affermazioni o licenza media.",
+      "next": "Estrarre fatti verificabili; struttura e valore indipendenti; aggiornare pagina se già coperta.",
+      "proof": "https://youtube.com/watch?v=oaJsZRtuadM",
+      "published_utc": "2026-12-15T08:45:29+00:00",
+      "dossier": {
+        "gameplay_publishable": false,
+        "auto_publish": false,
+        "missing": [
+          "reviewed_claims",
+          "independent_corroboration",
+          "patch_platform_test",
+          "specific_media_reuse"
+        ],
+        "status": "evidence_incomplete"
+      }
     }
   ],
   "no_automatic_retry": true,
