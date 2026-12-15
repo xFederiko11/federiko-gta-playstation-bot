@@ -8717,6 +8717,18 @@
         ],
         "status": "evidence_incomplete"
       }
+    },
+    {
+      "id": "469ad4af66720c5cda5486b2",
+      "title": "My favorite glitch from Skyrim is/was in GTA VI",
+      "url": "https://www.reddit.com/r/GTA6/comments/1yl91t9/",
+      "proof": "https://github.com/xFederiko11/federiko-gta-playstation-bot/issues/416",
+      "state": "In revisione",
+      "owner": "CODEX01",
+      "reason": "Community, solo metadati ricevuti; nessuna affermazione verificata.",
+      "next": "Verificare originale, piattaforma, patch, riscontri e media; aggiornare pagina se esistente.",
+      "published_utc": "2026-12-15T06:09:12+00:00",
+      "date_basis": "GitHub intake, not Reddit publication date"
     }
   ],
   "no_automatic_retry": true,
