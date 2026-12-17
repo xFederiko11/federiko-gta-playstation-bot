@@ -1,7 +1,16 @@
 {
   "schema": "verified-buffer-x-permalinks-v1",
-  "checked_utc": "2026-12-02T22:28:41.897952Z",
+  "checked_utc": "2026-12-17T21:21:50.762978Z",
   "posts": [
+    {
+      "article_url": "https://xfederiko11.github.io/gta-6/articoli/vestiti-guardaroba-bagagliaio/",
+      "x_url": "https://x.com/xFederiko11/status/2128410669003194800",
+      "buffer_id": "6b101333e7740a867be82dfe",
+      "sent_at": "2026-12-03T08:47:02.428000Z",
+      "excerpt": "📖 Dove comprare i vestiti e come ritrovare un cambio nel bagagliaio: il percorso dalla mappa al guardaroba in GTA VI.\n\nhttps://xfederiko11.github.io/gta-6/articoli/vestiti-guardaroba-bagagliaio/\n#GTAVI",
+      "title": "",
+      "verified_by": "Buffer sent Post.externalLink on verified @xFederiko11 channel"
+    },
     {
       "article_url": "https://xfederiko11.github.io/gta-6/articoli/gta-vi-ps5-remote-play-smartphone/",
       "x_url": "https://x.com/xFederiko11/status/2128082111852646714",
@@ -327,6 +336,6 @@
       "verified_by": "Buffer sent Post.externalLink on verified @xFederiko11 channel"
     }
   ],
-  "matched_this_run": 36,
+  "matched_this_run": 37,
   "note": "Buffer delivery receipts verified; live X existence and engagement are not independently checked"
 }
