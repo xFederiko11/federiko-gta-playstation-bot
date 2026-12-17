@@ -9231,13 +9231,158 @@
       "id": "6d42ca3a2bf127e4f968027a",
       "title": "[GTA 6] New Easy Glitch Method to get Andrew Nodes Thrax No Wallbreach",
       "url": "https://www.reddit.com/r/gtaglitches/comments/1ymvtdt/",
-      "proof": "https://github.com/xFederiko11/federiko-gta-playstation-bot/issues/426",
       "state": "In revisione",
-      "owner": "CODEX01",
-      "reason": "Community, solo metadati ricevuti; nessuna affermazione verificata.",
-      "next": "Verificare originale, piattaforma, patch, riscontri e media; aggiornare pagina se esistente.",
-      "published_utc": "2026-12-17T06:34:18+00:00",
-      "date_basis": "GitHub intake, not Reddit publication date"
+      "owner": "WORK 02 → WORK 04; media WORK 01",
+      "reason": "Segnalazione Community: affermazioni, piattaforma, patch e media non verificati da questa acquisizione.",
+      "next": "Leggere originale; cercare riscontro indipendente, confrontare pagina esistente e diritti media.",
+      "proof": "https://github.com/xFederiko11/federiko-gta-playstation-bot/issues/426",
+      "published_utc": "2026-12-17T06:34:18Z",
+      "lead_aliases": [
+        "7d8b8cce2fac64895d95a07e"
+      ],
+      "dossier": {
+        "gameplay_publishable": false,
+        "auto_publish": false,
+        "missing": [
+          "reviewed_claims",
+          "independent_corroboration",
+          "patch_platform_test",
+          "specific_media_reuse"
+        ],
+        "status": "evidence_incomplete"
+      }
+    },
+    {
+      "id": "fc20c75ddadeb66806dfc880",
+      "title": "GTA 6 Mission #85 - Fully Catered (Chapter 4) [Full Walkthrough - PS5 4K]",
+      "url": "https://youtube.com/watch?v=3KMTmNT-PwM",
+      "state": "In revisione",
+      "owner": "WORK 02 → WORK 04; media WORK 01",
+      "reason": "Metadati di fonte: non prova delle affermazioni o licenza media.",
+      "next": "Estrarre fatti verificabili; struttura e valore indipendenti; aggiornare pagina se già coperta.",
+      "proof": "https://youtube.com/watch?v=3KMTmNT-PwM",
+      "published_utc": "2026-12-17T07:45:30+00:00",
+      "dossier": {
+        "gameplay_publishable": false,
+        "auto_publish": false,
+        "missing": [
+          "reviewed_claims",
+          "independent_corroboration",
+          "patch_platform_test",
+          "specific_media_reuse"
+        ],
+        "status": "evidence_incomplete"
+      }
+    },
+    {
+      "id": "8ecc0aeee642586ae175d921",
+      "title": "GTA 6 No Paws Clause Walkthrough (Furry Easter Egg Mission)",
+      "url": "https://powerpyx.com/gta-6-no-paws-clause-walkthrough-furry-easter-egg-mission",
+      "state": "In revisione",
+      "owner": "WORK 02 → WORK 04; media WORK 01",
+      "reason": "Metadati di fonte: non prova delle affermazioni o licenza media.",
+      "next": "Estrarre fatti verificabili; struttura e valore indipendenti; aggiornare pagina se già coperta.",
+      "proof": "https://powerpyx.com/gta-6-no-paws-clause-walkthrough-furry-easter-egg-mission",
+      "published_utc": "2026-12-17T03:15:02+00:00",
+      "dossier": {
+        "gameplay_publishable": false,
+        "auto_publish": false,
+        "missing": [
+          "reviewed_claims",
+          "independent_corroboration",
+          "patch_platform_test",
+          "specific_media_reuse"
+        ],
+        "status": "evidence_incomplete"
+      }
+    },
+    {
+      "id": "6eb7d6542aebc391d4768bb2",
+      "title": "How to Win the Thrillbilly Mud Club Races and Gold Medals in GTA 6",
+      "url": "https://gtabase.com/gta-6/articles/how-to-win-the-thrillbilly-mud-club-races-in-gta-6",
+      "state": "In revisione",
+      "owner": "WORK 02 → WORK 04; media WORK 01",
+      "reason": "Metadati di fonte: non prova delle affermazioni o licenza media.",
+      "next": "Estrarre fatti verificabili; struttura e valore indipendenti; aggiornare pagina se già coperta.",
+      "proof": "https://gtabase.com/gta-6/articles/how-to-win-the-thrillbilly-mud-club-races-in-gta-6",
+      "published_utc": "2026-12-16T21:00:56+00:00",
+      "dossier": {
+        "gameplay_publishable": false,
+        "auto_publish": false,
+        "missing": [
+          "reviewed_claims",
+          "independent_corroboration",
+          "patch_platform_test",
+          "specific_media_reuse"
+        ],
+        "status": "evidence_incomplete"
+      }
+    },
+    {
+      "id": "64430b1db691f5ac095f6b81",
+      "title": "How to Remove Tattoos in GTA 6 (All Tattoo Shop Locations)",
+      "url": "https://gtabase.com/gta-6/articles/how-to-remove-tattoos-in-gta-6-all-tattoo-shop-locations",
+      "state": "In revisione",
+      "owner": "WORK 02 → WORK 04; media WORK 01",
+      "reason": "Metadati di fonte: non prova delle affermazioni o licenza media.",
+      "next": "Estrarre fatti verificabili; struttura e valore indipendenti; aggiornare pagina se già coperta.",
+      "proof": "https://gtabase.com/gta-6/articles/how-to-remove-tattoos-in-gta-6-all-tattoo-shop-locations",
+      "published_utc": "2026-12-16T18:38:22+00:00",
+      "dossier": {
+        "gameplay_publishable": false,
+        "auto_publish": false,
+        "missing": [
+          "reviewed_claims",
+          "independent_corroboration",
+          "patch_platform_test",
+          "specific_media_reuse"
+        ],
+        "status": "evidence_incomplete"
+      }
+    },
+    {
+      "id": "32638650e808342960a9f723",
+      "title": "How to Find the GTA 6 Jet Ski Dog",
+      "url": "https://gtabase.com/gta-6/articles/how-to-find-the-gta-6-jet-ski-dog",
+      "state": "In revisione",
+      "owner": "WORK 02 → WORK 04; media WORK 01",
+      "reason": "Metadati di fonte: non prova delle affermazioni o licenza media.",
+      "next": "Estrarre fatti verificabili; struttura e valore indipendenti; aggiornare pagina se già coperta.",
+      "proof": "https://gtabase.com/gta-6/articles/how-to-find-the-gta-6-jet-ski-dog",
+      "published_utc": "2026-12-15T19:13:32+00:00",
+      "dossier": {
+        "gameplay_publishable": false,
+        "auto_publish": false,
+        "missing": [
+          "reviewed_claims",
+          "independent_corroboration",
+          "patch_platform_test",
+          "specific_media_reuse"
+        ],
+        "status": "evidence_incomplete"
+      }
+    },
+    {
+      "id": "d5d784b40848e3bbb1ae40cf",
+      "title": "Best Strangers and Freaks Missions in GTA 6",
+      "url": "https://gtabase.com/gta-6/articles/best-strangers-and-freaks-missions-in-gta-6",
+      "state": "In revisione",
+      "owner": "WORK 02 → WORK 04; media WORK 01",
+      "reason": "Metadati di fonte: non prova delle affermazioni o licenza media.",
+      "next": "Estrarre fatti verificabili; struttura e valore indipendenti; aggiornare pagina se già coperta.",
+      "proof": "https://gtabase.com/gta-6/articles/best-strangers-and-freaks-missions-in-gta-6",
+      "published_utc": "2026-12-14T20:33:55+00:00",
+      "dossier": {
+        "gameplay_publishable": false,
+        "auto_publish": false,
+        "missing": [
+          "reviewed_claims",
+          "independent_corroboration",
+          "patch_platform_test",
+          "specific_media_reuse"
+        ],
+        "status": "evidence_incomplete"
+      }
     }
   ],
   "no_automatic_retry": true,
