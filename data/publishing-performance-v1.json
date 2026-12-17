@@ -7,8 +7,8 @@
   "buffer_scheduled_records": 1,
   "account_total_posts_today": null,
   "live_buffer_total": null,
-  "site_to_x_seconds_mean": 48723.168171,
-  "site_to_x_seconds_max": 48723.168171,
+  "site_to_x_seconds_mean": 66924.132659,
+  "site_to_x_seconds_max": 85125.097147,
   "latency_basis": "exact site revision public event -> Buffer sentAt when available; otherwise consumer public verification -> sentAt. Per-entry basis exposed; never queue insertion.",
   "followers": null,
   "impressions": null,
@@ -47,9 +47,19 @@
       "site_time_basis": "exact_site_publication_event"
     },
     "vestiti-guardaroba-bagagliaio": {
-      "state": "QUEUED_X",
+      "state": "PUBLISHED_X",
       "due_at": "2026-12-03T08:47:00+00:00",
       "buffer_id": "6b101333e7740a867be82dfe",
+      "sent_at": "2026-12-03T08:47:02.428Z",
+      "permalink": "https://x.com/xFederiko11/status/2128410669003194800",
+      "delay_reason": "evergreen_twenty_hour_gap",
+      "failure": null,
+      "site_time_basis": "exact_site_publication_event"
+    },
+    "ultimate-varianti-armi-armadietto": {
+      "state": "QUEUED_X",
+      "due_at": "2026-12-18T17:07:00+00:00",
+      "buffer_id": "6b244ed90c365b872911f53e",
       "sent_at": null,
       "permalink": null,
       "delay_reason": "evergreen_twenty_hour_gap",
@@ -60,53 +70,48 @@
   "pending": {
     "stock-305-negozio-ultimate": {
       "state": "BLOCKED",
-      "reason": "evergreen_unresolved_delivery",
-      "checked_utc": "2026-12-02T21:11:49.073835+00:00"
-    },
-    "ultimate-varianti-armi-armadietto": {
-      "state": "BLOCKED",
-      "reason": "evergreen_unresolved_delivery",
-      "checked_utc": "2026-12-02T21:11:49.073835+00:00"
+      "reason": "public_contract_or_review_not_verified",
+      "checked_utc": "2026-12-17T21:06:27.178977+00:00"
     },
     "wyman-transgressor": {
       "state": "BLOCKED",
-      "reason": "evergreen_unresolved_delivery",
-      "checked_utc": "2026-12-02T21:11:49.073835+00:00"
+      "reason": "public_contract_or_review_not_verified",
+      "checked_utc": "2026-12-17T21:06:27.178977+00:00"
     },
     "wyman-riata": {
       "state": "BLOCKED",
-      "reason": "evergreen_unresolved_delivery",
-      "checked_utc": "2026-12-02T21:11:49.073835+00:00"
+      "reason": "public_contract_or_review_not_verified",
+      "checked_utc": "2026-12-17T21:06:27.178977+00:00"
     },
     "wyman-mamba-gt": {
       "state": "BLOCKED",
-      "reason": "evergreen_unresolved_delivery",
-      "checked_utc": "2026-12-02T21:11:49.073835+00:00"
+      "reason": "public_contract_or_review_not_verified",
+      "checked_utc": "2026-12-17T21:06:27.178977+00:00"
     },
     "wyman-kit-car": {
       "state": "BLOCKED",
-      "reason": "evergreen_unresolved_delivery",
-      "checked_utc": "2026-12-02T21:11:49.073835+00:00"
+      "reason": "public_contract_or_review_not_verified",
+      "checked_utc": "2026-12-17T21:06:27.178977+00:00"
     },
     "squalo-ultimate-washington-beach": {
       "state": "BLOCKED",
-      "reason": "evergreen_unresolved_delivery",
-      "checked_utc": "2026-12-02T21:11:49.073835+00:00"
+      "reason": "public_contract_or_review_not_verified",
+      "checked_utc": "2026-12-17T21:06:27.178977+00:00"
     },
     "ultimate-officine-rideout-one-eyed-willie": {
       "state": "BLOCKED",
-      "reason": "evergreen_unresolved_delivery",
-      "checked_utc": "2026-12-02T21:11:49.073835+00:00"
+      "reason": "public_contract_or_review_not_verified",
+      "checked_utc": "2026-12-17T21:06:27.178977+00:00"
     },
     "ultimate-guardaroba-vice-city-style": {
       "state": "BLOCKED",
-      "reason": "evergreen_unresolved_delivery",
-      "checked_utc": "2026-12-02T21:11:49.073835+00:00"
+      "reason": "public_contract_or_review_not_verified",
+      "checked_utc": "2026-12-17T21:06:27.178977+00:00"
     },
     "ultimate-sara-electric-fang": {
       "state": "BLOCKED",
-      "reason": "evergreen_unresolved_delivery",
-      "checked_utc": "2026-12-02T21:11:49.073835+00:00"
+      "reason": "public_contract_or_review_not_verified",
+      "checked_utc": "2026-12-17T21:06:27.178977+00:00"
     }
   },
   "coverage": "New owned-article consumer journal only. Null = unavailable. Counts are not account totals; scheduled records are not a live Buffer inventory."
