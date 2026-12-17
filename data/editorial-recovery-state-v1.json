@@ -9226,6 +9226,18 @@
         ],
         "status": "evidence_incomplete"
       }
+    },
+    {
+      "id": "6d42ca3a2bf127e4f968027a",
+      "title": "[GTA 6] New Easy Glitch Method to get Andrew Nodes Thrax No Wallbreach",
+      "url": "https://www.reddit.com/r/gtaglitches/comments/1ymvtdt/",
+      "proof": "https://github.com/xFederiko11/federiko-gta-playstation-bot/issues/426",
+      "state": "In revisione",
+      "owner": "CODEX01",
+      "reason": "Community, solo metadati ricevuti; nessuna affermazione verificata.",
+      "next": "Verificare originale, piattaforma, patch, riscontri e media; aggiornare pagina se esistente.",
+      "published_utc": "2026-12-17T06:34:18+00:00",
+      "date_basis": "GitHub intake, not Reddit publication date"
     }
   ],
   "no_automatic_retry": true,
