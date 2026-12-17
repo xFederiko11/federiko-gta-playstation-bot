@@ -787,6 +787,18 @@
       "target": "https://www.reddit.com/r/GTAVI/comments/1ymzuq8/",
       "checked_utc": "2026-12-17T13:39:49.872603+00:00",
       "status": "resolved"
+    },
+    {
+      "url": "https://ift.tt/W1XojY8",
+      "target": "https://www.reddit.com/r/GTA6/comments/1yn8tjh/",
+      "checked_utc": "2026-12-17T18:12:10.965592+00:00",
+      "status": "resolved"
+    },
+    {
+      "url": "https://ift.tt/JqspQfU",
+      "target": "https://www.reddit.com/r/GTAVI/comments/1yn832w/",
+      "checked_utc": "2026-12-17T18:12:11.238374+00:00",
+      "status": "resolved"
     }
   ],
   "scope": "Initial audit:38 relevant unique links within7days. Existing CLI subsequently checked20 additional historical relevant-title links; retained as cache evidence. Future old-issue lookups disabled."
