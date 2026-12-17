@@ -9138,6 +9138,50 @@
         ],
         "status": "evidence_incomplete"
       }
+    },
+    {
+      "id": "0ad85abe7450f64438a2ac27",
+      "title": "GTA 6 Mission #84 - Team Building (Chapter 4) [Full Walkthrough - PS5 4K]",
+      "url": "https://youtube.com/watch?v=-LIwodrSt4Y",
+      "state": "In revisione",
+      "owner": "WORK 02 → WORK 04; media WORK 01",
+      "reason": "Metadati di fonte: non prova delle affermazioni o licenza media.",
+      "next": "Estrarre fatti verificabili; struttura e valore indipendenti; aggiornare pagina se già coperta.",
+      "proof": "https://youtube.com/watch?v=-LIwodrSt4Y",
+      "published_utc": "2026-12-16T22:45:13+00:00",
+      "dossier": {
+        "gameplay_publishable": false,
+        "auto_publish": false,
+        "missing": [
+          "reviewed_claims",
+          "independent_corroboration",
+          "patch_platform_test",
+          "specific_media_reuse"
+        ],
+        "status": "evidence_incomplete"
+      }
+    },
+    {
+      "id": "ac3cb5def0a551d7c0bca4ad",
+      "title": "GTA Online Weekly Update (December 17 - January 6): Christmas Event, Bonuses & Discounts",
+      "url": "https://gtabase.com/grand-theft-auto-v/news-updates/gta-online-weekly-update-december-17-january-6-christmas-event-bonuses-discounts",
+      "state": "In revisione",
+      "owner": "WORK 02 → WORK 04; media WORK 01",
+      "reason": "Metadati di fonte: non prova delle affermazioni o licenza media.",
+      "next": "Estrarre fatti verificabili; struttura e valore indipendenti; aggiornare pagina se già coperta.",
+      "proof": "https://gtabase.com/grand-theft-auto-v/news-updates/gta-online-weekly-update-december-17-january-6-christmas-event-bonuses-discounts",
+      "published_utc": "2026-12-16T20:48:21+00:00",
+      "dossier": {
+        "gameplay_publishable": false,
+        "auto_publish": false,
+        "missing": [
+          "reviewed_claims",
+          "independent_corroboration",
+          "patch_platform_test",
+          "specific_media_reuse"
+        ],
+        "status": "evidence_incomplete"
+      }
     }
   ],
   "no_automatic_retry": true,
