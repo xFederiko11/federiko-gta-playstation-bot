@@ -9432,25 +9432,73 @@
       "id": "2894c032a4d2aee20f613b19",
       "title": "GTA 6 trophy A long Road !",
       "url": "https://www.reddit.com/r/GTA6/comments/1yn8tjh/",
-      "proof": "https://github.com/xFederiko11/federiko-gta-playstation-bot/issues/429",
       "state": "In revisione",
-      "owner": "CODEX01",
-      "reason": "Community, solo metadati ricevuti; nessuna affermazione verificata.",
-      "next": "Verificare originale, piattaforma, patch, riscontri e media; aggiornare pagina se esistente.",
-      "published_utc": "2026-12-17T17:50:22+00:00",
-      "date_basis": "GitHub intake, not Reddit publication date"
+      "owner": "WORK 02 → WORK 04; media WORK 01",
+      "reason": "Segnalazione Community: affermazioni, piattaforma, patch e media non verificati da questa acquisizione.",
+      "next": "Leggere originale; cercare riscontro indipendente, confrontare pagina esistente e diritti media.",
+      "proof": "https://github.com/xFederiko11/federiko-gta-playstation-bot/issues/429",
+      "published_utc": "2026-12-17T17:50:22Z",
+      "lead_aliases": [
+        "b8c724742444fa4efb8c1c91"
+      ],
+      "dossier": {
+        "gameplay_publishable": false,
+        "auto_publish": false,
+        "missing": [
+          "reviewed_claims",
+          "independent_corroboration",
+          "patch_platform_test",
+          "specific_media_reuse"
+        ],
+        "status": "evidence_incomplete"
+      }
     },
     {
       "id": "e7b1bf92462efad7aa730521",
       "title": "All 24 Los Santos Panic Collectible Card Locations in GTA 6",
       "url": "https://www.reddit.com/r/GTAVI/comments/1yn832w/",
-      "proof": "https://github.com/xFederiko11/federiko-gta-playstation-bot/issues/428",
       "state": "In revisione",
-      "owner": "CODEX01",
-      "reason": "Community, solo metadati ricevuti; nessuna affermazione verificata.",
-      "next": "Verificare originale, piattaforma, patch, riscontri e media; aggiornare pagina se esistente.",
-      "published_utc": "2026-12-17T17:24:23+00:00",
-      "date_basis": "GitHub intake, not Reddit publication date"
+      "owner": "WORK 02 → WORK 04; media WORK 01",
+      "reason": "Segnalazione Community: affermazioni, piattaforma, patch e media non verificati da questa acquisizione.",
+      "next": "Leggere originale; cercare riscontro indipendente, confrontare pagina esistente e diritti media.",
+      "proof": "https://github.com/xFederiko11/federiko-gta-playstation-bot/issues/428",
+      "published_utc": "2026-12-17T17:24:23Z",
+      "lead_aliases": [
+        "449361b9d156dd113066f9d9"
+      ],
+      "dossier": {
+        "gameplay_publishable": false,
+        "auto_publish": false,
+        "missing": [
+          "reviewed_claims",
+          "independent_corroboration",
+          "patch_platform_test",
+          "specific_media_reuse"
+        ],
+        "status": "evidence_incomplete"
+      }
+    },
+    {
+      "id": "489fc48d10c6c9abb86307cf",
+      "title": "[GTA 6] LOMBANK EASY MONEY GLITCH: (Works as of 12:17)",
+      "url": "",
+      "state": "In revisione",
+      "owner": "WORK 02 → WORK 04; media WORK 01",
+      "reason": "Segnalazione Community: affermazioni, piattaforma, patch e media non verificati da questa acquisizione.",
+      "next": "Leggere originale; cercare riscontro indipendente, confrontare pagina esistente e diritti media.",
+      "proof": "https://github.com/xFederiko11/federiko-gta-playstation-bot/issues/430",
+      "published_utc": "2026-12-17T20:04:29Z",
+      "dossier": {
+        "gameplay_publishable": false,
+        "auto_publish": false,
+        "missing": [
+          "reviewed_claims",
+          "independent_corroboration",
+          "patch_platform_test",
+          "specific_media_reuse"
+        ],
+        "status": "evidence_incomplete"
+      }
     }
   ],
   "no_automatic_retry": true,
