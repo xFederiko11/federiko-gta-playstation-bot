@@ -2,13 +2,13 @@
   "schema": "botx-publishing-performance-v1",
   "day_rome": "2026-12-18",
   "site_articles_verified_today": 0,
-  "x_sent_receipts_today_observed": 0,
-  "x_publicly_verified_today_observed": 0,
-  "buffer_scheduled_records": 1,
+  "x_sent_receipts_today_observed": 1,
+  "x_publicly_verified_today_observed": 1,
+  "buffer_scheduled_records": 0,
   "account_total_posts_today": null,
   "live_buffer_total": null,
-  "site_to_x_seconds_mean": 66924.132659,
-  "site_to_x_seconds_max": 85125.097147,
+  "site_to_x_seconds_mean": 515204.308657,
+  "site_to_x_seconds_max": 1411764.660653,
   "latency_basis": "exact site revision public event -> Buffer sentAt when available; otherwise consumer public verification -> sentAt. Per-entry basis exposed; never queue insertion.",
   "followers": null,
   "impressions": null,
@@ -57,11 +57,11 @@
       "site_time_basis": "exact_site_publication_event"
     },
     "ultimate-varianti-armi-armadietto": {
-      "state": "QUEUED_X",
+      "state": "PUBLISHED_X",
       "due_at": "2026-12-18T17:07:00+00:00",
       "buffer_id": "6b244ed90c365b872911f53e",
-      "sent_at": null,
-      "permalink": null,
+      "sent_at": "2026-12-18T17:17:41.866Z",
+      "permalink": "https://x.com/xFederiko11/status/2133974998108840131",
       "delay_reason": "evergreen_twenty_hour_gap",
       "failure": null,
       "site_time_basis": "exact_site_publication_event"
@@ -71,47 +71,47 @@
     "stock-305-negozio-ultimate": {
       "state": "BLOCKED",
       "reason": "public_contract_or_review_not_verified",
-      "checked_utc": "2026-12-18T13:22:56.638538+00:00"
+      "checked_utc": "2026-12-18T18:16:51.850490+00:00"
     },
     "wyman-transgressor": {
       "state": "BLOCKED",
       "reason": "public_contract_or_review_not_verified",
-      "checked_utc": "2026-12-18T13:22:56.638538+00:00"
+      "checked_utc": "2026-12-18T18:16:51.850490+00:00"
     },
     "wyman-riata": {
       "state": "BLOCKED",
       "reason": "public_contract_or_review_not_verified",
-      "checked_utc": "2026-12-18T13:22:56.638538+00:00"
+      "checked_utc": "2026-12-18T18:16:51.850490+00:00"
     },
     "wyman-mamba-gt": {
       "state": "BLOCKED",
       "reason": "public_contract_or_review_not_verified",
-      "checked_utc": "2026-12-18T13:22:56.638538+00:00"
+      "checked_utc": "2026-12-18T18:16:51.850490+00:00"
     },
     "wyman-kit-car": {
       "state": "BLOCKED",
       "reason": "public_contract_or_review_not_verified",
-      "checked_utc": "2026-12-18T13:22:56.638538+00:00"
+      "checked_utc": "2026-12-18T18:16:51.850490+00:00"
     },
     "squalo-ultimate-washington-beach": {
       "state": "BLOCKED",
       "reason": "public_contract_or_review_not_verified",
-      "checked_utc": "2026-12-18T13:22:56.638538+00:00"
+      "checked_utc": "2026-12-18T18:16:51.850490+00:00"
     },
     "ultimate-officine-rideout-one-eyed-willie": {
       "state": "BLOCKED",
       "reason": "public_contract_or_review_not_verified",
-      "checked_utc": "2026-12-18T13:22:56.638538+00:00"
+      "checked_utc": "2026-12-18T18:16:51.850490+00:00"
     },
     "ultimate-guardaroba-vice-city-style": {
       "state": "BLOCKED",
       "reason": "public_contract_or_review_not_verified",
-      "checked_utc": "2026-12-18T13:22:56.638538+00:00"
+      "checked_utc": "2026-12-18T18:16:51.850490+00:00"
     },
     "ultimate-sara-electric-fang": {
       "state": "BLOCKED",
       "reason": "public_contract_or_review_not_verified",
-      "checked_utc": "2026-12-18T13:22:56.638538+00:00"
+      "checked_utc": "2026-12-18T18:16:51.850490+00:00"
     }
   },
   "coverage": "New owned-article consumer journal only. Null = unavailable. Counts are not account totals; scheduled records are not a live Buffer inventory."
