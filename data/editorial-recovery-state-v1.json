@@ -5005,10 +5005,10 @@
       "id": "editorial-buffer-slots-v1.json:vestiti-guardaroba-bagagliaio",
       "title": "Come cambiare vestiti in GTA VI e portare un cambio in auto",
       "url": "https://xfederiko11.github.io/gta-6/articoli/vestiti-guardaroba-bagagliaio/",
-      "state": "scheduled",
+      "state": "Inviato",
       "owner": "WORK 03",
-      "reason": "Esito non conclusivo: conservare prenotazione e verificare ricevuta per ID, senza nuova creazione.",
-      "next": "Controllare ricevuta esistente; eventuale aggiornamento editoriale separato sul sito.",
+      "reason": "Registro aggiornato a Sent; visibilità pubblica non dedotta.",
+      "next": "Verificare permalink e visibilità; nessun reinvio.",
       "proof": ".state/editorial-buffer-slots-v1.json",
       "buffer_id": "6b101333e7740a867be82dfe"
     },
@@ -9488,6 +9488,83 @@
       "next": "Leggere originale; cercare riscontro indipendente, confrontare pagina esistente e diritti media.",
       "proof": "https://github.com/xFederiko11/federiko-gta-playstation-bot/issues/430",
       "published_utc": "2026-12-17T20:04:29Z",
+      "dossier": {
+        "gameplay_publishable": false,
+        "auto_publish": false,
+        "missing": [
+          "reviewed_claims",
+          "independent_corroboration",
+          "patch_platform_test",
+          "specific_media_reuse"
+        ],
+        "status": "evidence_incomplete"
+      }
+    },
+    {
+      "id": "editorial-buffer-slots-v1.json:ultimate-varianti-armi-armadietto",
+      "title": "GTA VI Ultimate: dove trovare revolver Morgan e varianti delle pistole",
+      "url": "https://xfederiko11.github.io/gta-6/articoli/ultimate-varianti-armi-armadietto/",
+      "state": "scheduled",
+      "owner": "WORK 03",
+      "reason": "Esito non conclusivo: conservare prenotazione e verificare ricevuta per ID, senza nuova creazione.",
+      "next": "Controllare ricevuta esistente; eventuale aggiornamento editoriale separato sul sito.",
+      "proof": ".state/editorial-buffer-slots-v1.json",
+      "buffer_id": "6b244ed90c365b872911f53e"
+    },
+    {
+      "id": "714c93774a4e8a138e99b4f6",
+      "title": "[GTA 6] NEW Fun Off-Road Truck Customization Glitch",
+      "url": "",
+      "state": "In revisione",
+      "owner": "WORK 02 → WORK 04; media WORK 01",
+      "reason": "Segnalazione Community: affermazioni, piattaforma, patch e media non verificati da questa acquisizione.",
+      "next": "Leggere originale; cercare riscontro indipendente, confrontare pagina esistente e diritti media.",
+      "proof": "https://github.com/xFederiko11/federiko-gta-playstation-bot/issues/432",
+      "published_utc": "2026-12-17T23:19:24Z",
+      "dossier": {
+        "gameplay_publishable": false,
+        "auto_publish": false,
+        "missing": [
+          "reviewed_claims",
+          "independent_corroboration",
+          "patch_platform_test",
+          "specific_media_reuse"
+        ],
+        "status": "evidence_incomplete"
+      }
+    },
+    {
+      "id": "4b696b8afa0fa7b455cff49c",
+      "title": "[GTA VI] Weird car duplication glitch without even doing anything \"weird\"",
+      "url": "",
+      "state": "In revisione",
+      "owner": "WORK 02 → WORK 04; media WORK 01",
+      "reason": "Segnalazione Community: affermazioni, piattaforma, patch e media non verificati da questa acquisizione.",
+      "next": "Leggere originale; cercare riscontro indipendente, confrontare pagina esistente e diritti media.",
+      "proof": "https://github.com/xFederiko11/federiko-gta-playstation-bot/issues/431",
+      "published_utc": "2026-12-17T22:09:19Z",
+      "dossier": {
+        "gameplay_publishable": false,
+        "auto_publish": false,
+        "missing": [
+          "reviewed_claims",
+          "independent_corroboration",
+          "patch_platform_test",
+          "specific_media_reuse"
+        ],
+        "status": "evidence_incomplete"
+      }
+    },
+    {
+      "id": "e49d745a1361c0d0bccd1d18",
+      "title": "GTA 6 Mission #86 - Headliners (Chapter 4) [Full Walkthrough - PS5 4K]",
+      "url": "https://youtube.com/watch?v=aac5jWUlJGY",
+      "state": "In revisione",
+      "owner": "WORK 02 → WORK 04; media WORK 01",
+      "reason": "Metadati di fonte: non prova delle affermazioni o licenza media.",
+      "next": "Estrarre fatti verificabili; struttura e valore indipendenti; aggiornare pagina se già coperta.",
+      "proof": "https://youtube.com/watch?v=aac5jWUlJGY",
+      "published_utc": "2026-12-17T22:45:33+00:00",
       "dossier": {
         "gameplay_publishable": false,
         "auto_publish": false,
