@@ -9504,10 +9504,10 @@
       "id": "editorial-buffer-slots-v1.json:ultimate-varianti-armi-armadietto",
       "title": "GTA VI Ultimate: dove trovare revolver Morgan e varianti delle pistole",
       "url": "https://xfederiko11.github.io/gta-6/articoli/ultimate-varianti-armi-armadietto/",
-      "state": "scheduled",
+      "state": "Inviato",
       "owner": "WORK 03",
-      "reason": "Esito non conclusivo: conservare prenotazione e verificare ricevuta per ID, senza nuova creazione.",
-      "next": "Controllare ricevuta esistente; eventuale aggiornamento editoriale separato sul sito.",
+      "reason": "Registro aggiornato a Sent; visibilità pubblica non dedotta.",
+      "next": "Verificare permalink e visibilità; nessun reinvio.",
       "proof": ".state/editorial-buffer-slots-v1.json",
       "buffer_id": "6b244ed90c365b872911f53e"
     },
@@ -9829,6 +9829,72 @@
       "next": "Estrarre fatti verificabili; struttura e valore indipendenti; aggiornare pagina se già coperta.",
       "proof": "https://gtabase.com/gta-6/articles/sideshow-rockstar-games-are-teaming-up-on-an-exciting-new-gta-6-collaboration",
       "published_utc": "2026-12-18T14:18:52+00:00",
+      "dossier": {
+        "gameplay_publishable": false,
+        "auto_publish": false,
+        "missing": [
+          "reviewed_claims",
+          "independent_corroboration",
+          "patch_platform_test",
+          "specific_media_reuse"
+        ],
+        "status": "evidence_incomplete"
+      }
+    },
+    {
+      "id": "888a05ef4247cad67f0cfe50",
+      "title": "What GTA VI merch have you collected?",
+      "url": "",
+      "state": "In revisione",
+      "owner": "WORK 02 → WORK 04; media WORK 01",
+      "reason": "Segnalazione Community: affermazioni, piattaforma, patch e media non verificati da questa acquisizione.",
+      "next": "Leggere originale; cercare riscontro indipendente, confrontare pagina esistente e diritti media.",
+      "proof": "https://github.com/xFederiko11/federiko-gta-playstation-bot/issues/440",
+      "published_utc": "2026-12-18T19:24:11Z",
+      "dossier": {
+        "gameplay_publishable": false,
+        "auto_publish": false,
+        "missing": [
+          "reviewed_claims",
+          "independent_corroboration",
+          "patch_platform_test",
+          "specific_media_reuse"
+        ],
+        "status": "evidence_incomplete"
+      }
+    },
+    {
+      "id": "23ea71e82b6b196c66b7461c",
+      "title": "[GTA 6] Jason full nude glitch",
+      "url": "",
+      "state": "In revisione",
+      "owner": "WORK 02 → WORK 04; media WORK 01",
+      "reason": "Segnalazione Community: affermazioni, piattaforma, patch e media non verificati da questa acquisizione.",
+      "next": "Leggere originale; cercare riscontro indipendente, confrontare pagina esistente e diritti media.",
+      "proof": "https://github.com/xFederiko11/federiko-gta-playstation-bot/issues/439",
+      "published_utc": "2026-12-18T17:59:28Z",
+      "dossier": {
+        "gameplay_publishable": false,
+        "auto_publish": false,
+        "missing": [
+          "reviewed_claims",
+          "independent_corroboration",
+          "patch_platform_test",
+          "specific_media_reuse"
+        ],
+        "status": "evidence_incomplete"
+      }
+    },
+    {
+      "id": "39a00f703b50b05615b140c4",
+      "title": "GTA 6 Mission #89 - Starting From Zero (Chapter 5) [Full Walkthrough - PS5 4K]",
+      "url": "https://youtube.com/watch?v=HNG3QTaCgzE",
+      "state": "In revisione",
+      "owner": "WORK 02 → WORK 04; media WORK 01",
+      "reason": "Metadati di fonte: non prova delle affermazioni o licenza media.",
+      "next": "Estrarre fatti verificabili; struttura e valore indipendenti; aggiornare pagina se già coperta.",
+      "proof": "https://youtube.com/watch?v=HNG3QTaCgzE",
+      "published_utc": "2026-12-18T22:45:05+00:00",
       "dossier": {
         "gameplay_publishable": false,
         "auto_publish": false,
