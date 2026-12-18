@@ -1,7 +1,16 @@
 {
   "schema": "verified-buffer-x-permalinks-v1",
-  "checked_utc": "2026-12-17T21:21:50.762978Z",
+  "checked_utc": "2026-12-18T21:18:22.999849Z",
   "posts": [
+    {
+      "article_url": "https://xfederiko11.github.io/gta-6/articoli/ultimate-varianti-armi-armadietto/",
+      "x_url": "https://x.com/xFederiko11/status/2133974998108840131",
+      "buffer_id": "6b244ed90c365b872911f53e",
+      "sent_at": "2026-12-18T17:17:41.866000Z",
+      "excerpt": "📖 Girardi ES9, Klose K17 e Morgan: dove controllare i bonus della Ultimate Edition in GTA VI e quando cercarli con Lucia.\n\nhttps://xfederiko11.github.io/gta-6/articoli/ultimate-varianti-armi-armadietto/\n#GTAVI",
+      "title": "",
+      "verified_by": "Buffer sent Post.externalLink on verified @xFederiko11 channel"
+    },
     {
       "article_url": "https://xfederiko11.github.io/gta-6/articoli/vestiti-guardaroba-bagagliaio/",
       "x_url": "https://x.com/xFederiko11/status/2128410669003194800",
@@ -336,6 +345,6 @@
       "verified_by": "Buffer sent Post.externalLink on verified @xFederiko11 channel"
     }
   ],
-  "matched_this_run": 37,
+  "matched_this_run": 38,
   "note": "Buffer delivery receipts verified; live X existence and engagement are not independently checked"
 }
