@@ -9928,6 +9928,18 @@
         ],
         "status": "evidence_incomplete"
       }
+    },
+    {
+      "id": "de32806c8f9c360464167aa2",
+      "title": "The weirdest glitch I ever had at GTA 6 I got out of the world.",
+      "url": "https://www.reddit.com/r/GTAVI/comments/1yokcyo/",
+      "proof": "https://github.com/xFederiko11/federiko-gta-playstation-bot/issues/442",
+      "state": "In revisione",
+      "owner": "CODEX01",
+      "reason": "Community, solo metadati ricevuti; nessuna affermazione verificata.",
+      "next": "Verificare originale, piattaforma, patch, riscontri e media; aggiornare pagina se esistente.",
+      "published_utc": "2026-12-19T10:09:12+00:00",
+      "date_basis": "GitHub intake, not Reddit publication date"
     }
   ],
   "no_automatic_retry": true,
