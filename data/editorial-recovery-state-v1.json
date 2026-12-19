@@ -9799,7 +9799,7 @@
     },
     {
       "id": "eca091640d2d592fa549161a",
-      "title": "GTA 6 Mission #88 - Sunset (Chapter 5) [Full Walkthrough - PS5 4K]",
+      "title": "GTA 6 Mission #88 - Sunset (Chapter 4) [Full Walkthrough - PS5 4K]",
       "url": "https://youtube.com/watch?v=FHoMcsHoBLk",
       "state": "In revisione",
       "owner": "WORK 02 → WORK 04; media WORK 01",
@@ -9887,7 +9887,7 @@
     },
     {
       "id": "39a00f703b50b05615b140c4",
-      "title": "GTA 6 Mission #89 - Starting From Zero (Chapter 5) [Full Walkthrough - PS5 4K]",
+      "title": "GTA 6 Mission #89 - Starting From Zero (Chapter 4) [Full Walkthrough - PS5 4K]",
       "url": "https://youtube.com/watch?v=HNG3QTaCgzE",
       "state": "In revisione",
       "owner": "WORK 02 → WORK 04; media WORK 01",
@@ -9933,13 +9933,70 @@
       "id": "de32806c8f9c360464167aa2",
       "title": "The weirdest glitch I ever had at GTA 6 I got out of the world.",
       "url": "https://www.reddit.com/r/GTAVI/comments/1yokcyo/",
-      "proof": "https://github.com/xFederiko11/federiko-gta-playstation-bot/issues/442",
       "state": "In revisione",
-      "owner": "CODEX01",
-      "reason": "Community, solo metadati ricevuti; nessuna affermazione verificata.",
-      "next": "Verificare originale, piattaforma, patch, riscontri e media; aggiornare pagina se esistente.",
-      "published_utc": "2026-12-19T10:09:12+00:00",
-      "date_basis": "GitHub intake, not Reddit publication date"
+      "owner": "WORK 02 → WORK 04; media WORK 01",
+      "reason": "Segnalazione Community: affermazioni, piattaforma, patch e media non verificati da questa acquisizione.",
+      "next": "Leggere originale; cercare riscontro indipendente, confrontare pagina esistente e diritti media.",
+      "proof": "https://github.com/xFederiko11/federiko-gta-playstation-bot/issues/442",
+      "published_utc": "2026-12-19T10:09:12Z",
+      "lead_aliases": [
+        "d9fc43a9043341faf21b77f6"
+      ],
+      "dossier": {
+        "gameplay_publishable": false,
+        "auto_publish": false,
+        "missing": [
+          "reviewed_claims",
+          "independent_corroboration",
+          "patch_platform_test",
+          "specific_media_reuse"
+        ],
+        "status": "evidence_incomplete"
+      }
+    },
+    {
+      "id": "ccc4dfdf125139870eb3c92b",
+      "title": "GTA 6 - All 24 Liberty City Swingers Card Locations (Collectibles Guide)",
+      "url": "https://youtube.com/watch?v=warwsKUJt8M",
+      "state": "In revisione",
+      "owner": "WORK 02 → WORK 04; media WORK 01",
+      "reason": "Metadati di fonte: non prova delle affermazioni o licenza media.",
+      "next": "Estrarre fatti verificabili; struttura e valore indipendenti; aggiornare pagina se già coperta.",
+      "proof": "https://youtube.com/watch?v=warwsKUJt8M",
+      "published_utc": "2026-12-19T13:45:04+00:00",
+      "dossier": {
+        "gameplay_publishable": false,
+        "auto_publish": false,
+        "missing": [
+          "reviewed_claims",
+          "independent_corroboration",
+          "patch_platform_test",
+          "specific_media_reuse"
+        ],
+        "status": "evidence_incomplete"
+      }
+    },
+    {
+      "id": "86c0020036c8334ef9a2ffd4",
+      "title": "GTA 6 Mission #90 - Bird in the Hand (Chapter 5) [Full Walkthrough - PS5 4K]",
+      "url": "https://youtube.com/watch?v=B9KbLxlh3qQ",
+      "state": "In revisione",
+      "owner": "WORK 02 → WORK 04; media WORK 01",
+      "reason": "Metadati di fonte: non prova delle affermazioni o licenza media.",
+      "next": "Estrarre fatti verificabili; struttura e valore indipendenti; aggiornare pagina se già coperta.",
+      "proof": "https://youtube.com/watch?v=B9KbLxlh3qQ",
+      "published_utc": "2026-12-19T06:15:22+00:00",
+      "dossier": {
+        "gameplay_publishable": false,
+        "auto_publish": false,
+        "missing": [
+          "reviewed_claims",
+          "independent_corroboration",
+          "patch_platform_test",
+          "specific_media_reuse"
+        ],
+        "status": "evidence_incomplete"
+      }
     }
   ],
   "no_automatic_retry": true,
