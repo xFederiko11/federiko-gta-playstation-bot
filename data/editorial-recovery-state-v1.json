@@ -10195,6 +10195,50 @@
         ],
         "status": "evidence_incomplete"
       }
+    },
+    {
+      "id": "8f1b43a8af17a9c6f859296f",
+      "title": "[GTA VI] Car duplication glitch at the racetrack",
+      "url": "",
+      "state": "In revisione",
+      "owner": "WORK 02 → WORK 04; media WORK 01",
+      "reason": "Segnalazione Community: affermazioni, piattaforma, patch e media non verificati da questa acquisizione.",
+      "next": "Leggere originale; cercare riscontro indipendente, confrontare pagina esistente e diritti media.",
+      "proof": "https://github.com/xFederiko11/federiko-gta-playstation-bot/issues/444",
+      "published_utc": "2026-12-20T19:54:14Z",
+      "dossier": {
+        "gameplay_publishable": false,
+        "auto_publish": false,
+        "missing": [
+          "reviewed_claims",
+          "independent_corroboration",
+          "patch_platform_test",
+          "specific_media_reuse"
+        ],
+        "status": "evidence_incomplete"
+      }
+    },
+    {
+      "id": "dea3d6915748d889a45b7d40",
+      "title": "GTA 6 Mission #94 - Operation Savage Glory (Chapter 5) [Full Walkthrough - PS5 4K]",
+      "url": "https://youtube.com/watch?v=9DiG3X-P18M",
+      "state": "In revisione",
+      "owner": "WORK 02 → WORK 04; media WORK 01",
+      "reason": "Metadati di fonte: non prova delle affermazioni o licenza media.",
+      "next": "Estrarre fatti verificabili; struttura e valore indipendenti; aggiornare pagina se già coperta.",
+      "proof": "https://youtube.com/watch?v=9DiG3X-P18M",
+      "published_utc": "2026-12-20T14:45:32+00:00",
+      "dossier": {
+        "gameplay_publishable": false,
+        "auto_publish": false,
+        "missing": [
+          "reviewed_claims",
+          "independent_corroboration",
+          "patch_platform_test",
+          "specific_media_reuse"
+        ],
+        "status": "evidence_incomplete"
+      }
     }
   ],
   "no_automatic_retry": true,
