@@ -93,6 +93,12 @@ def approved(review,row,now,fetcher=fetch):
  if (row['id']!=review['id'] or digest(raw)!=review['article_sha256']
      or not date.fromisoformat(review['reviewed_on'])<=now.astimezone(ROME).date()<=date.fromisoformat(review['valid_through'])
      or review['channels']!=['site','x']):return None
+ if row.get('claim_labels'):
+  refs=review.get('claim_refs',[])
+  if not refs or any(key not in row['claim_labels'] for key in refs):return None
+  labels={row['claim_labels'][key]['label'] for key in refs}
+  if any(label not in review['copy'] for label in labels):return None
+  if any(label in review['copy'] and label not in labels for label in ('UFFICIALE','VERIFICATO','PATCHED','DATAMINING','RUMOR')):return None
  cover=row.get('cover');text_only=cover is None
  if text_only:
   if review.get('cover_sha256') is not None or not row.get('sources'):return None
@@ -363,6 +369,9 @@ def consume(state,now,fast):
   if not row and review.get('publication_type')=='substantial_update':row={'id':review['id'],'kind':'update'}
   if not row:
    if fast:state['pending'][review['id']]={'state':'READY','reason':'awaiting_site_publication','checked_utc':now.isoformat()}
+   continue
+  if fast and isinstance(review.get('valid_through'),str) and review['valid_through']<now.astimezone(ROME).date().isoformat():
+   state['pending'][review['id']]={'state':'BLOCKED','reason':'social_review_expired','checked_utc':now.isoformat()}
    continue
   try:item=approved_update(review,now) if row.get('kind')=='update' else approved(review,row,now)
   except (requests.RequestException,OSError,ValueError,KeyError) as error:

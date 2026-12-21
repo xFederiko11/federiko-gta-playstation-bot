@@ -125,6 +125,8 @@ def review(dossier, *, now=None):
         decisions.append({
             "id": cid, "target_page": target, "claim": statement,
             "independent_confirmations": len(groups),
+            "observations": [{"url":x["url"],"source":x["source"],"date":x["reviewed_utc"],"description":x["observed"]} for x in accepted if x["assessment"]=="confirmed"],
+            "confirmed_urls": sorted({x["url"] for x in accepted if x["assessment"]=="confirmed"}),
             "contradictions": len(contradicted),
             "platform_checked": platform, "patch_documented": patch,
             "trophy_safe_documented": trophy_ok,
