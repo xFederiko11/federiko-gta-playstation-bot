@@ -48,6 +48,16 @@ class Consumer(unittest.TestCase):
   reviews=[{'id':'one','cover_sha256':'owned'}]
   self.assertFalse(ready({'rev':{'id':'one','cover_sha256':'owned','state':'READY'}},reviews))
   self.assertTrue(ready({'rev':{'id':'one','cover_sha256':'owned','state':'PUBLISHED_SITE'}},reviews))
+ def test_event_requires_exact_revision_canonical_and_cover(self):
+  import editorial_buffer_slots_v1 as s
+  row={'id':'one','kind':'news'}
+  review={'id':'one','cover_sha256':'owned'}
+  revision=s.digest(row)
+  event={**review,'state':'PUBLISHED_SITE','revision':revision,'url':s.BASE+'articoli/one/'}
+  self.assertTrue(s.has_publication_event({revision:event},row,review))
+  for field in ('state','revision','id','url','cover_sha256'):
+   self.assertFalse(s.has_publication_event({revision:{**event,field:'other'}},row,review))
+  self.assertFalse(s.has_publication_event({'old':event},row,review))
  def test_fast_consumer_processes_each_distinct_ready_article_and_never_resends(self):
   import json,os
   from pathlib import Path
@@ -61,7 +71,10 @@ class Consumer(unittest.TestCase):
    def approved(review,row,stamp):
     ident=review['id'];return {'url':s.BASE+'articoli/'+ident+'/','text':'Distinct '+ident,'cover_sha256':ident,'media_url':'https://example.com/'+ident+'.jpg'}
    def save(state,*a):s.LEDGER.write_text(json.dumps(state))
-   with patch.dict(os.environ,{'GITHUB_EVENT_NAME':'workflow_run','GITHUB_RUN_ID':'fixture'}),patch.object(s,'fetch',return_value=b'[{"id":"one","kind":"news"},{"id":"two","kind":"news"}]'),patch.object(s,'approved',side_effect=approved),patch.object(s,'BufferClient',return_value=client),patch.object(s,'remote_events',return_value=[]),patch('editorial_director_v142.read_reservations',return_value=[]),patch.object(s,'first_opportunity',return_value=(now+timedelta(days=1),'ready')),patch.object(s,'persist',side_effect=save),patch.object(s,'schedule',side_effect=[Mock(post_id='first',status='scheduled'),Mock(post_id='second',status='scheduled')]) as mutation:
+   rows=[{'id':ident,'kind':'news'} for ident in ('one','two')]
+   events={s.digest(row):{'state':'PUBLISHED_SITE','revision':s.digest(row),'id':row['id'],'url':s.BASE+'articoli/'+row['id']+'/','cover_sha256':None} for row in rows}
+   def fetch(url,limit):return json.dumps({'events':events} if url==s.PUBLICATION_EVENTS else rows).encode()
+   with patch.dict(os.environ,{'GITHUB_EVENT_NAME':'workflow_run','GITHUB_RUN_ID':'fixture'}),patch.object(s,'fetch',side_effect=fetch),patch.object(s,'approved',side_effect=approved),patch.object(s,'BufferClient',return_value=client),patch.object(s,'remote_events',return_value=[]),patch('editorial_director_v142.read_reservations',return_value=[]),patch.object(s,'first_opportunity',return_value=(now+timedelta(days=1),'ready')),patch.object(s,'persist',side_effect=save),patch.object(s,'schedule',side_effect=[Mock(post_id='first',status='scheduled'),Mock(post_id='second',status='scheduled')]) as mutation:
     s.run(fast=True);s.run(fast=True)
     self.assertEqual(mutation.call_count,2)
     self.assertEqual(set(json.loads(s.LEDGER.read_text())['entries']),{'one','two'})
