@@ -10415,6 +10415,18 @@
         ],
         "status": "evidence_incomplete"
       }
+    },
+    {
+      "id": "3e9a0c21dfa13e9c39ad18cc",
+      "title": "[GTA 6] [Solo Glitch] Street Trash III: Dezombifier  I got blown outside the map and the zombies still chased me! [PS5]",
+      "url": "https://www.reddit.com/r/gtaglitches/comments/1yqyf3z/",
+      "proof": "https://github.com/xFederiko11/federiko-gta-playstation-bot/issues/447",
+      "state": "In revisione",
+      "owner": "CODEX01",
+      "reason": "Community, solo metadati ricevuti; nessuna affermazione verificata.",
+      "next": "Verificare originale, piattaforma, patch, riscontri e media; aggiornare pagina se esistente.",
+      "published_utc": "2026-12-22T11:59:36+00:00",
+      "date_basis": "GitHub intake, not Reddit publication date"
     }
   ],
   "no_automatic_retry": true,
