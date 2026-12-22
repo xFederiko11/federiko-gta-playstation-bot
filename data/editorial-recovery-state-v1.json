@@ -10484,6 +10484,18 @@
         ],
         "status": "evidence_incomplete"
       }
+    },
+    {
+      "id": "debe8fa9ad7eeac8a173b463",
+      "title": "I changed my model to Yak using save garage in GTA 6 and the cops actually said \"black male\"",
+      "url": "https://www.reddit.com/r/GTA6/comments/1yrav6v/",
+      "proof": "https://github.com/xFederiko11/federiko-gta-playstation-bot/issues/450",
+      "state": "In revisione",
+      "owner": "CODEX01",
+      "reason": "Community, solo metadati ricevuti; nessuna affermazione verificata.",
+      "next": "Verificare originale, piattaforma, patch, riscontri e media; aggiornare pagina se esistente.",
+      "published_utc": "2026-12-22T20:49:11+00:00",
+      "date_basis": "GitHub intake, not Reddit publication date"
     }
   ],
   "no_automatic_retry": true,
