@@ -10558,13 +10558,70 @@
       "id": "3207747b14583f592e42ad6f",
       "title": "In GTA 5 you could buy stocks and businesses and garages for 20 vehicles in GTA 6 you cant do anything with the money",
       "url": "https://www.reddit.com/r/GTA6/comments/1yrsc44/",
-      "proof": "https://github.com/xFederiko11/federiko-gta-playstation-bot/issues/452",
       "state": "In revisione",
-      "owner": "CODEX01",
-      "reason": "Community, solo metadati ricevuti; nessuna affermazione verificata.",
-      "next": "Verificare originale, piattaforma, patch, riscontri e media; aggiornare pagina se esistente.",
-      "published_utc": "2026-12-23T12:44:14+00:00",
-      "date_basis": "GitHub intake, not Reddit publication date"
+      "owner": "WORK 02 → WORK 04; media WORK 01",
+      "reason": "Segnalazione Community: affermazioni, piattaforma, patch e media non verificati da questa acquisizione.",
+      "next": "Leggere originale; cercare riscontro indipendente, confrontare pagina esistente e diritti media.",
+      "proof": "https://github.com/xFederiko11/federiko-gta-playstation-bot/issues/452",
+      "published_utc": "2026-12-23T12:44:14Z",
+      "lead_aliases": [
+        "bbd7e203943bce8322c08c66"
+      ],
+      "dossier": {
+        "gameplay_publishable": false,
+        "auto_publish": false,
+        "missing": [
+          "reviewed_claims",
+          "independent_corroboration",
+          "patch_platform_test",
+          "specific_media_reuse"
+        ],
+        "status": "evidence_incomplete"
+      }
+    },
+    {
+      "id": "4529d55721dbdddafa45235e",
+      "title": "GTA 6 - All 36 The Legends of Ratface Card Locations (Collectibles Guide)",
+      "url": "https://youtube.com/watch?v=tOhhIfLxwco",
+      "state": "In revisione",
+      "owner": "WORK 02 → WORK 04; media WORK 01",
+      "reason": "Metadati di fonte: non prova delle affermazioni o licenza media.",
+      "next": "Estrarre fatti verificabili; struttura e valore indipendenti; aggiornare pagina se già coperta.",
+      "proof": "https://youtube.com/watch?v=tOhhIfLxwco",
+      "published_utc": "2026-12-23T16:15:25+00:00",
+      "dossier": {
+        "gameplay_publishable": false,
+        "auto_publish": false,
+        "missing": [
+          "reviewed_claims",
+          "independent_corroboration",
+          "patch_platform_test",
+          "specific_media_reuse"
+        ],
+        "status": "evidence_incomplete"
+      }
+    },
+    {
+      "id": "bc45a6e6a57a687dbff41eda",
+      "title": "GTA 6 Drug Deal Sniper Random Encounter Walkthrough",
+      "url": "https://powerpyx.com/gta-6-drug-deal-sniper-random-encounter-walkthrough",
+      "state": "In revisione",
+      "owner": "WORK 02 → WORK 04; media WORK 01",
+      "reason": "Metadati di fonte: non prova delle affermazioni o licenza media.",
+      "next": "Estrarre fatti verificabili; struttura e valore indipendenti; aggiornare pagina se già coperta.",
+      "proof": "https://powerpyx.com/gta-6-drug-deal-sniper-random-encounter-walkthrough",
+      "published_utc": "2026-12-23T14:52:45+00:00",
+      "dossier": {
+        "gameplay_publishable": false,
+        "auto_publish": false,
+        "missing": [
+          "reviewed_claims",
+          "independent_corroboration",
+          "patch_platform_test",
+          "specific_media_reuse"
+        ],
+        "status": "evidence_incomplete"
+      }
     }
   ],
   "no_automatic_retry": true,
