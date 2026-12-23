@@ -10622,6 +10622,30 @@
         ],
         "status": "evidence_incomplete"
       }
+    },
+    {
+      "id": "eede775b6da3e53f9f02e477",
+      "title": "Has anyone successfully re- triggered No Pause Clause GTA 6 with Save garage?",
+      "url": "https://www.reddit.com/r/GTAVI/comments/1ys3l00/",
+      "proof": "https://github.com/xFederiko11/federiko-gta-playstation-bot/issues/454",
+      "state": "In revisione",
+      "owner": "CODEX01",
+      "reason": "Community, solo metadati ricevuti; nessuna affermazione verificata.",
+      "next": "Verificare originale, piattaforma, patch, riscontri e media; aggiornare pagina se esistente.",
+      "published_utc": "2026-12-23T20:44:22+00:00",
+      "date_basis": "GitHub intake, not Reddit publication date"
+    },
+    {
+      "id": "0c6dff8a1ed4ebdb02078b10",
+      "title": "Has anyone successfully re- triggered No Pause Clause GTA 6 with Save garage?",
+      "url": "https://www.reddit.com/r/GTA6/comments/1ys1exi/",
+      "proof": "https://github.com/xFederiko11/federiko-gta-playstation-bot/issues/453",
+      "state": "In revisione",
+      "owner": "CODEX01",
+      "reason": "Community, solo metadati ricevuti; nessuna affermazione verificata.",
+      "next": "Verificare originale, piattaforma, patch, riscontri e media; aggiornare pagina se esistente.",
+      "published_utc": "2026-12-23T19:09:24+00:00",
+      "date_basis": "GitHub intake, not Reddit publication date"
     }
   ],
   "no_automatic_retry": true,
