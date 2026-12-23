@@ -10509,6 +10509,50 @@
         ],
         "status": "evidence_incomplete"
       }
+    },
+    {
+      "id": "9e8c00bc262cc0e99eabb1db",
+      "title": "GTA 6 - All 30 Vice City Club De Fútbol Card Locations (Collectibles Guide)",
+      "url": "https://youtube.com/watch?v=MDjpPDCs0pA",
+      "state": "In revisione",
+      "owner": "WORK 02 → WORK 04; media WORK 01",
+      "reason": "Metadati di fonte: non prova delle affermazioni o licenza media.",
+      "next": "Estrarre fatti verificabili; struttura e valore indipendenti; aggiornare pagina se già coperta.",
+      "proof": "https://youtube.com/watch?v=MDjpPDCs0pA",
+      "published_utc": "2026-12-23T10:15:19+00:00",
+      "dossier": {
+        "gameplay_publishable": false,
+        "auto_publish": false,
+        "missing": [
+          "reviewed_claims",
+          "independent_corroboration",
+          "patch_platform_test",
+          "specific_media_reuse"
+        ],
+        "status": "evidence_incomplete"
+      }
+    },
+    {
+      "id": "deaf3d95b1a63444f6b50bc1",
+      "title": "GTA 6 - All 24 Liberty City Penetrators Card Locations (Collectibles Guide)",
+      "url": "https://youtube.com/watch?v=hyXCya7iNlY",
+      "state": "In revisione",
+      "owner": "WORK 02 → WORK 04; media WORK 01",
+      "reason": "Metadati di fonte: non prova delle affermazioni o licenza media.",
+      "next": "Estrarre fatti verificabili; struttura e valore indipendenti; aggiornare pagina se già coperta.",
+      "proof": "https://youtube.com/watch?v=hyXCya7iNlY",
+      "published_utc": "2026-12-23T00:45:04+00:00",
+      "dossier": {
+        "gameplay_publishable": false,
+        "auto_publish": false,
+        "missing": [
+          "reviewed_claims",
+          "independent_corroboration",
+          "patch_platform_test",
+          "specific_media_reuse"
+        ],
+        "status": "evidence_incomplete"
+      }
     }
   ],
   "no_automatic_retry": true,
