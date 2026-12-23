@@ -10553,6 +10553,18 @@
         ],
         "status": "evidence_incomplete"
       }
+    },
+    {
+      "id": "3207747b14583f592e42ad6f",
+      "title": "In GTA 5 you could buy stocks and businesses and garages for 20 vehicles in GTA 6 you cant do anything with the money",
+      "url": "https://www.reddit.com/r/GTA6/comments/1yrsc44/",
+      "proof": "https://github.com/xFederiko11/federiko-gta-playstation-bot/issues/452",
+      "state": "In revisione",
+      "owner": "CODEX01",
+      "reason": "Community, solo metadati ricevuti; nessuna affermazione verificata.",
+      "next": "Verificare originale, piattaforma, patch, riscontri e media; aggiornare pagina se esistente.",
+      "published_utc": "2026-12-23T12:44:14+00:00",
+      "date_basis": "GitHub intake, not Reddit publication date"
     }
   ],
   "no_automatic_retry": true,
