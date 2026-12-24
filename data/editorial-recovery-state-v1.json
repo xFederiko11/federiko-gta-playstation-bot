@@ -10782,6 +10782,18 @@
         ],
         "status": "evidence_incomplete"
       }
+    },
+    {
+      "id": "eea039d24921011be75a00a9",
+      "title": "[GTA 6] Money Glitch After Patch  Belpoint Flamingo Truck Loot Respawn (10 Stash Bags No Dupe)",
+      "url": "https://www.reddit.com/r/gtaglitches/comments/1ysmnbv/",
+      "proof": "https://github.com/xFederiko11/federiko-gta-playstation-bot/issues/456",
+      "state": "In revisione",
+      "owner": "CODEX01",
+      "reason": "Community, solo metadati ricevuti; nessuna affermazione verificata.",
+      "next": "Verificare originale, piattaforma, patch, riscontri e media; aggiornare pagina se esistente.",
+      "published_utc": "2026-12-24T14:29:19+00:00",
+      "date_basis": "GitHub intake, not Reddit publication date"
     }
   ],
   "no_automatic_retry": true,
