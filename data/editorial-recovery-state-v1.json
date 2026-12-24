@@ -10787,13 +10787,92 @@
       "id": "eea039d24921011be75a00a9",
       "title": "[GTA 6] Money Glitch After Patch  Belpoint Flamingo Truck Loot Respawn (10 Stash Bags No Dupe)",
       "url": "https://www.reddit.com/r/gtaglitches/comments/1ysmnbv/",
-      "proof": "https://github.com/xFederiko11/federiko-gta-playstation-bot/issues/456",
       "state": "In revisione",
-      "owner": "CODEX01",
-      "reason": "Community, solo metadati ricevuti; nessuna affermazione verificata.",
-      "next": "Verificare originale, piattaforma, patch, riscontri e media; aggiornare pagina se esistente.",
-      "published_utc": "2026-12-24T14:29:19+00:00",
-      "date_basis": "GitHub intake, not Reddit publication date"
+      "owner": "WORK 02 → WORK 04; media WORK 01",
+      "reason": "Segnalazione Community: affermazioni, piattaforma, patch e media non verificati da questa acquisizione.",
+      "next": "Leggere originale; cercare riscontro indipendente, confrontare pagina esistente e diritti media.",
+      "proof": "https://github.com/xFederiko11/federiko-gta-playstation-bot/issues/456",
+      "published_utc": "2026-12-24T14:29:19Z",
+      "lead_aliases": [
+        "475b884a7190ce7dbc798615"
+      ],
+      "dossier": {
+        "gameplay_publishable": false,
+        "auto_publish": false,
+        "missing": [
+          "reviewed_claims",
+          "independent_corroboration",
+          "patch_platform_test",
+          "specific_media_reuse"
+        ],
+        "status": "evidence_incomplete"
+      }
+    },
+    {
+      "id": "1ae6d94f2818329028802b33",
+      "title": "I've collected 130 brand logos from GTA6. Which ones am I missing?",
+      "url": "",
+      "state": "In revisione",
+      "owner": "WORK 02 → WORK 04; media WORK 01",
+      "reason": "Segnalazione Community: affermazioni, piattaforma, patch e media non verificati da questa acquisizione.",
+      "next": "Leggere originale; cercare riscontro indipendente, confrontare pagina esistente e diritti media.",
+      "proof": "https://github.com/xFederiko11/federiko-gta-playstation-bot/issues/457",
+      "published_utc": "2026-12-24T17:04:20Z",
+      "dossier": {
+        "gameplay_publishable": false,
+        "auto_publish": false,
+        "missing": [
+          "reviewed_claims",
+          "independent_corroboration",
+          "patch_platform_test",
+          "specific_media_reuse"
+        ],
+        "status": "evidence_incomplete"
+      }
+    },
+    {
+      "id": "1a8d99b74d378a300064cf8d",
+      "title": "GTA 6 - All 24 Vice City Flamingos Card Locations (Collectibles Guide)",
+      "url": "https://youtube.com/watch?v=8RzT1n9wcQ4",
+      "state": "In revisione",
+      "owner": "WORK 02 → WORK 04; media WORK 01",
+      "reason": "Metadati di fonte: non prova delle affermazioni o licenza media.",
+      "next": "Estrarre fatti verificabili; struttura e valore indipendenti; aggiornare pagina se già coperta.",
+      "proof": "https://youtube.com/watch?v=8RzT1n9wcQ4",
+      "published_utc": "2026-12-24T16:45:17+00:00",
+      "dossier": {
+        "gameplay_publishable": false,
+        "auto_publish": false,
+        "missing": [
+          "reviewed_claims",
+          "independent_corroboration",
+          "patch_platform_test",
+          "specific_media_reuse"
+        ],
+        "status": "evidence_incomplete"
+      }
+    },
+    {
+      "id": "5a16ffd0e5aecc0d7763046e",
+      "title": "GTA 6 - All 24 Vice City Manatees Card Locations (Collectibles Guide)",
+      "url": "https://youtube.com/watch?v=eG14A3RY0wY",
+      "state": "In revisione",
+      "owner": "WORK 02 → WORK 04; media WORK 01",
+      "reason": "Metadati di fonte: non prova delle affermazioni o licenza media.",
+      "next": "Estrarre fatti verificabili; struttura e valore indipendenti; aggiornare pagina se già coperta.",
+      "proof": "https://youtube.com/watch?v=eG14A3RY0wY",
+      "published_utc": "2026-12-24T12:15:39+00:00",
+      "dossier": {
+        "gameplay_publishable": false,
+        "auto_publish": false,
+        "missing": [
+          "reviewed_claims",
+          "independent_corroboration",
+          "patch_platform_test",
+          "specific_media_reuse"
+        ],
+        "status": "evidence_incomplete"
+      }
     }
   ],
   "no_automatic_retry": true,
