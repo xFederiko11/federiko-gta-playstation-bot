@@ -10873,6 +10873,94 @@
         ],
         "status": "evidence_incomplete"
       }
+    },
+    {
+      "id": "8a772392ba7bcc29c6a9c802",
+      "title": "GTA 6's hat glitch",
+      "url": "",
+      "state": "In revisione",
+      "owner": "WORK 02 → WORK 04; media WORK 01",
+      "reason": "Segnalazione Community: affermazioni, piattaforma, patch e media non verificati da questa acquisizione.",
+      "next": "Leggere originale; cercare riscontro indipendente, confrontare pagina esistente e diritti media.",
+      "proof": "https://github.com/xFederiko11/federiko-gta-playstation-bot/issues/458",
+      "published_utc": "2026-12-25T00:39:16Z",
+      "dossier": {
+        "gameplay_publishable": false,
+        "auto_publish": false,
+        "missing": [
+          "reviewed_claims",
+          "independent_corroboration",
+          "patch_platform_test",
+          "specific_media_reuse"
+        ],
+        "status": "evidence_incomplete"
+      }
+    },
+    {
+      "id": "41ee36f7ee1e8de29c5c5d77",
+      "title": "GTA 6 By Invitation Only Walkthrough",
+      "url": "https://powerpyx.com/gta-6-by-invitation-only-walkthrough",
+      "state": "In revisione",
+      "owner": "WORK 02 → WORK 04; media WORK 01",
+      "reason": "Metadati di fonte: non prova delle affermazioni o licenza media.",
+      "next": "Estrarre fatti verificabili; struttura e valore indipendenti; aggiornare pagina se già coperta.",
+      "proof": "https://powerpyx.com/gta-6-by-invitation-only-walkthrough",
+      "published_utc": "2026-12-25T07:29:47+00:00",
+      "dossier": {
+        "gameplay_publishable": false,
+        "auto_publish": false,
+        "missing": [
+          "reviewed_claims",
+          "independent_corroboration",
+          "patch_platform_test",
+          "specific_media_reuse"
+        ],
+        "status": "evidence_incomplete"
+      }
+    },
+    {
+      "id": "0d63fb7e891a20b327459115",
+      "title": "GTA 6 Ghost Ship Easter Egg Walkthrough",
+      "url": "https://powerpyx.com/gta-6-ghost-ship-easter-egg-walkthrough",
+      "state": "In revisione",
+      "owner": "WORK 02 → WORK 04; media WORK 01",
+      "reason": "Metadati di fonte: non prova delle affermazioni o licenza media.",
+      "next": "Estrarre fatti verificabili; struttura e valore indipendenti; aggiornare pagina se già coperta.",
+      "proof": "https://powerpyx.com/gta-6-ghost-ship-easter-egg-walkthrough",
+      "published_utc": "2026-12-25T07:27:16+00:00",
+      "dossier": {
+        "gameplay_publishable": false,
+        "auto_publish": false,
+        "missing": [
+          "reviewed_claims",
+          "independent_corroboration",
+          "patch_platform_test",
+          "specific_media_reuse"
+        ],
+        "status": "evidence_incomplete"
+      }
+    },
+    {
+      "id": "940e75069486baf16d7ee92c",
+      "title": "GTA 6 Lake Tallaloko Locked Cabin Easter Egg Walkthrough",
+      "url": "https://powerpyx.com/gta-6-lake-tallaloko-locked-cabin-easter-egg-walkthrough",
+      "state": "In revisione",
+      "owner": "WORK 02 → WORK 04; media WORK 01",
+      "reason": "Metadati di fonte: non prova delle affermazioni o licenza media.",
+      "next": "Estrarre fatti verificabili; struttura e valore indipendenti; aggiornare pagina se già coperta.",
+      "proof": "https://powerpyx.com/gta-6-lake-tallaloko-locked-cabin-easter-egg-walkthrough",
+      "published_utc": "2026-12-25T07:25:04+00:00",
+      "dossier": {
+        "gameplay_publishable": false,
+        "auto_publish": false,
+        "missing": [
+          "reviewed_claims",
+          "independent_corroboration",
+          "patch_platform_test",
+          "specific_media_reuse"
+        ],
+        "status": "evidence_incomplete"
+      }
     }
   ],
   "no_automatic_retry": true,
