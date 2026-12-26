@@ -11010,13 +11010,26 @@
       "id": "a0a4ea4d056ca3390626a5a6",
       "title": "Rant warning: How should I handle the platinum trophy for GTA 6?",
       "url": "https://www.reddit.com/r/GTA6/comments/1ytibz6/",
-      "proof": "https://github.com/xFederiko11/federiko-gta-playstation-bot/issues/461",
       "state": "In revisione",
-      "owner": "CODEX01",
-      "reason": "Community, solo metadati ricevuti; nessuna affermazione verificata.",
-      "next": "Verificare originale, piattaforma, patch, riscontri e media; aggiornare pagina se esistente.",
-      "published_utc": "2026-12-25T20:09:27+00:00",
-      "date_basis": "GitHub intake, not Reddit publication date"
+      "owner": "WORK 02 → WORK 04; media WORK 01",
+      "reason": "Segnalazione Community: affermazioni, piattaforma, patch e media non verificati da questa acquisizione.",
+      "next": "Leggere originale; cercare riscontro indipendente, confrontare pagina esistente e diritti media.",
+      "proof": "https://github.com/xFederiko11/federiko-gta-playstation-bot/issues/461",
+      "published_utc": "2026-12-25T20:09:27Z",
+      "lead_aliases": [
+        "ba1a3d83a2818e680b56da60"
+      ],
+      "dossier": {
+        "gameplay_publishable": false,
+        "auto_publish": false,
+        "missing": [
+          "reviewed_claims",
+          "independent_corroboration",
+          "patch_platform_test",
+          "specific_media_reuse"
+        ],
+        "status": "evidence_incomplete"
+      }
     }
   ],
   "no_automatic_retry": true,
