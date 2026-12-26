@@ -11096,6 +11096,28 @@
         ],
         "status": "evidence_incomplete"
       }
+    },
+    {
+      "id": "74f98e84f889b0ef916badb0",
+      "title": "GTA 6 Alien Abduction: Complete UFO Guide (Locations, Endings & Stat Boost)",
+      "url": "https://youtube.com/watch?v=za9Hw0me1q0",
+      "state": "In revisione",
+      "owner": "WORK 02 → WORK 04; media WORK 01",
+      "reason": "Metadati di fonte: non prova delle affermazioni o licenza media.",
+      "next": "Estrarre fatti verificabili; struttura e valore indipendenti; aggiornare pagina se già coperta.",
+      "proof": "https://youtube.com/watch?v=za9Hw0me1q0",
+      "published_utc": "2026-12-26T19:15:11+00:00",
+      "dossier": {
+        "gameplay_publishable": false,
+        "auto_publish": false,
+        "missing": [
+          "reviewed_claims",
+          "independent_corroboration",
+          "patch_platform_test",
+          "specific_media_reuse"
+        ],
+        "status": "evidence_incomplete"
+      }
     }
   ],
   "no_automatic_retry": true,
