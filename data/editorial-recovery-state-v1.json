@@ -11030,6 +11030,28 @@
         ],
         "status": "evidence_incomplete"
       }
+    },
+    {
+      "id": "ebb0b3a21dd98d6c121797e1",
+      "title": "GTA 6 hides a missable Ronald Reagan Senator Mask behind the Rococo Rich robbery",
+      "url": "",
+      "state": "In revisione",
+      "owner": "WORK 02 → WORK 04; media WORK 01",
+      "reason": "Segnalazione Community: affermazioni, piattaforma, patch e media non verificati da questa acquisizione.",
+      "next": "Leggere originale; cercare riscontro indipendente, confrontare pagina esistente e diritti media.",
+      "proof": "https://github.com/xFederiko11/federiko-gta-playstation-bot/issues/462",
+      "published_utc": "2026-12-26T03:29:19Z",
+      "dossier": {
+        "gameplay_publishable": false,
+        "auto_publish": false,
+        "missing": [
+          "reviewed_claims",
+          "independent_corroboration",
+          "patch_platform_test",
+          "specific_media_reuse"
+        ],
+        "status": "evidence_incomplete"
+      }
     }
   ],
   "no_automatic_retry": true,
