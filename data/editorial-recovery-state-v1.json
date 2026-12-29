@@ -11470,6 +11470,50 @@
         ],
         "status": "evidence_incomplete"
       }
+    },
+    {
+      "id": "6927f8a71f6a4ecb485f55a1",
+      "title": "GTA 6 Car Collection",
+      "url": "",
+      "state": "In revisione",
+      "owner": "WORK 02 → WORK 04; media WORK 01",
+      "reason": "Segnalazione Community: affermazioni, piattaforma, patch e media non verificati da questa acquisizione.",
+      "next": "Leggere originale; cercare riscontro indipendente, confrontare pagina esistente e diritti media.",
+      "proof": "https://github.com/xFederiko11/federiko-gta-playstation-bot/issues/472",
+      "published_utc": "2026-12-29T20:29:12Z",
+      "dossier": {
+        "gameplay_publishable": false,
+        "auto_publish": false,
+        "missing": [
+          "reviewed_claims",
+          "independent_corroboration",
+          "patch_platform_test",
+          "specific_media_reuse"
+        ],
+        "status": "evidence_incomplete"
+      }
+    },
+    {
+      "id": "c6edefb5e1d97e884d190248",
+      "title": "GTA 6 Car Collection",
+      "url": "",
+      "state": "In revisione",
+      "owner": "WORK 02 → WORK 04; media WORK 01",
+      "reason": "Segnalazione Community: affermazioni, piattaforma, patch e media non verificati da questa acquisizione.",
+      "next": "Leggere originale; cercare riscontro indipendente, confrontare pagina esistente e diritti media.",
+      "proof": "https://github.com/xFederiko11/federiko-gta-playstation-bot/issues/471",
+      "published_utc": "2026-12-29T19:59:09Z",
+      "dossier": {
+        "gameplay_publishable": false,
+        "auto_publish": false,
+        "missing": [
+          "reviewed_claims",
+          "independent_corroboration",
+          "patch_platform_test",
+          "specific_media_reuse"
+        ],
+        "status": "evidence_incomplete"
+      }
     }
   ],
   "no_automatic_retry": true,
