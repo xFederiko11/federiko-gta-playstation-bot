@@ -973,6 +973,36 @@
       "target": "https://www.reddit.com/r/gtaglitches/comments/1yv8gfc/",
       "checked_utc": "2026-12-28T18:10:44.593516+00:00",
       "status": "resolved"
+    },
+    {
+      "url": "https://ift.tt/pZB8KWM",
+      "target": "https://www.reddit.com/r/gtaglitches/comments/1ywcexb/",
+      "checked_utc": "2026-12-29T15:57:22.988256+00:00",
+      "status": "resolved"
+    },
+    {
+      "url": "https://ift.tt/LiM8Hsf",
+      "target": "https://www.reddit.com/r/GTAVI/comments/1yw9dlz/",
+      "checked_utc": "2026-12-29T15:57:23.223988+00:00",
+      "status": "resolved"
+    },
+    {
+      "url": "https://ift.tt/9ixZQ1G",
+      "target": "https://www.reddit.com/r/GTAVI/comments/1yw6f03/",
+      "checked_utc": "2026-12-29T15:57:23.456347+00:00",
+      "status": "resolved"
+    },
+    {
+      "url": "https://ift.tt/RdcHGYW",
+      "target": "https://www.reddit.com/r/gtaglitches/comments/1yvxsf6/",
+      "checked_utc": "2026-12-29T15:57:23.537752+00:00",
+      "status": "resolved"
+    },
+    {
+      "url": "https://ift.tt/40g7uqL",
+      "target": "https://www.reddit.com/r/gtaglitches/comments/1yvxa3g/",
+      "checked_utc": "2026-12-29T15:57:23.774306+00:00",
+      "status": "resolved"
     }
   ],
   "scope": "Initial audit:38 relevant unique links within7days. Existing CLI subsequently checked20 additional historical relevant-title links; retained as cache evidence. Future old-issue lookups disabled."
