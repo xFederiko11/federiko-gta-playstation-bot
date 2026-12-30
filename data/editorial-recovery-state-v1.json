@@ -11536,6 +11536,18 @@
         ],
         "status": "evidence_incomplete"
       }
+    },
+    {
+      "id": "045c8a2b4987d1b24a0420bf",
+      "title": "GTA 6 Car Collection",
+      "url": "https://www.reddit.com/r/GTAVI/comments/1yx5tm2/",
+      "proof": "https://github.com/xFederiko11/federiko-gta-playstation-bot/issues/474",
+      "state": "In revisione",
+      "owner": "CODEX01",
+      "reason": "Community, solo metadati ricevuti; nessuna affermazione verificata.",
+      "next": "Verificare originale, piattaforma, patch, riscontri e media; aggiornare pagina se esistente.",
+      "published_utc": "2026-12-30T09:24:27+00:00",
+      "date_basis": "GitHub intake, not Reddit publication date"
     }
   ],
   "no_automatic_retry": true,
