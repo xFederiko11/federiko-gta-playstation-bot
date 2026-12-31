@@ -11632,13 +11632,48 @@
       "id": "65a20201490d865ca9e2b0ac",
       "title": "GTA 6 visual glitch?",
       "url": "https://www.reddit.com/r/GTA6/comments/1yxniyw/",
-      "proof": "https://github.com/xFederiko11/federiko-gta-playstation-bot/issues/478",
       "state": "In revisione",
-      "owner": "CODEX01",
-      "reason": "Community, solo metadati ricevuti; nessuna affermazione verificata.",
-      "next": "Verificare originale, piattaforma, patch, riscontri e media; aggiornare pagina se esistente.",
-      "published_utc": "2026-12-30T22:39:18+00:00",
-      "date_basis": "GitHub intake, not Reddit publication date"
+      "owner": "WORK 02 → WORK 04; media WORK 01",
+      "reason": "Segnalazione Community: affermazioni, piattaforma, patch e media non verificati da questa acquisizione.",
+      "next": "Leggere originale; cercare riscontro indipendente, confrontare pagina esistente e diritti media.",
+      "proof": "https://github.com/xFederiko11/federiko-gta-playstation-bot/issues/478",
+      "published_utc": "2026-12-30T22:39:18Z",
+      "lead_aliases": [
+        "7eca87ec8865659cef11f1fa"
+      ],
+      "dossier": {
+        "gameplay_publishable": false,
+        "auto_publish": false,
+        "missing": [
+          "reviewed_claims",
+          "independent_corroboration",
+          "patch_platform_test",
+          "specific_media_reuse"
+        ],
+        "status": "evidence_incomplete"
+      }
+    },
+    {
+      "id": "929f531e26fdd973cdfb6999",
+      "title": "GTA 6 Ten Pin trophy has a 60 second limit and one important scooter rule",
+      "url": "",
+      "state": "In revisione",
+      "owner": "WORK 02 → WORK 04; media WORK 01",
+      "reason": "Segnalazione Community: affermazioni, piattaforma, patch e media non verificati da questa acquisizione.",
+      "next": "Leggere originale; cercare riscontro indipendente, confrontare pagina esistente e diritti media.",
+      "proof": "https://github.com/xFederiko11/federiko-gta-playstation-bot/issues/479",
+      "published_utc": "2026-12-31T04:14:11Z",
+      "dossier": {
+        "gameplay_publishable": false,
+        "auto_publish": false,
+        "missing": [
+          "reviewed_claims",
+          "independent_corroboration",
+          "patch_platform_test",
+          "specific_media_reuse"
+        ],
+        "status": "evidence_incomplete"
+      }
     }
   ],
   "no_automatic_retry": true,
