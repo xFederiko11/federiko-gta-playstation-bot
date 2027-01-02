@@ -13,6 +13,8 @@ from editorial_seo_v135 import x_weight
 from social_media_gate_v2 import BASE,cover_for
 from quality_publish_policy_v1 import publication_budget
 
+from site_deploy_evidence_v1 import EVENTS as SITE_EVENTS, exact_event, successful_deploy
+
 ROME=ZoneInfo('Europe/Rome')
 JOURNAL='editorial-buffer-slots-v1.json'
 LEDGER=Path('.state')/JOURNAL
@@ -361,6 +363,8 @@ def consume(state,now,fast):
  for name,field in [(JOURNAL,'entries'),('editorial-autopilot-v137.json','entries'),('special-campaign-v139.json','entries'),('launch-watch-v134.json','posts'),('trophies-v142.json','entries'),('monitor-publication-v142.json','entries')]:
   p=Path('.state')/name
   if p.exists():recorded.extend(json.loads(p.read_text())[field].values())
+ site_events=None
+ deploys={}
  rows_by_id={r.get('id'):r for r in rows}
  reviews.sort(key=lambda r:rows_by_id.get(r['id'],{}).get('kind')!='news')
  for review in reviews:
@@ -373,6 +377,15 @@ def consume(state,now,fast):
   if fast and isinstance(review.get('valid_through'),str) and review['valid_through']<now.astimezone(ROME).date().isoformat():
    state['pending'][review['id']]={'state':'BLOCKED','reason':'social_review_expired','checked_utc':now.isoformat()}
    continue
+  if row.get('kind')!='update':
+   if site_events is None:
+    site_events=json.loads(fetch(SITE_EVENTS,500000))['events']
+   event=exact_event(site_events,row,digest(row),BASE+'articoli/'+row['id']+'/',review.get('cover_sha256'))
+   deploy=successful_deploy(event,fetch,deploys) if event else None
+   if not deploy:
+    state['pending'][review['id']]={'state':'READY','reason':'awaiting_site_deploy_success','checked_utc':now.isoformat()}
+    continue
+   print('PUBLICATION_SITE_DEPLOY_VERIFIED',row['id'],deploy)
   try:item=approved_update(review,now) if row.get('kind')=='update' else approved(review,row,now)
   except (requests.RequestException,OSError,ValueError,KeyError) as error:
    if not fast:raise
@@ -425,7 +438,7 @@ def consume(state,now,fast):
   persist(state,'Record Buffer scheduling outcome without retry')
   if not fast:return
   events=read_reservations()
- if fast and state['pending']:persist(state,'Record pending publication prerequisites without Buffer retry')
+ if state['pending']:persist(state,'Record pending publication prerequisites without Buffer retry')
  print('PUBLICATION_CONSUMER_CHECK_COMPLETE' if fast else 'BASE_SLOT_HOLD no reviewed article visible online')
 
 if __name__=='__main__':

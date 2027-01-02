@@ -61,7 +61,7 @@ class Consumer(unittest.TestCase):
    def approved(review,row,stamp):
     ident=review['id'];return {'url':s.BASE+'articoli/'+ident+'/','text':'Distinct '+ident,'cover_sha256':ident,'media_url':'https://example.com/'+ident+'.jpg'}
    def save(state,*a):s.LEDGER.write_text(json.dumps(state))
-   with patch.dict(os.environ,{'GITHUB_EVENT_NAME':'workflow_run','GITHUB_RUN_ID':'fixture'}),patch.object(s,'fetch',return_value=b'[{"id":"one","kind":"news"},{"id":"two","kind":"news"}]'),patch.object(s,'approved',side_effect=approved),patch.object(s,'BufferClient',return_value=client),patch.object(s,'remote_events',return_value=[]),patch('editorial_director_v142.read_reservations',return_value=[]),patch.object(s,'first_opportunity',return_value=(now+timedelta(days=1),'ready')),patch.object(s,'persist',side_effect=save),patch.object(s,'schedule',side_effect=[Mock(post_id='first',status='scheduled'),Mock(post_id='second',status='scheduled')]) as mutation:
+   with patch.dict(os.environ,{'GITHUB_EVENT_NAME':'workflow_run','GITHUB_RUN_ID':'fixture'}),patch.object(s,'exact_event',return_value={'source_commit':'fixture'}),patch.object(s,'successful_deploy',return_value=1),patch.object(s,'fetch',side_effect=lambda url,*args: b'{"events":{}}' if url==s.SITE_EVENTS else b'[{"id":"one","kind":"news"},{"id":"two","kind":"news"}]'),patch.object(s,'approved',side_effect=approved),patch.object(s,'BufferClient',return_value=client),patch.object(s,'remote_events',return_value=[]),patch('editorial_director_v142.read_reservations',return_value=[]),patch.object(s,'first_opportunity',return_value=(now+timedelta(days=1),'ready')),patch.object(s,'persist',side_effect=save),patch.object(s,'schedule',side_effect=[Mock(post_id='first',status='scheduled'),Mock(post_id='second',status='scheduled')]) as mutation:
     s.run(fast=True);s.run(fast=True)
     self.assertEqual(mutation.call_count,2)
     self.assertEqual(set(json.loads(s.LEDGER.read_text())['entries']),{'one','two'})
@@ -117,3 +117,20 @@ class Consumer(unittest.TestCase):
   with patch('photo_rights_v1.attachment_allowed',return_value=True):
    self.assertIsNotNone(approved_update(review,now,fetch))
    self.assertIsNone(approved_update({**review,'content_sha256':'changed'},now,fetch))
+
+class DeployOrder(unittest.TestCase):
+ def test_public_event_waits_for_matching_success_and_caches_run(self):
+  import json
+  from unittest.mock import Mock
+  from site_deploy_evidence_v1 import successful_deploy
+  sha='a'*40
+  event={'source_commit':sha}
+  wrong={'id':2,'head_sha':'b'*40,'head_branch':'main','event':'push','conclusion':'success'}
+  right={**wrong,'id':3,'head_sha':sha}
+  fetch=Mock(side_effect=[json.dumps({'workflow_runs':[wrong]}),
+                          json.dumps({'workflow_runs':[wrong,right]})])
+  self.assertFalse(successful_deploy(event,fetch,{}))
+  cache={}
+  self.assertEqual(successful_deploy(event,fetch,cache),3)
+  self.assertEqual(successful_deploy(event,fetch,cache),3)
+  self.assertEqual(fetch.call_count,2)
