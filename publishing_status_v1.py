@@ -31,8 +31,15 @@ def report(events,state,now):
   if origin:
    delay=(sent-origin).total_seconds()
    if delay>=0:lags.append(delay)
+ published={event['id']:event for event in (events or {}).values()
+            if event.get('state')=='PUBLISHED_SITE'}
+ pending={key:dict(value) for key,value in state.get('pending',{}).items()}
+ for key,value in pending.items():
+  if key in published and value.get('reason')=='awaiting_site_publication':
+   value.update(state='PUBLISHED_SITE',reason='awaiting_x_reconciliation',
+                site_url=published[key]['url'],site_verified_at=published[key]['first_verified_at'])
  return {'schema':'botx-publishing-performance-v1','day_rome':today.isoformat(),
-  'site_articles_verified_today':sum(aware(e['first_verified_at']).astimezone(ROME).date()==today for e in events.values()) if events is not None else None,
+  'site_articles_verified_today':sum(aware(e['first_verified_at']).astimezone(ROME).date()==today for e in published.values()) if events is not None else None,
   'x_sent_receipts_today_observed':observed_sent,'x_publicly_verified_today_observed':online,
   'buffer_scheduled_records':sum(phase(e)=='QUEUED_X' for e in state.get('entries',{}).values()),
   'account_total_posts_today':None,'live_buffer_total':None,
@@ -40,7 +47,7 @@ def report(events,state,now):
   'latency_basis':'exact site revision public event -> Buffer sentAt when available; otherwise consumer public verification -> sentAt. Per-entry basis exposed; never queue insertion.',
   'followers':None,'impressions':None,'engagement':None,'clicks':None,'site_sessions':None,
   'entries':{key:{'state':phase(e),'due_at':e.get('due_at'),'buffer_id':e.get('buffer_id'),'sent_at':e.get('sent_at'),'permalink':e.get('permalink'),'delay_reason':e.get('delay_reason'),'failure':e.get('failure'),'site_time_basis':site_origin(events,key,e)[1]} for key,e in state.get('entries',{}).items()},
-  'pending':state.get('pending',{}),'coverage':'New owned-article consumer journal only. Null = unavailable. Counts are not account totals; scheduled records are not a live Buffer inventory.'}
+  'pending':pending,'coverage':'New owned-article consumer journal only. Null = unavailable. Counts are not account totals; scheduled records are not a live Buffer inventory.'}
 
 def main():
  import subprocess

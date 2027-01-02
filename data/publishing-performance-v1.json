@@ -1,7 +1,7 @@
 {
   "schema": "botx-publishing-performance-v1",
   "day_rome": "2027-01-02",
-  "site_articles_verified_today": 0,
+  "site_articles_verified_today": 1,
   "x_sent_receipts_today_observed": 0,
   "x_publicly_verified_today_observed": 0,
   "buffer_scheduled_records": 0,
@@ -114,9 +114,11 @@
       "checked_utc": "2027-01-02T09:09:22.549548+00:00"
     },
     "recalibration-cal-pesca-griglia": {
-      "state": "READY",
-      "reason": "awaiting_site_publication",
-      "checked_utc": "2027-01-02T09:09:22.549548+00:00"
+      "state": "PUBLISHED_SITE",
+      "reason": "awaiting_x_reconciliation",
+      "checked_utc": "2027-01-02T09:09:22.549548+00:00",
+      "site_url": "https://xfederiko11.github.io/gta-6/articoli/recalibration-cal-pesca-griglia/",
+      "site_verified_at": "2027-01-02T10:11:07.951722+01:00"
     }
   },
   "coverage": "New owned-article consumer journal only. Null = unavailable. Counts are not account totals; scheduled records are not a live Buffer inventory."
