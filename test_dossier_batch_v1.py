@@ -30,4 +30,41 @@ class Batch(unittest.TestCase):
     self.assertTrue(all('method_review' in r['dossier'] for r in result))
     self.assertTrue(all(not r['dossier']['method_review']['editorially_reviewable'] for r in result))
     claims.append(claims[0]);p.write_text(json.dumps({'claims':claims}))
-    with self.assertRaises(ValueError):annotate([])
+    duplicate=annotate([{'id':claims[0]['id']}])[0]
+    self.assertTrue(all('duplicate' in h['reason'] for h in duplicate['dossier']['held_claims']))
+ def test_broken_claim_does_not_replace_sibling(self):
+  import json
+  from pathlib import Path
+  from tempfile import TemporaryDirectory
+  from unittest.mock import patch
+  import dossier_batch_v1 as module
+  good={'id':'first','lead_id':'shared','statement':'Una frase specifica già revisionata per questa guida.','target_page':'trofei/','evidence':[]}
+  bad={'id':'other','lead_id':'shared'}
+  def check(payload):
+   claim=payload['claims'][0]
+   if claim==bad:raise ValueError('Missing specific claim')
+   return {'decisions':[{'id':'first','editorially_reviewable':True,'confirmed_urls':['https://www.powerpyx.com/example/']}]}
+  with TemporaryDirectory() as d:
+   path=Path(d)/'claims.json';path.write_text(json.dumps({'claims':[good,bad]}))
+   with patch.object(module,'CLAIMS',path),patch('guide_claim_evidence_gate.review',side_effect=check):
+    result=annotate([{'id':'shared'}])[0]['dossier']
+  self.assertEqual(result['draft_sections'][0]['text'],good['statement'])
+  self.assertEqual([x['id'] for x in result['held_claims']],['other'])
+  self.assertFalse(result['auto_publish'])
+ def test_one_original_creates_exploratory_copy_only(self):
+  import json
+  from pathlib import Path
+  from tempfile import TemporaryDirectory
+  from unittest.mock import patch
+  from datetime import datetime,timezone
+  from test_guide_claim_evidence_gate import claim,evidence,POWER
+  import dossier_batch_v1 as module
+  observation=evidence('PowerPyx',POWER,reviewed_utc=datetime.now(timezone.utc).isoformat())
+  doc=claim([observation])
+  with TemporaryDirectory() as directory:
+   path=Path(directory)/'claims.json';path.write_text(json.dumps(doc))
+   with patch.object(module,'CLAIMS',path):
+    result=annotate([{'id':doc['claims'][0]['id']}])[0]['dossier']
+  self.assertEqual(result['status'],'exploratory_draft')
+  self.assertEqual(result['draft_sections'][0]['label'],'COMMUNITY · DA VERIFICARE')
+  self.assertTrue(result['held_claims'])

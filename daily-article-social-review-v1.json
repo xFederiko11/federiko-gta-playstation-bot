@@ -220,6 +220,23 @@
       "rights": "Infografica originale GTA VI Italia. Composizione con geometrie, testo redazionale e caratteri DejaVu Sans. Uso approvato su sito e X per questo articolo.",
       "media_source": "https://github.com/xFederiko11/gta-6/blob/main/editorial/media/ultimate-sara-electric-fang.jpg",
       "renderer": "https://github.com/xFederiko11/gta-6/blob/main/editorial/render_support_cards_v1.py"
+    },
+    {
+      "id": "recalibration-cal-pesca-griglia",
+      "article_sha256": "65ba59d8bc16e9c4b7c31c73eb060339427d0dba65df946b9cde42675589d8ea",
+      "cover_sha256": null,
+      "channels": [
+        "site",
+        "x"
+      ],
+      "reviewed_on": "2026-12-21",
+      "valid_through": "2027-01-04",
+      "copy": "VERIFICATO · Jason e Lucia incontrano Cal in Recalibration. COMMUNITY · DA VERIFICARE · PowerPyx descrive il recupero del pesce e la grigliata.",
+      "claim_refs": [
+        "answer",
+        "step-3",
+        "step-4"
+      ]
     }
   ]
 }
